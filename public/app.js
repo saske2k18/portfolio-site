@@ -636,6 +636,54 @@ function setupModal() {
 
   if (!modal || !closeBtn) return;
 
+  const modalContent = modal.querySelector('.modal-content');
+  let modalTargetY = 0;
+  let modalCurrentY = 0;
+  let isModalScrolling = false;
+
+  if (modalContent) {
+    let lastModalTime = performance.now();
+    function modalPhysicsLoop(now) {
+      if (modal.classList.contains('active') && isModalScrolling) {
+        const dt = Math.min((now - lastModalTime) / 1000, 0.08) || 0.016;
+        const diff = modalTargetY - modalCurrentY;
+        if (Math.abs(diff) > 0.05) {
+          const lerpFactor = 1 - Math.exp(-9.5 * dt);
+          modalCurrentY += diff * lerpFactor;
+          modalContent.scrollTop = modalCurrentY;
+        } else {
+          modalCurrentY = modalTargetY;
+          modalContent.scrollTop = modalTargetY;
+          isModalScrolling = false;
+        }
+      } else if (!modal.classList.contains('active')) {
+        modalTargetY = 0;
+        modalCurrentY = 0;
+        isModalScrolling = false;
+      }
+      lastModalTime = now;
+      requestAnimationFrame(modalPhysicsLoop);
+    }
+    requestAnimationFrame(modalPhysicsLoop);
+
+    modalContent.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      if (!isModalScrolling) {
+        modalTargetY = modalContent.scrollTop;
+        modalCurrentY = modalContent.scrollTop;
+      }
+
+      // Smooth 0.8 scroll power inside project details modal content
+      let deltaY = e.deltaY * 0.8;
+      if (e.deltaMode === 1) deltaY *= 16;
+      else if (e.deltaMode === 2) deltaY *= window.innerHeight;
+
+      const maxScroll = Math.max(0, modalContent.scrollHeight - modalContent.clientHeight);
+      modalTargetY = Math.max(0, Math.min(maxScroll, modalTargetY + deltaY));
+      isModalScrolling = true;
+    }, { passive: false });
+  }
+
   const closeModal = () => {
     modal.classList.remove('active');
     document.documentElement.classList.remove('modal-open');
@@ -1159,8 +1207,7 @@ function setupKinematicFrictionEvents() {
 
     e.preventDefault();
 
-    // Base scroll power scaled down to 0.8
-    let deltaY = e.deltaY * 0.8;
+    let deltaY = e.deltaY;
     if (e.deltaMode === 1) deltaY *= 16;
     else if (e.deltaMode === 2) deltaY *= window.innerHeight;
 
