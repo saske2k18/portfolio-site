@@ -438,9 +438,9 @@ a {
   padding-bottom: 5vh;
 }
 
-/* Sticky Section Wrapper for Project Visual Cards (Height 175vh provides ~105vh of centered pinning) */
+/* Sticky Section Wrapper for Project Visual Cards (Halved height 90vh for faster, compact scrolling) */
 .project-sticky-section {
-  height: 175vh;
+  height: 90vh;
   position: relative;
   width: 100%;
 }
