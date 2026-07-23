@@ -1103,48 +1103,66 @@ function initLenis() {
 }
 
 function setupLenisMagneticEffects() {
-  lenis.on('scroll', () => {
-    if (isSnapping) return;
-    
+  if (!lenis) return;
+
+  const updateFrictionAndSnap = () => {
+    if (document.body.classList.contains('modal-open')) return;
+
     const visualItems = document.querySelectorAll('.project-visual-item');
     if (!visualItems.length) return;
-    
+
     const viewportCenterY = window.innerHeight / 2;
-    const R = 280;
+    const R = 350;
     let minDistance = Infinity;
     let closestTargetY = 0;
-    
+
     visualItems.forEach(item => {
       const rect = item.getBoundingClientRect();
       const itemCenterY = rect.top + rect.height / 2;
       const distance = Math.abs(viewportCenterY - itemCenterY);
-      
+
       if (distance < minDistance) {
         minDistance = distance;
-        closestTargetY = lenis.scroll + (itemCenterY - viewportCenterY);
+        closestTargetY = (window.scrollY || window.pageYOffset) + rect.top + rect.height / 2 - viewportCenterY;
       }
     });
 
+    // 1. Heavy Friction Slowdown (down to 0.04 right near center)
     if (minDistance < R) {
-      const proximityFactor = 1 - (minDistance / R);
-      lenis.options.wheelMultiplier = 1.0 - proximityFactor * (1.0 - 0.3);
-      
-      if (minDistance > 5 && Math.abs(lenis.velocity) < 0.2) {
-        if (snapTimeout) clearTimeout(snapTimeout);
-        snapTimeout = setTimeout(() => {
-          isSnapping = true;
-          lenis.scrollTo(closestTargetY, {
-            duration: 0.85,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            onComplete: () => { isSnapping = false; }
-          });
-        }, 120);
-      } else {
-        if (snapTimeout) clearTimeout(snapTimeout);
-      }
+      const proximity = 1 - (minDistance / R);
+      const multiplier = Math.max(0.04, 1 - Math.pow(proximity, 0.9) * 0.96);
+      lenis.options.wheelMultiplier = multiplier;
     } else {
       lenis.options.wheelMultiplier = 1.0;
-      if (snapTimeout) clearTimeout(snapTimeout);
     }
+
+    // 2. Instant Auto-Centering Snap (40ms debounce)
+    clearTimeout(snapTimeout);
+    if (!isSnapping && minDistance > 3 && minDistance < 320) {
+      snapTimeout = setTimeout(() => {
+        if (document.body.classList.contains('modal-open')) return;
+        isSnapping = true;
+        lenis.scrollTo(closestTargetY, {
+          duration: 0.35,
+          easing: (t) => 1 - Math.pow(1 - t, 3),
+          onComplete: () => { isSnapping = false; }
+        });
+      }, 40);
+    }
+  };
+
+  window.addEventListener('wheel', () => {
+    if (isSnapping) isSnapping = false;
+    updateFrictionAndSnap();
+  }, { passive: true, capture: true });
+
+  window.addEventListener('touchmove', () => {
+    if (isSnapping) isSnapping = false;
+    updateFrictionAndSnap();
+  }, { passive: true, capture: true });
+
+  lenis.on('scroll', () => {
+    if (isSnapping) return;
+    updateFrictionAndSnap();
   });
 }
