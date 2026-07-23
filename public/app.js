@@ -1105,8 +1105,7 @@ function initLenis() {
 function setupLenisMagneticEffects() {
   if (!lenis) return;
 
-  // Intercept wheel events to apply dynamic 40% viewport height friction slowdown
-  window.addEventListener('wheel', (e) => {
+  const updateWheelFriction = () => {
     if (document.body.classList.contains('modal-open')) return;
 
     const visualItems = document.querySelectorAll('.project-visual-item');
@@ -1129,18 +1128,16 @@ function setupLenisMagneticEffects() {
     if (minDistance < R) {
       // proximity = 0 at boundary (40% screen height), 1 at exact vertical center
       const proximity = 1 - (minDistance / R);
-      // Non-linear friction: factor drops from 1.0 at 40% boundary down to 0.02 right at center
-      const factor = Math.max(0.02, Math.pow(1 - proximity, 2.2));
-
-      // Prevent raw unscaled wheel movement
-      e.preventDefault();
-
-      let deltaY = e.deltaY;
-      if (e.deltaMode === 1) deltaY *= 16;
-      else if (e.deltaMode === 2) deltaY *= window.innerHeight;
-
-      const scaledDelta = deltaY * factor;
-      lenis.scrollTo(lenis.scroll + scaledDelta, { immediate: true });
+      // Smooth quadratic resistance factor: drops from 1.0 at 40% boundary down to 0.04 right at center
+      const factor = Math.max(0.04, Math.pow(1 - proximity, 2.0));
+      lenis.options.wheelMultiplier = factor;
+    } else {
+      lenis.options.wheelMultiplier = 1.0;
     }
-  }, { passive: false, capture: true });
+  };
+
+  // Update Lenis wheelMultiplier at capture phase BEFORE Lenis processes the wheel event
+  window.addEventListener('wheel', updateWheelFriction, { passive: true, capture: true });
+  window.addEventListener('touchmove', updateWheelFriction, { passive: true, capture: true });
+  lenis.on('scroll', updateWheelFriction);
 }
