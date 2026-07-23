@@ -359,7 +359,7 @@ a {
 .info-text-block {
   position: absolute;
   left: 16%;
-  right: 10%;
+  right: 22%;
   top: 50%;
   transform: translateY(-50%) translateY(30px);
   opacity: 0;
@@ -368,6 +368,9 @@ a {
   pointer-events: none;
   display: flex;
   flex-direction: column;
+  word-break: keep-all;
+  hyphens: none;
+  overflow-wrap: normal;
 }
 
 .info-text-block.active {
@@ -391,13 +394,19 @@ a {
   line-height: 1.0;
   margin-bottom: 30px;
   font-weight: 800;
+  word-break: keep-all;
+  hyphens: none;
+  overflow-wrap: normal;
 }
 
 .project-desc {
   font-size: clamp(1.2rem, 1.5vw, 1.45rem);
   line-height: 1.65;
   margin-bottom: 40px;
-  max-width: 580px;
+  max-width: 480px;
+  word-break: keep-all;
+  hyphens: none;
+  overflow-wrap: normal;
 }
 
 .project-cta {
