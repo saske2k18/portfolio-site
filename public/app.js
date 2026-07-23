@@ -1126,8 +1126,8 @@ function setupLenisMagneticEffects() {
     });
 
     if (minDistance < R) {
-      const factor = minDistance / R;
-      lenis.options.wheelMultiplier = 0.3 + 0.7 * factor;
+      const proximityFactor = 1 - (minDistance / R);
+      lenis.options.wheelMultiplier = 1.0 - proximityFactor * (1.0 - 0.3);
       
       if (minDistance > 5 && Math.abs(lenis.velocity) < 0.2) {
         if (snapTimeout) clearTimeout(snapTimeout);

@@ -3419,6 +3419,7 @@ body.modal-open .projects-vertical-pager,
   margin: 0;
 }
 
+/* Lenis Scroll Engine Styles */
 html.lenis, html.lenis body {
   height: auto;
 }
@@ -3431,6 +3432,7 @@ html.lenis, html.lenis body {
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+
 
 
 
