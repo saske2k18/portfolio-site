@@ -5,9 +5,14 @@ const useSupabase = CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY;
 const supabase = useSupabase && window.supabase ? window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY) : null;
 
 let allProjects = [];
+let update3DTheme = (accentHex, bgHex) => {};
+let lenis = null;
+let isSnapping = false;
+let snapTimeout = null;
 
 document.addEventListener('DOMContentLoaded', () => {
   initCustomCursor();
+  init3DBackground();
   fetchAndRenderProjects();
   setupModal();
   setupInfoOverlayModal();
@@ -123,7 +128,10 @@ const CATEGORY_MAP = {
 
 // Project specific configurations: colors (body background), brightness, title fonts, and premium accent colors matching palettes
 const PROJECT_THEMES = {
+  'gothic-architecture-interactive-app': { bgHex: '#0b0b0b', accentHex: '#dfb26c', fontClass: 'font-serif-dm', isDark: true },
+  'smart-home-interactive-system': { bgHex: '#131f18', accentHex: '#7ca982', fontClass: 'font-display-outfit', isDark: true },
   'moscow-3-architectural-visualization': { bgHex: '#e2eae5', accentHex: '#1b5e3a', fontClass: 'font-display-outfit', isDark: false },
+  'project-cobra-3d-pipeline': { bgHex: '#0b0f0c', accentHex: '#00ff88', fontClass: 'font-mono-tech', isDark: true },
   '3d': { bgHex: '#0b0b0b', accentHex: '#dfb26c', fontClass: 'font-serif-dm', isDark: true },          // Gold accent on dark
   'motion': { bgHex: '#3b1eb0', accentHex: '#ff7df2', fontClass: 'font-display-syne', isDark: true },    // Neon pink accent on purple
   'presentation': { bgHex: '#ff2121', accentHex: '#ffd23f', fontClass: 'font-serif-playfair', isDark: true }, // Warm yellow accent on red
@@ -236,7 +244,15 @@ function renderProjects(projects) {
       dot.addEventListener('click', () => {
         const visualItems = document.querySelectorAll('.project-visual-item');
         if (visualItems[idx]) {
-          visualItems[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (lenis) {
+            const rect = visualItems[idx].getBoundingClientRect();
+            const itemCenterY = rect.top + rect.height / 2;
+            const viewportCenterY = window.innerHeight / 2;
+            const targetY = lenis.scroll + (itemCenterY - viewportCenterY);
+            lenis.scrollTo(targetY, { duration: 1.0 });
+          } else {
+            visualItems[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
         }
       });
       pager.appendChild(dot);
@@ -253,10 +269,166 @@ function renderProjects(projects) {
     if (visualItems[0]) {
       visualItems[0].scrollIntoView({ behavior: 'auto', block: 'center' });
     }
+    initLenis();
   }, 100);
 }
 
-// 4. Header background on scroll
+// 4. Procedural 3D Particle Cloud Background Engine
+function createCircleParticleTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 64;
+  canvas.height = 64;
+  const ctx = canvas.getContext('2d');
+  
+  const gradient = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gradient.addColorStop(0, 'rgba(255, 255, 255, 1)');
+  gradient.addColorStop(0.6, 'rgba(255, 255, 255, 0.6)');
+  gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+  
+  ctx.fillStyle = gradient;
+  ctx.beginPath();
+  ctx.arc(32, 32, 32, 0, Math.PI * 2);
+  ctx.fill();
+  
+  return new THREE.CanvasTexture(canvas);
+}
+
+function init3DBackground() {
+  const canvas = document.getElementById('bg-3d-canvas');
+  if (!canvas || typeof THREE === 'undefined') return;
+
+  // Scene, Camera, Renderer
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
+  camera.position.z = 8;
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas: canvas,
+    alpha: true,
+    antialias: true
+  });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  // Color lerping target state
+  let targetAccentColor = new THREE.Color('#66ffde');
+  let currentAccentColor = targetAccentColor.clone();
+  let targetBgColor = new THREE.Color('#0d0d0d');
+  let currentBgColor = targetBgColor.clone();
+
+  // Floating Ambient Particle Cloud (450+ round particles)
+  const particleCount = 450;
+  const particlePositions = new Float32Array(particleCount * 3);
+
+  for (let i = 0; i < particleCount; i++) {
+    particlePositions[i * 3] = (Math.random() - 0.5) * 22;
+    particlePositions[i * 3 + 1] = (Math.random() - 0.5) * 22;
+    particlePositions[i * 3 + 2] = (Math.random() - 0.5) * 14;
+  }
+
+  const particleGeometry = new THREE.BufferGeometry();
+  particleGeometry.setAttribute('position', new THREE.BufferAttribute(particlePositions, 3));
+
+  const particleMaterial = new THREE.PointsMaterial({
+    size: 0.14,
+    map: createCircleParticleTexture(),
+    color: currentAccentColor,
+    transparent: true,
+    opacity: 0.25, // Halved opacity for subtler ambient effect
+    alphaTest: 0.01,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+
+  const particleCloud = new THREE.Points(particleGeometry, particleMaterial);
+  scene.add(particleCloud);
+
+  // Ambient Light and Point Light Setup
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.6);
+  scene.add(ambientLight);
+
+  const pointLight = new THREE.PointLight(currentAccentColor, 1.5, 20);
+  pointLight.position.set(-4, -4, 4);
+  scene.add(pointLight);
+
+  // Interactive Mouse Reaction
+  let mouseX = 0;
+  let mouseY = 0;
+  let targetMouseX = 0;
+  let targetMouseY = 0;
+
+  window.addEventListener('mousemove', (e) => {
+    targetMouseX = (e.clientX / window.innerWidth - 0.5) * 2;
+    targetMouseY = (e.clientY / window.innerHeight - 0.5) * 2;
+  });
+
+  // Helper to update SVG background blob gradient colors dynamically matching project accent
+  function updateBackgroundBlobColors(hex) {
+    const ids = ['blob-grad-unified-1', 'blob-grad-unified-2', 'blob-grad-unified-3', 'blob-grad-unified-4'];
+    ids.forEach(id => {
+      const grad = document.getElementById(id);
+      if (!grad) return;
+      const stops = grad.querySelectorAll('stop');
+      if (stops.length >= 4) {
+        stops[0].setAttribute('stop-color', hex);
+        stops[1].setAttribute('stop-color', hex);
+      }
+    });
+  }
+
+  // Global Theme Color Update (Lerping)
+  window.update3DTheme = (accentHex, bgHex) => {
+    if (accentHex) {
+      targetAccentColor.set(accentHex);
+      updateBackgroundBlobColors(accentHex);
+    }
+    if (bgHex) {
+      targetBgColor.set(bgHex);
+    }
+  };
+  update3DTheme = window.update3DTheme;
+
+  // Animation Loop with Theme Lerp & Rotation
+  const clock = new THREE.Clock();
+
+  function animate() {
+    requestAnimationFrame(animate);
+
+    const time = clock.getElapsedTime();
+
+    // Mouse Movement Smoothing
+    mouseX += (targetMouseX - mouseX) * 0.05;
+    mouseY += (targetMouseY - mouseY) * 0.05;
+
+    // Smooth Color Lerping to Active Project Accent
+    currentAccentColor.lerp(targetAccentColor, 0.05);
+    particleMaterial.color.copy(currentAccentColor);
+    pointLight.color.copy(currentAccentColor);
+
+    // Subtle Particle Cloud Drift and Mouse Tilt
+    particleCloud.rotation.y = time * 0.02 + mouseX * 0.15;
+    particleCloud.rotation.x = time * 0.015 + mouseY * 0.15;
+
+    // Camera Shift: Mouse movement subtly offsets camera target with lerp smooth damping
+    camera.position.x = mouseX * 0.6;
+    camera.position.y = -mouseY * 0.6;
+    camera.lookAt(0, 0, 0);
+
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+  // Responsive Resize
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  });
+}
+
+// 5. Header background on scroll
 function setupHeaderScroll() {
   const header = document.querySelector('.site-header');
   if (!header) return;
@@ -270,37 +442,36 @@ function setupHeaderScroll() {
   });
 }
 
-// 5. 3D Tilt dynamic rotation effect on mouse movements
+let is3DTiltInitialized = false;
+
+// 5. Global Mouse Tracking 3D Tilt (20° angle on stage container)
 function setup3DTilt() {
+  if (is3DTiltInitialized) return;
+  is3DTiltInitialized = true;
+
+  // Global mouse tracking across the entire viewport (20° tilt angle on stage container)
   document.addEventListener('mousemove', (e) => {
-    const stageWrapper = e.target.closest('.project-visual-column');
-    if (!stageWrapper) return;
+    const visualItems = document.querySelectorAll('.project-visual-item');
+    if (!visualItems.length) return;
 
-    const stage = stageWrapper.querySelector('.project-3d-stage');
-    if (!stage) return;
+    const mouseNormX = (e.clientX / window.innerWidth) - 0.5;
+    const mouseNormY = (e.clientY / window.innerHeight) - 0.5;
 
-    const rect = stageWrapper.getBoundingClientRect();
-    const xPercent = (e.clientX - rect.left) / rect.width - 0.5;
-    const yPercent = (e.clientY - rect.top) / rect.height - 0.5;
+    const hoverCard = (e.target && typeof e.target.closest === 'function') ? e.target.closest('.project-visual-column') : null;
 
-    // Softer rotation angles
-    const rotateYVal = -12 + (xPercent * 12);
-    const rotateXVal = 8 - (yPercent * 12);
-    const rotateZVal = -2 + (xPercent * 2);
-    
-    stage.style.transform = `rotateY(${rotateYVal}deg) rotateX(${rotateXVal}deg) rotateZ(${rotateZVal}deg)`;
-  });
+    visualItems.forEach(item => {
+      const stage = item.querySelector('.project-3d-stage');
+      if (!stage) return;
 
-  document.addEventListener('mouseout', (e) => {
-    const stageWrapper = e.target.closest('.project-visual-column');
-    if (!stageWrapper) return;
+      const isHovered = hoverCard && item.contains(hoverCard);
 
-    if (stageWrapper.contains(e.relatedTarget)) return;
+      // Global tracking angle: 28° tilt relative to cursor position on screen (+6deg added)
+      const rotY = mouseNormX * 28;
+      const rotX = -mouseNormY * 28;
+      const scale = isHovered ? 1.03 : 1.0;
 
-    const stage = stageWrapper.querySelector('.project-3d-stage');
-    if (stage) {
-      stage.style.transform = 'rotateY(-12deg) rotateX(8deg) rotateZ(-2deg)';
-    }
+      stage.style.transform = `rotateY(${rotY}deg) rotateX(${rotX}deg) scale3d(${scale}, ${scale}, ${scale})`;
+    });
   });
 }
 
@@ -333,6 +504,7 @@ function setupVisualSnapObserver() {
         
         // Dynamically update global CSS accent color property on root element
         document.documentElement.style.setProperty('--accent-color', theme.accentHex);
+        if (window.update3DTheme) window.update3DTheme(theme.accentHex, theme.bgHex);
 
         // Toggle text contrast themes (adjust header, fixed texts and pager indicator colors)
         if (theme.isDark) {
@@ -414,7 +586,10 @@ function setupInfoOverlayModal() {
       }
 
       modal.classList.add('active');
+      document.documentElement.classList.add('modal-open');
+      document.body.classList.add('modal-open');
       document.body.style.overflow = 'hidden';
+      if (lenis) lenis.stop();
 
       // Reset scroll position of inner content viewport to 0 when opening details
       const scrollArea = modal.querySelector('.modal-content');
@@ -428,7 +603,10 @@ function setupInfoOverlayModal() {
     document.querySelectorAll('.info-overlay-modal').forEach(modal => {
       modal.classList.remove('active');
     });
+    document.documentElement.classList.remove('modal-open');
+    document.body.classList.remove('modal-open');
     document.body.style.overflow = '';
+    if (lenis) lenis.start();
   };
 
   document.querySelectorAll('.info-modal-close').forEach(btn => {
@@ -454,6 +632,7 @@ function setupModal() {
     document.documentElement.classList.remove('modal-open');
     document.body.classList.remove('modal-open');
     document.body.style.overflow = '';
+    if (lenis) lenis.start();
     const pager = document.getElementById('projects-pager');
     if (pager) pager.style.display = '';
     
@@ -484,13 +663,14 @@ function openProjectModal(project) {
   document.documentElement.classList.add('modal-open');
   document.body.classList.add('modal-open');
   document.body.style.overflow = 'hidden';
+  if (lenis) lenis.stop();
   const pager = document.getElementById('projects-pager');
   if (pager) pager.style.display = 'none';
 
   const activeIdx = allProjects.findIndex(p => p.id === project.id);
   const theme = PROJECT_THEMES[project.id] || PROJECT_THEMES[project.category] || THEME_CYCLE[activeIdx % THEME_CYCLE.length];
 
-  // Inherit active project style properties (Background, text colors, and font configurations)
+  // Solid opaque modal background matching project theme
   modal.style.backgroundColor = theme.bgHex;
   modal.style.color = theme.isDark ? '#ffffff' : '#0d0d0d';
   
@@ -603,6 +783,234 @@ function openProjectModal(project) {
   document.body.style.overflow = 'hidden';
 }
 
+// 9. Interactive 3D Model Viewer for Case Studies Modal
+function initCase3DViewer(container, projectCategory) {
+  if (!container || typeof THREE === 'undefined') return;
+
+  container.innerHTML = `
+    <div class="case-3d-viewport-wrapper">
+      <canvas class="case-3d-canvas"></canvas>
+      <div class="case-3d-controls">
+        <button class="case-3d-btn case-3d-wireframe-btn hoverable" type="button">Каркас: ВЫКЛ</button>
+        <button class="case-3d-btn case-3d-autorotate-btn hoverable" type="button">Вращение: ВКЛ</button>
+      </div>
+    </div>
+  `;
+
+  const wrapper = container.querySelector('.case-3d-viewport-wrapper');
+  const canvas = container.querySelector('.case-3d-canvas');
+  const wireframeBtn = container.querySelector('.case-3d-wireframe-btn');
+  const autoRotateBtn = container.querySelector('.case-3d-autorotate-btn');
+
+  if (!wrapper || !canvas) return;
+
+  const width = wrapper.clientWidth || 800;
+  const height = wrapper.clientHeight || 440;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+
+  const renderer = new THREE.WebGLRenderer({
+    canvas: canvas,
+    alpha: true,
+    antialias: true
+  });
+  renderer.setSize(width, height);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+  // Lighting
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.7);
+  scene.add(ambientLight);
+
+  const dirLight1 = new THREE.DirectionalLight(0xffffff, 1.4);
+  dirLight1.position.set(5, 10, 7);
+  scene.add(dirLight1);
+
+  const dirLight2 = new THREE.DirectionalLight(0x66ffde, 0.8);
+  dirLight2.position.set(-6, -6, -4);
+  scene.add(dirLight2);
+
+  const pointLight = new THREE.PointLight(0xffffff, 1.0, 30);
+  pointLight.position.set(0, 5, 5);
+  scene.add(pointLight);
+
+  // Group for the 3D model
+  const modelGroup = new THREE.Group();
+  scene.add(modelGroup);
+
+  const activeAccent = getComputedStyle(document.documentElement).getPropertyValue('--accent-color').trim() || '#66ffde';
+
+  let isWireframe = false;
+  const pbrMaterial = new THREE.MeshStandardMaterial({
+    color: new THREE.Color(activeAccent),
+    roughness: 0.25,
+    metalness: 0.75,
+    wireframe: false,
+    flatShading: false
+  });
+
+  // Architectural 3D mesh building
+  const mainGeo = new THREE.TorusKnotGeometry(1.2, 0.35, 128, 32, 2, 3);
+  const mainMesh = new THREE.Mesh(mainGeo, pbrMaterial);
+  modelGroup.add(mainMesh);
+
+  // Base pedestal
+  const baseGeo = new THREE.CylinderGeometry(2.2, 2.6, 0.3, 32);
+  const baseMat = new THREE.MeshStandardMaterial({
+    color: 0x222222,
+    roughness: 0.5,
+    metalness: 0.5,
+    wireframe: false
+  });
+  const baseMesh = new THREE.Mesh(baseGeo, baseMat);
+  baseMesh.position.y = -1.8;
+  modelGroup.add(baseMesh);
+
+  // Outer architectural wireframe cage grid rings
+  const ringGeo = new THREE.TorusGeometry(2.4, 0.04, 16, 64);
+  const ringMat = new THREE.MeshBasicMaterial({
+    color: new THREE.Color(activeAccent),
+    wireframe: true,
+    transparent: true,
+    opacity: 0.35
+  });
+  const ringMesh1 = new THREE.Mesh(ringGeo, ringMat);
+  ringMesh1.rotation.x = Math.PI / 2;
+  ringMesh1.position.y = -0.5;
+  modelGroup.add(ringMesh1);
+
+  const ringMesh2 = ringMesh1.clone();
+  ringMesh2.rotation.y = Math.PI / 4;
+  ringMesh2.position.y = 0.5;
+  modelGroup.add(ringMesh2);
+
+  // Orbit controls state
+  let isDragging = false;
+  let previousMousePosition = { x: 0, y: 0 };
+  let targetRotation = { x: 0.3, y: 0 };
+  let currentRotation = { x: 0.3, y: 0 };
+  let targetDistance = 6.5;
+  let cameraDistance = 6.5;
+  let autoRotate = true;
+
+  // Mouse rotation (Yaw / Pitch)
+  canvas.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    previousMousePosition = { x: e.clientX, y: e.clientY };
+  });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const deltaX = e.clientX - previousMousePosition.x;
+    const deltaY = e.clientY - previousMousePosition.y;
+
+    targetRotation.y += deltaX * 0.008;
+    targetRotation.x += deltaY * 0.008;
+    targetRotation.x = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, targetRotation.x));
+
+    previousMousePosition = { x: e.clientX, y: e.clientY };
+  });
+
+  window.addEventListener('mouseup', () => {
+    isDragging = false;
+  });
+
+  // Touch rotation for mobile
+  canvas.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1) {
+      isDragging = true;
+      previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+    }
+  }, { passive: true });
+
+  window.addEventListener('touchmove', (e) => {
+    if (!isDragging || e.touches.length !== 1) return;
+    const deltaX = e.touches[0].clientX - previousMousePosition.x;
+    const deltaY = e.touches[0].clientY - previousMousePosition.y;
+
+    targetRotation.y += deltaX * 0.008;
+    targetRotation.x += deltaY * 0.008;
+    targetRotation.x = Math.max(-Math.PI / 2.2, Math.min(Math.PI / 2.2, targetRotation.x));
+
+    previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  }, { passive: true });
+
+  window.addEventListener('touchend', () => {
+    isDragging = false;
+  });
+
+  // Scroll wheel zoom
+  canvas.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    targetDistance += e.deltaY * 0.005;
+    targetDistance = Math.max(2.5, Math.min(15, targetDistance));
+  }, { passive: false });
+
+  // Wireframe toggle button
+  if (wireframeBtn) {
+    wireframeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isWireframe = !isWireframe;
+      pbrMaterial.wireframe = isWireframe;
+      baseMat.wireframe = isWireframe;
+      wireframeBtn.textContent = `Каркас: ${isWireframe ? 'ВКЛ' : 'ВЫКЛ'}`;
+      wireframeBtn.style.background = isWireframe ? 'var(--accent-color)' : 'rgba(255, 255, 255, 0.1)';
+      wireframeBtn.style.color = isWireframe ? '#000' : '#fff';
+    });
+  }
+
+  // Auto-Rotate toggle button
+  if (autoRotateBtn) {
+    autoRotateBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      autoRotate = !autoRotate;
+      autoRotateBtn.textContent = `Вращение: ${autoRotate ? 'ВКЛ' : 'ВЫКЛ'}`;
+      autoRotateBtn.style.background = autoRotate ? 'rgba(255, 255, 255, 0.1)' : 'rgba(255, 255, 255, 0.03)';
+    });
+  }
+
+  // Render loop
+  let animId;
+  function renderLoop() {
+    if (!document.body.contains(canvas)) {
+      cancelAnimationFrame(animId);
+      return;
+    }
+    animId = requestAnimationFrame(renderLoop);
+
+    if (autoRotate && !isDragging) {
+      targetRotation.y += 0.006;
+    }
+
+    currentRotation.x += (targetRotation.x - currentRotation.x) * 0.08;
+    currentRotation.y += (targetRotation.y - currentRotation.y) * 0.08;
+    cameraDistance += (targetDistance - cameraDistance) * 0.08;
+
+    camera.position.x = cameraDistance * Math.sin(currentRotation.y) * Math.cos(currentRotation.x);
+    camera.position.y = cameraDistance * Math.sin(currentRotation.x);
+    camera.position.z = cameraDistance * Math.cos(currentRotation.y) * Math.cos(currentRotation.x);
+    camera.lookAt(0, 0, 0);
+
+    modelGroup.position.y = Math.sin(Date.now() * 0.0015) * 0.1;
+
+    renderer.render(scene, camera);
+  }
+
+  renderLoop();
+
+  // Resize handler
+  const handleResize = () => {
+    if (!wrapper || !document.body.contains(wrapper)) return;
+    const newWidth = wrapper.clientWidth;
+    const newHeight = wrapper.clientHeight || 440;
+    camera.aspect = newWidth / newHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(newWidth, newHeight);
+  };
+  window.addEventListener('resize', handleResize);
+}
+
+
 // Markdown-to-HTML helper for case description text formatting
 function parseMarkdown(text) {
   if (!text) return '';
@@ -672,4 +1080,71 @@ async function renderPdfPages(pdfUrl, container, caption) {
       </div>
     `;
   }
+}
+
+function initLenis() {
+  if (lenis) return;
+  lenis = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    smoothWheel: true,
+    wheelMultiplier: 1.0,
+    touchMultiplier: 1.5
+  });
+  window.lenis = lenis;
+
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+
+  setupLenisMagneticEffects();
+}
+
+function setupLenisMagneticEffects() {
+  lenis.on('scroll', () => {
+    if (isSnapping) return;
+    
+    const visualItems = document.querySelectorAll('.project-visual-item');
+    if (!visualItems.length) return;
+    
+    const viewportCenterY = window.innerHeight / 2;
+    const R = 280;
+    let minDistance = Infinity;
+    let closestTargetY = 0;
+    
+    visualItems.forEach(item => {
+      const rect = item.getBoundingClientRect();
+      const itemCenterY = rect.top + rect.height / 2;
+      const distance = Math.abs(viewportCenterY - itemCenterY);
+      
+      if (distance < minDistance) {
+        minDistance = distance;
+        closestTargetY = lenis.scroll + (itemCenterY - viewportCenterY);
+      }
+    });
+
+    if (minDistance < R) {
+      const factor = minDistance / R;
+      lenis.options.wheelMultiplier = 0.3 + 0.7 * factor;
+      
+      if (minDistance > 5 && Math.abs(lenis.velocity) < 0.2) {
+        if (snapTimeout) clearTimeout(snapTimeout);
+        snapTimeout = setTimeout(() => {
+          isSnapping = true;
+          lenis.scrollTo(closestTargetY, {
+            duration: 0.85,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            onComplete: () => { isSnapping = false; }
+          });
+        }, 120);
+      } else {
+        if (snapTimeout) clearTimeout(snapTimeout);
+      }
+    } else {
+      lenis.options.wheelMultiplier = 1.0;
+      if (snapTimeout) clearTimeout(snapTimeout);
+    }
+  });
 }

@@ -26,7 +26,6 @@
 }
 
 html {
-  scroll-snap-type: y mandatory;
   background-color: var(--bg-dark);
   color: var(--text-light);
   font-family: var(--font-body);
@@ -38,8 +37,18 @@ body {
   background: var(--bg-dark);
   color: var(--text-light);
   overflow-x: hidden;
-  scroll-snap-type: y mandatory;
   transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1), color 0.5s ease;
+}
+
+/* 3D Background Canvas */
+.bg-3d-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 1;
+  pointer-events: none;
 }
 
 /* Background Blobs Container */
@@ -90,8 +99,10 @@ body {
 .blob {
   position: absolute;
   pointer-events: none;
-  filter: blur(100px); /* Increased blur (100px) for extremely smooth, dreamy ambient flows */
+  filter: blur(120px);
+  opacity: 0.65;
   mix-blend-mode: screen;
+  transition: opacity 0.8s ease;
 }
 
 .blob-1 {
@@ -416,6 +427,7 @@ a {
   z-index: 5;
   padding-top: 15vh;
   padding-bottom: 15vh;
+  scroll-snap-type: y mandatory;
 }
 
 /* Visual slide item - Balanced height (70vh) for a subtle, elegant peek of neighbor cards */
@@ -466,7 +478,9 @@ a {
   max-height: 100%;
   aspect-ratio: 16 / 9; /* Updated aspect ratio to 16:9 */
   transform-style: preserve-3d;
-  transform: rotateY(-12deg) rotateX(8deg) rotateZ(-2deg); /* Softer base 3D angle */
+  perspective: 1200px;
+  will-change: transform;
+  transform: rotateY(-8deg) rotateX(5deg) scale3d(1, 1, 1);
   transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
@@ -474,17 +488,39 @@ a {
   position: absolute;
   width: 100%;
   height: 100%;
-  border-radius: 8px;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 25px 25px 50px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 45px var(--accent-color);
+  transition: box-shadow 0.4s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   backface-visibility: hidden;
   background-color: rgba(255, 255, 255, 0.05);
+}
+
+.project-visual-column:hover .project-3d-panel,
+.project-3d-panel:hover {
+  box-shadow: 0 30px 75px rgba(0, 0, 0, 0.8), 0 0 65px var(--accent-color);
+}
+
+.project-visual-column {
+  position: relative;
+  overflow: visible;
+  border-radius: 20px;
 }
 
 .project-visual-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: inherit;
+  display: block;
+  transform: scale(1);
+  filter: brightness(0.92) saturate(1);
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.5s ease;
+}
+
+.project-visual-column:hover .project-visual-img {
+  transform: scale(1.07);
+  filter: brightness(1.12) saturate(1.25);
 }
 
 /* Vertical Projects Pager (Dashes on the right edge) */
@@ -1156,10 +1192,102 @@ a {
   color: rgba(13, 13, 13, 0.8);
 }
 
+/* Contacts Modal Grid & Cards */
+.contact-modal-lead {
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  line-height: 1.6;
+  color: var(--text-light);
+  margin-bottom: 35px;
+  max-width: 580px;
+  opacity: 0.85;
+}
+
+.contact-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 20px;
+  width: 100%;
+  margin-top: 15px;
+}
+
+.contact-modal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 26px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-muted);
+  border-radius: 16px;
+  text-decoration: none;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.contact-modal-card:hover {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-4px);
+}
+
+.contact-card-label {
+  font-family: var(--font-outfit);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
+
+.contact-card-value {
+  font-family: var(--font-outfit);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+  word-break: break-all;
+  transition: color 0.25s ease;
+}
+
+.contact-modal-card:hover .contact-card-value {
+  color: var(--accent-color);
+}
+
+.info-overlay-modal.theme-dark-text .contact-modal-lead {
+  color: rgba(13, 13, 13, 0.85);
+}
+
+.info-overlay-modal.theme-dark-text .contact-modal-card {
+  background: rgba(0, 0, 0, 0.03);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+
+.info-overlay-modal.theme-dark-text .contact-modal-card:hover {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.info-overlay-modal.theme-dark-text .contact-card-label {
+  color: rgba(13, 13, 13, 0.5);
+}
+
+.info-overlay-modal.theme-dark-text .contact-card-value {
+  color: #0d0d0d;
+}
+
+.info-overlay-modal.theme-dark-text .contact-modal-card:hover .contact-card-value {
+  color: #000000;
+}
+
 html.modal-open,
 body.modal-open {
   overflow: hidden !important;
   height: 100vh !important;
+}
+
+html.modal-open .projects-visual-list,
+body.modal-open .projects-visual-list {
+  overflow: hidden !important;
+  pointer-events: none !important;
 }
 
 /* --- Project Details Modal Styling (Swipe Panel) --- */
@@ -2288,10 +2416,6 @@ body.modal-open .projects-vertical-pager,
 }
 
 @media (max-width: 992px) {
-  html {
-    scroll-snap-type: none;
-  }
-  
   body {
     background-color: var(--bg-dark) !important;
   }
@@ -2314,6 +2438,7 @@ body.modal-open .projects-vertical-pager,
     width: 100vw;
     padding-top: 100px;
     padding-bottom: 0;
+    scroll-snap-type: none;
   }
 
   .project-visual-item {
@@ -2366,7 +2491,7 @@ body.modal-open .projects-vertical-pager,
     width: 92%;
     height: auto;
     aspect-ratio: 16 / 9;
-    transform: rotateY(-12deg) rotateX(8deg) rotateZ(-2deg);
+    transform: rotateY(-8deg) rotateX(5deg) scale3d(1, 1, 1);
   }
 
   .info-grid {
@@ -3096,6 +3221,217 @@ body.modal-open .projects-vertical-pager,
   .bento-card-full, .bento-card-span-4, .bento-card-span-3 { grid-column: span 3; }
   .bento-card-span-2 { grid-column: span 2; }
 }
+
+/* Interactive 3D Case Study Viewer */
+.case-3d-viewport-wrapper {
+  position: relative;
+  width: 100%;
+  height: 440px;
+  margin: 25px 0;
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(10, 10, 10, 0.7);
+  border: 1px solid var(--border-muted);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+}
+.case-3d-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: grab;
+}
+.case-3d-canvas:active { cursor: grabbing; }
+.case-3d-controls {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  display: flex;
+  gap: 10px;
+  z-index: 10;
+}
+.case-3d-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+.case-3d-btn:hover {
+  background: var(--accent-color);
+  color: #000;
+}
+
+/* Contacts & About Me Redesigned Modal (Centered & Enlarged) */
+#contacts-modal .modal-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  width: 100vw;
+  box-sizing: border-box;
+  padding: 60px 4vw !important;
+  margin: 0 auto;
+}
+
+.contacts-modal-content {
+  max-width: 1450px;
+  width: 90%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.contacts-modal-topbar {
+  position: fixed;
+  top: 40px;
+  left: 50px;
+  right: 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 2200;
+  pointer-events: none;
+}
+
+.contacts-modal-topbar > * {
+  pointer-events: auto;
+}
+
+.modal-accent-badge {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent-color, #ffb703);
+  color: var(--accent-color, #ffb703);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 22px var(--accent-color, #ffb703);
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.contacts-modal-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 130px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+@media (max-width: 1050px) {
+  .contacts-modal-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+  #contacts-modal .modal-content {
+    align-items: flex-start;
+    padding-top: 100px !important;
+  }
+}
+
+.contacts-meta-label {
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent-color, #ffb703);
+  display: block;
+  margin-bottom: 14px;
+  font-weight: 600;
+}
+
+.contacts-title {
+  font-family: var(--font-heading);
+  font-size: 3.4rem;
+  font-weight: 700;
+  margin-bottom: 45px;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.contacts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.contact-row-item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 26px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  transition: border-color 0.35s ease;
+}
+
+.contact-row-item:hover {
+  border-bottom-color: var(--accent-color, #ffb703);
+}
+
+.contact-row-label {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  font-weight: 500;
+}
+
+.contact-row-value {
+  font-family: var(--font-heading);
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  transition: color 0.3s ease, transform 0.3s ease;
+  display: inline-block;
+}
+
+.contact-row-value.hoverable:hover {
+  color: var(--accent-color, #ffb703);
+  transform: translateX(8px);
+}
+
+.contact-row-value.text-static {
+  cursor: default;
+}
+
+.about-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.about-paragraphs p {
+  font-family: var(--font-body);
+  font-size: 1.25rem;
+  line-height: 1.85;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0;
+}
+
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
 
 
 
