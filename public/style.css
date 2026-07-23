@@ -434,25 +434,19 @@ a {
   width: 58vw;
   position: relative;
   z-index: 5;
-  padding-top: 5vh;
-  padding-bottom: 5vh;
+  padding-top: 15vh;
+  padding-bottom: 15vh;
+  scroll-snap-type: y mandatory;
 }
 
-/* Sticky Section Wrapper for Project Visual Cards (Halved height 90vh for faster, compact scrolling) */
-.project-sticky-section {
-  height: 90vh;
-  position: relative;
-  width: 100%;
-}
-
-/* Visual slide item - Pinned at top: 15vh (exact vertical center) during scroll */
+/* Visual slide item - Balanced height (70vh) for a subtle, elegant peek of neighbor cards */
 .project-visual-item {
   height: 70vh;
-  position: sticky;
-  top: 15vh;
   display: flex;
   align-items: center;
   justify-content: center;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
   overflow: visible;
   padding-left: 4%;
   padding-right: 12%;
@@ -3434,21 +3428,8 @@ body.modal-open .projects-vertical-pager,
   margin: 0;
 }
 
-/* Lenis Scroll Engine Styles */
-html.lenis, html.lenis body {
-  height: auto;
-}
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-.lenis.lenis-smooth [data-lenis-prevent],
-[data-lenis-prevent] {
-  overscroll-behavior: contain !important;
-  overflow-y: auto !important;
-  -webkit-overflow-scrolling: touch !important;
-}
-.lenis.lenis-stopped {
-  overflow: hidden;
+html, body {
+  scroll-behavior: auto;
 }
 
 
