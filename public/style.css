@@ -434,19 +434,25 @@ a {
   width: 58vw;
   position: relative;
   z-index: 5;
-  padding-top: 15vh;
-  padding-bottom: 15vh;
-  scroll-snap-type: y mandatory;
+  padding-top: 5vh;
+  padding-bottom: 5vh;
 }
 
-/* Visual slide item - Balanced height (70vh) for a subtle, elegant peek of neighbor cards */
+/* Sticky Section Wrapper for Project Visual Cards (Height 175vh provides ~105vh of centered pinning) */
+.project-sticky-section {
+  height: 175vh;
+  position: relative;
+  width: 100%;
+}
+
+/* Visual slide item - Pinned at top: 15vh (exact vertical center) during scroll */
 .project-visual-item {
   height: 70vh;
+  position: sticky;
+  top: 15vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  scroll-snap-align: center;
-  scroll-snap-stop: always;
   overflow: visible;
   padding-left: 4%;
   padding-right: 12%;
