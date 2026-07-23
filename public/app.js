@@ -149,12 +149,6 @@ const THEME_CYCLE = [
   { bgHex: '#0b0b0b', accentHex: '#dfb26c', fontClass: 'font-serif-dm', isDark: true }
 ];
 
-// Utility to prevent hyphenated words (e.g. 3D-модель, B2B-маркетинг) from breaking across lines at hyphens
-function preventHyphenBreak(text) {
-  if (typeof text !== 'string' || !text) return text;
-  return text.replace(/([a-zA-Z0-9\u0400-\u04FF])\-([a-zA-Z0-9\u0400-\u04FF])/g, '$1\u2011$2');
-}
-
 // 3. Render Split-Screen Page Projects
 function renderProjects(projects) {
   const visualGrid = document.getElementById('portfolio-grid');
@@ -189,18 +183,23 @@ function renderProjects(projects) {
       coverUrl = proj.coverImage;
     }
 
-    const titleFormatted = preventHyphenBreak(proj.title);
-    const descFormatted = preventHyphenBreak(proj.description || 'Интерактивный кейс и визуальные материалы проекта.');
-    const catFormatted = preventHyphenBreak(CATEGORY_MAP[proj.category] || proj.category);
+    // Helper to prevent words with hyphens (e.g. 3D-модель, PBR-текстурами) from breaking across lines
+    const preventHyphenBreak = (str) => {
+      if (!str) return '';
+      return str.replace(/([a-zA-Zа-яА-Я0-9]+)-([a-zA-Zа-яА-Я0-9]+)/gu, '<span style="white-space: nowrap;">$1-$2</span>');
+    };
+
+    const formattedTitle = preventHyphenBreak(proj.title);
+    const formattedDesc = preventHyphenBreak(proj.description || 'Интерактивный кейс и визуальные материалы проекта.');
 
     // 3. Render Left Column metadata text blocks (absolute overlay cards)
     const textBlock = document.createElement('div');
     textBlock.className = `info-text-block ${theme.fontClass}`;
     textBlock.id = `info-block-${proj.id}`;
     textBlock.innerHTML = `
-      <div class="project-category">${catFormatted}</div>
-      <h2 class="project-title">${titleFormatted}</h2>
-      <p class="project-desc">${descFormatted}</p>
+      <div class="project-category">${CATEGORY_MAP[proj.category] || proj.category}</div>
+      <h2 class="project-title">${formattedTitle}</h2>
+      <p class="project-desc">${formattedDesc}</p>
       <a href="javascript:void(0)" class="project-cta hoverable">
         Смотреть кейс
         <svg width="22" height="14" viewBox="0 0 22 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -213,20 +212,16 @@ function renderProjects(projects) {
     textBlock.querySelector('.project-cta').addEventListener('click', () => openProjectModal(proj));
     infoContainer.appendChild(textBlock);
 
-    // 4. Render Right Column 3D Visual Blocks wrapped in a Sticky Section container
-    const stickySection = document.createElement('div');
-    stickySection.className = 'project-sticky-section';
-    stickySection.dataset.id = proj.id;
-
+    // 4. Render Right Column 3D Visual Blocks (flowing list scroll snapped)
     const visualItem = document.createElement('div');
     visualItem.className = `project-visual-item ${theme.fontClass}`;
     visualItem.dataset.id = proj.id;
     visualItem.innerHTML = `
       <!-- Mobile Fallback Content (Hidden on desktop, shown on mobile) -->
       <div class="mobile-meta-content">
-        <div class="project-category">${catFormatted}</div>
-        <h2 class="project-title">${titleFormatted}</h2>
-        <p class="project-desc">${descFormatted}</p>
+        <div class="project-category">${CATEGORY_MAP[proj.category] || proj.category}</div>
+        <h2 class="project-title">${formattedTitle}</h2>
+        <p class="project-desc">${formattedDesc}</p>
         <a href="javascript:void(0)" class="project-cta mobile-cta hoverable">
           Смотреть кейс
           <svg width="22" height="14" viewBox="0 0 22 14" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -248,8 +243,7 @@ function renderProjects(projects) {
     visualItem.querySelector('.mobile-cta').addEventListener('click', () => openProjectModal(proj));
     visualItem.querySelector('.project-visual-column').addEventListener('click', () => openProjectModal(proj));
     
-    stickySection.appendChild(visualItem);
-    visualGrid.appendChild(stickySection);
+    visualGrid.appendChild(visualItem);
 
     // 5. Render dynamic dots inside the right-hand dashboard pager
     if (pager) {
@@ -257,14 +251,16 @@ function renderProjects(projects) {
       dot.className = 'pager-dot hoverable';
       dot.dataset.idx = idx;
       dot.addEventListener('click', () => {
-        const sections = document.querySelectorAll('.project-sticky-section');
-        if (sections[idx]) {
+        const visualItems = document.querySelectorAll('.project-visual-item');
+        if (visualItems[idx]) {
           if (lenis) {
-            const rect = sections[idx].getBoundingClientRect();
-            const targetY = (window.scrollY || window.pageYOffset) + rect.top;
+            const rect = visualItems[idx].getBoundingClientRect();
+            const itemCenterY = rect.top + rect.height / 2;
+            const viewportCenterY = window.innerHeight / 2;
+            const targetY = lenis.scroll + (itemCenterY - viewportCenterY);
             lenis.scrollTo(targetY, { duration: 1.0 });
           } else {
-            sections[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+            visualItems[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
           }
         }
       });
@@ -490,16 +486,15 @@ function setup3DTilt() {
 
 // 6. IntersectionObserver to coordinate fixed panel transitions with visual slides scroll snapping
 function setupVisualSnapObserver() {
-  const stickySections = document.querySelectorAll('.project-sticky-section');
   const visualItems = document.querySelectorAll('.project-visual-item');
   const infoBlocks = document.querySelectorAll('.info-text-block');
   const pager = document.getElementById('projects-pager');
   
-  if (stickySections.length === 0) return;
+  if (visualItems.length === 0) return;
 
   const observerOptions = {
     root: null,
-    rootMargin: '-35% 0px -35% 0px',
+    rootMargin: '-45% 0px -45% 0px',
     threshold: 0
   };
 
@@ -507,7 +502,7 @@ function setupVisualSnapObserver() {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
         const activeId = entry.target.dataset.id;
-        const activeIdx = Array.from(stickySections).indexOf(entry.target);
+        const activeIdx = Array.from(visualItems).indexOf(entry.target);
         const proj = allProjects[activeIdx];
         
         if (!proj) return;
@@ -564,7 +559,7 @@ function setupVisualSnapObserver() {
     });
   }, observerOptions);
 
-  stickySections.forEach(section => observer.observe(section));
+  visualItems.forEach(item => observer.observe(item));
 }
 
 // 7. Resume & Contacts Overlay Modal Logic (Separate swiping panels inheriting active state colors)
@@ -1118,5 +1113,40 @@ function initLenis() {
 
 function setupLenisMagneticEffects() {
   if (!lenis) return;
-  // Lenis runs pure smooth scrolling for sticky sections without wheel friction hacks
+
+  const updateWheelFriction = () => {
+    if (document.body.classList.contains('modal-open')) return;
+
+    const visualItems = document.querySelectorAll('.project-visual-item');
+    if (!visualItems.length) return;
+
+    const viewportCenterY = window.innerHeight / 2;
+    // 40% of viewport height boundary radius
+    const R = window.innerHeight * 0.40;
+
+    let minDistance = Infinity;
+    visualItems.forEach(item => {
+      const rect = item.getBoundingClientRect();
+      const itemCenterY = rect.top + rect.height / 2;
+      const distance = Math.abs(viewportCenterY - itemCenterY);
+      if (distance < minDistance) {
+        minDistance = distance;
+      }
+    });
+
+    if (minDistance < R) {
+      // proximity = 0 at boundary (40% screen height), 1 at exact vertical center
+      const proximity = 1 - (minDistance / R);
+      // Smooth quadratic resistance factor: drops from 1.0 at 40% boundary down to 0.04 right at center
+      const factor = Math.max(0.04, Math.pow(1 - proximity, 2.0));
+      lenis.options.wheelMultiplier = factor;
+    } else {
+      lenis.options.wheelMultiplier = 1.0;
+    }
+  };
+
+  // Update Lenis wheelMultiplier at capture phase BEFORE Lenis processes the wheel event
+  window.addEventListener('wheel', updateWheelFriction, { passive: true, capture: true });
+  window.addEventListener('touchmove', updateWheelFriction, { passive: true, capture: true });
+  lenis.on('scroll', updateWheelFriction);
 }
