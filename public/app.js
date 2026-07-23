@@ -1145,8 +1145,8 @@ function setupKinematicFrictionEvents() {
 
     if (minDistance < R) {
       const proximity = 1 - (minDistance / R);
-      // Progressive smooth curve: 1.0 at 40% boundary down to 0.1 at exact center
-      const factor = 0.1 + 0.9 * Math.pow(1 - proximity, 1.8);
+      // Progressive smooth curve: 1.0 at 40% boundary down to 0.2 at exact center
+      const factor = 0.2 + 0.8 * Math.pow(1 - proximity, 1.8);
 
       // 1. Scale incoming wheel delta
       const scaledDelta = deltaY * factor;
