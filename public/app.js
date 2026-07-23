@@ -1105,64 +1105,42 @@ function initLenis() {
 function setupLenisMagneticEffects() {
   if (!lenis) return;
 
-  const updateFrictionAndSnap = () => {
+  // Intercept wheel events to apply dynamic 40% viewport height friction slowdown
+  window.addEventListener('wheel', (e) => {
     if (document.body.classList.contains('modal-open')) return;
 
     const visualItems = document.querySelectorAll('.project-visual-item');
     if (!visualItems.length) return;
 
     const viewportCenterY = window.innerHeight / 2;
-    const R = 350;
-    let minDistance = Infinity;
-    let closestTargetY = 0;
+    // 40% of viewport height boundary radius
+    const R = window.innerHeight * 0.40;
 
+    let minDistance = Infinity;
     visualItems.forEach(item => {
       const rect = item.getBoundingClientRect();
       const itemCenterY = rect.top + rect.height / 2;
       const distance = Math.abs(viewportCenterY - itemCenterY);
-
       if (distance < minDistance) {
         minDistance = distance;
-        closestTargetY = (window.scrollY || window.pageYOffset) + rect.top + rect.height / 2 - viewportCenterY;
       }
     });
 
-    // 1. Heavy Friction Slowdown (down to 0.04 right near center)
     if (minDistance < R) {
+      // proximity = 0 at boundary (40% screen height), 1 at exact vertical center
       const proximity = 1 - (minDistance / R);
-      const multiplier = Math.max(0.04, 1 - Math.pow(proximity, 0.9) * 0.96);
-      lenis.options.wheelMultiplier = multiplier;
-    } else {
-      lenis.options.wheelMultiplier = 1.0;
+      // Non-linear friction: factor drops from 1.0 at 40% boundary down to 0.02 right at center
+      const factor = Math.max(0.02, Math.pow(1 - proximity, 2.2));
+
+      // Prevent raw unscaled wheel movement
+      e.preventDefault();
+
+      let deltaY = e.deltaY;
+      if (e.deltaMode === 1) deltaY *= 16;
+      else if (e.deltaMode === 2) deltaY *= window.innerHeight;
+
+      const scaledDelta = deltaY * factor;
+      lenis.scrollTo(lenis.scroll + scaledDelta, { immediate: true });
     }
-
-    // 2. Instant Auto-Centering Snap (40ms debounce)
-    clearTimeout(snapTimeout);
-    if (!isSnapping && minDistance > 3 && minDistance < 320) {
-      snapTimeout = setTimeout(() => {
-        if (document.body.classList.contains('modal-open')) return;
-        isSnapping = true;
-        lenis.scrollTo(closestTargetY, {
-          duration: 0.35,
-          easing: (t) => 1 - Math.pow(1 - t, 3),
-          onComplete: () => { isSnapping = false; }
-        });
-      }, 40);
-    }
-  };
-
-  window.addEventListener('wheel', () => {
-    if (isSnapping) isSnapping = false;
-    updateFrictionAndSnap();
-  }, { passive: true, capture: true });
-
-  window.addEventListener('touchmove', () => {
-    if (isSnapping) isSnapping = false;
-    updateFrictionAndSnap();
-  }, { passive: true, capture: true });
-
-  lenis.on('scroll', () => {
-    if (isSnapping) return;
-    updateFrictionAndSnap();
-  });
+  }, { passive: false, capture: true });
 }
