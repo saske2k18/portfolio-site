@@ -1123,8 +1123,8 @@ function setupKinematicFrictionEvents() {
     if (!visualItems.length) return;
 
     const viewportCenterY = window.innerHeight / 2;
-    // 50% of viewport height boundary radius
-    const R = window.innerHeight * 0.50;
+    // 60% of viewport height boundary radius
+    const R = window.innerHeight * 0.60;
 
     let minDistance = Infinity;
     visualItems.forEach(item => {
@@ -1146,7 +1146,7 @@ function setupKinematicFrictionEvents() {
 
     if (minDistance < R) {
       const proximity = 1 - (minDistance / R);
-      // Progressive smooth curve: 1.0 at 50% boundary down to 0.32 at exact center
+      // Progressive smooth curve: 1.0 at 60% boundary down to 0.32 at exact center
       const factor = 0.32 + 0.68 * Math.pow(1 - proximity, 1.8);
 
       // 1. Scale incoming wheel delta
