@@ -6,7 +6,9 @@ const supabase = useSupabase && window.supabase ? window.supabase.createClient(C
 
 let allProjects = [];
 let update3DTheme = (accentHex, bgHex) => {};
-let lenis = null;
+let targetY = window.scrollY || 0;
+let currentY = window.scrollY || 0;
+let isPhysicsActive = true;
 let isSnapping = false;
 let snapTimeout = null;
 
@@ -17,6 +19,7 @@ document.addEventListener('DOMContentLoaded', () => {
   setupModal();
   setupInfoOverlayModal();
   setupHeaderScroll();
+  initCustomPhysicsEngine();
 });
 
 // 1. Custom Cursor Handler
@@ -253,15 +256,10 @@ function renderProjects(projects) {
       dot.addEventListener('click', () => {
         const visualItems = document.querySelectorAll('.project-visual-item');
         if (visualItems[idx]) {
-          if (lenis) {
-            const rect = visualItems[idx].getBoundingClientRect();
-            const itemCenterY = rect.top + rect.height / 2;
-            const viewportCenterY = window.innerHeight / 2;
-            const targetY = lenis.scroll + (itemCenterY - viewportCenterY);
-            lenis.scrollTo(targetY, { duration: 1.0 });
-          } else {
-            visualItems[idx].scrollIntoView({ behavior: 'smooth', block: 'center' });
-          }
+          const rect = visualItems[idx].getBoundingClientRect();
+          const itemTargetY = window.scrollY + rect.top + rect.height / 2 - window.innerHeight / 2;
+          const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          targetY = Math.max(0, Math.min(maxScroll, itemTargetY));
         }
       });
       pager.appendChild(dot);
@@ -278,7 +276,6 @@ function renderProjects(projects) {
     if (visualItems[0]) {
       visualItems[0].scrollIntoView({ behavior: 'auto', block: 'center' });
     }
-    initLenis();
   }, 100);
 }
 
@@ -598,7 +595,6 @@ function setupInfoOverlayModal() {
       document.documentElement.classList.add('modal-open');
       document.body.classList.add('modal-open');
       document.body.style.overflow = 'hidden';
-      if (lenis) lenis.stop();
 
       // Reset scroll position of inner content viewport to 0 when opening details
       const scrollArea = modal.querySelector('.modal-content');
@@ -615,7 +611,6 @@ function setupInfoOverlayModal() {
     document.documentElement.classList.remove('modal-open');
     document.body.classList.remove('modal-open');
     document.body.style.overflow = '';
-    if (lenis) lenis.start();
   };
 
   document.querySelectorAll('.info-modal-close').forEach(btn => {
@@ -641,7 +636,6 @@ function setupModal() {
     document.documentElement.classList.remove('modal-open');
     document.body.classList.remove('modal-open');
     document.body.style.overflow = '';
-    if (lenis) lenis.start();
     const pager = document.getElementById('projects-pager');
     if (pager) pager.style.display = '';
     
@@ -672,7 +666,6 @@ function openProjectModal(project) {
   document.documentElement.classList.add('modal-open');
   document.body.classList.add('modal-open');
   document.body.style.overflow = 'hidden';
-  if (lenis) lenis.stop();
   const pager = document.getElementById('projects-pager');
   if (pager) pager.style.display = 'none';
 
@@ -1091,37 +1084,45 @@ async function renderPdfPages(pdfUrl, container, caption) {
   }
 }
 
-function initLenis() {
-  if (lenis) return;
-  lenis = new Lenis({
-    duration: 1.2,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true,
-    wheelMultiplier: 1.0,
-    touchMultiplier: 1.5
-  });
-  window.lenis = lenis;
+function initCustomPhysicsEngine() {
+  targetY = window.scrollY || 0;
+  currentY = window.scrollY || 0;
 
-  function raf(time) {
-    lenis.raf(time);
-    requestAnimationFrame(raf);
+  window.addEventListener('scroll', () => {
+    if (Math.abs((window.scrollY || 0) - currentY) > 60) {
+      targetY = window.scrollY || 0;
+      currentY = window.scrollY || 0;
+    }
+  }, { passive: true });
+
+  function physicsLoop() {
+    if (!document.body.classList.contains('modal-open') && isPhysicsActive) {
+      const diff = targetY - currentY;
+      if (Math.abs(diff) > 0.05) {
+        currentY += diff * 0.09;
+        window.scrollTo(0, currentY);
+      } else {
+        currentY = targetY;
+      }
+    } else {
+      targetY = window.scrollY || 0;
+      currentY = window.scrollY || 0;
+    }
+    requestAnimationFrame(physicsLoop);
   }
-  requestAnimationFrame(raf);
+  requestAnimationFrame(physicsLoop);
 
-  setupLenisMagneticEffects();
+  setupKinematicFrictionEvents();
 }
 
-function setupLenisMagneticEffects() {
-  if (!lenis) return;
-
-  const updateWheelFriction = () => {
+function setupKinematicFrictionEvents() {
+  window.addEventListener('wheel', (e) => {
     if (document.body.classList.contains('modal-open')) return;
 
     const visualItems = document.querySelectorAll('.project-visual-item');
     if (!visualItems.length) return;
 
     const viewportCenterY = window.innerHeight / 2;
-    // 40% of viewport height boundary radius
     const R = window.innerHeight * 0.40;
 
     let minDistance = Infinity;
@@ -1134,19 +1135,28 @@ function setupLenisMagneticEffects() {
       }
     });
 
-    if (minDistance < R) {
-      // proximity = 0 at boundary (40% screen height), 1 at exact vertical center
-      const proximity = 1 - (minDistance / R);
-      // Smooth quadratic resistance factor: drops from 1.0 at 40% boundary down to 0.04 right at center
-      const factor = Math.max(0.04, Math.pow(1 - proximity, 2.0));
-      lenis.options.wheelMultiplier = factor;
-    } else {
-      lenis.options.wheelMultiplier = 1.0;
-    }
-  };
+    e.preventDefault();
 
-  // Update Lenis wheelMultiplier at capture phase BEFORE Lenis processes the wheel event
-  window.addEventListener('wheel', updateWheelFriction, { passive: true, capture: true });
-  window.addEventListener('touchmove', updateWheelFriction, { passive: true, capture: true });
-  lenis.on('scroll', updateWheelFriction);
+    let deltaY = e.deltaY;
+    if (e.deltaMode === 1) deltaY *= 16;
+    else if (e.deltaMode === 2) deltaY *= window.innerHeight;
+
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
+    if (minDistance < R) {
+      const proximity = 1 - (minDistance / R);
+      const factor = Math.max(0.03, Math.pow(1 - proximity, 2.2));
+
+      // 1. Scale incoming wheel delta
+      const scaledDelta = deltaY * factor;
+
+      // 2. Direct momentum decay on existing velocity gap
+      const remainingVelocity = targetY - currentY;
+      targetY = currentY + (remainingVelocity * factor) + scaledDelta;
+    } else {
+      targetY += deltaY;
+    }
+
+    targetY = Math.max(0, Math.min(maxScroll, targetY));
+  }, { passive: false });
 }
