@@ -8,6 +8,7 @@ let allProjects = [];
 let update3DTheme = (accentHex, bgHex) => {};
 let targetY = window.scrollY || 0;
 let currentY = window.scrollY || 0;
+let savedMainScrollY = window.scrollY || 0;
 let isPhysicsActive = true;
 let isSnapping = false;
 let snapTimeout = null;
@@ -591,6 +592,7 @@ function setupInfoOverlayModal() {
         modal.classList.remove('theme-dark-text');
       }
 
+      savedMainScrollY = window.scrollY || window.pageYOffset;
       modal.classList.add('active');
       document.documentElement.classList.add('modal-open');
       document.body.classList.add('modal-open');
@@ -611,6 +613,9 @@ function setupInfoOverlayModal() {
     document.documentElement.classList.remove('modal-open');
     document.body.classList.remove('modal-open');
     document.body.style.overflow = '';
+    targetY = savedMainScrollY;
+    currentY = savedMainScrollY;
+    window.scrollTo(0, savedMainScrollY);
   };
 
   document.querySelectorAll('.info-modal-close').forEach(btn => {
@@ -638,7 +643,11 @@ function setupModal() {
     document.body.style.overflow = '';
     const pager = document.getElementById('projects-pager');
     if (pager) pager.style.display = '';
-    
+
+    targetY = savedMainScrollY;
+    currentY = savedMainScrollY;
+    window.scrollTo(0, savedMainScrollY);
+
     const videos = modal.querySelectorAll('video');
     videos.forEach(v => v.pause());
   };
@@ -662,6 +671,15 @@ function setupModal() {
 function openProjectModal(project) {
   const modal = document.getElementById('project-modal');
   if (!modal) return;
+
+  // Calculate saved scroll position for the opened project's card
+  const visualItem = document.querySelector(`.project-visual-item[data-id="${project.id}"]`);
+  if (visualItem) {
+    const rect = visualItem.getBoundingClientRect();
+    savedMainScrollY = (window.scrollY || window.pageYOffset) + rect.top + rect.height / 2 - window.innerHeight / 2;
+  } else {
+    savedMainScrollY = window.scrollY || window.pageYOffset;
+  }
 
   document.documentElement.classList.add('modal-open');
   document.body.classList.add('modal-open');
@@ -1146,8 +1164,8 @@ function setupKinematicFrictionEvents() {
 
     if (minDistance < R) {
       const proximity = 1 - (minDistance / R);
-      // Progressive smooth curve: 1.0 at 60% boundary down to 0.32 at exact center
-      const factor = 0.32 + 0.68 * Math.pow(1 - proximity, 1.8);
+      // Progressive smooth curve: 1.0 at 60% boundary down to 0.29 at exact center
+      const factor = 0.29 + 0.71 * Math.pow(1 - proximity, 1.8);
 
       // 1. Scale incoming wheel delta
       const scaledDelta = deltaY * factor;
