@@ -1114,16 +1114,21 @@ function initCustomPhysicsEngine() {
     }
   }, { passive: true });
 
-  function physicsLoop() {
+  let lastTime = performance.now();
+  function physicsLoop(now) {
     if (!document.body.classList.contains('modal-open') && isPhysicsActive) {
+      const dt = Math.min((now - lastTime) / 1000, 0.08) || 0.016;
       const diff = targetY - currentY;
       if (Math.abs(diff) > 0.05) {
-        currentY += diff * 0.09;
+        // Lenis-style exponential smoothing formula
+        const lerpFactor = 1 - Math.exp(-8.5 * dt);
+        currentY += diff * lerpFactor;
         window.scrollTo(0, currentY);
       } else {
         currentY = targetY;
       }
     }
+    lastTime = now;
     requestAnimationFrame(physicsLoop);
   }
   requestAnimationFrame(physicsLoop);
@@ -1154,7 +1159,8 @@ function setupKinematicFrictionEvents() {
 
     e.preventDefault();
 
-    let deltaY = e.deltaY;
+    // Base scroll power scaled down to 0.8
+    let deltaY = e.deltaY * 0.8;
     if (e.deltaMode === 1) deltaY *= 16;
     else if (e.deltaMode === 2) deltaY *= window.innerHeight;
 
