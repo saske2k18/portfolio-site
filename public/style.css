@@ -1290,7 +1290,6 @@ a {
 html.modal-open,
 body.modal-open {
   overflow: hidden !important;
-  height: 100vh !important;
 }
 
 html.modal-open .projects-visual-list,

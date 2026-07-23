@@ -1107,6 +1107,7 @@ function initCustomPhysicsEngine() {
   currentY = window.scrollY || 0;
 
   window.addEventListener('scroll', () => {
+    if (document.body.classList.contains('modal-open')) return;
     if (Math.abs((window.scrollY || 0) - currentY) > 60) {
       targetY = window.scrollY || 0;
       currentY = window.scrollY || 0;
@@ -1122,9 +1123,6 @@ function initCustomPhysicsEngine() {
       } else {
         currentY = targetY;
       }
-    } else {
-      targetY = window.scrollY || 0;
-      currentY = window.scrollY || 0;
     }
     requestAnimationFrame(physicsLoop);
   }
