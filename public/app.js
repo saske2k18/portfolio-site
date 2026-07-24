@@ -127,13 +127,14 @@ const CATEGORY_MAP = {
   'motion': 'Моушн дизайн',
   'graphic': 'Графический дизайн',
   'presentation': 'Дизайн презентаций',
-  'print': 'Верстка полиграфии'
+  'print': 'Верстка полиграфии',
+  'ui-ux': 'UI/UX & Интерактивные системы'
 };
 
 // Project specific configurations: colors (body background), brightness, title fonts, and premium accent colors matching palettes
 const PROJECT_THEMES = {
   'gothic-architecture-interactive-app': { bgHex: '#0b0b0b', accentHex: '#dfb26c', fontClass: 'font-serif-dm', isDark: true },
-  'smart-home-interactive-system': { bgHex: '#131f18', accentHex: '#7ca982', fontClass: 'font-display-outfit', isDark: true },
+  'smart-home-interactive-system': { bgHex: '#131f18', accentHex: '#f2e394', fontClass: 'font-display-outfit', isDark: true },
   'moscow-3-architectural-visualization': { bgHex: '#e2eae5', accentHex: '#1b5e3a', fontClass: 'font-display-outfit', isDark: false },
   'project-cobra-3d-pipeline': { bgHex: '#0b0f0c', accentHex: '#00ff88', fontClass: 'font-mono-tech', isDark: true },
   '3d': { bgHex: '#0b0b0b', accentHex: '#dfb26c', fontClass: 'font-serif-dm', isDark: true },          // Gold accent on dark
