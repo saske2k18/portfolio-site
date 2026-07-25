@@ -9,6 +9,7 @@
     { "source": "/style.css", "destination": "/public/style.css" },
     { "source": "/config.js", "destination": "/public/config.js" },
     { "source": "/uploads/(.*)", "destination": "/uploads/$1" },
+    { "source": "/favicon.ico", "destination": "/public/favicon.ico" },
     { "source": "/(.*)", "destination": "/public/index.html" }
   ]
 }
