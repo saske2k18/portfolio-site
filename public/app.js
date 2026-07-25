@@ -25,56 +25,80 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // 1. Custom Cursor Handler
 function initCustomCursor() {
-  const cursor = document.getElementById('custom-cursor');
+  const container = document.getElementById('custom-cursor-container');
+  const cursorRing = document.getElementById('custom-cursor-ring');
   const cursorDot = document.getElementById('custom-cursor-dot');
   
-  if (!cursor || !cursorDot) return;
+  if (!container || !cursorRing || !cursorDot) return;
 
-  let mouseX = 0;
-  let mouseY = 0;
-  let cursorX = 0;
-  let cursorY = 0;
+  if (window.matchMedia('(pointer: coarse)').matches) return;
 
-  document.addEventListener('mousemove', (e) => {
+  let mouseX = -100;
+  let mouseY = -100;
+  let ringX = -100;
+  let ringY = -100;
+  let isInitialized = false;
+
+  function onMouseMove(e) {
     mouseX = e.clientX;
     mouseY = e.clientY;
     
-    cursorDot.style.left = `${mouseX}px`;
-    cursorDot.style.top = `${mouseY}px`;
-  });
+    cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+
+    if (!isInitialized) {
+      ringX = mouseX;
+      ringY = mouseY;
+      container.classList.add('is-active');
+      isInitialized = true;
+    }
+  }
+
+  document.addEventListener('mousemove', onMouseMove);
 
   function animateCursor() {
-    const dx = mouseX - cursorX;
-    const dy = mouseY - cursorY;
-    
-    cursorX += dx * 0.15;
-    cursorY += dy * 0.15;
-    
-    cursor.style.left = `${cursorX}px`;
-    cursor.style.top = `${cursorY}px`;
-    
+    if (isInitialized) {
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
+      cursorRing.style.transform = `translate3d(${ringX.toFixed(2)}px, ${ringY.toFixed(2)}px, 0)`;
+    }
     requestAnimationFrame(animateCursor);
   }
-  animateCursor();
+  requestAnimationFrame(animateCursor);
 
   document.addEventListener('mouseover', (e) => {
-    if (e.target.classList.contains('hoverable') || e.target.closest('.hoverable') || e.target.tagName === 'A' || e.target.tagName === 'BUTTON') {
-      cursor.style.width = '48px';
-      cursor.style.height = '48px';
-      cursor.style.backgroundColor = 'rgba(255, 255, 255, 0.05)';
-      cursor.style.borderColor = 'var(--accent-color)';
-      cursorDot.style.transform = 'translate(-50%, -50%) scale(2.5)';
+    const target = e.target;
+    if (!target) return;
+
+    const isInteractive = target.closest('a, button, input[type="submit"], input[type="button"], select, label, .hoverable, .case-card, .btn, .nav-link, .modal-close');
+    const isText = !isInteractive && target.closest('p, h1, h2, h3, h4, h5, h6, input[type="text"], input[type="email"], textarea, .text-content');
+    const isDrag = target.closest('.case-3d-canvas, .bg-3d-canvas, [data-drag]');
+
+    if (isInteractive) {
+      container.classList.add('is-hovering');
+      container.classList.remove('is-text', 'is-drag');
+    } else if (isText) {
+      container.classList.add('is-text');
+      container.classList.remove('is-hovering', 'is-drag');
+    } else if (isDrag) {
+      container.classList.add('is-drag');
+      container.classList.remove('is-hovering', 'is-text');
+    } else {
+      container.classList.remove('is-hovering', 'is-text', 'is-drag');
     }
   });
 
-  document.addEventListener('mouseout', (e) => {
-    if (e.target.classList.contains('hoverable') || e.target.closest('.hoverable') || e.target.tagName === 'A' || e.target.tagName === 'BUTTON') {
-      cursor.style.width = '24px';
-      cursor.style.height = '24px';
-      cursor.style.backgroundColor = 'transparent';
-      cursor.style.borderColor = 'var(--accent-color)';
-      cursorDot.style.transform = 'translate(-50%, -50%) scale(1)';
-    }
+  document.addEventListener('mouseleave', () => {
+    container.classList.add('is-hidden');
+  });
+  document.addEventListener('mouseenter', () => {
+    container.classList.remove('is-hidden');
+  });
+
+  document.addEventListener('mousedown', () => {
+    container.classList.add('is-clicking');
+  });
+  document.addEventListener('mouseup', () => {
+    container.classList.remove('is-clicking');
   });
 }
 
@@ -100,12 +124,12 @@ async function fetchAndRenderProjects() {
       console.log('Fetching projects...');
       let response;
       try {
-        response = await fetch('/api/projects');
+        response = await fetch('/api/projects?t=' + Date.now());
         if (!response.ok) throw new Error();
         allProjects = await response.json();
       } catch (e) {
         console.log('Local API not available, fetching static database...');
-        response = await fetch('/database/projects.json');
+        response = await fetch('/database/projects.json?t=' + Date.now());
         if (!response.ok) throw new Error('Failed to fetch static projects');
         allProjects = await response.json();
       }
@@ -850,6 +874,12 @@ function openProjectModal(project) {
   }
 
   document.body.style.overflow = 'hidden';
+
+  if (project.id === 'smart-home-interactive-system') {
+    setTimeout(() => {
+      initSmartHomeInteractiveFeatures(bodyContainer);
+    }, 50);
+  }
 }
 
 // 9. Interactive 3D Model Viewer for Case Studies Modal
@@ -1232,3 +1262,776 @@ function setupKinematicFrictionEvents() {
     targetY = Math.max(0, Math.min(maxScroll, targetY));
   }, { passive: false });
 }
+
+// ==========================================================================
+// SMART HOME INTERACTIVE SYSTEM (SH-*) CLIENT MODULES
+// ==========================================================================
+function initSmartHomeInteractiveFeatures(container) {
+  if (!container) return;
+
+  initSmartHomeNodeCanvas(container);
+  initSmartHomeFloorplan(container);
+  initSmartHomeWatch3D(container);
+  initSmartHomeNodeDeck(container);
+  initSmartHomeCarousels(container);
+}
+
+// 1. Live Node Builder Canvas with Drag, Bezier wires, Category Library & Drag-Wiring
+function initSmartHomeNodeCanvas(container) {
+  const workspace = container.querySelector('#sh-canvas-workspace');
+  const svgLayer = container.querySelector('#sh-canvas-svg-layer');
+  if (!workspace || !svgLayer) return;
+
+  const simBtn = container.querySelector('#sh-sim-btn');
+  const resetBtn = container.querySelector('#sh-reset-btn');
+  const searchInput = container.querySelector('#sh-node-search');
+  const catTabs = container.querySelectorAll('.sh-cat-tab');
+  const pillsList = container.querySelector('#sh-node-pills-list');
+  const quickPills = container.querySelectorAll('.sh-pill-btn');
+
+  // Available node catalog library
+  const nodeCatalog = [
+    { name: 'Если Я Скажу:', cat: 'conditions', type: 'trigger', desc: '«Я Вернулся» (Голос)' },
+    { name: 'В Указанное Время', cat: 'conditions', type: 'trigger', desc: 'Расписание 08:00 (Таймер)' },
+    { name: 'Температура <', cat: 'conditions', type: 'gate', desc: '20°C (Датчик)' },
+    { name: 'Температура >', cat: 'conditions', type: 'gate', desc: '26°C (Датчик)' },
+    { name: 'Датчик Движения', cat: 'conditions', type: 'trigger', desc: 'Зона: Холл (PIR-сенсор)' },
+
+    { name: 'Тёплый Пол', cat: 'actions', type: 'actuator', desc: 'Температура 24°C' },
+    { name: 'Отопление', cat: 'actions', type: 'actuator', desc: 'Температура 22°C' },
+    { name: 'Вентиляция', cat: 'actions', type: 'actuator', desc: 'Режим 2 (Проветривание)' },
+    { name: 'Уведомление', cat: 'actions', type: 'actuator', desc: 'Push в Telegram' },
+
+    { name: 'Умная Лампа', cat: 'devices', type: 'actuator', desc: 'Яркость 800 лм (80%)' },
+    { name: 'Умный Чайник', cat: 'devices', type: 'actuator', desc: 'Поддержание 60°C' },
+    { name: 'Замок Прихожей', cat: 'devices', type: 'actuator', desc: 'Заблокировано' },
+    { name: 'Силовое Реле', cat: 'devices', type: 'actuator', desc: 'Канал 1 (Power 220V)' }
+  ];
+
+  let currentCategory = 'conditions';
+
+  // Render node library pills based on category/search
+  function renderNodeLibrary() {
+    if (!pillsList) return;
+    const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+
+    const filtered = nodeCatalog.filter(item => {
+      const matchCat = item.cat === currentCategory;
+      const matchQuery = !query || item.name.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+      return matchCat && matchQuery;
+    });
+
+    let html = '';
+    filtered.forEach(item => {
+      html += `<div class="sh-node-pill" data-name="${item.name}"><span>+</span> <span>${item.name}</span></div>`;
+    });
+    pillsList.innerHTML = html || '<span style="color:#a0aea5; font-size:0.85rem;">Ничего не найдено</span>';
+
+    // Click pill to spawn node
+    pillsList.querySelectorAll('.sh-node-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        const name = pill.getAttribute('data-name');
+        const template = nodeCatalog.find(n => n.name === name);
+        if (template) spawnNode(template);
+      });
+    });
+  }
+
+  // Category Tab switching
+  catTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      catTabs.forEach(t => t.className = 'sh-cat-tab');
+      const cat = tab.getAttribute('data-cat');
+      currentCategory = cat;
+      tab.classList.add(`active-${cat}`);
+      renderNodeLibrary();
+    });
+  });
+
+  if (searchInput) {
+    searchInput.addEventListener('input', renderNodeLibrary);
+  }
+
+  quickPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      const preset = pill.getAttribute('data-preset');
+      if (preset === 'time') {
+        spawnNode(nodeCatalog[1]);
+      } else if (preset === 'voice') {
+        spawnNode(nodeCatalog[0]);
+      } else if (preset === 'temp') {
+        spawnNode(nodeCatalog[2]);
+      }
+    });
+  });
+
+  // Initial sequential graph nodes (Left-to-right flow)
+  let nodes = [
+    { id: 'node-1', name: 'Квартира / Где', type: 'trigger', x: 30, y: 190, outPort: { x: 175, y: 38 }, desc: 'Зона: Гостиная' },
+    { id: 'node-2', name: 'Если Я Скажу:', type: 'trigger', x: 230, y: 80, inPort: { x: 0, y: 38 }, outPort: { x: 175, y: 38 }, desc: '«Я Вернулся» (Голос)' },
+    { id: 'node-3', name: 'Температура <', type: 'gate', x: 440, y: 190, inPort: { x: 0, y: 38 }, outPort: { x: 175, y: 38 }, desc: '20°C (Датчик)' },
+    { id: 'node-4', name: 'Тёплый Пол', type: 'actuator', x: 650, y: 80, inPort: { x: 0, y: 38 }, outPort: { x: 175, y: 38 }, desc: 'Температура 24°C' },
+    { id: 'node-5', name: 'Отопление', type: 'actuator', x: 650, y: 300, inPort: { x: 0, y: 38 }, outPort: { x: 175, y: 38 }, desc: 'Температура 22°C' },
+    { id: 'node-6', name: 'Температура >', type: 'gate', x: 860, y: 190, inPort: { x: 0, y: 38 }, outPort: { x: 175, y: 38 }, desc: '26°C (Датчик)' }
+  ];
+
+  let connections = [
+    { from: 'node-1', to: 'node-2' },
+    { from: 'node-2', to: 'node-3' },
+    { from: 'node-3', to: 'node-4' },
+    { from: 'node-3', to: 'node-5' },
+    { from: 'node-5', to: 'node-6' }
+  ];
+
+  let activeDragWire = null; // Temp wire while dragging mouse from port
+
+  function spawnNode(template) {
+    const newNodeId = `node-${Date.now()}`;
+    const newX = 40 + (nodes.length % 4) * 210;
+    const newY = 120 + (nodes.length % 3) * 110;
+    nodes.push({
+      id: newNodeId,
+      name: template.name,
+      type: template.type,
+      x: newX,
+      y: newY,
+      inPort: { x: 0, y: 38 },
+      outPort: { x: 175, y: 38 },
+      desc: template.desc
+    });
+    renderNodes();
+    renderSVGConnections();
+  }
+
+  function renderSVGConnections(activePulseProgress = 0) {
+    let svgHTML = '';
+    connections.forEach((conn, index) => {
+      const fromNode = nodes.find(n => n.id === conn.from);
+      const toNode = nodes.find(n => n.id === conn.to);
+      if (!fromNode || !toNode) return;
+
+      const x1 = fromNode.x + (fromNode.outPort ? fromNode.outPort.x : 175);
+      const y1 = fromNode.y + (fromNode.outPort ? fromNode.outPort.y : 38);
+      const x2 = toNode.x + (toNode.inPort ? toNode.inPort.x : 0);
+      const y2 = toNode.y + (toNode.inPort ? toNode.inPort.y : 38);
+
+      const dx = Math.abs(x2 - x1) * 0.5;
+      const pathD = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+
+      svgHTML += `<path class="sh-conn-line" data-conn-index="${index}" d="${pathD}" stroke="rgba(242, 227, 148, 0.45)" stroke-width="3" fill="none" stroke-dasharray="4 4" style="cursor:pointer;" />`;
+
+      if (activePulseProgress > 0) {
+        const pulseX = x1 + (x2 - x1) * activePulseProgress;
+        const pulseY = y1 + (y2 - y1) * activePulseProgress;
+        svgHTML += `<circle cx="${pulseX}" cy="${pulseY}" r="6" fill="#10b981" filter="drop-shadow(0 0 8px #10b981)" />`;
+        svgHTML += `<path d="${pathD}" stroke="#10b981" stroke-width="3" fill="none" stroke-dasharray="10 100" stroke-dashoffset="${-activePulseProgress * 100}" />`;
+      }
+    });
+
+    if (activeDragWire) {
+      const dx = Math.abs(activeDragWire.x2 - activeDragWire.x1) * 0.5;
+      const dragD = `M ${activeDragWire.x1} ${activeDragWire.y1} C ${activeDragWire.x1 + dx} ${activeDragWire.y1}, ${activeDragWire.x2 - dx} ${activeDragWire.y2}, ${activeDragWire.x2} ${activeDragWire.y2}`;
+      svgHTML += `<path d="${dragD}" stroke="#f2e394" stroke-width="3.5" fill="none" stroke-dasharray="6 6" filter="drop-shadow(0 0 10px #f2e394)" />`;
+    }
+
+    svgLayer.innerHTML = svgHTML;
+
+    // Click wire line to remove connection
+    svgLayer.querySelectorAll('.sh-conn-line').forEach(path => {
+      path.addEventListener('click', (e) => {
+        const idx = parseInt(e.target.getAttribute('data-conn-index'), 10);
+        if (!isNaN(idx)) {
+          connections.splice(idx, 1);
+          renderSVGConnections(activePulseProgress);
+        }
+      });
+    });
+  }
+
+  function renderNodes() {
+    workspace.querySelectorAll('.sh-node').forEach(el => el.remove());
+
+    nodes.forEach(nodeData => {
+      const el = document.createElement('div');
+      el.className = 'sh-node';
+      el.id = nodeData.id;
+      el.style.left = `${nodeData.x}px`;
+      el.style.top = `${nodeData.y}px`;
+
+      el.innerHTML = `
+        <button class="sh-node-delete-btn" title="Удалить ноду">✕</button>
+        <div class="sh-node-header">
+          <span>${nodeData.name}</span>
+          <span style="font-size:0.7rem; color:#10b981;">● ACTIVE</span>
+        </div>
+        <div class="sh-node-body">${nodeData.desc}</div>
+        ${nodeData.inPort ? `<div class="sh-port sh-port-in" data-node="${nodeData.id}" title="Входной порт (Отпустите мышь здесь)"></div>` : ''}
+        ${nodeData.outPort ? `<div class="sh-port sh-port-out" data-node="${nodeData.id}" title="Зажмите и тяните линию к другой ноде"></div>` : ''}
+      `;
+
+      workspace.appendChild(el);
+
+      // Delete Node Button
+      const delBtn = el.querySelector('.sh-node-delete-btn');
+      if (delBtn) {
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          nodes = nodes.filter(n => n.id !== nodeData.id);
+          connections = connections.filter(c => c.from !== nodeData.id && c.to !== nodeData.id);
+          renderNodes();
+          renderSVGConnections();
+        });
+      }
+
+      // DRAG-TO-CONNECT WIRING FROM PORT OUT
+      const outPort = el.querySelector('.sh-port-out');
+      if (outPort) {
+        outPort.addEventListener('mousedown', (e) => {
+          e.stopPropagation();
+          e.preventDefault();
+
+          const rect = workspace.getBoundingClientRect();
+          const startX = nodeData.x + (nodeData.outPort ? nodeData.outPort.x : 175);
+          const startY = nodeData.y + (nodeData.outPort ? nodeData.outPort.y : 38);
+
+          activeDragWire = { x1: startX, y1: startY, x2: startX, y2: startY };
+          renderSVGConnections();
+
+          const onWireMove = (moveEv) => {
+            const currentX = moveEv.clientX - rect.left;
+            const currentY = moveEv.clientY - rect.top;
+            activeDragWire.x2 = currentX;
+            activeDragWire.y2 = currentY;
+            renderSVGConnections();
+          };
+
+          const onWireUp = (upEv) => {
+            document.removeEventListener('mousemove', onWireMove);
+            document.removeEventListener('mouseup', onWireUp);
+
+            // Check if dropped over another node's input port
+            const targetEl = document.elementFromPoint(upEv.clientX, upEv.clientY);
+            if (targetEl && targetEl.classList.contains('sh-port-in')) {
+              const targetNodeId = targetEl.getAttribute('data-node');
+              if (targetNodeId && targetNodeId !== nodeData.id) {
+                const exists = connections.some(c => c.from === nodeData.id && c.to === targetNodeId);
+                if (!exists) {
+                  connections.push({ from: nodeData.id, to: targetNodeId });
+                }
+              }
+            }
+
+            activeDragWire = null;
+            renderSVGConnections();
+          };
+
+          document.addEventListener('mousemove', onWireMove);
+          document.addEventListener('mouseup', onWireUp);
+        });
+      }
+
+      // Drag node position on canvas
+      let isDragging = false;
+      let startX, startY, initialNodeX, initialNodeY;
+
+      el.addEventListener('mousedown', (e) => {
+        if (e.target.classList.contains('sh-port') || e.target.classList.contains('sh-node-delete-btn')) return;
+        isDragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        initialNodeX = nodeData.x;
+        initialNodeY = nodeData.y;
+        el.style.zIndex = 20;
+
+        const onMouseMove = (moveEv) => {
+          if (!isDragging) return;
+          const dx = moveEv.clientX - startX;
+          const dy = moveEv.clientY - startY;
+          nodeData.x = Math.max(10, Math.min(workspace.clientWidth - 195, initialNodeX + dx));
+          nodeData.y = Math.max(10, Math.min(workspace.clientHeight - 90, initialNodeY + dy));
+          el.style.left = `${nodeData.x}px`;
+          el.style.top = `${nodeData.y}px`;
+          renderSVGConnections();
+        };
+
+        const onMouseUp = () => {
+          isDragging = false;
+          el.style.zIndex = 5;
+          document.removeEventListener('mousemove', onMouseMove);
+          document.removeEventListener('mouseup', onMouseUp);
+        };
+
+        document.addEventListener('mousemove', onMouseMove);
+        document.addEventListener('mouseup', onMouseUp);
+      });
+    });
+  }
+
+  renderNodeLibrary();
+  renderNodes();
+  renderSVGConnections();
+
+  const statusMsg = container.querySelector('#sh-scenario-status-msg');
+
+  // Simulation & Graph Validation Handler
+  let animTimer = null;
+  if (simBtn) {
+    simBtn.addEventListener('click', () => {
+      if (animTimer) clearInterval(animTimer);
+
+      if (nodes.length === 0) {
+        if (statusMsg) {
+          statusMsg.style.color = '#ef4444';
+          statusMsg.innerHTML = '✖ Ошибка: На холсте нет нод! Добавьте ноды из каталога справа.';
+        }
+        return;
+      }
+
+      // Graph validation logic
+      let hasError = false;
+
+      nodes.forEach(node => {
+        const nodeEl = workspace.querySelector(`#${node.id}`);
+        if (!nodeEl) return;
+
+        nodeEl.classList.remove('sh-node-success', 'sh-node-error');
+        const badge = nodeEl.querySelector('.sh-node-header span:last-child');
+
+        const hasIn = connections.some(c => c.to === node.id);
+        const hasOut = connections.some(c => c.from === node.id);
+
+        let isValid = true;
+        if (node.type === 'trigger' && !hasOut) isValid = false;
+        if (node.type === 'actuator' && !hasIn) isValid = false;
+        if (node.type === 'gate' && (!hasIn || !hasOut)) isValid = false;
+        if (!hasIn && !hasOut) isValid = false;
+
+        if (isValid) {
+          nodeEl.classList.add('sh-node-success');
+          if (badge) {
+            badge.style.color = '#10b981';
+            badge.textContent = '● ВАЛИДНО';
+          }
+        } else {
+          hasError = true;
+          nodeEl.classList.add('sh-node-error');
+          if (badge) {
+            badge.style.color = '#ef4444';
+            badge.textContent = '✖ ОШИБКА СВЯЗИ';
+          }
+        }
+      });
+
+      if (!hasError) {
+        if (statusMsg) {
+          statusMsg.style.color = '#10b981';
+          statusMsg.innerHTML = '✓ Сценарий валиден! Запущена симуляция выполнения...';
+        }
+        let progress = 0;
+        animTimer = setInterval(() => {
+          progress += 0.04;
+          if (progress >= 1) {
+            progress = 1;
+            clearInterval(animTimer);
+          }
+          renderSVGConnections(progress);
+        }, 30);
+      } else {
+        if (statusMsg) {
+          statusMsg.style.color = '#ef4444';
+          statusMsg.innerHTML = '✖ Ошибка в сценарии! Подсвеченные красным ноды требуют соединения портов.';
+        }
+        renderSVGConnections(0);
+      }
+    });
+  }
+
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      if (animTimer) clearInterval(animTimer);
+      nodes = [];
+      connections = [];
+      activeDragWire = null;
+      renderNodes();
+      renderSVGConnections(0);
+
+      if (statusMsg) {
+        statusMsg.style.color = '#c8d3cc';
+        statusMsg.innerHTML = 'Все ноды сброшены. Добавьте новые ноды из каталога справа.';
+      }
+    });
+  }
+}
+
+// 2. Interactive Architectural Floorplan Device Pins
+function initSmartHomeFloorplan(container) {
+  const floorplanWrap = container.querySelector('#sh-floorplan-app');
+  if (!floorplanWrap) return;
+
+  const roomTitle = floorplanWrap.querySelector('#sh-room-title');
+  const roomTemp = floorplanWrap.querySelector('#sh-room-temp');
+  const roomStatus = floorplanWrap.querySelector('#sh-room-status');
+
+  const deviceData = {
+    'lock': { title: 'Умный Замок (Прихожая)', temp: 'ЗАБЛОКИРОВАНО', status: 'Статус: Дверь закрыта • Защитный контур активирован' },
+    'camera': { title: 'Камера Наблюдения (Холл)', temp: 'LIVE HD 1080p', status: 'Статус: Запись активна • Движения не обнаружено' },
+    'thermostat': { title: 'Термостат (Гостиная)', temp: '22.0°C', status: 'Статус: Отопление включено • Целевая 22°C • Режим Авто' },
+    'lamps': { title: 'Умное Освещение (Гостиная)', temp: '800 лм (80%)', status: 'Статус: Включено • Цветовая температура 4000K Warm' },
+    'kettle': { title: 'Умный Чайник (Кухня)', temp: 'Вода 35% / 60°C', status: 'Статус: Режим поддержания температуры 60°C активен' }
+  };
+
+  const devicePins = floorplanWrap.querySelectorAll('.sh-device-pin');
+  devicePins.forEach(pin => {
+    pin.addEventListener('click', () => {
+      const devKey = pin.getAttribute('data-device');
+      const data = deviceData[devKey];
+      if (data && roomTitle && roomTemp && roomStatus) {
+        roomTitle.textContent = data.title;
+        roomTemp.textContent = data.temp;
+        roomStatus.textContent = data.status;
+      }
+    });
+  });
+}
+
+// 3. 3D Smartwatch Simulator Module
+function initSmartHomeWatch3D(container) {
+  const watchApp = container.querySelector('#sh-watch-simulator-app');
+  if (!watchApp) return;
+
+  const displayContainer = watchApp.querySelector('#sh-watch-screen-display');
+  const watchCounter = watchApp.querySelector('#sh-watch-counter');
+  const watchTitle = watchApp.querySelector('#sh-watch-title-text');
+  const watchDesc = watchApp.querySelector('#sh-watch-desc-text');
+  const bezel = watchApp.querySelector('#sh-watch-bezel');
+  const prevBtn = watchApp.querySelector('#sh-watch-prev');
+  const nextBtn = watchApp.querySelector('#sh-watch-next');
+  const galleryGrid = container.querySelector('#sh-watch-gallery-grid');
+
+  const watchScreens = [
+    {
+      num: 1,
+      badge: 'ОТПИЛЕНИЕ / НАГРЕВ',
+      badgeColor: '#f2e394',
+      val: '60°C',
+      sub: 'Целевой нагрев чайника',
+      accent: '#f2e394',
+      progress: 60,
+      footer: 'Уровень воды: 35%',
+      title: '01. Выбор целевой температуры нагрева (40°C–100°C)',
+      desc: 'Сегментное колесо калибровки целевого нагрева чайника от 0°C до 100°C с быстрыми метками 40°C, 60°C, 80°C и 100°C.'
+    },
+    {
+      num: 2,
+      badge: 'ДАТЧИК ВОДЫ',
+      badgeColor: '#10b981',
+      val: '21°C',
+      sub: 'Текущая температура',
+      accent: '#10b981',
+      progress: 35,
+      footer: 'Заполнение: 35% • ГОТОВ',
+      title: '02. Уровень воды (35%) и запуск нагрева',
+      desc: 'Дисплей индикации заполненности чайника (35% воды), температура 21°C и запуск кипячения.'
+    },
+    {
+      num: 3,
+      badge: 'СЦЕНАРИЙ',
+      badgeColor: '#f2e394',
+      val: 'Я Вернулся',
+      valSize: '1.25rem',
+      sub: 'Прихожая • Освещение',
+      accent: '#10b981',
+      progress: 100,
+      footer: '● АКТИВИРОВАНО',
+      title: '03. Быстрый запуск сценарного пресета',
+      desc: 'Активация режима «Я вернулся» в одно касание к смарт-часам.'
+    },
+    {
+      num: 4,
+      badge: 'ТЕРМОСТАТ',
+      badgeColor: '#f2e394',
+      val: '22.5°C',
+      sub: 'Гостиная зона',
+      accent: '#f2e394',
+      progress: 75,
+      footer: 'Тёплый пол: Вкл (ON)',
+      title: '04. Быстрый статус климат-контроля',
+      desc: 'Удаленный мониторинг температуры в квартире с возможностью регулировки.'
+    },
+    {
+      num: 5,
+      badge: 'ПОДОГРЕВ',
+      badgeColor: '#10b981',
+      val: '60°C',
+      sub: 'Поддержание тепла',
+      accent: '#10b981',
+      progress: 60,
+      footer: 'Эко-режим активен',
+      title: '05. Режим поддержания тепла (60°C)',
+      desc: 'Статус поддержания заданной температуры 60°C с индикатором импульса.'
+    },
+    {
+      num: 6,
+      badge: 'НАГРЕВ ВОДЫ',
+      badgeColor: '#f2e394',
+      val: '80°C',
+      sub: 'Горячая вода',
+      accent: '#f2e394',
+      progress: 80,
+      footer: 'Уровень воды: 35%',
+      title: '06. Горячая вода (80°C) и уровень 35%',
+      desc: 'Контроль температуры текущего нагрева 80°C при 35% заполнения чайника.'
+    },
+    {
+      num: 7,
+      badge: 'КИПЯЧЕНИЕ',
+      badgeColor: '#ef4444',
+      val: '100°C',
+      sub: 'Максимальный нагрев',
+      accent: '#ef4444',
+      progress: 100,
+      footer: '🔥 Идёт кипячение...',
+      title: '07. Режим мгновенного доведения до кипения',
+      desc: 'Автоматическое доведение воды до кипения 100°C с уведомлением на запястье.'
+    },
+    {
+      num: 8,
+      badge: 'ПРЕДУПРЕЖДЕНИЕ',
+      badgeColor: '#ef4444',
+      val: '⚠️ МАЛО',
+      valSize: '1.35rem',
+      sub: 'Уровень воды < 15%',
+      accent: '#ef4444',
+      progress: 15,
+      footer: 'Долейте воду в чайник',
+      title: '08. Индикация порогового уровня воды',
+      desc: 'Предупреждение о необходимости долива воды перед безопасным включением.'
+    },
+    {
+      num: 9,
+      badge: 'БЕЗОПАСНОСТЬ',
+      badgeColor: '#10b981',
+      val: '🔒 ЗАКРЫТО',
+      valSize: '1.25rem',
+      sub: 'Входная дверь',
+      accent: '#10b981',
+      progress: 100,
+      footer: 'Охрана: АКТИВНА',
+      title: '09. Статус умного замка прихожей',
+      desc: 'Проверка защиты квартиры и блокировки дверей через смарт-часы.'
+    },
+    {
+      num: 10,
+      badge: 'ОСВЕЩЕНИЕ',
+      badgeColor: '#f2e394',
+      val: '800 лм',
+      sub: 'Яркость света',
+      accent: '#f2e394',
+      progress: 80,
+      footer: 'Тёплый свет 4000K',
+      title: '10. Быстрая регулировка света на руке',
+      desc: 'Управление плавной диммируемой подсветкой в одно движение.'
+    },
+    {
+      num: 11,
+      badge: 'МИКРОКЛИМАТ',
+      badgeColor: '#10b981',
+      val: '24.0°C',
+      sub: 'Спальня',
+      accent: '#10b981',
+      progress: 70,
+      footer: 'Ночной сценарий',
+      title: '11. Мониторинг температуры спальни',
+      desc: 'Автоматическое поддержание комфортных 24°C для здорового сна.'
+    },
+    {
+      num: 12,
+      badge: 'ПРЕСЕТ ВЕЧЕР',
+      badgeColor: '#f2e394',
+      val: 'ВЕЧЕР',
+      valSize: '1.4rem',
+      sub: 'Режим отдыха',
+      accent: '#f2e394',
+      progress: 100,
+      footer: 'Свет: 15% • TV: ON',
+      title: '12. Итоговый пульт управления Wearable UI',
+      desc: 'Быстрый пульт бытового контроля умным домом на запястье.'
+    }
+  ];
+
+  let currentIndex = 0;
+
+  function renderWatchScreen(item) {
+    if (!displayContainer) return;
+    const dasharray = 515;
+    const dashoffset = dasharray - (dasharray * item.progress) / 100;
+    const fontStyle = item.valSize ? `font-size: ${item.valSize};` : '';
+
+    displayContainer.innerHTML = `
+      <div class="sh-watch-ui-display">
+        <svg class="sh-watch-ui-svg" viewBox="0 0 200 200">
+          <circle cx="100" cy="100" r="82" fill="none" stroke="rgba(242, 227, 148, 0.12)" stroke-width="7" />
+          <circle cx="100" cy="100" r="82" fill="none" stroke="${item.accent}" stroke-width="7" 
+            stroke-linecap="round"
+            stroke-dasharray="${dasharray}"
+            stroke-dashoffset="${dashoffset}"
+            transform="rotate(-90 100 100)"
+            style="transition: stroke-dashoffset 0.4s ease, stroke 0.4s ease;" />
+        </svg>
+        <div class="sh-watch-ui-content">
+          <div class="sh-watch-ui-badge" style="color: ${item.badgeColor}">${item.badge}</div>
+          <div class="sh-watch-ui-val" style="color: ${item.accent}; ${fontStyle}">${item.val}</div>
+          <div class="sh-watch-ui-sub">${item.sub}</div>
+          <div class="sh-watch-ui-footer" style="color: ${item.accent}">${item.footer}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  function updateWatchDisplay(idx) {
+    currentIndex = (idx + watchScreens.length) % watchScreens.length;
+    const item = watchScreens[currentIndex];
+    
+    renderWatchScreen(item);
+
+    if (watchCounter) watchCounter.textContent = `Экран ${item.num} / 12`;
+    if (watchTitle) watchTitle.textContent = item.title;
+    if (watchDesc) watchDesc.textContent = item.desc;
+    if (bezel) bezel.style.transform = `rotate(${currentIndex * 30}deg)`;
+
+    if (galleryGrid) {
+      const cards = galleryGrid.querySelectorAll('.sh-watch-gallery-card');
+      cards.forEach((card, i) => {
+        if (i === currentIndex) {
+          card.classList.add('active');
+        } else {
+          card.classList.remove('active');
+        }
+      });
+    }
+  }
+
+  // Populate gallery grid: raw rectangular mockup images with rounded corners
+  if (galleryGrid) {
+    galleryGrid.innerHTML = '';
+    watchScreens.forEach((item, index) => {
+      const card = document.createElement('div');
+      card.className = `sh-watch-gallery-card${index === 0 ? ' active' : ''}`;
+      card.innerHTML = `
+        <img src="/uploads/умный дом с нодовым редактором сценариев/мокапы/часы (${item.num}).png" alt="Экран ${item.num}" class="sh-watch-gallery-img">
+      `;
+      card.addEventListener('click', () => updateWatchDisplay(index));
+      galleryGrid.appendChild(card);
+    });
+  }
+
+  // Initial render
+  updateWatchDisplay(0);
+
+  if (prevBtn) prevBtn.addEventListener('click', () => updateWatchDisplay(currentIndex - 1));
+  if (nextBtn) nextBtn.addEventListener('click', () => updateWatchDisplay(currentIndex + 1));
+  if (bezel) bezel.addEventListener('click', () => updateWatchDisplay(currentIndex + 1));
+}
+
+// 4. 18-Node Component 3D Floating Stage (Individual Card Cursor Tracking)
+function initSmartHomeNodeDeck(container) {
+  const stage = container.querySelector('#sh-3d-floating-stage');
+  if (!stage) return;
+
+  const floatCards = stage.querySelectorAll('.sh-3d-float-card');
+
+  stage.addEventListener('mousemove', (e) => {
+    floatCards.forEach(card => {
+      const cardInner = card.querySelector('.sh-card-inner');
+      if (!cardInner) return;
+
+      const rect = card.getBoundingClientRect();
+      const cardCenterX = rect.left + rect.width / 2;
+      const cardCenterY = rect.top + rect.height / 2;
+
+      const dx = e.clientX - cardCenterX;
+      const dy = e.clientY - cardCenterY;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const maxDist = 320;
+
+      if (dist < maxDist) {
+        const factor = 1 - dist / maxDist;
+        const tiltX = Math.max(-20, Math.min(20, (dy / 8) * -factor));
+        const tiltY = Math.max(-20, Math.min(20, (dx / 8) * factor));
+        cardInner.style.setProperty('--tilt-x', `${tiltX}deg`);
+        cardInner.style.setProperty('--tilt-y', `${tiltY}deg`);
+        cardInner.style.setProperty('--tilt-scale', `${1 + 0.12 * factor}`);
+      } else {
+        cardInner.style.setProperty('--tilt-x', '0deg');
+        cardInner.style.setProperty('--tilt-y', '0deg');
+        cardInner.style.setProperty('--tilt-scale', '1');
+      }
+    });
+  });
+
+  stage.addEventListener('mouseleave', () => {
+    floatCards.forEach(card => {
+      const cardInner = card.querySelector('.sh-card-inner');
+      if (cardInner) {
+        cardInner.style.setProperty('--tilt-x', '0deg');
+        cardInner.style.setProperty('--tilt-y', '0deg');
+        cardInner.style.setProperty('--tilt-scale', '1');
+      }
+    });
+  });
+}
+
+// 5. Interactive Image Carousels for Section 06
+function initSmartHomeCarousels(container) {
+  const carousels = container.querySelectorAll('.sh-carousel-container');
+  carousels.forEach((carousel) => {
+    const track = carousel.querySelector('.sh-carousel-track');
+    const slides = carousel.querySelectorAll('.sh-carousel-slide');
+    const prevBtn = carousel.querySelector('.sh-carousel-prev');
+    const nextBtn = carousel.querySelector('.sh-carousel-next');
+    const dots = carousel.querySelectorAll('.sh-dot');
+
+    if (!track || slides.length === 0) return;
+
+    let currentIndex = 0;
+
+    function goToSlide(index) {
+      if (index < 0) index = slides.length - 1;
+      if (index >= slides.length) index = 0;
+      currentIndex = index;
+
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+      dots.forEach((dot, idx) => {
+        if (idx === currentIndex) {
+          dot.classList.add('active');
+        } else {
+          dot.classList.remove('active');
+        }
+      });
+    }
+
+    if (prevBtn) {
+      prevBtn.onclick = (e) => {
+        e.stopPropagation();
+        goToSlide(currentIndex - 1);
+      };
+    }
+
+    if (nextBtn) {
+      nextBtn.onclick = (e) => {
+        e.stopPropagation();
+        goToSlide(currentIndex + 1);
+      };
+    }
+
+    dots.forEach((dot) => {
+      dot.onclick = (e) => {
+        e.stopPropagation();
+        const idx = parseInt(dot.getAttribute('data-index'), 10);
+        if (!isNaN(idx)) goToSlide(idx);
+      };
+    });
+  });
+}
+

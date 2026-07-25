@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Даниил Щербинин | Мультимедийный Дизайнер | 3D, Моушн, Графика, Презентации</title>
   <meta name="description" content="Премиальное портфолио Даниила Щербинина. Работы в сферах 3D графики, моушн-дизайна, графического дизайна, презентаций и верстки полиграфии в стиле Robin Noguier.">
-  <link rel="stylesheet" href="style.css?v=20260721_v4">
+  <link rel="stylesheet" href="style.css?v=20260725_v7">
   <!-- Google Fonts: DM Serif Display, Playfair Display, Space Mono, Syne, Outfit, Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,9 +32,11 @@
 </head>
 <body>
 
-  <!-- Custom Cursor in Mint Green -->
-  <div class="custom-cursor" id="custom-cursor"></div>
-  <div class="custom-cursor-dot" id="custom-cursor-dot"></div>
+  <!-- Custom Cursor -->
+  <div class="custom-cursor-container" id="custom-cursor-container" aria-hidden="true">
+    <div class="custom-cursor-ring" id="custom-cursor-ring"></div>
+    <div class="custom-cursor-dot" id="custom-cursor-dot"></div>
+  </div>
 
   <!-- Background Blobs / Organic Liquid Drops (SVG-based for perfect banding-free gradients and complex shapes) -->
   <div class="background-blobs" id="background-blobs">
@@ -202,7 +204,7 @@
           <div class="experience-timeline">
             <div class="experience-card info-block-item">
               <div class="info-item-meta">
-                <span class="meta-date-pill">Июнь 2025 — настоящее время</span>
+                <span class="meta-date-pill"><span class="live-pulse"></span>Июнь 2025 — настоящее время</span>
               </div>
               <h4 class="info-item-title">Ведущий специалист по графическому дизайну / Арт-директор</h4>
               <div class="info-item-organization">
@@ -310,26 +312,6 @@
               </div>
             </div>
           </div>
-
-          <!-- Courses Block (Placed on left to balance vertical heights perfectly) -->
-          <div class="courses-block" style="margin-top: 55px;">
-            <span class="info-label">Повышение квалификации</span>
-            <h2 class="info-section-title">Курсы</h2>
-            
-            <div class="education-card info-block-item">
-              <div class="info-item-meta">
-                <span class="meta-date-pill">2026</span>
-              </div>
-              <h4 class="info-item-title">Моушн дизайн</h4>
-              <div class="info-item-organization">
-                <svg class="org-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="10"/>
-                  <polyline points="12 6 12 12 16 14"/>
-                </svg>
-                <span>Национальный исследовательский университет Московский институт электронной техники, Моушн дизайн</span>
-              </div>
-            </div>
-          </div>
         </div>
 
         <!-- Right Column: Skills and Education -->
@@ -339,6 +321,7 @@
             <h2 class="info-section-title">Технический стек</h2>
             <div class="info-skills-list">
               
+              <!-- РЯДЫ 1-2: 4 квадратных плитки (каждая занимает 1 колонку в ширину и 2 строки в высоту) -->
               <!-- РЯДЫ 1-2: 4 квадратных плитки (каждая занимает 1 колонку в ширину и 2 строки в высоту) -->
               <!-- Figma -->
               <div class="bento-skill-card hoverable">
@@ -585,34 +568,51 @@
 
             <!-- Education Block -->
             <div class="education-block" style="margin-top: 55px;">
-              <span class="info-label">Академический путь</span>
-              <h2 class="info-section-title">Образование</h2>
+              <span class="info-label">Академический путь & Квалификация</span>
+              <h2 class="info-section-title">Образование и Курсы</h2>
               
+              <!-- Master's Degree -->
               <div class="education-card info-block-item">
                 <div class="info-item-meta">
-                  <span class="meta-date-pill">2025 — 2027</span>
+                  <span class="meta-date-pill">2027 • Магистр</span>
                 </div>
-                <h4 class="info-item-title">Магистр</h4>
+                <h4 class="info-item-title">Московский институт электронной техники, Зеленоград</h4>
                 <div class="info-item-organization">
                   <svg class="org-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
                     <path d="M6 12v5c3 3 9 3 12 0v-5"/>
                   </svg>
-                  <span>Московский институт электронной техники, Зеленоград (Институт цифрового дизайна, Дизайн)</span>
+                  <span>Институт цифрового дизайна, Дизайн</span>
                 </div>
               </div>
 
+              <!-- Higher Education / Bachelor's -->
               <div class="education-card info-block-item">
                 <div class="info-item-meta">
-                  <span class="meta-date-pill">2021 — 2025</span>
+                  <span class="meta-date-pill">2025 • Высшее</span>
                 </div>
-                <h4 class="info-item-title">Информационные системы и технологии, Информационные технологии в дизайне</h4>
+                <h4 class="info-item-title">Московский институт электронной техники, Зеленоград</h4>
                 <div class="info-item-organization">
                   <svg class="org-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
                     <path d="M6 12v5c3 3 9 3 12 0v-5"/>
                   </svg>
-                  <span>Московский институт электронной техники, Зеленоград</span>
+                  <span>Информационные системы и технологии, Информационные технологии в дизайне</span>
+                </div>
+              </div>
+
+              <!-- Qualification Course -->
+              <div class="education-card info-block-item">
+                <div class="info-item-meta">
+                  <span class="meta-date-pill">2026 • Повышение квалификации</span>
+                </div>
+                <h4 class="info-item-title">Московский институт электронной техники, Зеленоград</h4>
+                <div class="info-item-organization">
+                  <svg class="org-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                  <span>Моушн дизайн</span>
                 </div>
               </div>
             </div>
@@ -810,6 +810,6 @@
     </filter>
   </svg>
 
-  <script type="module" src="app.js"></script>
+  <script type="module" src="app.js?v=20260725_v7"></script>
 </body>
 </html>
