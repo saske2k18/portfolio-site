@@ -1,15 +1,26 @@
 {
-  "version": 2,
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "public",
   "cleanUrls": true,
-  "rewrites": [
-    { "source": "/admin.html", "destination": "/public/admin.html" },
-    { "source": "/admin.js", "destination": "/public/admin.js" },
-    { "source": "/admin.css", "destination": "/public/admin.css" },
-    { "source": "/app.js", "destination": "/public/app.js" },
-    { "source": "/style.css", "destination": "/public/style.css" },
-    { "source": "/config.js", "destination": "/public/config.js" },
-    { "source": "/uploads/(.*)", "destination": "/uploads/$1" },
-    { "source": "/favicon.ico", "destination": "/public/favicon.ico" },
-    { "source": "/(.*)", "destination": "/public/index.html" }
+  "headers": [
+    {
+      "source": "/media/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/data/projects.json",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
   ]
 }

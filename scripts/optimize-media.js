@@ -1,0 +1,153 @@
+const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
+const sharp = require('sharp');
+
+const rootDir = path.resolve(__dirname, '..');
+const sourceFile = path.join(rootDir, 'database', 'projects.json');
+const outputDataDir = path.join(rootDir, 'public', 'data');
+const outputMediaDir = path.join(rootDir, 'public', 'media');
+const outputFile = path.join(outputDataDir, 'projects.json');
+const mediaPattern = /\/uploads\/[^"'<>]+/gu;
+const staticAssets = [
+  ...['210835', '210843', '210902', '210917', '210941', '211037', '211140', '211201'].map((time) => ({
+    source: `/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 ${time}.png`,
+    output: `vniizht-${time}.webp`
+  })),
+  {
+    source: '/uploads/каталог услуг ВНИИЖТ/каталог_РУС.pdf',
+    output: 'vniizht-catalog.pdf'
+  },
+  ...Array.from({ length: 12 }, (_, index) => ({
+    source: `/uploads/умный дом с нодовым редактором сценариев/мокапы/часы (${index + 1}).png`,
+    output: `smart-home-watch-${index + 1}.webp`
+  }))
+];
+
+function safeSlug(value) {
+  const normalized = value
+    .normalize('NFKD')
+    .replace(/[^a-zA-Z0-9а-яА-ЯёЁ]+/gu, '-')
+    .replace(/^-+|-+$/g, '')
+    .toLowerCase();
+  return normalized.slice(0, 54) || 'asset';
+}
+
+function resolveSource(url) {
+  const cleanUrl = decodeURIComponent(url.split(/[?#]/u)[0]);
+  const relativePath = cleanUrl.replace(/^\/+/, '');
+  const resolvedPath = path.resolve(rootDir, relativePath);
+  const uploadsDir = path.resolve(rootDir, 'uploads');
+
+  if (!resolvedPath.startsWith(`${uploadsDir}${path.sep}`)) {
+    throw new Error(`Unsafe media path: ${url}`);
+  }
+
+  return resolvedPath;
+}
+
+function collectUrls(value, urls = new Set()) {
+  if (typeof value === 'string') {
+    for (const match of value.matchAll(mediaPattern)) {
+      urls.add(match[0]);
+    }
+  } else if (Array.isArray(value)) {
+    value.forEach((entry) => collectUrls(entry, urls));
+  } else if (value && typeof value === 'object') {
+    Object.values(value).forEach((entry) => collectUrls(entry, urls));
+  }
+
+  return urls;
+}
+
+function replaceUrls(value, replacements) {
+  if (typeof value === 'string') {
+    return value.replace(mediaPattern, (url) => replacements.get(url) || url);
+  }
+  if (Array.isArray(value)) {
+    return value.map((entry) => replaceUrls(entry, replacements));
+  }
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.entries(value).map(([key, entry]) => [key, replaceUrls(entry, replacements)])
+    );
+  }
+  return value;
+}
+
+async function convertAsset(sourcePath, originalUrl, preferredName = null) {
+  const sourceBuffer = fs.readFileSync(sourcePath);
+  const hash = crypto.createHash('sha256').update(sourceBuffer).digest('hex').slice(0, 12);
+  const sourceName = path.basename(sourcePath, path.extname(sourcePath));
+
+  try {
+    const metadata = await sharp(sourceBuffer, { animated: true, limitInputPixels: false }).metadata();
+    const outputName = preferredName || `${hash}-${safeSlug(sourceName)}.webp`;
+    const outputPath = path.join(outputMediaDir, outputName);
+
+    if (!fs.existsSync(outputPath) || preferredName) {
+      const pipeline = sharp(sourceBuffer, { animated: true, limitInputPixels: false })
+        .rotate()
+        .resize({ width: 2400, height: 2400, fit: 'inside', withoutEnlargement: true });
+
+      if (metadata.hasAlpha) {
+        pipeline.webp({ quality: 86, alphaQuality: 92, effort: 5 });
+      } else {
+        pipeline.webp({ quality: 84, effort: 5, smartSubsample: true });
+      }
+
+      await pipeline.toFile(outputPath);
+    }
+
+    return `/media/${outputName}`;
+  } catch (error) {
+    const extension = path.extname(sourcePath).toLowerCase() || '.bin';
+    const outputName = preferredName || `${hash}-${safeSlug(sourceName)}${extension}`;
+    const outputPath = path.join(outputMediaDir, outputName);
+
+    if (!fs.existsSync(outputPath) || preferredName) {
+      fs.copyFileSync(sourcePath, outputPath);
+    }
+
+    if (!['.mp4', '.webm', '.pdf'].includes(extension)) {
+      console.warn(`Copied without image optimization: ${originalUrl} (${error.message})`);
+    }
+    return `/media/${outputName}`;
+  }
+}
+
+async function main() {
+  const projects = JSON.parse(fs.readFileSync(sourceFile, 'utf8'));
+  const urls = [...collectUrls(projects)].sort();
+  const replacements = new Map();
+
+  fs.mkdirSync(outputDataDir, { recursive: true });
+  fs.mkdirSync(outputMediaDir, { recursive: true });
+
+  for (const [index, url] of urls.entries()) {
+    const sourcePath = resolveSource(url);
+    if (!fs.existsSync(sourcePath)) {
+      throw new Error(`Referenced file does not exist: ${url}`);
+    }
+    replacements.set(url, await convertAsset(sourcePath, url));
+    process.stdout.write(`\rOptimized ${index + 1}/${urls.length}`);
+  }
+
+  const publicProjects = replaceUrls(projects, replacements);
+  fs.writeFileSync(outputFile, `${JSON.stringify(publicProjects, null, 2)}\n`);
+
+  for (const asset of staticAssets) {
+    const sourcePath = resolveSource(asset.source);
+    if (!fs.existsSync(sourcePath)) {
+      throw new Error(`Required static asset does not exist: ${asset.source}`);
+    }
+    await convertAsset(sourcePath, asset.source, asset.output);
+  }
+
+  process.stdout.write(`\nCreated ${path.relative(rootDir, outputFile)} with ${urls.length} media references and ${staticAssets.length} static assets.\n`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exitCode = 1;
+});

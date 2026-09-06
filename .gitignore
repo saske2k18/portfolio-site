@@ -1,3 +1,8 @@
 node_modules/
 .DS_Store
-
+.gemini/
+.superpowers/
+scratch/
+uploads/
+.vercel/
+npm-debug.log*

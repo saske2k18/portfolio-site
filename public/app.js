@@ -1,9 +1,6 @@
-import CONFIG from './config.js';
+import { renderCatalog } from './vniizht.js?v=20260906-flip';
 
-// Check if we should use Supabase Cloud Mode
-const useSupabase = CONFIG.SUPABASE_URL && CONFIG.SUPABASE_ANON_KEY;
-const supabase = useSupabase && window.supabase ? window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_ANON_KEY) : null;
-
+let catalogCleanup = null;
 let allProjects = [];
 let update3DTheme = (accentHex, bgHex) => {};
 let targetY = window.scrollY || 0;
@@ -12,16 +9,97 @@ let savedMainScrollY = window.scrollY || 0;
 let isPhysicsActive = true;
 let isSnapping = false;
 let snapTimeout = null;
+let modalScrollAbort = null;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+let activeDialog = null;
+let lastDialogTrigger = null;
 
-document.addEventListener('DOMContentLoaded', () => {
-  initCustomCursor();
-  init3DBackground();
-  fetchAndRenderProjects();
+// HTML sanitization helper to prevent XSS from database content
+function escapeHTML(str) {
+  if (!str) return '';
+  const div = document.createElement('div');
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
   setupModal();
   setupInfoOverlayModal();
+  setupMobileNavigation();
+  setupDialogFocusTrap();
   setupHeaderScroll();
-  initCustomPhysicsEngine();
+  await fetchAndRenderProjects();
+
+  initCustomCursor();
+  init3DBackground();
+  if (!reduceMotion.matches) initCustomPhysicsEngine();
 });
+
+function setDialogState(modal, isOpen, trigger = null) {
+  if (!modal) return;
+
+  if (isOpen) {
+    activeDialog = modal;
+    lastDialogTrigger = trigger || document.activeElement;
+    modal.removeAttribute('inert');
+    modal.setAttribute('aria-hidden', 'false');
+    const preferredTarget = modal.querySelector('[data-dialog-close], .modal-close-btn, .info-modal-close');
+    const focusDialog = () => preferredTarget?.focus({ preventScroll: true });
+    focusDialog();
+    requestAnimationFrame(focusDialog);
+    setTimeout(focusDialog, 0);
+    modal.addEventListener('transitionend', focusDialog, { once: true });
+  } else {
+    modal.setAttribute('aria-hidden', 'true');
+    modal.setAttribute('inert', '');
+    if (activeDialog === modal) activeDialog = null;
+    if (lastDialogTrigger instanceof HTMLElement && document.contains(lastDialogTrigger)) {
+      lastDialogTrigger.focus({ preventScroll: true });
+    }
+    lastDialogTrigger = null;
+  }
+}
+
+function setupDialogFocusTrap() {
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab' || !activeDialog) return;
+    const focusable = [...activeDialog.querySelectorAll(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+    )].filter((element) => element.getClientRects().length > 0);
+    if (!focusable.length) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+}
+
+function setupMobileNavigation() {
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.querySelector('.main-nav');
+  if (!toggle || !nav) return;
+
+  const setOpen = (isOpen) => {
+    nav.classList.toggle('is-open', isOpen);
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    toggle.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+  };
+
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setOpen(false);
+  });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 576) setOpen(false);
+  });
+}
 
 // 1. Custom Cursor Handler
 function initCustomCursor() {
@@ -32,6 +110,9 @@ function initCustomCursor() {
   if (!container || !cursorRing || !cursorDot) return;
 
   if (window.matchMedia('(pointer: coarse)').matches) return;
+  if (reduceMotion.matches) return;
+
+  document.body.classList.add('cursor-enhanced');
 
   let mouseX = -100;
   let mouseY = -100;
@@ -102,39 +183,17 @@ function initCustomCursor() {
   });
 }
 
-// 2. Fetch Projects (Local / Supabase)
+// 2. Fetch projects from the versioned public data file.
 async function fetchAndRenderProjects() {
   const grid = document.getElementById('portfolio-grid');
   if (!grid) return;
 
   try {
-    if (useSupabase && supabase) {
-      console.log('Fetching projects from Supabase...');
-      const { data, error } = await supabase
-        .from('projects')
-        .select('*')
-        .order('created_at', { ascending: false });
-        
-      if (error) throw error;
-      allProjects = (data || []).map(p => ({
-        ...p,
-        coverImage: p.coverImage || p.coverimage
-      }));
-    } else {
-      console.log('Fetching projects...');
-      let response;
-      try {
-        response = await fetch('/api/projects?t=' + Date.now());
-        if (!response.ok) throw new Error();
-        allProjects = await response.json();
-      } catch (e) {
-        console.log('Local API not available, fetching static database...');
-        response = await fetch('/database/projects.json?t=' + Date.now());
-        if (!response.ok) throw new Error('Failed to fetch static projects');
-        allProjects = await response.json();
-      }
-    }
+    const response = await fetch('/data/projects.json');
+    if (!response.ok) throw new Error(`Failed to fetch projects (${response.status})`);
+    allProjects = await response.json();
     renderProjects(allProjects);
+    openProjectFromHash();
   } catch (err) {
     console.error('Error fetching projects:', err);
     grid.innerHTML = `
@@ -144,6 +203,16 @@ async function fetchAndRenderProjects() {
     `;
   }
 }
+
+function openProjectFromHash() {
+  const match = window.location.hash.match(/^#project\/(.+)$/u);
+  if (!match || !allProjects.length) return;
+  const projectId = decodeURIComponent(match[1]);
+  const project = allProjects.find((entry) => entry.id === projectId);
+  if (project) openProjectModal(project);
+}
+
+window.addEventListener('hashchange', openProjectFromHash);
 
 // Category translation mapping
 const CATEGORY_MAP = {
@@ -157,6 +226,7 @@ const CATEGORY_MAP = {
 
 // Project specific configurations: colors (body background), brightness, title fonts, and premium accent colors matching palettes
 const PROJECT_THEMES = {
+  'vniizht-services-catalog': { bgHex: '#f5f6f8', accentHex: '#169dcc', fontClass: 'font-display-outfit', isDark: false },
   'gothic-architecture-interactive-app': { bgHex: '#0b0b0b', accentHex: '#dfb26c', fontClass: 'font-serif-dm', isDark: true },
   'smart-home-interactive-system': { bgHex: '#131f18', accentHex: '#f2e394', fontClass: 'font-display-outfit', isDark: true },
   'moscow-3-architectural-visualization': { bgHex: '#e2eae5', accentHex: '#1b5e3a', fontClass: 'font-display-outfit', isDark: false },
@@ -218,8 +288,8 @@ function renderProjects(projects) {
       return str.replace(/([a-zA-Zа-яА-Я0-9]+)-([a-zA-Zа-яА-Я0-9]+)/gu, '<span style="white-space: nowrap;">$1-$2</span>');
     };
 
-    const formattedTitle = preventHyphenBreak(proj.title);
-    const formattedDesc = preventHyphenBreak(proj.description || 'Интерактивный кейс и визуальные материалы проекта.');
+    const formattedTitle = preventHyphenBreak(escapeHTML(proj.title));
+    const formattedDesc = preventHyphenBreak(escapeHTML(proj.description || 'Интерактивный кейс и визуальные материалы проекта.'));
 
     // 3. Render Left Column metadata text blocks (absolute overlay cards)
     const textBlock = document.createElement('div');
@@ -229,16 +299,16 @@ function renderProjects(projects) {
       <div class="project-category">${CATEGORY_MAP[proj.category] || proj.category}</div>
       <h2 class="project-title">${formattedTitle}</h2>
       <p class="project-desc">${formattedDesc}</p>
-      <a href="javascript:void(0)" class="project-cta hoverable">
+      <button type="button" class="project-cta hoverable">
         Смотреть кейс
         <svg width="22" height="14" viewBox="0 0 22 14" fill="none" xmlns="http://www.w3.org/2000/svg">
           <path d="M1 7H21M21 7L15 1M21 7L15 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
         </svg>
-      </a>
+      </button>
     `;
     
     // Modal trigger for left column CTA
-    textBlock.querySelector('.project-cta').addEventListener('click', () => openProjectModal(proj));
+    textBlock.querySelector('.project-cta').addEventListener('click', (event) => openProjectModal(proj, event.currentTarget));
     infoContainer.appendChild(textBlock);
 
     // 4. Render Right Column 3D Visual Blocks (flowing list scroll snapped)
@@ -251,26 +321,26 @@ function renderProjects(projects) {
         <div class="project-category">${CATEGORY_MAP[proj.category] || proj.category}</div>
         <h2 class="project-title">${formattedTitle}</h2>
         <p class="project-desc">${formattedDesc}</p>
-        <a href="javascript:void(0)" class="project-cta mobile-cta hoverable">
+        <button type="button" class="project-cta mobile-cta hoverable">
           Смотреть кейс
           <svg width="22" height="14" viewBox="0 0 22 14" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M1 7H21M21 7L15 1M21 7L15 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-        </a>
+        </button>
       </div>
 
-      <div class="project-visual-column hoverable">
+      <button type="button" class="project-visual-column hoverable" aria-label="Открыть проект: ${escapeHTML(proj.title)}">
         <div class="project-3d-stage">
           <div class="project-3d-panel">
             <img class="project-visual-img" src="${coverUrl}" alt="${proj.title}" loading="lazy">
           </div>
         </div>
-      </div>
+      </button>
     `;
 
     // Modal triggers for mobile CTA and visual cards
-    visualItem.querySelector('.mobile-cta').addEventListener('click', () => openProjectModal(proj));
-    visualItem.querySelector('.project-visual-column').addEventListener('click', () => openProjectModal(proj));
+    visualItem.querySelector('.mobile-cta').addEventListener('click', (event) => openProjectModal(proj, event.currentTarget));
+    visualItem.querySelector('.project-visual-column').addEventListener('click', (event) => openProjectModal(proj, event.currentTarget));
     
     visualGrid.appendChild(visualItem);
 
@@ -327,18 +397,25 @@ function createCircleParticleTexture() {
 
 function init3DBackground() {
   const canvas = document.getElementById('bg-3d-canvas');
-  if (!canvas || typeof THREE === 'undefined') return;
+  if (!canvas || typeof THREE === 'undefined' || reduceMotion.matches) return;
 
   // Scene, Camera, Renderer
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 1000);
   camera.position.z = 8;
 
-  const renderer = new THREE.WebGLRenderer({
-    canvas: canvas,
-    alpha: true,
-    antialias: true
-  });
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true
+    });
+  } catch (error) {
+    console.warn('WebGL background disabled:', error);
+    canvas.hidden = true;
+    return;
+  }
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
@@ -478,6 +555,7 @@ let is3DTiltInitialized = false;
 
 // 5. Global Mouse Tracking 3D Tilt (20° angle on stage container)
 function setup3DTilt() {
+  if (reduceMotion.matches) return;
   if (is3DTiltInitialized) return;
   is3DTiltInitialized = true;
 
@@ -588,6 +666,7 @@ function setupVisualSnapObserver() {
 // 7. Resume & Contacts Overlay Modal Logic (Separate swiping panels inheriting active state colors)
 function setupInfoOverlayModal() {
   const triggers = document.querySelectorAll('.modal-trigger');
+  let openInfoModal = null;
   
   triggers.forEach(trigger => {
     trigger.addEventListener('click', (e) => {
@@ -619,6 +698,8 @@ function setupInfoOverlayModal() {
 
       savedMainScrollY = window.scrollY || window.pageYOffset;
       modal.classList.add('active');
+      setDialogState(modal, true, trigger);
+      openInfoModal = modal;
       document.documentElement.classList.add('modal-open');
       document.body.classList.add('modal-open');
       document.body.style.overflow = 'hidden';
@@ -632,9 +713,10 @@ function setupInfoOverlayModal() {
   });
 
   const closeModals = () => {
-    document.querySelectorAll('.info-overlay-modal').forEach(modal => {
-      modal.classList.remove('active');
-    });
+    if (!openInfoModal) return;
+    openInfoModal.classList.remove('active');
+    setDialogState(openInfoModal, false);
+    openInfoModal = null;
     document.documentElement.classList.remove('modal-open');
     document.body.classList.remove('modal-open');
     document.body.style.overflow = '';
@@ -666,7 +748,7 @@ function setupModal() {
   let modalCurrentY = 0;
   let isModalScrolling = false;
 
-  if (modalContent) {
+  if (modalContent && !reduceMotion.matches) {
     let lastModalTime = performance.now();
     function modalPhysicsLoop(now) {
       if (modal.classList.contains('active') && isModalScrolling) {
@@ -692,6 +774,7 @@ function setupModal() {
     requestAnimationFrame(modalPhysicsLoop);
 
     modalContent.addEventListener('wheel', (e) => {
+      if (modal.classList.contains('modal-vniizht') || e.target.closest('.sh-graph-scroll, .sh-node-pills-list')) return;
       e.preventDefault();
       if (!isModalScrolling) {
         modalTargetY = modalContent.scrollTop;
@@ -710,7 +793,10 @@ function setupModal() {
   }
 
   const closeModal = () => {
+    catalogCleanup?.();
+    catalogCleanup = null;
     modal.classList.remove('active');
+    setDialogState(modal, false);
     document.documentElement.classList.remove('modal-open');
     document.body.classList.remove('modal-open');
     document.body.style.overflow = '';
@@ -723,6 +809,10 @@ function setupModal() {
 
     const videos = modal.querySelectorAll('video');
     videos.forEach(v => v.pause());
+
+    if (window.location.hash.startsWith('#project/')) {
+      history.replaceState(null, '', `${window.location.pathname}${window.location.search}`);
+    }
   };
 
   closeBtn.addEventListener('click', closeModal);
@@ -741,9 +831,12 @@ function setupModal() {
 }
 
 // Render dynamic project blocks in modal (Swiping full screen overlay inheriting project styles)
-function openProjectModal(project) {
+function openProjectModal(project, trigger = null) {
   const modal = document.getElementById('project-modal');
   if (!modal) return;
+
+  catalogCleanup?.();
+  catalogCleanup = null;
 
   // Calculate saved scroll position for the opened project's card
   const visualItem = document.querySelector(`.project-visual-item[data-id="${project.id}"]`);
@@ -768,10 +861,18 @@ function openProjectModal(project) {
   modal.style.color = theme.isDark ? '#ffffff' : '#0d0d0d';
   
   modal.className = `modal-overlay active ${theme.fontClass}`;
+  modal.classList.toggle('modal-smart-home', project.id === 'smart-home-interactive-system');
+  modal.classList.toggle('modal-cobra', project.id === 'project-cobra-3d-pipeline');
   if (theme.isDark) {
     modal.classList.remove('theme-dark-text');
   } else {
     modal.classList.add('theme-dark-text');
+  }
+  setDialogState(modal, true, trigger);
+
+  const projectHash = `#project/${encodeURIComponent(project.id)}`;
+  if (window.location.hash !== projectHash) {
+    history.replaceState(null, '', projectHash);
   }
 
   // Update dynamic accent color globally to match project modal content exactly
@@ -785,7 +886,15 @@ function openProjectModal(project) {
   const bodyContainer = document.getElementById('modal-project-body');
   bodyContainer.innerHTML = '';
 
-  project.blocks.forEach(block => {
+  if (project.id === 'vniizht-services-catalog') {
+    modal.classList.add('modal-vniizht');
+    catalogCleanup = renderCatalog(project, bodyContainer);
+
+    return;
+  }
+
+
+  (project.blocks || []).forEach(block => {
     const blockEl = document.createElement('div');
     
     switch (block.type) {
@@ -838,10 +947,16 @@ function openProjectModal(project) {
         break;
     }
 
+
     bodyContainer.appendChild(blockEl);
   });
 
+
   // Setup scroll-driven horizontal animations for sticky carousels inside modal content viewport
+  // Cleanup previous scroll listener to prevent memory leaks
+  if (modalScrollAbort) modalScrollAbort.abort();
+  modalScrollAbort = new AbortController();
+
   if (modalContent) {
     modalContent.addEventListener('scroll', () => {
       const wrappers = modalContent.querySelectorAll('.block-carousel-sticky-wrapper');
@@ -870,7 +985,8 @@ function openProjectModal(project) {
           track.style.transform = `translateX(${-maxTranslate}px)`;
         }
       });
-    });
+    }, { signal: modalScrollAbort.signal });
+
   }
 
   document.body.style.overflow = 'hidden';
@@ -881,6 +997,8 @@ function openProjectModal(project) {
     }, 50);
   }
 }
+
+
 
 // 9. Interactive 3D Model Viewer for Case Studies Modal
 function initCase3DViewer(container, projectCategory) {
@@ -1120,7 +1238,11 @@ function parseMarkdown(text) {
   html = html.replace(/^## (.*$)/gim, '<h2>$1</h2>');
   html = html.replace(/^# (.*$)/gim, '<h1>$1</h1>');
   
-  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2" class="hoverable" target="_blank" style="color: var(--accent-color); text-decoration: underline; font-weight: 500;">$1</a>');
+  html = html.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (match, text, url) => {
+    // Block dangerous URL schemes (XSS prevention)
+    const safeUrl = /^(https?:\/\/|\/|#|mailto:)/i.test(url.trim()) ? url : '#';
+    return `<a href="${safeUrl}" class="hoverable" target="_blank" rel="noopener noreferrer" style="color: var(--accent-color); text-decoration: underline; font-weight: 500;">${text}</a>`;
+  });
   
   const parts = html.split(/\n\n+/);
   const parsedParts = parts.map(p => {
@@ -1200,7 +1322,7 @@ function initCustomPhysicsEngine() {
       const diff = targetY - currentY;
       if (Math.abs(diff) > 0.05) {
         // Lenis-style exponential smoothing formula
-        const lerpFactor = 1 - Math.exp(-8.5 * dt);
+        const lerpFactor = 1 - Math.exp(-9.5 * dt);
         currentY += diff * lerpFactor;
         window.scrollTo(0, currentY);
       } else {
@@ -1246,8 +1368,8 @@ function setupKinematicFrictionEvents() {
 
     if (minDistance < R) {
       const proximity = 1 - (minDistance / R);
-      // Progressive smooth curve: 1.0 at 60% boundary down to 0.29 at exact center
-      const factor = 0.29 + 0.71 * Math.pow(1 - proximity, 1.8);
+      // Lighter friction curve: 0.72 at boundary, 0.45 at exact center — more free scrolling
+      const factor = 0.45 + 0.55 * Math.pow(1 - proximity, 1.5);
 
       // 1. Scale incoming wheel delta
       const scaledDelta = deltaY * factor;
@@ -1282,31 +1404,103 @@ function initSmartHomeNodeCanvas(container) {
   const svgLayer = container.querySelector('#sh-canvas-svg-layer');
   if (!workspace || !svgLayer) return;
 
+  const graphPanel = document.createElement('div');
+  graphPanel.className = 'sh-graph-panel';
+  workspace.before(graphPanel);
+  graphPanel.innerHTML = `<div class="sh-graph-tools" aria-label="Масштаб графа">
+    <button type="button" data-zoom="fit">Весь граф</button>
+    <button type="button" data-zoom="out" aria-label="Уменьшить граф">−</button>
+    <button type="button" data-zoom="in" aria-label="Увеличить граф">+</button>
+    <button type="button" data-zoom="actual">100%</button><output aria-live="polite"></output>
+    </div><div class="sh-graph-scroll" tabindex="0" aria-label="Полотно сценария. Прокрутите для перемещения по графу"><div class="sh-graph-plane"></div></div>`;
+  const graphScroll = graphPanel.querySelector('.sh-graph-scroll');
+  const graphPlane = graphPanel.querySelector('.sh-graph-plane');
+  graphPlane.append(workspace);
+  const GRAPH_BASE_WIDTH = 1100;
+  const GRAPH_HEIGHT = 560;
+  const NODE_WIDTH = 210;
+  const NODE_PORT_Y = 43;
+  let graphScale = 1;
+  let fitGraph = true;
+  function updateGraphScale() {
+    const viewportWidth = Math.max(320, graphScroll.clientWidth - 2);
+    if (fitGraph) graphScale = Math.min(1, viewportWidth / GRAPH_BASE_WIDTH);
+    graphScale = Math.max(.15, Math.min(1.5, graphScale));
+    const logicalWidth = Math.max(GRAPH_BASE_WIDTH, Math.ceil(viewportWidth / graphScale));
+    workspace.style.width = `${logicalWidth}px`;
+    workspace.style.height = `${GRAPH_HEIGHT}px`;
+    workspace.style.transform = `scale(${graphScale})`;
+    graphPlane.style.width = `${Math.max(viewportWidth, logicalWidth * graphScale)}px`;
+    graphPlane.style.height = `${GRAPH_HEIGHT * graphScale}px`;
+    graphPanel.querySelector('output').textContent = `${Math.round(graphScale * 100)}%`;
+  }
+  graphPanel.querySelectorAll('[data-zoom]').forEach(button => {
+    button.addEventListener('click', () => {
+      const action = button.dataset.zoom;
+      fitGraph = action === 'fit';
+      if (action === 'actual') graphScale = 1;
+      if (action === 'in') graphScale += .15;
+      if (action === 'out') graphScale -= .15;
+      updateGraphScale();
+    });
+  });
+  const graphResize = new ResizeObserver(updateGraphScale);
+  graphResize.observe(graphScroll);
+  modalScrollAbort?.signal.addEventListener('abort', () => graphResize.disconnect(), { once: true });
+  updateGraphScale();
+
   const simBtn = container.querySelector('#sh-sim-btn');
   const resetBtn = container.querySelector('#sh-reset-btn');
   const searchInput = container.querySelector('#sh-node-search');
   const catTabs = container.querySelectorAll('.sh-cat-tab');
   const pillsList = container.querySelector('#sh-node-pills-list');
   const quickPills = container.querySelectorAll('.sh-pill-btn');
+  const statusMsg = container.querySelector('#sh-scenario-status-msg');
+
+  function setEditorStatus(message, tone = 'info') {
+    if (!statusMsg) return;
+    const colors = { info: '#c8d3cc', success: '#10b981', error: '#ef4444' };
+    statusMsg.style.color = colors[tone] || colors.info;
+    statusMsg.textContent = message;
+  }
 
   // Available node catalog library
   const nodeCatalog = [
-    { name: 'Если Я Скажу:', cat: 'conditions', type: 'trigger', desc: '«Я Вернулся» (Голос)' },
-    { name: 'В Указанное Время', cat: 'conditions', type: 'trigger', desc: 'Расписание 08:00 (Таймер)' },
-    { name: 'Температура <', cat: 'conditions', type: 'gate', desc: '20°C (Датчик)' },
-    { name: 'Температура >', cat: 'conditions', type: 'gate', desc: '26°C (Датчик)' },
-    { name: 'Датчик Движения', cat: 'conditions', type: 'trigger', desc: 'Зона: Холл (PIR-сенсор)' },
+    { id: 'voice', name: 'Голосовая команда', cat: 'conditions', type: 'source', desc: 'Фраза: «Я вернулся»' },
+    { id: 'time', name: 'В указанное время', cat: 'conditions', type: 'source', desc: 'Расписание: 08:00' },
+    { id: 'motion', name: 'Датчик движения', cat: 'conditions', type: 'source', desc: 'Зона: холл' },
+    { id: 'door', name: 'Открытие двери', cat: 'conditions', type: 'source', desc: 'Входная дверь открыта' },
+    { id: 'leak', name: 'Датчик протечки', cat: 'conditions', type: 'source', desc: 'Обнаружена вода' },
+    { id: 'location', name: 'Зона квартиры', cat: 'conditions', type: 'condition', desc: 'Гостиная' },
+    { id: 'temp-low', name: 'Температура ниже', cat: 'conditions', type: 'condition', desc: 'Порог: 20°C' },
+    { id: 'temp-high', name: 'Температура выше', cat: 'conditions', type: 'condition', desc: 'Порог: 26°C' },
+    { id: 'humidity', name: 'Влажность выше', cat: 'conditions', type: 'condition', desc: 'Порог: 70%' },
+    { id: 'presence', name: 'Кто-то дома', cat: 'conditions', type: 'condition', desc: 'Присутствие подтверждено' },
 
-    { name: 'Тёплый Пол', cat: 'actions', type: 'actuator', desc: 'Температура 24°C' },
-    { name: 'Отопление', cat: 'actions', type: 'actuator', desc: 'Температура 22°C' },
-    { name: 'Вентиляция', cat: 'actions', type: 'actuator', desc: 'Режим 2 (Проветривание)' },
-    { name: 'Уведомление', cat: 'actions', type: 'actuator', desc: 'Push в Telegram' },
+    { id: 'and', name: 'И — все условия', cat: 'logic', type: 'and', desc: 'Продолжить, когда истинны все входы', minInputs: 2 },
+    { id: 'or', name: 'ИЛИ — любое условие', cat: 'logic', type: 'or', desc: 'Продолжить, когда истинен любой вход', minInputs: 2 },
+    { id: 'delay', name: 'Задержка', cat: 'logic', type: 'logic', desc: 'Подождать 5 минут' },
+    { id: 'time-window', name: 'Интервал времени', cat: 'logic', type: 'condition', desc: 'Только с 18:00 до 23:00' },
 
-    { name: 'Умная Лампа', cat: 'devices', type: 'actuator', desc: 'Яркость 800 лм (80%)' },
-    { name: 'Умный Чайник', cat: 'devices', type: 'actuator', desc: 'Поддержание 60°C' },
-    { name: 'Замок Прихожей', cat: 'devices', type: 'actuator', desc: 'Заблокировано' },
-    { name: 'Силовое Реле', cat: 'devices', type: 'actuator', desc: 'Канал 1 (Power 220V)' }
+    { id: 'floor', name: 'Включить тёплый пол', cat: 'actions', type: 'action', desc: 'Целевая температура: 24°C' },
+    { id: 'heating', name: 'Включить отопление', cat: 'actions', type: 'action', desc: 'Целевая температура: 22°C' },
+    { id: 'ventilation', name: 'Запустить вентиляцию', cat: 'actions', type: 'action', desc: 'Режим 2: проветривание' },
+    { id: 'notify', name: 'Отправить уведомление', cat: 'actions', type: 'action', desc: 'Push-уведомление владельцу' },
+    { id: 'delay-off', name: 'Выключить через время', cat: 'actions', type: 'action', desc: 'Автовыключение через 30 минут' },
+
+    { id: 'lamp', name: 'Умная лампа', cat: 'devices', type: 'action', desc: 'Включить, яркость 80%' },
+    { id: 'kettle', name: 'Умный чайник', cat: 'devices', type: 'action', desc: 'Нагреть и поддерживать 60°C' },
+    { id: 'lock', name: 'Замок прихожей', cat: 'devices', type: 'action', desc: 'Заблокировать дверь' },
+    { id: 'relay', name: 'Силовое реле', cat: 'devices', type: 'action', desc: 'Включить канал 1' },
+    { id: 'curtains', name: 'Умные шторы', cat: 'devices', type: 'action', desc: 'Открыть на 70%' },
+    { id: 'climate', name: 'Кондиционер', cat: 'devices', type: 'action', desc: 'Охлаждение до 23°C' }
   ];
+
+  const templateById = (id) => nodeCatalog.find(item => item.id === id);
+  const nodeHasInput = (node) => node.type !== 'source';
+  const nodeHasOutput = (node) => node.type !== 'action';
+  const nodeMinInputs = (node) => node.minInputs || (nodeHasInput(node) ? 1 : 0);
+  const nodeMaxInputs = (node) => (node.type === 'and' || node.type === 'or' ? Infinity : 1);
 
   let currentCategory = 'conditions';
 
@@ -1323,15 +1517,14 @@ function initSmartHomeNodeCanvas(container) {
 
     let html = '';
     filtered.forEach(item => {
-      html += `<div class="sh-node-pill" data-name="${item.name}"><span>+</span> <span>${item.name}</span></div>`;
+      html += `<button type="button" class="sh-node-pill" data-template-id="${item.id}"><span aria-hidden="true">+</span><span>${item.name}</span></button>`;
     });
-    pillsList.innerHTML = html || '<span style="color:#a0aea5; font-size:0.85rem;">Ничего не найдено</span>';
+    pillsList.innerHTML = html || '<span class="sh-node-library-empty">Ничего не найдено</span>';
 
     // Click pill to spawn node
     pillsList.querySelectorAll('.sh-node-pill').forEach(pill => {
       pill.addEventListener('click', () => {
-        const name = pill.getAttribute('data-name');
-        const template = nodeCatalog.find(n => n.name === name);
+        const template = templateById(pill.getAttribute('data-template-id'));
         if (template) spawnNode(template);
       });
     });
@@ -1356,76 +1549,79 @@ function initSmartHomeNodeCanvas(container) {
     pill.addEventListener('click', () => {
       const preset = pill.getAttribute('data-preset');
       if (preset === 'time') {
-        spawnNode(nodeCatalog[1]);
+        spawnNode(templateById('time'));
       } else if (preset === 'voice') {
-        spawnNode(nodeCatalog[0]);
+        spawnNode(templateById('voice'));
       } else if (preset === 'temp') {
-        spawnNode(nodeCatalog[2]);
+        spawnNode(templateById('temp-low'));
       }
     });
   });
 
-  // Initial sequential graph nodes (Left-to-right flow)
-  let nodes = [
-    { id: 'node-1', name: 'Квартира / Где', type: 'trigger', x: 30, y: 190, outPort: { x: 175, y: 38 }, desc: 'Зона: Гостиная' },
-    { id: 'node-2', name: 'Если Я Скажу:', type: 'trigger', x: 230, y: 80, inPort: { x: 0, y: 38 }, outPort: { x: 175, y: 38 }, desc: '«Я Вернулся» (Голос)' },
-    { id: 'node-3', name: 'Температура <', type: 'gate', x: 440, y: 190, inPort: { x: 0, y: 38 }, outPort: { x: 175, y: 38 }, desc: '20°C (Датчик)' },
-    { id: 'node-4', name: 'Тёплый Пол', type: 'actuator', x: 650, y: 80, inPort: { x: 0, y: 38 }, outPort: { x: 175, y: 38 }, desc: 'Температура 24°C' },
-    { id: 'node-5', name: 'Отопление', type: 'actuator', x: 650, y: 300, inPort: { x: 0, y: 38 }, outPort: { x: 175, y: 38 }, desc: 'Температура 22°C' },
-    { id: 'node-6', name: 'Температура >', type: 'gate', x: 860, y: 190, inPort: { x: 0, y: 38 }, outPort: { x: 175, y: 38 }, desc: '26°C (Датчик)' }
-  ];
+  function createNode(id, templateId, x, y, overrides = {}) {
+    const template = templateById(templateId);
+    return {
+      id,
+      templateId,
+      name: template.name,
+      type: template.type,
+      minInputs: template.minInputs,
+      x,
+      y,
+      desc: template.desc,
+      ...overrides
+    };
+  }
 
-  let connections = [
+  const defaultNodes = [
+    createNode('node-1', 'voice', 35, 220),
+    createNode('node-2', 'location', 255, 220, { name: 'Зона квартиры', desc: 'Гостиная' }),
+    createNode('node-3', 'temp-low', 475, 220),
+    createNode('node-4', 'floor', 745, 110),
+    createNode('node-5', 'heating', 745, 330)
+  ];
+  const defaultConnections = [
     { from: 'node-1', to: 'node-2' },
     { from: 'node-2', to: 'node-3' },
     { from: 'node-3', to: 'node-4' },
-    { from: 'node-3', to: 'node-5' },
-    { from: 'node-5', to: 'node-6' }
+    { from: 'node-3', to: 'node-5' }
   ];
+  const cloneGraph = (items) => items.map(item => ({ ...item }));
+  let nodes = cloneGraph(defaultNodes);
+  let connections = cloneGraph(defaultConnections);
 
   let activeDragWire = null; // Temp wire while dragging mouse from port
 
   function spawnNode(template) {
-    const newNodeId = `node-${Date.now()}`;
-    const newX = 40 + (nodes.length % 4) * 210;
-    const newY = 120 + (nodes.length % 3) * 110;
-    nodes.push({
-      id: newNodeId,
-      name: template.name,
-      type: template.type,
-      x: newX,
-      y: newY,
-      inPort: { x: 0, y: 38 },
-      outPort: { x: 175, y: 38 },
-      desc: template.desc
-    });
+    const newNodeId = `node-${Date.now()}-${nodes.length}`;
+    const columnByType = { source: 45, condition: 300, and: 545, or: 545, logic: 545, action: 820 };
+    const newX = columnByType[template.type] || 300;
+    const sameColumnCount = nodes.filter(node => (columnByType[node.type] || 300) === newX).length;
+    const newY = 45 + (sameColumnCount % 5) * 100;
+    nodes.push(createNode(newNodeId, template.id, newX, newY));
     renderNodes();
     renderSVGConnections();
+    setEditorStatus('Нода добавлена. Соедините её выход с подходящим входом.', 'info');
   }
 
-  function renderSVGConnections(activePulseProgress = 0) {
+  function renderSVGConnections(activeConnections = new Set()) {
     let svgHTML = '';
     connections.forEach((conn, index) => {
       const fromNode = nodes.find(n => n.id === conn.from);
       const toNode = nodes.find(n => n.id === conn.to);
       if (!fromNode || !toNode) return;
 
-      const x1 = fromNode.x + (fromNode.outPort ? fromNode.outPort.x : 175);
-      const y1 = fromNode.y + (fromNode.outPort ? fromNode.outPort.y : 38);
-      const x2 = toNode.x + (toNode.inPort ? toNode.inPort.x : 0);
-      const y2 = toNode.y + (toNode.inPort ? toNode.inPort.y : 38);
+      const x1 = fromNode.x + NODE_WIDTH;
+      const y1 = fromNode.y + NODE_PORT_Y;
+      const x2 = toNode.x;
+      const y2 = toNode.y + NODE_PORT_Y;
 
       const dx = Math.abs(x2 - x1) * 0.5;
       const pathD = `M ${x1} ${y1} C ${x1 + dx} ${y1}, ${x2 - dx} ${y2}, ${x2} ${y2}`;
+      const connectionKey = `${conn.from}->${conn.to}`;
+      const isActive = activeConnections instanceof Set && activeConnections.has(connectionKey);
 
-      svgHTML += `<path class="sh-conn-line" data-conn-index="${index}" d="${pathD}" stroke="rgba(242, 227, 148, 0.45)" stroke-width="3" fill="none" stroke-dasharray="4 4" style="cursor:pointer;" />`;
-
-      if (activePulseProgress > 0) {
-        const pulseX = x1 + (x2 - x1) * activePulseProgress;
-        const pulseY = y1 + (y2 - y1) * activePulseProgress;
-        svgHTML += `<circle cx="${pulseX}" cy="${pulseY}" r="6" fill="#10b981" filter="drop-shadow(0 0 8px #10b981)" />`;
-        svgHTML += `<path d="${pathD}" stroke="#10b981" stroke-width="3" fill="none" stroke-dasharray="10 100" stroke-dashoffset="${-activePulseProgress * 100}" />`;
-      }
+      svgHTML += `<path class="sh-conn-line${isActive ? ' sh-conn-line-active' : ''}" data-conn-index="${index}" d="${pathD}" stroke="${isActive ? '#10b981' : 'rgba(242, 227, 148, 0.45)'}" stroke-width="${isActive ? 4 : 3}" fill="none" stroke-dasharray="${isActive ? 'none' : '4 4'}" style="cursor:pointer;" />`;
     });
 
     if (activeDragWire) {
@@ -1442,10 +1638,43 @@ function initSmartHomeNodeCanvas(container) {
         const idx = parseInt(e.target.getAttribute('data-conn-index'), 10);
         if (!isNaN(idx)) {
           connections.splice(idx, 1);
-          renderSVGConnections(activePulseProgress);
+          renderNodes();
+          renderSVGConnections();
+          setEditorStatus('Связь удалена. Проверьте целостность сценария.', 'info');
         }
       });
     });
+  }
+
+  function pathExists(startId, targetId) {
+    const visited = new Set();
+    const stack = [startId];
+    while (stack.length) {
+      const current = stack.pop();
+      if (current === targetId) return true;
+      if (visited.has(current)) continue;
+      visited.add(current);
+      connections.filter(conn => conn.from === current).forEach(conn => stack.push(conn.to));
+    }
+    return false;
+  }
+
+  function canConnect(fromId, toId) {
+    const fromNode = nodes.find(node => node.id === fromId);
+    const toNode = nodes.find(node => node.id === toId);
+    if (!fromNode || !toNode) return { ok: false, reason: 'Одна из нод больше не существует.' };
+    if (fromId === toId) return { ok: false, reason: 'Ноду нельзя соединить саму с собой.' };
+    if (!nodeHasOutput(fromNode)) return { ok: false, reason: 'У действия нет выходного порта.' };
+    if (!nodeHasInput(toNode)) return { ok: false, reason: 'У стартового события нет входного порта.' };
+    if (connections.some(conn => conn.from === fromId && conn.to === toId)) {
+      return { ok: false, reason: 'Такая связь уже существует.' };
+    }
+    const inputCount = connections.filter(conn => conn.to === toId).length;
+    if (inputCount >= nodeMaxInputs(toNode)) {
+      return { ok: false, reason: 'Этот вход уже занят. Удалите существующую линию или используйте ноду «И/ИЛИ».' };
+    }
+    if (pathExists(toId, fromId)) return { ok: false, reason: 'Связь создаёт цикл. Сценарий должен выполняться слева направо.' };
+    return { ok: true };
   }
 
   function renderNodes() {
@@ -1459,14 +1688,14 @@ function initSmartHomeNodeCanvas(container) {
       el.style.top = `${nodeData.y}px`;
 
       el.innerHTML = `
-        <button class="sh-node-delete-btn" title="Удалить ноду">✕</button>
+        <button type="button" class="sh-node-delete-btn" aria-label="Удалить ноду «${nodeData.name}»" title="Удалить ноду">✕</button>
         <div class="sh-node-header">
           <span>${nodeData.name}</span>
-          <span style="font-size:0.7rem; color:#10b981;">● ACTIVE</span>
+          <span class="sh-node-status">● ГОТОВА</span>
         </div>
         <div class="sh-node-body">${nodeData.desc}</div>
-        ${nodeData.inPort ? `<div class="sh-port sh-port-in" data-node="${nodeData.id}" title="Входной порт (Отпустите мышь здесь)"></div>` : ''}
-        ${nodeData.outPort ? `<div class="sh-port sh-port-out" data-node="${nodeData.id}" title="Зажмите и тяните линию к другой ноде"></div>` : ''}
+        ${nodeHasInput(nodeData) ? `<div class="sh-port sh-port-in" data-node="${nodeData.id}" title="Входной порт"></div>` : ''}
+        ${nodeHasOutput(nodeData) ? `<div class="sh-port sh-port-out" data-node="${nodeData.id}" title="Протяните связь к входу другой ноды"></div>` : ''}
       `;
 
       workspace.appendChild(el);
@@ -1480,43 +1709,48 @@ function initSmartHomeNodeCanvas(container) {
           connections = connections.filter(c => c.from !== nodeData.id && c.to !== nodeData.id);
           renderNodes();
           renderSVGConnections();
+          setEditorStatus('Нода удалена. Проверьте оставшиеся связи.', 'info');
         });
       }
 
       // DRAG-TO-CONNECT WIRING FROM PORT OUT
       const outPort = el.querySelector('.sh-port-out');
       if (outPort) {
-        outPort.addEventListener('mousedown', (e) => {
+        outPort.addEventListener('pointerdown', (e) => {
           e.stopPropagation();
           e.preventDefault();
 
           const rect = workspace.getBoundingClientRect();
-          const startX = nodeData.x + (nodeData.outPort ? nodeData.outPort.x : 175);
-          const startY = nodeData.y + (nodeData.outPort ? nodeData.outPort.y : 38);
+          const startX = nodeData.x + NODE_WIDTH;
+          const startY = nodeData.y + NODE_PORT_Y;
 
           activeDragWire = { x1: startX, y1: startY, x2: startX, y2: startY };
           renderSVGConnections();
 
           const onWireMove = (moveEv) => {
-            const currentX = moveEv.clientX - rect.left;
-            const currentY = moveEv.clientY - rect.top;
+            const currentX = (moveEv.clientX - rect.left) / graphScale;
+            const currentY = (moveEv.clientY - rect.top) / graphScale;
             activeDragWire.x2 = currentX;
             activeDragWire.y2 = currentY;
             renderSVGConnections();
           };
 
           const onWireUp = (upEv) => {
-            document.removeEventListener('mousemove', onWireMove);
-            document.removeEventListener('mouseup', onWireUp);
+            document.removeEventListener('pointermove', onWireMove);
+            document.removeEventListener('pointerup', onWireUp);
+            document.removeEventListener('pointercancel', onWireUp);
 
             // Check if dropped over another node's input port
             const targetEl = document.elementFromPoint(upEv.clientX, upEv.clientY);
-            if (targetEl && targetEl.classList.contains('sh-port-in')) {
+            if (upEv.type !== 'pointercancel' && targetEl && targetEl.classList.contains('sh-port-in')) {
               const targetNodeId = targetEl.getAttribute('data-node');
               if (targetNodeId && targetNodeId !== nodeData.id) {
-                const exists = connections.some(c => c.from === nodeData.id && c.to === targetNodeId);
-                if (!exists) {
+                const connectionCheck = canConnect(nodeData.id, targetNodeId);
+                if (connectionCheck.ok) {
                   connections.push({ from: nodeData.id, to: targetNodeId });
+                  setEditorStatus('Связь добавлена. Можно проверить сценарий.', 'success');
+                } else {
+                  setEditorStatus(connectionCheck.reason, 'error');
                 }
               }
             }
@@ -1525,8 +1759,9 @@ function initSmartHomeNodeCanvas(container) {
             renderSVGConnections();
           };
 
-          document.addEventListener('mousemove', onWireMove);
-          document.addEventListener('mouseup', onWireUp);
+          document.addEventListener('pointermove', onWireMove);
+          document.addEventListener('pointerup', onWireUp);
+          document.addEventListener('pointercancel', onWireUp);
         });
       }
 
@@ -1534,8 +1769,9 @@ function initSmartHomeNodeCanvas(container) {
       let isDragging = false;
       let startX, startY, initialNodeX, initialNodeY;
 
-      el.addEventListener('mousedown', (e) => {
+      el.addEventListener('pointerdown', (e) => {
         if (e.target.classList.contains('sh-port') || e.target.classList.contains('sh-node-delete-btn')) return;
+        e.preventDefault();
         isDragging = true;
         startX = e.clientX;
         startY = e.clientY;
@@ -1545,9 +1781,9 @@ function initSmartHomeNodeCanvas(container) {
 
         const onMouseMove = (moveEv) => {
           if (!isDragging) return;
-          const dx = moveEv.clientX - startX;
-          const dy = moveEv.clientY - startY;
-          nodeData.x = Math.max(10, Math.min(workspace.clientWidth - 195, initialNodeX + dx));
+          const dx = (moveEv.clientX - startX) / graphScale;
+          const dy = (moveEv.clientY - startY) / graphScale;
+          nodeData.x = Math.max(10, Math.min(workspace.clientWidth - NODE_WIDTH - 12, initialNodeX + dx));
           nodeData.y = Math.max(10, Math.min(workspace.clientHeight - 90, initialNodeY + dy));
           el.style.left = `${nodeData.x}px`;
           el.style.top = `${nodeData.y}px`;
@@ -1557,12 +1793,14 @@ function initSmartHomeNodeCanvas(container) {
         const onMouseUp = () => {
           isDragging = false;
           el.style.zIndex = 5;
-          document.removeEventListener('mousemove', onMouseMove);
-          document.removeEventListener('mouseup', onMouseUp);
+          document.removeEventListener('pointermove', onMouseMove);
+          document.removeEventListener('pointerup', onMouseUp);
+          document.removeEventListener('pointercancel', onMouseUp);
         };
 
-        document.addEventListener('mousemove', onMouseMove);
-        document.addEventListener('mouseup', onMouseUp);
+        document.addEventListener('pointermove', onMouseMove);
+        document.addEventListener('pointerup', onMouseUp);
+        document.addEventListener('pointercancel', onMouseUp);
       });
     });
   }
@@ -1571,94 +1809,158 @@ function initSmartHomeNodeCanvas(container) {
   renderNodes();
   renderSVGConnections();
 
-  const statusMsg = container.querySelector('#sh-scenario-status-msg');
+  function validateGraph() {
+    const errors = new Map(nodes.map(node => [node.id, []]));
+    const addError = (id, message) => {
+      if (errors.has(id) && !errors.get(id).includes(message)) errors.get(id).push(message);
+    };
+    if (!nodes.length) return { valid: false, errors, order: [], summary: 'На холсте нет нод.' };
 
-  // Simulation & Graph Validation Handler
+    const nodeIds = new Set(nodes.map(node => node.id));
+    const incoming = new Map(nodes.map(node => [node.id, []]));
+    const outgoing = new Map(nodes.map(node => [node.id, []]));
+    connections.forEach(conn => {
+      if (!nodeIds.has(conn.from) || !nodeIds.has(conn.to)) return;
+      outgoing.get(conn.from).push(conn.to);
+      incoming.get(conn.to).push(conn.from);
+    });
+
+    const sources = nodes.filter(node => node.type === 'source');
+    const actions = nodes.filter(node => node.type === 'action');
+    nodes.forEach(node => {
+      const inCount = incoming.get(node.id).length;
+      const outCount = outgoing.get(node.id).length;
+      if (inCount < nodeMinInputs(node)) {
+        addError(node.id, nodeMinInputs(node) > 1 ? `Нужно минимум ${nodeMinInputs(node)} входа.` : 'Не подключён вход.');
+      }
+      if (inCount > nodeMaxInputs(node)) addError(node.id, 'Подключено слишком много входов.');
+      if (nodeHasOutput(node) && outCount === 0) addError(node.id, 'Не подключён выход.');
+      if (!nodeHasOutput(node) && outCount > 0) addError(node.id, 'Действие не может иметь выход.');
+      if (!nodeHasInput(node) && inCount > 0) addError(node.id, 'Стартовое событие не может иметь вход.');
+    });
+
+    const indegree = new Map(nodes.map(node => [node.id, incoming.get(node.id).length]));
+    const queue = nodes.filter(node => indegree.get(node.id) === 0).map(node => node.id);
+    const order = [];
+    while (queue.length) {
+      const current = queue.shift();
+      order.push(current);
+      outgoing.get(current).forEach(next => {
+        indegree.set(next, indegree.get(next) - 1);
+        if (indegree.get(next) === 0) queue.push(next);
+      });
+    }
+    if (order.length !== nodes.length) {
+      nodes.filter(node => indegree.get(node.id) > 0).forEach(node => addError(node.id, 'Обнаружена циклическая связь.'));
+    }
+
+    const reachableFromSource = new Set();
+    const sourceQueue = sources.map(node => node.id);
+    while (sourceQueue.length) {
+      const current = sourceQueue.shift();
+      if (reachableFromSource.has(current)) continue;
+      reachableFromSource.add(current);
+      outgoing.get(current).forEach(next => sourceQueue.push(next));
+    }
+    nodes.forEach(node => {
+      if (!reachableFromSource.has(node.id)) addError(node.id, 'Нода недостижима от стартового события.');
+    });
+
+    const reachesAction = new Set();
+    const actionQueue = actions.map(node => node.id);
+    while (actionQueue.length) {
+      const current = actionQueue.shift();
+      if (reachesAction.has(current)) continue;
+      reachesAction.add(current);
+      incoming.get(current).forEach(previous => actionQueue.push(previous));
+    }
+    nodes.forEach(node => {
+      if (!reachesAction.has(node.id)) addError(node.id, 'Ветка не приводит ни к одному действию.');
+    });
+
+    const invalidNodes = nodes.filter(node => errors.get(node.id).length);
+    let summary = '';
+    if (!sources.length) summary = 'Добавьте хотя бы одно стартовое событие.';
+    else if (!actions.length) summary = 'Добавьте хотя бы одно действие или устройство.';
+    else if (invalidNodes.length) summary = errors.get(invalidNodes[0].id)[0];
+
+    return {
+      valid: sources.length > 0 && actions.length > 0 && invalidNodes.length === 0 && order.length === nodes.length,
+      errors,
+      order,
+      summary
+    };
+  }
+
+  function applyValidationState(result) {
+    nodes.forEach(node => {
+      const nodeEl = workspace.querySelector(`#${node.id}`);
+      if (!nodeEl) return;
+      const nodeErrors = result.errors.get(node.id) || [];
+      const badge = nodeEl.querySelector('.sh-node-status');
+      nodeEl.classList.remove('sh-node-success', 'sh-node-error', 'sh-node-active');
+      if (nodeErrors.length) {
+        nodeEl.classList.add('sh-node-error');
+        nodeEl.title = nodeErrors.join(' ');
+        if (badge) badge.textContent = '✖ ОШИБКА';
+      } else {
+        nodeEl.classList.add('sh-node-success');
+        nodeEl.removeAttribute('title');
+        if (badge) badge.textContent = '● ВАЛИДНО';
+      }
+    });
+  }
+
   let animTimer = null;
   if (simBtn) {
     simBtn.addEventListener('click', () => {
       if (animTimer) clearInterval(animTimer);
+      const validation = validateGraph();
+      applyValidationState(validation);
+      renderSVGConnections();
 
-      if (nodes.length === 0) {
-        if (statusMsg) {
-          statusMsg.style.color = '#ef4444';
-          statusMsg.innerHTML = '✖ Ошибка: На холсте нет нод! Добавьте ноды из каталога справа.';
-        }
+      if (!validation.valid) {
+        setEditorStatus(`Ошибка сценария: ${validation.summary || 'проверьте подсвеченные ноды.'}`, 'error');
         return;
       }
 
-      // Graph validation logic
-      let hasError = false;
-
-      nodes.forEach(node => {
-        const nodeEl = workspace.querySelector(`#${node.id}`);
-        if (!nodeEl) return;
-
-        nodeEl.classList.remove('sh-node-success', 'sh-node-error');
-        const badge = nodeEl.querySelector('.sh-node-header span:last-child');
-
-        const hasIn = connections.some(c => c.to === node.id);
-        const hasOut = connections.some(c => c.from === node.id);
-
-        let isValid = true;
-        if (node.type === 'trigger' && !hasOut) isValid = false;
-        if (node.type === 'actuator' && !hasIn) isValid = false;
-        if (node.type === 'gate' && (!hasIn || !hasOut)) isValid = false;
-        if (!hasIn && !hasOut) isValid = false;
-
-        if (isValid) {
-          nodeEl.classList.add('sh-node-success');
-          if (badge) {
-            badge.style.color = '#10b981';
-            badge.textContent = '● ВАЛИДНО';
-          }
-        } else {
-          hasError = true;
-          nodeEl.classList.add('sh-node-error');
-          if (badge) {
-            badge.style.color = '#ef4444';
-            badge.textContent = '✖ ОШИБКА СВЯЗИ';
-          }
+      setEditorStatus('Сценарий корректен. Выполняю цепочку по порядку…', 'success');
+      const visited = new Set();
+      const activeConnections = new Set();
+      let step = 0;
+      animTimer = setInterval(() => {
+        const nodeId = validation.order[step];
+        if (!nodeId) {
+          clearInterval(animTimer);
+          animTimer = null;
+          setEditorStatus(`Сценарий выполнен: обработано ${validation.order.length} нод.`, 'success');
+          return;
         }
-      });
-
-      if (!hasError) {
-        if (statusMsg) {
-          statusMsg.style.color = '#10b981';
-          statusMsg.innerHTML = '✓ Сценарий валиден! Запущена симуляция выполнения...';
-        }
-        let progress = 0;
-        animTimer = setInterval(() => {
-          progress += 0.04;
-          if (progress >= 1) {
-            progress = 1;
-            clearInterval(animTimer);
-          }
-          renderSVGConnections(progress);
-        }, 30);
-      } else {
-        if (statusMsg) {
-          statusMsg.style.color = '#ef4444';
-          statusMsg.innerHTML = '✖ Ошибка в сценарии! Подсвеченные красным ноды требуют соединения портов.';
-        }
-        renderSVGConnections(0);
-      }
+        visited.add(nodeId);
+        const nodeEl = workspace.querySelector(`#${nodeId}`);
+        if (nodeEl) nodeEl.classList.add('sh-node-active');
+        connections.forEach(conn => {
+          if (conn.to === nodeId && visited.has(conn.from)) activeConnections.add(`${conn.from}->${conn.to}`);
+        });
+        renderSVGConnections(activeConnections);
+        step += 1;
+      }, 320);
     });
   }
 
   if (resetBtn) {
     resetBtn.addEventListener('click', () => {
       if (animTimer) clearInterval(animTimer);
-      nodes = [];
-      connections = [];
+      animTimer = null;
+      nodes = cloneGraph(defaultNodes);
+      connections = cloneGraph(defaultConnections);
       activeDragWire = null;
+      fitGraph = true;
+      updateGraphScale();
+      graphScroll.scrollTo({ left: 0, top: 0 });
       renderNodes();
-      renderSVGConnections(0);
-
-      if (statusMsg) {
-        statusMsg.style.color = '#c8d3cc';
-        statusMsg.innerHTML = 'Все ноды сброшены. Добавьте новые ноды из каталога справа.';
-      }
+      renderSVGConnections();
+      setEditorStatus('Демонстрационный сценарий восстановлен.', 'info');
     });
   }
 }
@@ -1711,7 +2013,7 @@ function initSmartHomeWatch3D(container) {
   const watchScreens = [
     {
       num: 1,
-      badge: 'ОТПИЛЕНИЕ / НАГРЕВ',
+      badge: 'НАГРЕВ ЧАЙНИКА',
       badgeColor: '#f2e394',
       val: '60°C',
       sub: 'Целевой нагрев чайника',
@@ -1902,6 +2204,7 @@ function initSmartHomeWatch3D(container) {
     if (galleryGrid) {
       const cards = galleryGrid.querySelectorAll('.sh-watch-gallery-card');
       cards.forEach((card, i) => {
+        card.setAttribute('aria-pressed', String(i === currentIndex));
         if (i === currentIndex) {
           card.classList.add('active');
         } else {
@@ -1915,10 +2218,12 @@ function initSmartHomeWatch3D(container) {
   if (galleryGrid) {
     galleryGrid.innerHTML = '';
     watchScreens.forEach((item, index) => {
-      const card = document.createElement('div');
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.setAttribute('aria-label', item.title);
       card.className = `sh-watch-gallery-card${index === 0 ? ' active' : ''}`;
       card.innerHTML = `
-        <img src="/uploads/умный дом с нодовым редактором сценариев/мокапы/часы (${item.num}).png" alt="Экран ${item.num}" class="sh-watch-gallery-img">
+        <img src="/media/smart-home-watch-${item.num}.webp" alt="Экран ${item.num}" loading="lazy" class="sh-watch-gallery-img">
       `;
       card.addEventListener('click', () => updateWatchDisplay(index));
       galleryGrid.appendChild(card);
@@ -2034,4 +2339,3 @@ function initSmartHomeCarousels(container) {
     });
   });
 }
-

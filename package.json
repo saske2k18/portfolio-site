@@ -1,15 +1,22 @@
 {
   "name": "portfolio-builder-site",
   "version": "1.0.0",
-  "description": "Premium portfolio website with a Behance-like visual case study builder",
+  "description": "Static creative portfolio prepared for GitHub, Codex Cloud and Vercel",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "build": "node scripts/check-site.js",
+    "check": "node scripts/check-site.js",
+    "optimize:media": "node scripts/optimize-media.js",
+    "test": "node scripts/check-site.js"
   },
   "dependencies": {
-    "express": "^4.19.2",
-    "multer": "^1.4.5-lts.1"
+    "express": "^4.19.2"
   },
-  "author": "Antigravity",
+  "devDependencies": {
+    "sharp": "^0.35.3"
+  },
+  "author": "Daniil Shcherbinin",
   "license": "ISC"
 }

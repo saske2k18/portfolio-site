@@ -18,7 +18,7 @@
       },
       {
         "type": "text",
-        "value": "<div class=\"sh-split-block\"><div class=\"sh-split-text-col\"><div class=\"sh-panel\" style=\"margin: 0;\"><h3 class=\"sh-title-lg\">01. АКТУАЛЬНОСТЬ ТЕМЫ И ЦЕЛЬ ПРОЕКТА</h3><p style=\"font-size: 0.88rem; color: #f2e394; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 20px;\">Проблема прозрачной настройки умного дома до покупки квартиры</p><h4 class=\"sh-title-md\">Актуальность темы</h4><p style=\"font-size: 0.98rem; line-height: 1.65; color: #e2e8e4; margin-bottom: 15px;\">Современный умный дом включает множество устройств: освещение, климат, розетки, датчики, бытовую технику и системы безопасности. Однако по мере роста количества устройств пользователю становится сложнее настраивать их совместную работу. Большинство приложений предлагают готовые сценарии или простые правила, но сложная логика часто скрыта в технических настройках, текстовых скриптах или разрозненных интерфейсах.</p><p style=\"font-size: 0.98rem; line-height: 1.65; color: #e2e8e4; margin-bottom: 20px;\">Проблема заключается в том, что пользователь понимает бытовую задачу — например, <em>«если я вернулся домой и температура ниже 20°C, включить отопление и тёплый пол»</em>, — но не всегда может удобно перевести её в формальную последовательность условий и действий. Поэтому актуальной становится разработка визуального инструмента, который позволяет собирать сценарии автоматизации в наглядной нодовой структуре.</p><div style=\"background: rgba(242, 227, 148, 0.08); border-left: 4px solid #f2e394; padding: 16px 20px; border-radius: 0 12px 12px 0; margin-top: 10px;\"><strong style=\"color: #f2e394; display: block; font-size: 0.95rem; margin-bottom: 6px; font-family: 'Outfit', sans-serif;\">ЦЕЛЬ ПРОЕКТА</strong><span style=\"font-size: 0.92rem; color: #ffffff; line-height: 1.6;\">Разработка мобильного приложения для управления умным домом с нодовым редактором сценариев автоматизации, позволяющим пользователю наглядно создавать, редактировать, тестировать и сохранять сложные сценарии взаимодействия устройств без программирования.</span></div></div></div><div class=\"sh-split-img-col\"><img class=\"sh-split-img-raw\" src=\"/uploads/умный дом с нодовым редактором сценариев/мокапы/экран устройства (2).png\" alt=\"Управление умным чайником\"></div></div>"
+        "value": "<div class=\"sh-split-block\"><div class=\"sh-split-text-col\"><div class=\"sh-panel\" style=\"margin: 0;\"><h3 class=\"sh-title-lg\">01. АКТУАЛЬНОСТЬ ТЕМЫ И ЦЕЛЬ ПРОЕКТА</h3><p style=\"font-size: 0.88rem; color: #f2e394; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 20px;\">Сложные бытовые сценарии — без программирования</p><h4 class=\"sh-title-md\">Актуальность темы</h4><p style=\"font-size: 0.98rem; line-height: 1.65; color: #e2e8e4; margin-bottom: 15px;\">Современный умный дом включает множество устройств: освещение, климат, розетки, датчики, бытовую технику и системы безопасности. Однако по мере роста количества устройств пользователю становится сложнее настраивать их совместную работу. Большинство приложений предлагают готовые сценарии или простые правила, но сложная логика часто скрыта в технических настройках, текстовых скриптах или разрозненных интерфейсах.</p><p style=\"font-size: 0.98rem; line-height: 1.65; color: #e2e8e4; margin-bottom: 20px;\">Проблема заключается в том, что пользователь понимает бытовую задачу — например, <em>«если я вернулся домой и температура ниже 20°C, включить отопление и тёплый пол»</em>, — но не всегда может удобно перевести её в формальную последовательность условий и действий. Поэтому актуальной становится разработка визуального инструмента, который позволяет собирать сценарии автоматизации в наглядной нодовой структуре.</p><div style=\"background: rgba(242, 227, 148, 0.08); border-left: 4px solid #f2e394; padding: 16px 20px; border-radius: 0 12px 12px 0; margin-top: 10px;\"><strong style=\"color: #f2e394; display: block; font-size: 0.95rem; margin-bottom: 6px; font-family: 'Outfit', sans-serif;\">ЦЕЛЬ ПРОЕКТА</strong><span style=\"font-size: 0.92rem; color: #ffffff; line-height: 1.6;\">Разработка мобильного приложения для управления умным домом с нодовым редактором сценариев автоматизации, позволяющим пользователю наглядно создавать, редактировать, тестировать и сохранять сложные сценарии взаимодействия устройств без программирования.</span></div></div></div><div class=\"sh-split-img-col\"><img class=\"sh-split-img-raw\" src=\"/uploads/умный дом с нодовым редактором сценариев/мокапы/экран устройства (2).png\" alt=\"Управление умным чайником\"></div></div>"
       },
       {
         "type": "text",
@@ -30,19 +30,19 @@
       },
       {
         "type": "text",
-        "value": "<div class=\"sh-section-block\"><div class=\"sh-panel\"><h3 class=\"sh-title-lg\">04. ВИЗУАЛЬНЫЙ ЯЗЫК И ОСНОВНЫЕ КОМПОНЕНТЫ ИНТЕРФЕЙСА</h3><p style=\"font-size: 0.98rem; line-height: 1.65; color: #e2e8e4; margin-bottom: 20px;\">Графическая система строится на спокойной домашней атмосфере: тёмно-зелёные панели создают ощущение технологичности, телесный/палевый цвет выделяет активные состояния, а фиолетовый используется для ключевых управляющих действий. Все 18 компонентов дизайн-системы левитируют в интерактивной 3D-среде.</p><div id=\"sh-3d-floating-stage\" class=\"sh-3d-floating-stage\"><div class=\"sh-3d-floating-scene\"><div class=\"sh-3d-float-card wide-node float-pos-1\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Group 1000012472.png\" alt=\"Нода расписания\"></div></div><div class=\"sh-3d-float-card float-pos-2\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Frame 119.png\" alt=\"Карточка выключателя\"></div></div><div class=\"sh-3d-float-card float-pos-3\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Frame 126.png\" alt=\"Панель входных сигналов\"></div></div><div class=\"sh-3d-float-card float-pos-4\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Frame 32.png\" alt=\"Индикатор типа сенсора\"></div></div><div class=\"sh-3d-float-card float-pos-5\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/sdfv.png\" alt=\"Панель добавления\"></div></div><div class=\"sh-3d-float-card float-pos-6\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/sdfvsdfvsdfv.png\" alt=\"Виджет быстрого отклика\"></div></div><div class=\"sh-3d-float-card float-pos-7\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Frame 137.png\" alt=\"Оператор условий\"></div></div><div class=\"sh-3d-float-card float-pos-8\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Variant9.png\" alt=\"Вентиль ИЛИ\"></div></div><div class=\"sh-3d-float-card float-pos-9\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Variant5.png\" alt=\"Селектор порогов\"></div></div><div class=\"sh-3d-float-card float-pos-10\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Variant3.png\" alt=\"Порт межнодовой связи\"></div></div><div class=\"sh-3d-float-card float-pos-11\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Default.png\" alt=\"Состояние покоя\"></div></div><div class=\"sh-3d-float-card float-pos-12\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/vbwergbwergb.png\" alt=\"Маркер условия\"></div></div><div class=\"sh-3d-float-card wide-node float-pos-13\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Group 1000012473.png\" alt=\"Управление лампами\"></div></div><div class=\"sh-3d-float-card float-pos-14\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Frame 138.png\" alt=\"Блок таймера\"></div></div><div class=\"sh-3d-float-card float-pos-15\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Variant6.png\" alt=\"Силовое реле\"></div></div><div class=\"sh-3d-float-card float-pos-16\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Variant2.png\" alt=\"Индикатор импульса\"></div></div><div class=\"sh-3d-float-card float-pos-17\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Variant4.png\" alt=\"Виджет питания\"></div></div><div class=\"sh-3d-float-card float-pos-18\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Variant10.png\" alt=\"Статус выполнения\"></div></div></div></div></div></div>"
+        "value": "<div class=\"sh-section-block\"><div class=\"sh-panel\"><h3 class=\"sh-title-lg\">04. ВИЗУАЛЬНЫЙ ЯЗЫК И ОСНОВНЫЕ КОМПОНЕНТЫ ИНТЕРФЕЙСА</h3><p style=\"font-size: 0.98rem; line-height: 1.65; color: #e2e8e4; margin-bottom: 20px;\">Графическая система строится на спокойной домашней атмосфере: тёмно-зелёные панели создают ощущение технологичности, телесный/палевый цвет выделяет активные состояния, а фиолетовый используется для ключевых управляющих действий. 18 компонентов собраны в единую систему: устройства, условия и действия. На большом экране можно рассмотреть их с лёгким объёмным наклоном.</p><div id=\"sh-3d-floating-stage\" class=\"sh-3d-floating-stage\"><div class=\"sh-3d-floating-scene\"><div class=\"sh-3d-float-card wide-node float-pos-1\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Group 1000012472.png\" alt=\"Нода расписания\"></div></div><div class=\"sh-3d-float-card float-pos-2\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Frame 119.png\" alt=\"Карточка выключателя\"></div></div><div class=\"sh-3d-float-card float-pos-3\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Frame 126.png\" alt=\"Панель входных сигналов\"></div></div><div class=\"sh-3d-float-card float-pos-4\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Frame 32.png\" alt=\"Индикатор типа сенсора\"></div></div><div class=\"sh-3d-float-card float-pos-5\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/sdfv.png\" alt=\"Панель добавления\"></div></div><div class=\"sh-3d-float-card float-pos-6\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/sdfvsdfvsdfv.png\" alt=\"Виджет быстрого отклика\"></div></div><div class=\"sh-3d-float-card float-pos-7\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Frame 137.png\" alt=\"Оператор условий\"></div></div><div class=\"sh-3d-float-card float-pos-8\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Variant9.png\" alt=\"Вентиль ИЛИ\"></div></div><div class=\"sh-3d-float-card float-pos-9\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Variant5.png\" alt=\"Селектор порогов\"></div></div><div class=\"sh-3d-float-card float-pos-10\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Variant3.png\" alt=\"Порт межнодовой связи\"></div></div><div class=\"sh-3d-float-card float-pos-11\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Default.png\" alt=\"Состояние покоя\"></div></div><div class=\"sh-3d-float-card float-pos-12\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/vbwergbwergb.png\" alt=\"Маркер условия\"></div></div><div class=\"sh-3d-float-card wide-node float-pos-13\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Group 1000012473.png\" alt=\"Управление лампами\"></div></div><div class=\"sh-3d-float-card float-pos-14\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Frame 138.png\" alt=\"Блок таймера\"></div></div><div class=\"sh-3d-float-card float-pos-15\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Variant6.png\" alt=\"Силовое реле\"></div></div><div class=\"sh-3d-float-card float-pos-16\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Variant2.png\" alt=\"Индикатор импульса\"></div></div><div class=\"sh-3d-float-card float-pos-17\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Variant4.png\" alt=\"Виджет питания\"></div></div><div class=\"sh-3d-float-card float-pos-18\"><div class=\"sh-card-inner\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/компоненты интерфейса/Property 1=Variant10.png\" alt=\"Статус выполнения\"></div></div></div></div></div></div>"
       },
       {
         "type": "text",
-        "value": "<div class=\"sh-section05-split-wrapper\" style=\"margin-bottom: 35px;\"><div class=\"sh-section05-text-col\"><div class=\"sh-text-card\"><h3 class=\"sh-title-lg\" style=\"margin-bottom: 6px;\">05. ГРУППА ЭКРАНОВ: ВХОД И РЕГИСТРАЦИЯ</h3><p style=\"font-size: 1.05rem; color: #f2e394; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; margin: 0;\">Стартовый сценарий для владельца или нового пользователя</p></div><div class=\"sh-text-card\"><h4 class=\"sh-title-md\" style=\"font-size: 1.3rem; margin-bottom: 8px; color: #f2e394;\">Что показано</h4><p style=\"font-size: 1.15rem; line-height: 1.65; color: #e2e8e4; margin: 0;\">Два состояния стартового интерфейса: вход в существующий аккаунт и регистрация нового пользователя. Экран сохраняет общий визуальный код проекта и сразу связывает сервис с образом жилого пространства.</p></div><div class=\"sh-text-card\"><h4 class=\"sh-title-md\" style=\"font-size: 1.3rem; margin-bottom: 8px; color: #f2e394;\">Зачем это нужно</h4><p style=\"font-size: 1.15rem; line-height: 1.65; color: #e2e8e4; margin: 0;\">Авторизация отделяет персональные настройки, сценарии и устройства конкретной квартиры. Пользователь получает понятную точку входа перед переходом к управлению или настройке системы.</p></div><div class=\"sh-text-card\" style=\"border-left: 4px solid #f2e394; background: rgba(242, 227, 148, 0.08);\"><strong style=\"color: #f2e394; display: block; font-size: 1.1rem; margin-bottom: 8px; font-family: 'Outfit', sans-serif; letter-spacing: 0.04em;\">КЛЮЧЕВЫЕ ФУНКЦИИ ВХОДА</strong><span style=\"font-size: 1.08rem; color: #ffffff; line-height: 1.7; display: block;\">✦ Безопасная аутентификация пользователя и разделение прав доступа<br>✦ Персонализация сценарных графов конкретной жилой квартиры<br>✦ Единый визуальный кодекс предметной домашней среды</span></div></div><div class=\"sh-section05-images-col\"><div class=\"sh-hero-img-wrap\"><img class=\"sh-hero-img-raw\" src=\"/uploads/умный дом с нодовым редактором сценариев/экраны/экран входа (1).png\" alt=\"Вход в аккаунт\" style=\"object-fit: contain;\"></div><div class=\"sh-hero-img-wrap\"><img class=\"sh-hero-img-raw\" src=\"/uploads/умный дом с нодовым редактором сценариев/экраны/экран входа (2).png\" alt=\"Регистрация\" style=\"object-fit: contain;\"></div></div></div>"
+        "value": "<section class=\"sh-section-block sh-auth-section\"><div class=\"sh-auth-gallery\"><figure><img src=\"/uploads/умный дом с нодовым редактором сценариев/экраны/экран входа (1).png\" alt=\"Экран входа в аккаунт\"><figcaption>Вход в существующий аккаунт</figcaption></figure><figure><img src=\"/uploads/умный дом с нодовым редактором сценариев/экраны/экран входа (2).png\" alt=\"Экран регистрации нового пользователя\"><figcaption>Регистрация нового пользователя</figcaption></figure></div><div class=\"sh-auth-copy\"><header class=\"sh-auth-header\"><h3 class=\"sh-title-lg\">05. ГРУППА ЭКРАНОВ: ВХОД И РЕГИСТРАЦИЯ</h3><p class=\"sh-auth-kicker\">Стартовый сценарий для владельца или нового пользователя</p><p class=\"sh-auth-lead\">Первый контакт с системой построен вокруг двух понятных маршрутов. Владелец входит в профиль и получает доступ к квартире, устройствам и сохранённым сценариям. Новый пользователь создаёт защищённый контур дома, после чего система помогает подключить зоны и оборудование. Одинаковая структура экранов делает переход между входом и регистрацией предсказуемым.</p></header><div class=\"sh-auth-points\"><article><div class=\"sh-auth-feature-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3 5 6v5c0 4.5 2.8 7.8 7 10 4.2-2.2 7-5.5 7-10V6l-7-3Z\"/><path d=\"m9 12 2 2 4-4\"/></svg></div><div class=\"sh-auth-feature-copy\"><strong>Безопасный доступ</strong><span>Учётные данные отделяют личные настройки и права владельцев одной квартиры.</span></div></article><article><div class=\"sh-auth-feature-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"m3 11 9-7 9 7\"/><path d=\"M5 10v10h14V10\"/><circle cx=\"9\" cy=\"14\" r=\"1.3\"/><circle cx=\"15\" cy=\"14\" r=\"1.3\"/><path d=\"M10.3 14h3.4\"/></svg></div><div class=\"sh-auth-feature-copy\"><strong>Персональный контур</strong><span>После входа загружаются комнаты, устройства, расписания и сценарии конкретного дома.</span></div></article><article><div class=\"sh-auth-feature-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><circle cx=\"6\" cy=\"6\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/><path d=\"M8 6h5a3 3 0 0 1 3 3v1\"/><path d=\"m13 8 3 3 3-3\"/><path d=\"M16 13v2a3 3 0 0 0 2 3\"/></svg></div><div class=\"sh-auth-feature-copy\"><strong>Единый путь</strong><span>Вход и регистрация используют одинаковые поля, навигацию и подтверждение действия.</span></div></article></div></div></section>"
       },
       {
         "type": "text",
-        "value": "<div class=\"sh-section-block\"><div class=\"sh-panel\"><h3 class=\"sh-title-lg\">06. ГЛАВНАЯ ПАНЕЛЬ И УПРАВЛЕНИЕ УСТРОЙСТВАМИ</h3><p style=\"font-size: 0.9rem; color: #f2e394; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 30px;\">Единый центр управления, настройки и мониторинга</p><div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: stretch;\"><div style=\"display: flex; flex-direction: column; justify-content: space-between; align-items: center;\"><div style=\"width: 100%;\"><h4 class=\"sh-title-md\" style=\"font-size: 1.25rem; color: #f2e394; margin-bottom: 12px;\">Главная панель умного дома</h4><p style=\"font-size: 1rem; line-height: 1.65; color: #e2e8e4; margin-bottom: 20px;\">Главный экран представлен в трёх режимах: <strong>управление устройствами</strong>, <strong>настройка параметров</strong> и <strong>мониторинг энергопотребления</strong>. Верхний блок сохраняет логику выбора по системам и зонам, а нижняя часть адаптируется под задачу пользователя.</p></div><div id=\"sh-carousel-1\" class=\"sh-carousel-container\"><button class=\"sh-carousel-btn sh-carousel-prev\" type=\"button\" aria-label=\"Предыдущий слайд\">◀</button><div class=\"sh-carousel-track\"><div class=\"sh-carousel-slide\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/экраны/экран управления.png\" alt=\"Режим управления\"></div><div class=\"sh-carousel-slide\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/экраны/окно настройки.png\" alt=\"Настройка параметров\"></div><div class=\"sh-carousel-slide\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/экраны/окно мониторинга.png\" alt=\"Мониторинг энергии\"></div></div><button class=\"sh-carousel-btn sh-carousel-next\" type=\"button\" aria-label=\"Следующий слайд\">▶</button><div class=\"sh-carousel-dots\"><span class=\"sh-dot active\" data-index=\"0\"></span><span class=\"sh-dot\" data-index=\"1\"></span><span class=\"sh-dot\" data-index=\"2\"></span></div></div></div><div style=\"display: flex; flex-direction: column; justify-content: space-between; align-items: center;\"><div style=\"width: 100%;\"><h4 class=\"sh-title-md\" style=\"font-size: 1.25rem; color: #f2e394; margin-bottom: 12px;\">Управление устройствами (Лампа & Чайник)</h4><p style=\"font-size: 1rem; line-height: 1.65; color: #e2e8e4; margin-bottom: 20px;\">Экран устройства раскрывает управление: включение и выключение, яркость лампы, температура чайника, расписание и режим поддержания параметров. Визуальный образ устройства помогает быстрее понять его текущее состояние.</p></div><div id=\"sh-carousel-2\" class=\"sh-carousel-container\"><button class=\"sh-carousel-btn sh-carousel-prev\" type=\"button\" aria-label=\"Предыдущий слайд\">◀</button><div class=\"sh-carousel-track\"><div class=\"sh-carousel-slide\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/экраны/экран устройства (1).png\" alt=\"Управление лампой\"></div><div class=\"sh-carousel-slide\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/экраны/экран устройства (2).png\" alt=\"Управление чайником\"></div></div><button class=\"sh-carousel-btn sh-carousel-next\" type=\"button\" aria-label=\"Следующий слайд\">▶</button><div class=\"sh-carousel-dots\"><span class=\"sh-dot active\" data-index=\"0\"></span><span class=\"sh-dot\" data-index=\"1\"></span></div></div></div></div></div></div>"
+        "value": "<div class=\"sh-section-block\"><div class=\"sh-panel\"><h3 class=\"sh-title-lg\">06. ГЛАВНАЯ ПАНЕЛЬ И УПРАВЛЕНИЕ УСТРОЙСТВАМИ</h3><p style=\"font-size: 0.9rem; color: #f2e394; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 30px;\">Единый центр управления, настройки и мониторинга</p><div class=\"sh-device-grid\"><article class=\"sh-device-showcase\"><div class=\"sh-device-copy\"><h4 class=\"sh-title-md\">Главная панель умного дома</h4><p>Главный экран представлен в трёх режимах: <strong>управление устройствами</strong>, <strong>настройка параметров</strong> и <strong>мониторинг энергопотребления</strong>. Верхний блок сохраняет логику выбора по системам и зонам, а нижняя часть адаптируется под задачу пользователя.</p></div><div class=\"sh-screen-gallery sh-screen-gallery-three\"><figure class=\"sh-screen-shot\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/экраны/экран управления.png\" alt=\"Главная панель в режиме управления\"><figcaption>Управление устройствами</figcaption></figure><figure class=\"sh-screen-shot\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/экраны/окно настройки.png\" alt=\"Главная панель в режиме настройки\"><figcaption>Настройка параметров</figcaption></figure><figure class=\"sh-screen-shot\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/экраны/окно мониторинга.png\" alt=\"Главная панель в режиме мониторинга\"><figcaption>Мониторинг энергии</figcaption></figure></div></article><article class=\"sh-device-showcase\"><div class=\"sh-device-copy\"><h4 class=\"sh-title-md\">Управление устройствами: лампа и чайник</h4><p>Экраны устройств раскрывают включение и выключение, яркость лампы, температуру чайника, расписание и режим поддержания параметров. Визуальный образ устройства помогает быстрее понять его текущее состояние.</p></div><div class=\"sh-screen-gallery sh-screen-gallery-two\"><figure class=\"sh-screen-shot\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/экраны/экран устройства (1).png\" alt=\"Экран управления умным чайником\"><figcaption>Умный чайник</figcaption></figure><figure class=\"sh-screen-shot\"><img src=\"/uploads/умный дом с нодовым редактором сценариев/экраны/экран устройства (2).png\" alt=\"Экран управления умной лампой\"><figcaption>Умная лампа</figcaption></figure></div></article></div></div></div>"
       },
       {
         "type": "text",
-        "value": "<div class=\"sh-section-block\"><div class=\"sh-section05-split-wrapper\" style=\"margin-bottom: 35px;\"><div class=\"sh-section05-text-col\"><div class=\"sh-text-card\"><h3 class=\"sh-title-lg\" style=\"margin-bottom: 6px;\">07. СЦЕНАРИИ АВТОМАТИЗАЦИИ И НОДОВЫЙ РЕДАКТОР</h3><p style=\"font-size: 1.05rem; color: #f2e394; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; margin: 0;\">Готовые шаблоны и графическая сборка сценарной логики</p></div><div class=\"sh-text-card\"><h4 class=\"sh-title-md\" style=\"font-size: 1.3rem; margin-bottom: 8px; color: #f2e394;\">Типовые Сценарии</h4><p style=\"font-size: 1.15rem; line-height: 1.65; color: #e2e8e4; margin: 0;\">В приложении предусмотрены 10 готовых шаблонов: <strong>«Доброе утро», «Спокойной ночи», «Я вернулся», «Вечерний фильм», «Ночное освещение», «Проветривание»</strong> и другие для быстрой настройки быта.</p></div><div class=\"sh-text-card\"><h4 class=\"sh-title-md\" style=\"font-size: 1.3rem; margin-bottom: 8px; color: #f2e394;\">Нодовый Редактор</h4><p style=\"font-size: 1.15rem; line-height: 1.65; color: #e2e8e4; margin: 0;\">Отдельный экран редактора позволяет собирать сценарий в виде визуального графа. Пользователь связывает условия (голос, время, датчики) с действиями умных устройств без программирования.</p></div><div class=\"sh-text-card\" style=\"border-left: 4px solid #f2e394; background: rgba(242, 227, 148, 0.08);\"><strong style=\"color: #f2e394; display: block; font-size: 1.1rem; margin-bottom: 8px; font-family: 'Outfit', sans-serif; letter-spacing: 0.04em;\">КЛЮЧЕВЫЕ ВОЗМОЖНОСТИ РЕДАКТОРА</strong><span style=\"font-size: 1.08rem; color: #ffffff; line-height: 1.7; display: block;\">✦ 10 предустановленных сценариев автоматизации<br>✦ Сборка сценарной логики в виде графа нод<br>✦ Интерактивное тестирование цепочки действий</span></div></div><div class=\"sh-section05-images-col\"><div class=\"sh-hero-img-wrap\"><img class=\"sh-hero-img-raw\" src=\"/uploads/умный дом с нодовым редактором сценариев/экраны/список сценариев.png\" alt=\"Список сценариев\" style=\"object-fit: contain;\"></div><div class=\"sh-hero-img-wrap\"><img class=\"sh-hero-img-raw\" src=\"/uploads/умный дом с нодовым редактором сценариев/экраны/нодовый редактор.png\" alt=\"Нодовый редактор\" style=\"object-fit: contain;\"></div></div></div><div style=\"background: rgba(14, 23, 18, 0.95); border: 1px solid rgba(242, 227, 148, 0.3); border-radius: 16px; padding: 25px; margin-top: 25px;\"><div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;\"><div><h4 class=\"sh-title-md\" style=\"margin: 0; color: #f2e394; font-size: 1.25rem;\">ЖИВОЙ ИНТЕРАКТИВНЫЙ НОДОВЫЙ СИМУЛЯТОР СЦЕНАРИЯ</h4><div id=\"sh-scenario-status-msg\" style=\"font-size: 0.85rem; color: #c8d3cc; margin-top: 4px;\">Нажмите «ТЕСТИРОВАТЬ СЦЕНАРИЙ» для валидации связей графа</div></div><div style=\"display: flex; gap: 10px; flex-wrap: wrap;\"><button id=\"sh-sim-btn\" class=\"sh-btn-sim\" type=\"button\">▶ ТЕСТИРОВАТЬ СЦЕНАРИЙ</button><button id=\"sh-reset-btn\" class=\"sh-btn-reset\" type=\"button\">СБРОС</button></div></div><div class=\"sh-simulator-split-layout\"><div id=\"sh-canvas-workspace\" class=\"sh-canvas-workspace\" style=\"height: 520px; overflow: hidden; position: relative;\"><svg id=\"sh-canvas-svg-layer\" class=\"sh-canvas-svg-layer\"></svg></div><div class=\"sh-node-library-panel\"><div style=\"color:#f2e394; font-weight:800; font-size:0.92rem; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:12px;\">Каталог Нод</div><div class=\"sh-node-library-top\"><div class=\"sh-search-input-wrap\"><input type=\"text\" id=\"sh-node-search\" placeholder=\"🔍 Поиск нод...\" class=\"sh-search-input\"></div></div><div class=\"sh-category-tabs-bar\"><button class=\"sh-cat-tab active-conditions\" data-cat=\"conditions\" type=\"button\">Условия</button><button class=\"sh-cat-tab\" data-cat=\"actions\" type=\"button\">Действия</button><button class=\"sh-cat-tab\" data-cat=\"devices\" type=\"button\">Устройства</button></div><div id=\"sh-node-pills-list\" class=\"sh-node-pills-list\"></div></div></div></div></div>"
+        "value": "<div class=\"sh-section-block\"><section class=\"sh-auth-section sh-scenario-overview\"><div class=\"sh-auth-gallery\"><figure><img src=\"/uploads/умный дом с нодовым редактором сценариев/экраны/список сценариев.png\" alt=\"Список готовых сценариев\"><figcaption>Библиотека готовых сценариев</figcaption></figure><figure><img src=\"/uploads/умный дом с нодовым редактором сценариев/экраны/нодовый редактор.png\" alt=\"Экран нодового редактора\"><figcaption>Визуальная сборка логики</figcaption></figure></div><div class=\"sh-auth-copy\"><header class=\"sh-auth-header\"><h3 class=\"sh-title-lg\">07. СЦЕНАРИИ АВТОМАТИЗАЦИИ И НОДОВЫЙ РЕДАКТОР</h3><p class=\"sh-auth-kicker\">Готовые шаблоны и графическая сборка сценарной логики</p><p class=\"sh-auth-lead\">Раздел объединяет десять бытовых шаблонов и визуальный редактор для собственных автоматизаций. Пользователь выбирает готовый сценарий или собирает цепочку из событий, условий и действий, видит связи между ними и проверяет результат до сохранения.</p></header><div class=\"sh-auth-points\"><article><div class=\"sh-auth-feature-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><path d=\"M15 4v5h5\"/><path d=\"m17.5 2.5 0 3\"/><path d=\"m16 4 3 0\"/></svg></div><div class=\"sh-auth-feature-copy\"><strong>10 готовых сценариев</strong><span>Быстрый старт с шаблонами «Доброе утро», «Я вернулся», «Вечерний фильм» и другими.</span></div></article><article><div class=\"sh-auth-feature-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><circle cx=\"5\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"6\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/><path d=\"m7 11 9-4\"/><path d=\"m7 13 9 4\"/></svg></div><div class=\"sh-auth-feature-copy\"><strong>Наглядная логика</strong><span>События, условия, развилки и действия собираются в единый граф без программирования.</span></div></article><article><div class=\"sh-auth-feature-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"m8 5 10 7-10 7V5Z\"/><path d=\"m15 17 2 2 4-5\"/></svg></div><div class=\"sh-auth-feature-copy\"><strong>Проверка до запуска</strong><span>Редактор валидирует связи и показывает последовательность выполнения сценария.</span></div></article></div></div></section><div style=\"background: rgba(14, 23, 18, 0.95); border: 1px solid rgba(242, 227, 148, 0.3); border-radius: 16px; padding: 25px; margin-top: 25px;\"><div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;\"><div><h4 class=\"sh-title-md\" style=\"margin: 0; color: #f2e394; font-size: 1.25rem;\">ЖИВОЙ ИНТЕРАКТИВНЫЙ НОДОВЫЙ СИМУЛЯТОР СЦЕНАРИЯ</h4><div id=\"sh-scenario-status-msg\" style=\"font-size: 0.85rem; color: #c8d3cc; margin-top: 4px;\">Нажмите «ТЕСТИРОВАТЬ СЦЕНАРИЙ» для валидации связей графа</div></div><div style=\"display: flex; gap: 10px; flex-wrap: wrap;\"><button id=\"sh-sim-btn\" class=\"sh-btn-sim\" type=\"button\">▶ ТЕСТИРОВАТЬ СЦЕНАРИЙ</button><button id=\"sh-reset-btn\" class=\"sh-btn-reset\" type=\"button\">СБРОС</button></div></div><div class=\"sh-simulator-split-layout\"><div id=\"sh-canvas-workspace\" class=\"sh-canvas-workspace\" style=\"height: 520px; overflow: hidden; position: relative;\"><svg id=\"sh-canvas-svg-layer\" class=\"sh-canvas-svg-layer\"></svg></div><div class=\"sh-node-library-panel\"><div style=\"color:#f2e394; font-weight:800; font-size:0.92rem; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:12px;\">Каталог Нод</div><div class=\"sh-node-library-top\"><div class=\"sh-search-input-wrap\"><input type=\"text\" id=\"sh-node-search\" placeholder=\"🔍 Поиск нод...\" class=\"sh-search-input\"></div></div><div class=\"sh-category-tabs-bar\"><button class=\"sh-cat-tab active-conditions\" data-cat=\"conditions\" type=\"button\">Условия</button><button class=\"sh-cat-tab\" data-cat=\"logic\" type=\"button\">Логика</button><button class=\"sh-cat-tab\" data-cat=\"actions\" type=\"button\">Действия</button><button class=\"sh-cat-tab\" data-cat=\"devices\" type=\"button\">Устройства</button></div><div id=\"sh-node-pills-list\" class=\"sh-node-pills-list\"></div></div></div></div></div>"
       },
       {
         "type": "text",
@@ -53,6 +53,291 @@
         "value": "<div class=\"project-closing-section\" style=\"margin-top: 40px; width: 100%; max-width: 100%; box-sizing: border-box;\"><div class=\"closing-card sh-closing-card\"><span class=\"closing-badge\" style=\"color: #f2e394;\">ФИНАЛ КЕЙСА</span><h2 class=\"closing-title\" style=\"color: #ffffff;\">СПАСИБО ЗА ПРОСМОТР!</h2><p class=\"closing-lead\" style=\"color: #e2e8e4;\">Благодарю за внимание к проекту! Открыт для обсуждения сложных UI/UX-систем, разработки мобильных и носимых приложений (Wearable UI), сценарной автоматизации и коммерческого сотрудничества.</p><div class=\"closing-contacts-grid\"><a href=\"https://t.me/Saske_2k18\" target=\"_blank\" class=\"closing-contact-item sh-contact-item hoverable\"><div class=\"contact-icon sh-contact-icon\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21.5 2L2 9.5l7 3 3 7 3.5-5.5L20 18l1.5-16z\"/></svg></div><div class=\"contact-meta\"><span class=\"contact-type\" style=\"color: #f2e394;\">Telegram</span><span class=\"contact-val\" style=\"color: #ffffff;\">@Saske_2k18</span></div></a><a href=\"mailto:shcherbinindaniil@gmail.com\" class=\"closing-contact-item sh-contact-item hoverable\"><div class=\"contact-icon sh-contact-icon\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z\"/><polyline points=\"22,6 12,13 2,6\"/></svg></div><div class=\"contact-meta\"><span class=\"contact-type\" style=\"color: #f2e394;\">Email</span><span class=\"contact-val\" style=\"color: #ffffff;\">shcherbinindaniil@gmail.com</span></div></a><a href=\"tel:+79029397362\" class=\"closing-contact-item sh-contact-item hoverable\"><div class=\"contact-icon sh-contact-icon\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg></div><div class=\"contact-meta\"><span class=\"contact-type\" style=\"color: #f2e394;\">Телефон</span><span class=\"contact-val\" style=\"color: #ffffff;\">+7 (902) 939-73-62</span></div></a><div class=\"closing-contact-item sh-contact-item\"><div class=\"contact-icon sh-contact-icon\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg></div><div class=\"contact-meta\"><span class=\"contact-type\" style=\"color: #f2e394;\">Локация</span><span class=\"contact-val\" style=\"color: #ffffff;\">Москва, м. Ботанический сад</span></div></div></div></div></div>"
       }
     ]
+  },
+  {
+    "id": "vniizht-services-catalog",
+    "title": "Корпоративный каталог услуг АО «ВНИИЖТ»",
+    "category": "Разработка полиграфии",
+    "description": "Дизайн-концепция, верстка и подготовка к печати корпоративного каталога АО «ВНИИЖТ»: 148 полос, семь направлений услуг и единая система визуальной навигации.",
+    "coverImage": "/uploads/каталог услуг ВНИИЖТ/vniizht-project-cover.png",
+    "client": "АО «ВНИИЖТ» (Холдинг «РЖД»)",
+    "date": "2026",
+    "blocks": [],
+    "catalog": {
+      "eyebrow": "Дизайн издания / 2026",
+      "title": "Наука в одном издании.",
+      "lead": "Каталог услуг АО «ВНИИЖТ»: исследования, технологии и инженерные решения в единой системе. 148 полос о возможностях института — от истории и инфраструктуры до испытаний и образования.",
+      "role": "Дизайн-концепция, верстка, подготовка к печати",
+      "author": "Даниил Щербинин",
+      "pdf": "/uploads/каталог услуг ВНИИЖТ/каталог_РУС.pdf",
+      "stats": [
+        {
+          "value": "148",
+          "label": "полос в издании"
+        },
+        {
+          "value": "7",
+          "label": "направлений услуг"
+        },
+        {
+          "value": "16",
+          "label": "разворотов в обзоре"
+        }
+      ],
+      "story": {
+        "title": "Сложная информация. Ясная структура.",
+        "body": "В одном каталоге встречаются история института, цифровые сервисы, технические характеристики оборудования и образовательные программы. Задача дизайна — связать этот разный по плотности материал, сохранить точность и помочь читателю быстро найти нужное направление.",
+        "note": "Работа охватывает дизайн-концепцию, верстку и подготовку издания к печати. Основу подачи составляют цветовая навигация, выразительные заголовки и повторяемые модули для изображений, описаний и ключевых показателей."
+      },
+      "system": {
+        "title": "Единый язык для разных задач.",
+        "body": "У каждого из семи направлений свой цвет. Крупные номера отмечают разделы, пиктограммы помогают ориентироваться в содержании, а единая иерархия заголовков, подписей и числовых акцентов связывает развороты. Модули меняют размер под материал: от короткой характеристики до схемы или линии времени."
+      },
+      "production": {
+        "title": "От макета к изданию.",
+        "body": "Каталог подготовлен в PDF: 148 полос с обложкой, содержанием, семью направлениями услуг и контактами института. Полная версия позволяет последовательно рассмотреть все страницы, включая материалы за пределами этого обзора."
+      },
+      "slides": [
+        {
+          "id": "210835",
+          "src": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 210835.png",
+          "title": "ВНИИЖТ — превращаем науку в результат",
+          "pages": "Обложка",
+          "group": "Об институте",
+          "kind": "cover",
+          "note": "Синий градиент, крупное название и геометрический знак задают визуальный характер издания."
+        },
+        {
+          "id": "210843",
+          "src": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 210843.png",
+          "title": "Содержание. Семь направлений",
+          "pages": "Без номера",
+          "group": "Об институте",
+          "kind": "spread",
+          "note": "Крупные номера и семь цветовых акцентов разделяют направления услуг. Список подразделов сразу показывает структуру каталога."
+        },
+        {
+          "id": "210902",
+          "src": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 210902.png",
+          "title": "ВНИИЖТ сегодня и миссия",
+          "pages": "3–4",
+          "group": "Об институте",
+          "kind": "spread",
+          "note": "Текст о миссии уравновешен круговой инфографикой. Красный акцент связывает ключевой тезис с цифрами института."
+        },
+        {
+          "id": "210917",
+          "src": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 210917.png",
+          "title": "Стратегические цели и ценности",
+          "pages": "5–6",
+          "group": "Об институте",
+          "kind": "spread",
+          "note": "Стрелки задают ритм стратегическим целям, а цветные пиктограммы собирают ценности в компактную систему."
+        },
+        {
+          "id": "210924",
+          "src": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 210924.png",
+          "title": "Инфраструктура и клиенты",
+          "pages": "7–8",
+          "group": "Об институте",
+          "kind": "spread",
+          "note": "Карточки инфраструктуры соседствуют с изометрической схемой клиентов. Два способа подачи разделяют факты и связи."
+        },
+        {
+          "id": "210941",
+          "src": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 210941.png",
+          "title": "Международная деятельность",
+          "pages": "9–10",
+          "group": "Об институте",
+          "kind": "spread",
+          "note": "Двухколоночный текст дополнен картой. Цвет и штриховка помогают различать географию сотрудничества."
+        },
+        {
+          "id": "210950",
+          "src": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 210950.png",
+          "title": "История института",
+          "pages": "11–12",
+          "group": "Об институте",
+          "kind": "spread",
+          "note": "Линия времени проходит через весь разворот. Крупные даты, архивные фотографии и текстовые блоки чередуются вокруг одной оси."
+        },
+        {
+          "id": "210957",
+          "src": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 210957.png",
+          "title": "Научные исследования и разработка технологий",
+          "pages": "Без номера",
+          "group": "Исследования",
+          "kind": "spread",
+          "note": "Раздел открывается крупным номером 01 и голубым градиентом. Краткое содержание и графика связей создают паузу перед плотными страницами."
+        },
+        {
+          "id": "211008",
+          "src": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 211008.png",
+          "title": "Аналитика и управление данными",
+          "pages": "33–34",
+          "group": "Цифровые решения",
+          "kind": "spread",
+          "note": "Повторяемые светлые модули объединяют изображения и описания услуг. Синий заголовок отмечает направление каталога."
+        },
+        {
+          "id": "211015",
+          "src": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 211015.png",
+          "title": "Беспилотные и роботизированные технологии",
+          "pages": "39–40",
+          "group": "Цифровые решения",
+          "kind": "spread",
+          "note": "Крупная иллюстрация режимных карт ведения поездов занимает левую страницу. Справа компактные карточки раскрывают беспилотные технологии."
+        },
+        {
+          "id": "211023",
+          "src": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 211023.png",
+          "title": "Цифровые решения: реализованные проекты",
+          "pages": "43–44",
+          "group": "Цифровые решения",
+          "kind": "spread",
+          "note": "На синем поле собраны проекты, изображения и короткие описания. Белые карточки с крупными числами выделяют масштаб цифровых систем."
+        },
+        {
+          "id": "211037",
+          "src": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 211037.png",
+          "title": "Диагностика и дефектоскопия",
+          "pages": "65–66",
+          "group": "Инженерные решения",
+          "kind": "spread",
+          "note": "Оранжевые блоки объединяют фотографии оборудования и технические характеристики. Назначение вынесено отдельно, чтобы упростить сравнение решений."
+        },
+        {
+          "id": "211056",
+          "src": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 211056.png",
+          "title": "Инженерные проекты: поезд и вагон-лаборатория",
+          "pages": "86",
+          "group": "Проектирование",
+          "kind": "page",
+          "note": "Две вертикально расположенные карточки показывают реализованные проекты. Зеленый фон связывает страницу с направлением проектирования."
+        },
+        {
+          "id": "211103",
+          "src": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 211103.png",
+          "title": "Испытательный центр в цифрах",
+          "pages": "91–92",
+          "group": "Испытания",
+          "kind": "spread",
+          "note": "Оливковый цвет объединяет разворот, а белые карточки разделяют объекты испытаний и ключевые показатели центра."
+        },
+        {
+          "id": "211119",
+          "src": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 211119.png",
+          "title": "Испытания пути и контактной сети",
+          "pages": "101–102",
+          "group": "Испытания",
+          "kind": "spread",
+          "note": "Текстовые модули и пиктограммы систематизируют виды испытаний. Три фотографии на правой странице показывают разные условия работы."
+        },
+        {
+          "id": "211140",
+          "src": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 211140.png",
+          "title": "Комплексное научное сопровождение",
+          "pages": "127–128",
+          "group": "Научное сопровождение",
+          "kind": "spread",
+          "note": "Четыре красных модуля объединяют изображения, описания и короткие тематические метки. Повторяемая структура удерживает насыщенный разворот."
+        },
+        {
+          "id": "211149",
+          "src": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 211149.png",
+          "title": "Соискание и подготовка к экзаменам",
+          "pages": "135–136",
+          "group": "Компетенции",
+          "kind": "spread",
+          "note": "Нейтральные серые поля и две крупные фотографии меняют ритм каталога. Короткие подписи оставляют внимание на возможностях обучения."
+        },
+        {
+          "id": "211201",
+          "src": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 211201.png",
+          "title": "Образовательные программы по сварке",
+          "pages": "141–142",
+          "group": "Компетенции",
+          "kind": "spread",
+          "note": "Фотографии практической работы объединены с описаниями программ в четыре модуля. Сдержанный серый фон поддерживает учебный раздел."
+        }
+      ],
+      "narrative": {
+        "title": "От смысла к форме.",
+        "lead": "Как рассказать об институте с вековой историей — и не превратить каталог в архив? В основе издания — движение от научного опыта к технологиям, проверке и передаче знаний.",
+        "chapters": [
+          {
+            "title": "Сначала — понять масштаб.",
+            "body": "История ВНИИЖТ начинается в 1918 году. За этим названием — не одна технология, а целая научная школа. Поэтому первая часть каталога знакомит с институтом: его прошлым, миссией и ценностями. До подробного перечня услуг читатель получает ответ на вопрос: кто стоит за этими решениями?",
+            "decision": "Дизайн-решение: хронология превращает десятилетия в последовательный маршрут, а пиктограммы и короткие тезисы делают ценности наглядными.",
+            "mockups": ["history", "values"]
+          },
+          {
+            "title": "Затем — упорядочить сложное.",
+            "body": "Цифровые сервисы, роботизированные технологии и диагностическое оборудование требуют разного рассказа. Одному продукту нужна схема, другому — фотография, третьему — перечень возможностей. На этих разворотах общая сетка удерживает разнородный материал, не заставляя все услуги выглядеть одинаково.",
+            "decision": "Дизайн-решение: повторяемые модули и цвет раздела задают ориентиры; размер изображения и плотность текста меняются под конкретную задачу.",
+            "mockups": ["digital", "engineering"]
+          },
+          {
+            "title": "Показать, чем подтверждён результат.",
+            "body": "Исследования продолжаются в испытаниях: институт проводит сертификационные, приёмочные и ресурсные проверки. В каталоге этот масштаб раскрывается через испытательный центр, его возможности и инфраструктуру. Здесь важны не декоративные обещания, а факты, которые можно быстро увидеть и сопоставить.",
+            "decision": "Дизайн-решение: крупные числовые акценты собирают первый уровень чтения, фотографии дают контекст, пояснения раскрывают детали.",
+            "mockups": ["testing"]
+          },
+          {
+            "title": "Завершить не продуктом, а знанием.",
+            "body": "Работа института не заканчивается созданием технологии. Научное сопровождение и образовательные программы помогают применять и развивать накопленный опыт. Поэтому заключительная часть каталога переводит внимание с оборудования на людей: специалистов, исследователей и будущих носителей компетенций.",
+            "decision": "Дизайн-решение: та же система заголовков и рубрикации связывает научные услуги и обучение с остальным изданием. Разные направления складываются в один узнаваемый каталог.",
+            "mockups": ["science", "education"]
+          }
+        ],
+        "sources": [
+          { "title": "История института", "url": "https://vniizht.ru/history/events/" },
+          { "title": "Направления работы ВНИИЖТ", "url": "https://www.vniizht.ru/" }
+        ]
+      },
+      "mockups": [
+        {
+          "id": "cover",
+          "src": "/uploads/каталог услуг ВНИИЖТ/мокапы-2026/cover.png",
+          "slideId": "210835"
+        },
+        {
+          "id": "values",
+          "src": "/uploads/каталог услуг ВНИИЖТ/мокапы-2026/values.png",
+          "slideId": "210917"
+        },
+        {
+          "id": "history",
+          "src": "/uploads/каталог услуг ВНИИЖТ/мокапы-2026/spread-210950.png",
+          "slideId": "210950"
+        },
+        {
+          "id": "digital",
+          "src": "/uploads/каталог услуг ВНИИЖТ/мокапы-2026/spread-211015.png",
+          "slideId": "211015"
+        },
+        {
+          "id": "testing",
+          "src": "/uploads/каталог услуг ВНИИЖТ/мокапы-2026/spread-211103.png",
+          "slideId": "211103"
+        },
+        {
+          "id": "education",
+          "src": "/uploads/каталог услуг ВНИИЖТ/мокапы-2026/spread-211149.png",
+          "slideId": "211149"
+        },
+        {
+          "id": "engineering",
+          "src": "/uploads/каталог услуг ВНИИЖТ/мокапы-2026/spread-211037.png",
+          "slideId": "211037"
+        },
+        {
+          "id": "science",
+          "src": "/uploads/каталог услуг ВНИИЖТ/мокапы-2026/spread-211140.png",
+          "slideId": "211140"
+        }
+      ]
+    }
   },
   {
     "id": "gothic-architecture-interactive-app",

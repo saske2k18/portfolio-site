@@ -1,0 +1,556 @@
+/* Smart Home: calm surfaces, readable type and full-width responsive layouts.
+   Scoped overrides isolate this case from the other portfolio projects. */
+.modal-smart-home { --sh-border: rgba(203, 220, 205, .17); }
+.modal-smart-home .background-blobs { opacity: .25; }
+.modal-smart-home .modal-body { padding-top: 104px; }
+.modal-smart-home .modal-close-btn {
+  position: fixed; top: 20px; left: auto; right: 24px;
+  background: #17291e; border-color: var(--sh-border); box-shadow: none;
+}
+.modal-smart-home .block-text {
+  max-width: none; width: 100%; padding-inline: clamp(20px, 4vw, 80px);
+  font-size: 1rem; line-height: 1.65;
+}
+.modal-smart-home .block-text h3 {
+  font-size: clamp(1.75rem, 2.6vw, 2.75rem); line-height: 1.18;
+  letter-spacing: -.025em; font-weight: 700 !important;
+  hyphens: none; overflow-wrap: normal; display: block;
+}
+.modal-smart-home .block-text .editorial-main-title {
+  font-size: clamp(2rem, 3.7vw, 4.5rem); line-height: 1.08; font-weight: 800 !important;
+}
+.modal-smart-home .block-text h4 {
+  font-size: 1.2rem !important; line-height: 1.4; letter-spacing: 0;
+  text-transform: none; font-weight: 700 !important;
+}
+.modal-smart-home .block-text p {
+  font-size: 1rem; line-height: 1.65; color: #d4ded6;
+}
+.modal-smart-home .block-text .editorial-lead { font-size: clamp(1.1rem, 1.5vw, 1.5rem); }
+.modal-smart-home .editorial-label { font-size: .78rem; letter-spacing: .1em; line-height: 1.8; }
+.modal-smart-home .project-editorial-intro { gap: 48px; align-items: center; }
+.modal-smart-home .sh-section-block { margin-bottom: 56px; }
+.modal-smart-home :is(.sh-panel,.sh-text-card,.sh-task-3d-card,.metric-card,.sh-carousel-container,.sh-node-library-panel,.sh-watch-simulator-container,.sh-watch-gallery-section,.sh-closing-card) {
+  border-color: var(--sh-border) !important; box-shadow: none !important;
+  backdrop-filter: none; background: #122219 !important; border-radius: 16px !important;
+}
+.modal-smart-home .sh-panel { padding: clamp(20px, 2.5vw, 40px); }
+.modal-smart-home .sh-text-card {
+  background: transparent !important; border: 0 !important; border-radius: 0 !important;
+  border-top: 1px solid var(--sh-border) !important;
+  padding: 20px 0 !important; justify-content: flex-start !important; flex: 0 1 auto !important;
+}
+.modal-smart-home .sh-text-card:first-child { border-top: 0 !important; padding-top: 0 !important; }
+.modal-smart-home .sh-section05-text-col { justify-content: flex-start !important; gap: 8px !important; }
+.modal-smart-home :is(.sh-text-card,.sh-task-3d-card,.metric-card):hover { transform: none !important; }
+.modal-smart-home :is(.sh-hero-img-wrap,.sh-carousel-slide img,.sh-contact-item) { box-shadow: none !important; }
+.modal-smart-home .sh-hero-img-wrap:hover .sh-hero-img-raw { transform: none !important; }
+.modal-smart-home .sh-hero-split-wrapper { grid-template-columns: minmax(230px, .7fr) minmax(0, 2fr) !important; }
+.modal-smart-home .sh-hero-metrics-col .metric-card { padding: 20px !important; }
+.modal-smart-home .sh-hero-metrics-col .metric-num { font-size: 1.65rem !important; }
+.modal-smart-home .sh-hero-metrics-col .metric-desc { font-size: .95rem !important; }
+.modal-smart-home .sh-section05-split-wrapper { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr) !important; gap: 32px !important; }
+.modal-smart-home .sh-section05-images-col { height: auto !important; align-self: start; }
+.modal-smart-home .sh-section05-images-col .sh-hero-img-wrap {
+  height: auto !important; align-self: start;
+}
+.modal-smart-home .sh-section05-images-col .sh-hero-img-raw {
+  width: 100% !important; height: auto !important; max-height: none !important;
+}
+.modal-smart-home .sh-split-block { align-items: stretch !important; }
+.modal-smart-home .sh-split-text-col { display: flex; }
+.modal-smart-home .sh-split-text-col > .sh-panel { width: 100%; }
+.modal-smart-home .sh-split-img-col { position: relative; box-shadow: none !important; }
+.modal-smart-home .sh-split-img-raw {
+  position: absolute; inset: 0; width: 100% !important; height: 100% !important;
+  max-height: none !important; object-fit: cover !important;
+}
+.modal-smart-home .sh-split-img-col:hover .sh-split-img-raw { transform: none !important; }
+.modal-smart-home .sh-device-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px; }
+.modal-smart-home .sh-device-grid > div { min-width: 0; }
+.modal-smart-home .sh-carousel-container {
+  max-width: 420px !important; height: auto !important;
+  padding: 0 0 64px !important; margin-top: 0 !important;
+}
+.modal-smart-home .sh-carousel-track { height: auto !important; align-items: flex-start !important; }
+.modal-smart-home .sh-carousel-slide { height: auto !important; padding: 0 !important; }
+.modal-smart-home .sh-carousel-slide img {
+  display: block; width: 100% !important; height: auto !important;
+  max-width: none !important; max-height: none !important;
+}
+.modal-smart-home .sh-carousel-btn { top: auto !important; bottom: 12px; transform: none !important; }
+.modal-smart-home .sh-carousel-dots { bottom: 30px !important; }
+.modal-smart-home .sh-btn-sim { box-shadow: none !important; }
+.modal-smart-home :is(.sh-btn-sim,.sh-btn-reset) { min-height: 44px; }
+/* Components stay individually legible; subtle tilt is retained on desktop. */
+.modal-smart-home .sh-3d-floating-stage {
+  height: auto !important; padding: 24px !important;
+  background: #0f1c14 !important; border-color: var(--sh-border) !important; box-shadow: none !important;
+}
+.modal-smart-home .sh-3d-floating-scene {
+  position: relative !important; inset: auto !important;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px;
+}
+.modal-smart-home .sh-3d-float-card {
+  position: relative !important; inset: auto !important; width: 100% !important; height: 170px !important;
+  transform: none !important; animation: none !important;
+  display: flex; align-items: center; justify-content: center;
+}
+.modal-smart-home .sh-card-inner { width: 100%; height: 100%; }
+.modal-smart-home .sh-3d-float-card .sh-card-inner img {
+  width: auto !important; height: auto !important; max-width: 90% !important; max-height: 145px !important;
+  object-fit: contain; filter: none !important;
+}
+/* Canvas owns a scrollable, scalable plane instead of clipping fixed coordinates. */
+.modal-smart-home .sh-simulator-split-layout {
+  grid-template-columns: minmax(0, 1fr) clamp(300px, 19vw, 340px) !important;
+}
+.modal-smart-home .sh-graph-panel { min-width: 0; }
+.modal-smart-home .sh-graph-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+.modal-smart-home .sh-graph-tools button {
+  min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--sh-border);
+  background: #1b3022; color: #f2e394; cursor: pointer; font: inherit;
+}
+.modal-smart-home .sh-graph-tools output { font-size: .85rem; color: #c9d7cd; }
+.modal-smart-home .sh-graph-scroll {
+  overflow: auto; width: 100%; min-height: 560px; max-height: 560px;
+  border: 1px solid var(--sh-border); border-radius: 12px;
+  background-color: #090e0b;
+  background-image: radial-gradient(rgba(242, 227, 148, .12) 1px, transparent 1px),
+    radial-gradient(rgba(16, 185, 129, .08) 1px, transparent 1px);
+  background-size: 24px 24px; background-position: 0 0, 12px 12px;
+  scrollbar-color: #718779 #102017; touch-action: pan-x pan-y;
+}
+.modal-smart-home .sh-graph-plane { position: relative; min-width: 100%; }
+.modal-smart-home .sh-canvas-workspace {
+  width: 100%; min-width: 1100px; height: 560px !important; transform-origin: top left;
+  border: 0; border-radius: 0; overflow: visible !important; touch-action: pan-x pan-y;
+}
+.modal-smart-home :is(.sh-node,.sh-port) { touch-action: none; }
+.modal-smart-home .sh-conn-line { pointer-events: stroke; }
+.modal-smart-home .sh-conn-line-active { filter: drop-shadow(0 0 5px rgba(16, 185, 129, .8)); }
+.modal-smart-home .sh-node-library-panel {
+  height: auto !important; min-width: 0; overflow: hidden;
+}
+.modal-smart-home .sh-category-tabs-bar {
+  display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.modal-smart-home .sh-cat-tab {
+  min-width: 0; padding-inline: 8px !important;
+  white-space: normal; overflow-wrap: anywhere; line-height: 1.25;
+}
+.modal-smart-home .sh-cat-tab.active-logic {
+  background: #67447a !important; color: #ffffff !important;
+  box-shadow: inset 0 0 0 1px rgba(242, 227, 148, .25) !important;
+}
+.modal-smart-home .sh-node-pills-list { min-width: 0; }
+.modal-smart-home .sh-node-pill {
+  display: grid !important; grid-template-columns: 20px minmax(0, 1fr);
+  justify-content: initial !important; gap: 8px; min-width: 0;
+  text-align: left; line-height: 1.3;
+}
+.modal-smart-home .sh-node-pill span:last-child {
+  min-width: 0; overflow-wrap: anywhere;
+}
+.modal-smart-home .sh-node-library-empty {
+  color: #a0aea5; font-size: .85rem; overflow-wrap: anywhere;
+}
+.modal-smart-home .sh-node {
+  width: 210px; box-sizing: border-box;
+}
+.modal-smart-home .sh-node-header { gap: 8px; }
+.modal-smart-home .sh-node-header > span:first-child {
+  min-width: 0; overflow-wrap: anywhere;
+}
+.modal-smart-home .sh-node-status {
+  flex: 0 0 auto; color: #8fe0bd; font-size: .64rem; white-space: nowrap;
+}
+.modal-smart-home .sh-watch-simulator-container { height: auto; min-height: 100%; gap: 24px; padding: 32px 20px; justify-content: flex-start; }
+.modal-smart-home .sh-watch-frame-outer { flex-shrink: 0; }
+.modal-smart-home .sh-watch-info-panel { height: auto; min-height: 0; padding: 18px; margin: 0; background: transparent; border-color: var(--sh-border); }
+.modal-smart-home .block-text .sh-watch-info-desc { font-size: .95rem; line-height: 1.6; margin: 0; }
+.modal-smart-home .sh-watch-info-title { font-size: 1rem; line-height: 1.4; }
+.modal-smart-home .sh-watch-controls-bar { width: 100%; margin: 0; gap: 8px; }
+.modal-smart-home .sh-watch-counter-badge { font-size: .85rem; }
+.modal-smart-home .sh-watch-gallery-section { padding: 24px; }
+.modal-smart-home .sh-watch-gallery-card { border: 0; background: transparent; cursor: pointer; padding: 0; }
+.modal-smart-home .sh-watch-gallery-card.active .sh-watch-gallery-img { box-shadow: 0 0 0 2px #f2e394; }
+.modal-smart-home .sh-contact-item { overflow-wrap: anywhere; }
+.modal-smart-home .closing-contacts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.modal-smart-home :is(.sh-contact-item,.contact-meta) { min-width: 0; }
+@media (max-width: 600px) {
+  .modal-smart-home .closing-contacts-grid { grid-template-columns: minmax(0, 1fr); }
+}
+.modal-smart-home :is(button,a,[tabindex]):focus-visible { outline: 2px solid #f2e394; outline-offset: 4px; }
+@media (max-width: 960px) {
+  .modal-smart-home .sh-split-img-raw { position: static; height: auto !important; }
+  .modal-smart-home .sh-hero-split-wrapper,
+  .modal-smart-home .sh-section05-split-wrapper,
+  .modal-smart-home .sh-simulator-split-layout { grid-template-columns: minmax(0, 1fr) !important; }
+  .modal-smart-home .sh-hero-metrics-col { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .modal-smart-home .sh-section05-split-wrapper { gap: 24px !important; }
+  .modal-smart-home .sh-node-pills-list { max-height: 240px; overflow: auto; }
+  .modal-smart-home .sh-graph-scroll { min-height: 460px; max-height: 460px; }
+}
+@media (max-width: 600px) {
+  .modal-smart-home .modal-body { padding-top: 88px; }
+  .modal-smart-home .modal-close-btn { right: 20px; top: 16px; }
+  .modal-smart-home .block-text { padding-inline: 20px; }
+  .modal-smart-home .block-text > :is(.project-editorial-intro,.sh-hero-split-wrapper,.sh-split-block,.sh-analysis-split-wrapper,.sh-section05-split-wrapper,.project-closing-section) { padding-inline: 0 !important; }
+  .modal-smart-home .block-text h3 { font-size: 1.75rem; }
+  .modal-smart-home .block-text .editorial-main-title { font-size: 2rem; }
+  .modal-smart-home .project-editorial-intro { gap: 24px; }
+  .modal-smart-home .sh-device-grid { grid-template-columns: minmax(0, 1fr); }
+  .modal-smart-home .sh-panel { padding: 20px; }
+  .modal-smart-home .sh-hero-metrics-col .metric-card { padding: 14px !important; }
+  .modal-smart-home .sh-hero-metrics-col .metric-num { font-size: 1.25rem !important; }
+  .modal-smart-home .sh-hero-img-wrap { min-height: 0 !important; height: auto !important; }
+  .modal-smart-home .sh-hero-img-raw { height: auto !important; }
+  .modal-smart-home .sh-section05-images-col { grid-template-columns: minmax(0, 1fr) !important; }
+  .modal-smart-home .sh-3d-floating-stage { padding: 12px !important; }
+  .modal-smart-home .sh-3d-floating-scene { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .modal-smart-home .sh-3d-float-card { height: 120px !important; }
+  .modal-smart-home .sh-3d-float-card .sh-card-inner { transform: none !important; }
+  .modal-smart-home .sh-3d-float-card .sh-card-inner img { max-height: 110px !important; max-width: 100% !important; }
+  .modal-smart-home .sh-watch-controls-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .modal-smart-home .sh-watch-counter-badge { grid-column: 1 / -1; grid-row: 1; text-align: center; }
+  .modal-smart-home .sh-watch-controls-bar button { padding: 10px 8px; font-size: .8rem; }
+  .modal-smart-home .sh-watch-gallery-section { padding: 20px; }
+}
+/* Content and screens share the available width; portraits retain their ratio. */
+.modal-smart-home .sh-section05-split-wrapper:not(.sh-watch-split-wrapper) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 56%) !important;
+  align-items: center !important; gap: 28px !important;
+}
+.modal-smart-home .sh-section05-split-wrapper:not(.sh-watch-split-wrapper) .sh-section05-text-col {
+  height: auto !important; gap: 0 !important;
+}
+.modal-smart-home .sh-section05-split-wrapper:not(.sh-watch-split-wrapper) .sh-text-card {
+  padding: 14px 0 !important;
+}
+.modal-smart-home .sh-section05-split-wrapper:not(.sh-watch-split-wrapper) .sh-text-card p {
+  font-size: 1.05rem !important; line-height: 1.6 !important;
+}
+.modal-smart-home .sh-section05-split-wrapper:not(.sh-watch-split-wrapper) .sh-title-lg { margin-top: 0; }
+.modal-smart-home .sh-section05-split-wrapper:not(.sh-watch-split-wrapper) .sh-section05-images-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  max-width: 820px; justify-self: start; align-self: center;
+}
+.modal-smart-home .sh-device-grid {
+  max-width: 1320px; margin-inline: auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start; gap: clamp(40px, 6vw, 96px);
+}
+.modal-smart-home .sh-device-grid > div {
+  display: flex !important; flex-direction: column !important;
+  justify-content: flex-start !important; align-items: center !important;
+  gap: 22px; min-width: 0;
+}
+.modal-smart-home .sh-device-grid > div > div:first-child {
+  width: 100% !important; max-width: 560px;
+}
+.modal-smart-home .sh-carousel-container { max-width: 420px !important; }
+@media (max-width: 960px) {
+  .modal-smart-home .sh-device-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+}
+@media (max-width: 960px) {
+  .modal-smart-home .sh-section05-split-wrapper:not(.sh-watch-split-wrapper) { grid-template-columns: minmax(0, 1fr) !important; }
+  .modal-smart-home .sh-section05-split-wrapper:not(.sh-watch-split-wrapper) .sh-section05-images-col { max-width: 720px; justify-self: center; }
+}
+@media (max-width: 600px) {
+  .modal-smart-home .sh-section05-split-wrapper:not(.sh-watch-split-wrapper) .sh-section05-images-col {
+    display: flex !important; overflow-x: auto; scroll-snap-type: x mandatory;
+    justify-content: flex-start; gap: 16px !important; padding-bottom: 10px;
+  }
+  .modal-smart-home .sh-section05-split-wrapper:not(.sh-watch-split-wrapper) .sh-hero-img-wrap {
+    flex: 0 0 86%; scroll-snap-align: start;
+  }
+  .modal-smart-home .sh-device-grid > div { gap: 16px; }
+  .modal-smart-home .sh-carousel-container { max-width: 300px !important; justify-self: center; }
+}
+
+/* Section 06: every product screen is visible at once. */
+.modal-smart-home .sh-device-grid {
+  width: 100%; max-width: none; margin-inline: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch; gap: clamp(20px, 2.5vw, 40px);
+}
+.modal-smart-home .sh-device-showcase {
+  display: flex; flex-direction: column;
+  min-width: 0; padding: clamp(20px, 2vw, 32px);
+  border: 1px solid var(--sh-border); border-radius: 18px;
+  background: #0f1c14;
+}
+.modal-smart-home .sh-device-copy { margin-bottom: 24px; }
+.modal-smart-home .sh-device-copy .sh-title-md {
+  margin: 0 0 10px; color: #f2e394; font-size: 1.25rem;
+}
+.modal-smart-home .sh-device-copy p {
+  margin: 0; color: #e2e8e4; font-size: 1rem; line-height: 1.65;
+}
+.modal-smart-home .sh-screen-gallery {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(12px, 1.25vw, 20px); align-items: start; margin-top: auto;
+}
+.modal-smart-home .sh-screen-gallery-three .sh-screen-shot,
+.modal-smart-home .sh-screen-gallery-two .sh-screen-shot { grid-column: span 2; }
+.modal-smart-home .sh-screen-gallery-two .sh-screen-shot:first-child { grid-column: 2 / span 2; }
+.modal-smart-home .sh-screen-shot { min-width: 0; margin: 0; }
+.modal-smart-home .sh-screen-shot img {
+  display: block; width: 100%; height: auto; max-width: none; max-height: none;
+  border: 1px solid var(--sh-border); border-radius: 14px;
+}
+.modal-smart-home .sh-screen-shot figcaption {
+  margin-top: 10px; color: #c9d7cd; font-size: .78rem; line-height: 1.4;
+  text-align: center;
+}
+@media (max-width: 1350px) {
+  .modal-smart-home .sh-device-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  .modal-smart-home .sh-screen-gallery-three,
+  .modal-smart-home .sh-screen-gallery-two { grid-template-columns: minmax(0, 1fr); }
+  .modal-smart-home .sh-screen-gallery-three .sh-screen-shot,
+  .modal-smart-home .sh-screen-gallery-two .sh-screen-shot,
+  .modal-smart-home .sh-screen-gallery-two .sh-screen-shot:first-child {
+    width: min(100%, 360px); grid-column: auto; justify-self: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .modal-smart-home *, .modal-smart-home *::before, .modal-smart-home *::after { animation: none !important; transition: none !important; }
+}
+
+/* Section 04: a clear component grid without individual decorative plates. */
+.modal-smart-home .sh-3d-floating-stage {
+  padding: clamp(18px, 2vw, 30px) !important;
+  overflow: hidden !important;
+}
+.modal-smart-home .sh-3d-floating-scene {
+  display: grid !important;
+  grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+  gap: clamp(18px, 1.7vw, 28px) !important;
+}
+.modal-smart-home .sh-3d-float-card {
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: 150px !important;
+  min-width: 0;
+  padding: 6px !important;
+  box-sizing: border-box;
+  overflow: visible;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  transform: none !important;
+  animation: none !important;
+  box-shadow: none !important;
+}
+.modal-smart-home .sh-3d-float-card .sh-card-inner {
+  display: flex !important;
+  width: 100% !important;
+  height: 100% !important;
+  align-items: center;
+  justify-content: center;
+  transform: none !important;
+}
+.modal-smart-home .sh-3d-float-card .sh-card-inner img,
+.modal-smart-home .sh-3d-float-card.wide-node .sh-card-inner img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  filter: none !important;
+}
+.modal-smart-home .sh-3d-float-card.float-pos-12 .sh-card-inner img {
+  width: 72px !important;
+  height: 72px !important;
+}
+
+/* Section 05: screens on the left, copy aligned to their top edge on the right. */
+.modal-smart-home .sh-auth-section {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(30px, 3.2vw, 54px);
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  padding: clamp(24px, 2.5vw, 40px);
+  border: 1px solid var(--sh-border);
+  border-radius: 18px;
+  background: #0f1c14;
+}
+.modal-smart-home .sh-auth-copy {
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+.modal-smart-home .sh-auth-header {
+  display: block;
+}
+.modal-smart-home .sh-auth-header .sh-title-lg {
+  margin: 0 0 12px;
+}
+.modal-smart-home .sh-auth-kicker {
+  margin: 0 0 22px;
+  color: #f2e394 !important;
+  font-size: .9rem !important;
+  font-weight: 700;
+  letter-spacing: .05em;
+  line-height: 1.45 !important;
+  text-transform: uppercase;
+}
+.modal-smart-home .sh-auth-lead {
+  margin: 0;
+  color: #e2e8e4 !important;
+  font-size: clamp(1rem, 1.02vw, 1.14rem) !important;
+  line-height: 1.6 !important;
+}
+.modal-smart-home .sh-auth-points {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  flex: 1;
+  min-height: 330px;
+  margin: 28px 0 0;
+}
+.modal-smart-home .sh-auth-points article {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  margin-top: 12px;
+  padding: 16px 18px;
+  border: 1px solid rgba(242, 227, 148, .22);
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(26, 49, 35, .78), rgba(9, 23, 15, .82));
+}
+.modal-smart-home .sh-auth-points article:first-child { margin-top: 0; }
+.modal-smart-home .sh-auth-feature-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  box-sizing: border-box;
+  border: 1px solid rgba(242, 227, 148, .34);
+  border-radius: 14px;
+  background: rgba(242, 227, 148, .08);
+  color: #f4d2ad;
+}
+.modal-smart-home .sh-auth-feature-icon svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.modal-smart-home .sh-auth-feature-copy { min-width: 0; }
+.modal-smart-home .sh-auth-points strong,
+.modal-smart-home .sh-auth-points span {
+  display: block;
+}
+.modal-smart-home .sh-auth-points strong {
+  margin-bottom: 5px;
+  color: #f2e394;
+  font-size: 1.05rem;
+}
+.modal-smart-home .sh-auth-points span {
+  color: #cbd6cf;
+  font-size: .94rem;
+  line-height: 1.5;
+}
+.modal-smart-home .sh-auth-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  justify-content: stretch;
+  align-items: start;
+  gap: clamp(14px, 1.5vw, 22px);
+}
+.modal-smart-home .sh-auth-gallery figure {
+  min-width: 0;
+  margin: 0;
+}
+.modal-smart-home .sh-auth-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--sh-border);
+  border-radius: 16px;
+}
+.modal-smart-home .sh-auth-gallery figcaption {
+  margin-top: 10px;
+  color: #c9d7cd;
+  font-size: .85rem;
+  line-height: 1.4;
+  text-align: center;
+}
+.modal-smart-home .sh-scenario-overview { margin-bottom: 35px; }
+
+@media (max-width: 1000px) {
+  .modal-smart-home .sh-3d-floating-scene {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 900px) {
+  .modal-smart-home .sh-auth-section {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .modal-smart-home .sh-auth-copy { order: 1; }
+  .modal-smart-home .sh-auth-gallery { order: 2; }
+  .modal-smart-home .sh-auth-points {
+    grid-template-rows: none;
+    min-height: 0;
+  }
+}
+@media (max-width: 720px) {
+  .modal-smart-home .sh-3d-floating-scene {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 600px) {
+  .modal-smart-home .sh-3d-floating-stage { padding: 10px !important; }
+  .modal-smart-home .sh-3d-floating-scene {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 9px !important;
+  }
+  .modal-smart-home .sh-3d-float-card {
+    height: 126px !important;
+    padding: 4px !important;
+  }
+  .modal-smart-home .sh-3d-float-card .sh-card-inner img,
+  .modal-smart-home .sh-3d-float-card.wide-node .sh-card-inner img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+  }
+  .modal-smart-home .sh-auth-section {
+    padding: 20px 14px;
+    border-radius: 14px;
+  }
+  .modal-smart-home .sh-auth-header .sh-title-lg { padding-right: 52px; }
+  .modal-smart-home .sh-auth-points { margin-top: 22px; }
+  .modal-smart-home .sh-auth-points article {
+    grid-template-columns: 46px minmax(0, 1fr);
+    gap: 13px;
+    padding: 14px;
+  }
+  .modal-smart-home .sh-auth-feature-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+  }
+  .modal-smart-home .sh-auth-feature-icon svg { width: 24px; height: 24px; }
+  .modal-smart-home .sh-auth-gallery {
+    grid-template-columns: minmax(0, min(100%, 340px));
+  }
+}

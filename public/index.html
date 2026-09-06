@@ -5,17 +5,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Даниил Щербинин | Мультимедийный Дизайнер | 3D, Моушн, Графика, Презентации</title>
   <meta name="description" content="Премиальное портфолио Даниила Щербинина. Работы в сферах 3D графики, моушн-дизайна, графического дизайна, презентаций и верстки полиграфии в стиле Robin Noguier.">
+  <meta property="og:title" content="Даниил Щербинин | Мультимедийный Дизайнер">
+  <meta property="og:description" content="Премиальное портфолио Даниила Щербинина. Работы в сферах 3D графики, моушн-дизайна, графического дизайна, презентаций и верстки полиграфии.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:url" content="https://shcherbinin.vercel.app/">
+  <meta property="og:image" content="https://shcherbinin.vercel.app/og-image.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="SHCHERBININ — Creative portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Даниил Щербинин | Мультимедийный Дизайнер">
+  <meta name="twitter:description" content="Премиальное портфолио. 3D графика, моушн-дизайн, презентации и полиграфия.">
+  <meta name="twitter:image" content="https://shcherbinin.vercel.app/og-image.webp">
+  <meta name="theme-color" content="#0d0d0d">
+  <link rel="canonical" href="https://shcherbinin.vercel.app/">
   <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="shortcut icon" href="/favicon.ico" type="image/x-icon">
-  <link rel="stylesheet" href="style.css?v=20260725_v7">
+  <link rel="stylesheet" href="style.css?v=20260905-catalog">
+  <link rel="stylesheet" href="vniizht.css?v=20260906-flip">
+  <link rel="stylesheet" href="smart-home.css?v=20260904-auth-scenarios">
+  <link rel="stylesheet" href="cobra.css?v=20260906-editorial">
   <!-- Google Fonts: DM Serif Display, Playfair Display, Space Mono, Syne, Outfit, Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Mono:ital,wght@0,700;1,700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <!-- Three.js CDN Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <!-- Supabase JS Client library -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <!-- PDF.js library for seamless rendering -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
   <script>
@@ -152,15 +167,21 @@
       <a href="#" class="logo hoverable">
         <span>Даниил Щербинин</span>
       </a>
-      <nav class="main-nav">
+      <button type="button" class="nav-toggle hoverable" aria-expanded="false" aria-controls="main-navigation" aria-label="Открыть меню">
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="main-nav" id="main-navigation" aria-label="Основная навигация">
         <ul>
           <li><a href="#" class="hoverable active">Проекты</a></li>
-          <li><a href="javascript:void(0)" class="hoverable modal-trigger" data-modal="resume">Опыт</a></li>
-          <li><a href="javascript:void(0)" class="hoverable modal-trigger" data-modal="contact">Контакты</a></li>
+          <li><button type="button" class="hoverable modal-trigger" data-modal="resume">Опыт</button></li>
+          <li><button type="button" class="hoverable modal-trigger" data-modal="contact">Контакты</button></li>
         </ul>
       </nav>
     </div>
   </header>
+
+  <h1 class="sr-only">Даниил Щербинин — Мультимедийный Дизайнер: 3D, Моушн, Графика, Презентации</h1>
 
   <!-- Fixed Left Panel for Project Metadata (Robin Noguier style) -->
   <div class="fixed-info-panel" id="project-info-container">
@@ -187,10 +208,10 @@
   </main>
 
   <!-- Experience Overlay Modal (Slide-in panel from top to bottom) -->
-  <div class="info-overlay-modal" id="experience-modal">
+  <div class="info-overlay-modal" id="experience-modal" role="dialog" aria-modal="true" aria-label="Опыт работы" aria-hidden="true" inert>
     <!-- Minimalist Floating Back Button pinned to top-right -->
-    <button class="info-modal-close hoverable" aria-label="Закрыть">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <button type="button" class="info-modal-close hoverable" data-dialog-close aria-label="Закрыть">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <line x1="18" y1="6" x2="6" y2="18"></line>
         <line x1="6" y1="6" x2="18" y2="18"></line>
       </svg>
@@ -202,13 +223,21 @@
         <div class="info-column-left">
           <span class="info-label">Даниил Щербинин</span>
           <h2 class="info-section-title">Опыт</h2>
+          <div class="experience-intro">
+            <p>Мультимедийный дизайнер и арт-директор. Работаю на пересечении графического дизайна, 3D, motion и сложных корпоративных коммуникаций.</p>
+            <div class="experience-intro-meta" aria-label="Краткая информация">
+              <span>Москва</span>
+              <span>4+ года практики</span>
+              <span>Открыт к проектам</span>
+            </div>
+          </div>
           
           <div class="experience-timeline">
             <div class="experience-card info-block-item">
               <div class="info-item-meta">
                 <span class="meta-date-pill"><span class="live-pulse"></span>Июнь 2025 — настоящее время</span>
               </div>
-              <h4 class="info-item-title">Ведущий специалист по графическому дизайну / Арт-директор</h4>
+              <h3 class="info-item-title">Ведущий специалист по графическому дизайну / Арт-директор</h3>
               <div class="info-item-organization">
                 <svg class="org-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M3 21h18"/>
@@ -223,24 +252,16 @@
               <div class="info-item-description">
                 <ul class="experience-bullets">
                   <li class="bullet-item">
-                    <strong class="bullet-tag">Международный B2B-маркетинг:</strong>
-                    <span class="bullet-text">Спроектировал и сверстал с нуля мультиязычный имиджевый каталог продукции (RU / EN / ZH) для зарубежных рынков. Систематизировал огромный массив сложных технических данных, превратив его в эффективный инструмент для международных продаж.</span>
+                    <strong class="bullet-tag">Корпоративные издания.</strong>
+                    <span class="bullet-text">Спроектировал многоязычный каталог услуг RU / EN / ZH: структура, визуальная система и верстка 140+ полос.</span>
                   </li>
                   <li class="bullet-item">
-                    <strong class="bullet-tag">3D-визуализация и урбанистика:</strong>
-                    <span class="bullet-text">Разработал с нуля дизайн-концепцию и фотореалистичную 3D-модель масштабного благоустройства и ремонта территории «Москва-3». Проект успешно утвержден руководством и используется в стратегических презентациях института.</span>
+                    <strong class="bullet-tag">3D-визуализация.</strong>
+                    <span class="bullet-text">Разработал концепцию и фотореалистичную визуализацию благоустройства территории «Москва-3» для презентации руководству.</span>
                   </li>
                   <li class="bullet-item">
-                    <strong class="bullet-tag">Ивент-дизайн «под ключ»:</strong>
-                    <span class="bullet-text">Выступил главным визуальным архитектором участия компании в международной выставке. Разработал единую дизайн-концепцию стенда, эксклюзивного мерча, создал комплекс 3D-анимаций и динамических баннеров.</span>
-                  </li>
-                  <li class="bullet-item">
-                    <strong class="bullet-tag">Внедрение AI-технологий:</strong>
-                    <span class="bullet-text">Интегрировал нейросети в коммерческий пайплайн компании. Проводил обучение и дообучение (fine-tuning через LoRA/ControlNet) генеративных моделей под гайдлайны бренда, что сократило время производства контента и сохранило визуальную консистентность.</span>
-                  </li>
-                  <li class="bullet-item">
-                    <strong class="bullet-tag">Менеджмент:</strong>
-                    <span class="bullet-text">Руководил процессами онбординга и адаптации новых сотрудников, осуществлял контроль качества (art direction) выпускаемых материалов дизайн-направления.</span>
+                    <strong class="bullet-tag">Выставочные проекты.</strong>
+                    <span class="bullet-text">Собрал визуальную систему выставочного проекта: стенд, мерч, 3D-анимация и цифровые баннеры.</span>
                   </li>
                 </ul>
               </div>
@@ -250,7 +271,7 @@
               <div class="info-item-meta">
                 <span class="meta-date-pill">Октябрь 2023 — Июнь 2025</span>
               </div>
-              <h4 class="info-item-title">Графический дизайнер (AI & Digital Media)</h4>
+              <h3 class="info-item-title">Графический дизайнер (AI & Digital Media)</h3>
               <div class="info-item-organization">
                 <svg class="org-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M3 21h18"/>
@@ -265,16 +286,16 @@
               <div class="info-item-description">
                 <ul class="experience-bullets">
                   <li class="bullet-item">
-                    <strong class="bullet-tag">Генеративный дизайн:</strong>
-                    <span class="bullet-text">Создавал уникальный визуальный контент для веб-журнала с помощью нейросетевых алгоритмов, точно настраивая промпты и параметры под строгие редакционные гайдлайны.</span>
+                    <strong class="bullet-tag">Digital.</strong>
+                    <span class="bullet-text">Создавал иллюстрации для веб-журнала и адаптировал генеративные инструменты под редакционные гайдлайны.</span>
                   </li>
                   <li class="bullet-item">
-                    <strong class="bullet-tag">Цифровая реставрация:</strong>
-                    <span class="bullet-text">Провел комплексную высокоточную реставрацию и глубокую ретушь исторических архивов советского журнала «За рубежом». Успешно адаптировал графику под web-формат с оптимизацией веса файлов и сохранением исторической аутентичности.</span>
+                    <strong class="bullet-tag">Архив.</strong>
+                    <span class="bullet-text">Восстанавливал и ретушировал архив журнала «За рубежом», готовил материалы к веб-публикации.</span>
                   </li>
                   <li class="bullet-item">
-                    <strong class="bullet-tag">Полиграфия и препресс:</strong>
-                    <span class="bullet-text">Разрабатывал макеты бизнес-полиграфии в строгом соответствии с международным брендбуком компании. Обеспечивал полный цикл допечатной подготовки (pre-press, контроль цвета, вылеты).</span>
+                    <strong class="bullet-tag">Полиграфия.</strong>
+                    <span class="bullet-text">Проектировал бизнес-полиграфию и отвечал за допечатную подготовку.</span>
                   </li>
                 </ul>
               </div>
@@ -284,7 +305,7 @@
               <div class="info-item-meta">
                 <span class="meta-date-pill">Сентябрь 2022 — Июнь 2025</span>
               </div>
-              <h4 class="info-item-title">Графический / Промышленный дизайнер</h4>
+              <h3 class="info-item-title">Графический / Промышленный дизайнер</h3>
               <div class="info-item-organization">
                 <svg class="org-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M3 21h18"/>
@@ -299,16 +320,16 @@
               <div class="info-item-description">
                 <ul class="experience-bullets">
                   <li class="bullet-item">
-                    <strong class="bullet-tag">Промышленный 3D-дизайн:</strong>
-                    <span class="bullet-text">Разрабатывал детализированные 3D-модели и фотореалистичные визуализации корпусов для микроэлектронных устройств с учетом эргономики и инженерных требований.</span>
+                    <strong class="bullet-tag">Промышленный дизайн.</strong>
+                    <span class="bullet-text">Проектировал корпуса микроэлектронных устройств и готовил фотореалистичные 3D-визуализации.</span>
                   </li>
                   <li class="bullet-item">
-                    <strong class="bullet-tag">Motion-дизайн и видео:</strong>
-                    <span class="bullet-text">Реализовал полный цикл создания корпоративного видеоконтента (от сценария до монтажа и цветокоррекции). Создавал 2D/3D анимацию и динамическую инфографику для объяснения сложных тех. процессов.</span>
+                    <strong class="bullet-tag">Motion.</strong>
+                    <span class="bullet-text">Создавал корпоративные ролики: сценарий, съемка, монтаж, цветокоррекция и 2D/3D-графика.</span>
                   </li>
                   <li class="bullet-item">
-                    <strong class="bullet-tag">Брендинг и маркетинг:</strong>
-                    <span class="bullet-text">Разработал линейку фирменного мерча для укрепления HR-бренда, проектировал рекламные носители, элементы UI для сайта и систем внутренних цифровых экранов (digital signage).</span>
+                    <strong class="bullet-tag">Бренд-коммуникации.</strong>
+                    <span class="bullet-text">Разрабатывал мерч, рекламные носители и интерфейсные материалы для внутренних экранов.</span>
                   </li>
                 </ul>
               </div>
@@ -319,14 +340,13 @@
         <!-- Right Column: Skills and Education -->
         <div class="info-column-right">
           <div class="skills-block">
-            <span class="info-label">Навыки</span>
-            <h2 class="info-section-title">Технический стек</h2>
+            <span class="info-label">Рабочая среда</span>
+            <h2 class="info-section-title">Инструменты</h2>
             <div class="info-skills-list">
               
               <!-- РЯДЫ 1-2: 4 квадратных плитки (каждая занимает 1 колонку в ширину и 2 строки в высоту) -->
-              <!-- РЯДЫ 1-2: 4 квадратных плитки (каждая занимает 1 колонку в ширину и 2 строки в высоту) -->
               <!-- Figma -->
-              <div class="bento-skill-card hoverable">
+              <div class="bento-skill-card hoverable" data-mark="Fi" data-brand="figma">
                 <div class="bento-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M5 5.5A2.5 2.5 0 0 1 7.5 3h3a2.5 2.5 0 0 1 2.5 2.5v3A2.5 2.5 0 0 1 10.5 11h-3A2.5 2.5 0 0 1 5 8.5v-3z"/>
@@ -342,7 +362,7 @@
               </div>
               
               <!-- Photoshop -->
-              <div class="bento-skill-card hoverable">
+              <div class="bento-skill-card hoverable" data-mark="Ps" data-brand="photoshop">
                 <div class="bento-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="3" width="18" height="18" rx="4"/>
@@ -357,7 +377,7 @@
               </div>
 
               <!-- Illustrator -->
-              <div class="bento-skill-card hoverable">
+              <div class="bento-skill-card hoverable" data-mark="Ai" data-brand="illustrator">
                 <div class="bento-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="3" width="18" height="18" rx="4"/>
@@ -372,7 +392,7 @@
               </div>
 
               <!-- InDesign -->
-              <div class="bento-skill-card hoverable">
+              <div class="bento-skill-card hoverable" data-mark="Id" data-brand="indesign">
                 <div class="bento-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="3" width="18" height="18" rx="4"/>
@@ -388,7 +408,7 @@
 
               <!-- РЯД 3: 2 прямоугольных виджета (каждый занимает 2 колонки в ширину и 1 строку в высоту) -->
               <!-- Blender 3D -->
-              <div class="bento-skill-card rect-widget hoverable">
+              <div class="bento-skill-card rect-widget hoverable" data-mark="Bl" data-brand="blender">
                 <div class="bento-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"/>
@@ -403,7 +423,7 @@
               </div>
 
               <!-- Cinema 4D -->
-              <div class="bento-skill-card rect-widget hoverable">
+              <div class="bento-skill-card rect-widget hoverable" data-mark="C4D" data-brand="cinema4d">
                 <div class="bento-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
@@ -419,7 +439,7 @@
 
               <!-- РЯДЫ 4-5: 3ds Max (квадрат слева), Unreal Engine + After Effects (два прямоугольника в центре), Premiere Pro (квадрат справа) -->
               <!-- 3ds Max -->
-              <div class="bento-skill-card hoverable">
+              <div class="bento-skill-card hoverable" data-mark="3ds" data-brand="threedsmax">
                 <div class="bento-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/>
@@ -432,7 +452,7 @@
               </div>
 
               <!-- Unreal Engine 5 (Ряд 4 по центру) -->
-              <div class="bento-skill-card rect-widget hoverable">
+              <div class="bento-skill-card rect-widget hoverable" data-mark="UE" data-brand="unreal">
                 <div class="bento-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"/>
@@ -447,7 +467,7 @@
               </div>
 
               <!-- Premiere Pro (Квадрат справа) -->
-              <div class="bento-skill-card hoverable">
+              <div class="bento-skill-card hoverable" data-mark="Pr" data-brand="premiere">
                 <div class="bento-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polygon points="23 7 16 12 23 17 23 7"/>
@@ -461,7 +481,7 @@
               </div>
 
               <!-- After Effects (Ряд 5 по центру - встанет точно под Unreal Engine) -->
-              <div class="bento-skill-card rect-widget hoverable">
+              <div class="bento-skill-card rect-widget hoverable" data-mark="Ae" data-brand="aftereffects">
                 <div class="bento-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="3" y="3" width="18" height="18" rx="4"/>
@@ -478,7 +498,7 @@
 
               <!-- РЯД 6: 2 прямоугольных виджета (4 колонки) -->
               <!-- Stable Diffusion -->
-              <div class="bento-skill-card rect-widget hoverable">
+              <div class="bento-skill-card rect-widget hoverable" data-mark="SD" data-brand="stablediffusion">
                 <div class="bento-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1 0-3.88 2.5 2.5 0 0 1 0-3.88 2.5 2.5 0 0 1 0-3.88A2.5 2.5 0 0 1 9.5 2z"/>
@@ -492,7 +512,7 @@
               </div>
 
               <!-- Veo 3 & Kling -->
-              <div class="bento-skill-card rect-widget hoverable">
+              <div class="bento-skill-card rect-widget hoverable" data-mark="V/K" data-brand="videogen">
                 <div class="bento-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="2" y="2" width="20" height="20" rx="4"/>
@@ -508,7 +528,7 @@
 
               <!-- РЯДЫ 7-8: Midjourney (квадрат слева), Fusion 360 + Substance (два прямоугольника в центре), 3D Печать (квадрат справа) -->
               <!-- Midjourney -->
-              <div class="bento-skill-card hoverable">
+              <div class="bento-skill-card hoverable" data-mark="MJ" data-brand="midjourney">
                 <div class="bento-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M2 22s2.5-4.5 10-4.5 10 4.5 10 4.5"/>
@@ -522,7 +542,7 @@
               </div>
 
               <!-- Fusion 360 (Ряд 7 по центру) -->
-              <div class="bento-skill-card rect-widget hoverable">
+              <div class="bento-skill-card rect-widget hoverable" data-mark="F360" data-brand="fusion">
                 <div class="bento-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/>
@@ -537,7 +557,7 @@
               </div>
 
               <!-- 3D Печать (Квадрат справа) -->
-              <div class="bento-skill-card hoverable">
+              <div class="bento-skill-card hoverable" data-mark="3DP" data-brand="printing">
                 <div class="bento-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
@@ -552,7 +572,7 @@
               </div>
 
               <!-- Substance Painter (Ряд 8 по центру - встанет точно под Fusion 360) -->
-              <div class="bento-skill-card rect-widget hoverable">
+              <div class="bento-skill-card rect-widget hoverable" data-mark="SP" data-brand="substance">
                 <div class="bento-icon-wrapper">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 2 12 22Z"/>
@@ -570,15 +590,15 @@
 
             <!-- Education Block -->
             <div class="education-block" style="margin-top: 55px;">
-              <span class="info-label">Академический путь & Квалификация</span>
-              <h2 class="info-section-title">Образование и Курсы</h2>
+              <span class="info-label">Подготовка</span>
+              <h2 class="info-section-title">Образование</h2>
               
               <!-- Master's Degree -->
               <div class="education-card info-block-item">
                 <div class="info-item-meta">
                   <span class="meta-date-pill">2027 • Магистр</span>
                 </div>
-                <h4 class="info-item-title">Московский институт электронной техники, Зеленоград</h4>
+                <h3 class="info-item-title">Московский институт электронной техники, Зеленоград</h3>
                 <div class="info-item-organization">
                   <svg class="org-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
@@ -593,7 +613,7 @@
                 <div class="info-item-meta">
                   <span class="meta-date-pill">2025 • Высшее</span>
                 </div>
-                <h4 class="info-item-title">Московский институт электронной техники, Зеленоград</h4>
+                <h3 class="info-item-title">Московский институт электронной техники, Зеленоград</h3>
                 <div class="info-item-organization">
                   <svg class="org-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
@@ -608,7 +628,7 @@
                 <div class="info-item-meta">
                   <span class="meta-date-pill">2026 • Повышение квалификации</span>
                 </div>
-                <h4 class="info-item-title">Московский институт электронной техники, Зеленоград</h4>
+                <h3 class="info-item-title">Московский институт электронной техники, Зеленоград</h3>
                 <div class="info-item-organization">
                   <svg class="org-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="12" r="10"/>
@@ -626,10 +646,10 @@
   </div>
 
   <!-- Contacts & About Me Overlay Modal -->
-  <div class="info-overlay-modal" id="contacts-modal">
+  <div class="info-overlay-modal" id="contacts-modal" role="dialog" aria-modal="true" aria-label="Контакты" aria-hidden="true" inert>
     <div class="contacts-modal-topbar">
-      <button class="info-modal-close hoverable" aria-label="Закрыть">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <button type="button" class="info-modal-close hoverable" data-dialog-close aria-label="Закрыть">
+        <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <line x1="18" y1="6" x2="6" y2="18"></line>
           <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
@@ -645,7 +665,7 @@
           <div class="contacts-list">
             <div class="contact-row-item">
               <span class="contact-row-label">TELEGRAM</span>
-              <a href="https://t.me/Saske_2k18" target="_blank" class="contact-row-value hoverable">@Saske_2k18</a>
+              <a href="https://t.me/Saske_2k18" target="_blank" rel="noopener noreferrer" class="contact-row-value hoverable">@Saske_2k18</a>
             </div>
 
             <div class="contact-row-item">
@@ -681,7 +701,7 @@
   </div>
 
   <!-- Project Details Modal Overlay (Robin Noguier Style: immersive swipe panel) -->
-  <div class="modal-overlay" id="project-modal">
+  <div class="modal-overlay" id="project-modal" role="dialog" aria-modal="true" aria-label="Детали проекта" aria-hidden="true" inert>
     
     <!-- Background Blobs inside the project case details modal -->
     <div class="background-blobs">
@@ -789,8 +809,8 @@
     </div>
 
     <!-- Minimalist Floating Back Button pinned to top-left -->
-    <button class="modal-close-btn hoverable" id="modal-close-btn" aria-label="Назад">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <button type="button" class="modal-close-btn hoverable" id="modal-close-btn" data-dialog-close aria-label="Назад">
+      <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
         <line x1="19" y1="12" x2="5" y2="12"></line>
         <polyline points="12 5 5 12 12 19"></polyline>
       </svg>
@@ -812,6 +832,13 @@
     </filter>
   </svg>
 
-  <script type="module" src="app.js?v=20260725_v7"></script>
+  <noscript>
+    <div style="text-align: center; padding: 60px 20px; font-family: sans-serif; color: #ccc; background: #0d0d0d; min-height: 100vh;">
+      <h1>Даниил Щербинин — Мультимедийный Дизайнер</h1>
+      <p>Для просмотра портфолио необходимо включить JavaScript в вашем браузере.</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="app.js?v=20260906-flip"></script>
 </body>
 </html>

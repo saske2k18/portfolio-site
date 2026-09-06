@@ -1,0 +1,550 @@
+[
+  {
+    "id": "smart-home-interactive-system",
+    "title": "Интерактивная система для управления умным домом",
+    "category": "ui-ux",
+    "description": "Магистерская диссертация (МИЭТ 2026). Мобильное приложение, визуальный нодовый редактор сценарной логики без кода и удаленный интерфейс смарт-часов (Wearable UI).",
+    "coverImage": "/media/9c5402715a8a-smart-home-cover.webp",
+    "client": "Магистерская диссертация, МИЭТ",
+    "date": "2026-06",
+    "blocks": [
+      {
+        "type": "text",
+        "value": "<div class=\"project-editorial-intro\"><div class=\"intro-left\"><span class=\"editorial-label\" style=\"color: #f2e394;\">МАГИСТЕРСКАЯ ДИССЕРТАЦИЯ • НИУ МИЭТ 2026 • ИНСТИТУТ ЦИФРОВОГО ДИЗАЙНА</span><h3 class=\"editorial-main-title\" style=\"color: #f2e394;\">ИНТЕРАКТИВНАЯ СИСТЕМА ДЛЯ УПРАВЛЕНИЯ УМНЫМ ДОМОМ</h3><p style=\"font-size: 0.9rem; color: #a3b8aa; margin-top: 10px;\"><strong>Автор:</strong> Щербинин Даниил Андреевич<br><strong>Направление:</strong> 54.04.01 «Дизайн» (Образовательная программа «Лаборатория дизайна»)<br><strong>Руководитель:</strong> доц. Института ЦД Дубова А.А.</p></div><div class=\"intro-right\"><p class=\"editorial-lead\">Проект представляет собой комплексное мобильное приложение и носимый интерфейс (Wearable UI) с визуальным нодовым редактором сценариев автоматизации. Система позволяет создавать, редактировать, тестировать и сохранять сложные сценарии взаимодействия устройств без программирования.</p></div></div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"sh-hero-split-wrapper\"><div class=\"sh-hero-metrics-col\"><div class=\"metric-card\"><span class=\"metric-num\" style=\"color: #f2e394;\">3 Режима</span><span class=\"metric-desc\">Управление устройствами, Мониторинг и Настройка параметров</span></div><div class=\"metric-card\"><span class=\"metric-num\" style=\"color: #f2e394;\">No-Code / Low-Code</span><span class=\"metric-desc\">Визуальный нодовый редактор сценарной логики без программирования</span></div><div class=\"metric-card\"><span class=\"metric-num\" style=\"color: #f2e394;\">Wearable UI</span><span class=\"metric-desc\">Сокращённый мобильный интерфейс и удалённое управление с часов</span></div><div class=\"metric-card\"><span class=\"metric-num\" style=\"color: #f2e394;\">10 Пресетов</span><span class=\"metric-desc\">Готовые бытовые сценарии от «Доброе утро» до «Экономия энергии»</span></div></div><div class=\"sh-hero-images-col\"><div class=\"sh-hero-img-wrap\"><img class=\"sh-hero-img-raw\" src=\"/media/ae2ad9f26028-все-3-основных-экрана-вместе.webp\" alt=\"Три основных экрана системы\"></div><div class=\"sh-hero-img-wrap\"><img class=\"sh-hero-img-raw\" src=\"/media/48bbc6c7ea2e-нодовыи-редактор-сценарии.webp\" alt=\"Нодовый редактор и сценарии\"></div></div></div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"sh-split-block\"><div class=\"sh-split-text-col\"><div class=\"sh-panel\" style=\"margin: 0;\"><h3 class=\"sh-title-lg\">01. АКТУАЛЬНОСТЬ ТЕМЫ И ЦЕЛЬ ПРОЕКТА</h3><p style=\"font-size: 0.88rem; color: #f2e394; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 20px;\">Сложные бытовые сценарии — без программирования</p><h4 class=\"sh-title-md\">Актуальность темы</h4><p style=\"font-size: 0.98rem; line-height: 1.65; color: #e2e8e4; margin-bottom: 15px;\">Современный умный дом включает множество устройств: освещение, климат, розетки, датчики, бытовую технику и системы безопасности. Однако по мере роста количества устройств пользователю становится сложнее настраивать их совместную работу. Большинство приложений предлагают готовые сценарии или простые правила, но сложная логика часто скрыта в технических настройках, текстовых скриптах или разрозненных интерфейсах.</p><p style=\"font-size: 0.98rem; line-height: 1.65; color: #e2e8e4; margin-bottom: 20px;\">Проблема заключается в том, что пользователь понимает бытовую задачу — например, <em>«если я вернулся домой и температура ниже 20°C, включить отопление и тёплый пол»</em>, — но не всегда может удобно перевести её в формальную последовательность условий и действий. Поэтому актуальной становится разработка визуального инструмента, который позволяет собирать сценарии автоматизации в наглядной нодовой структуре.</p><div style=\"background: rgba(242, 227, 148, 0.08); border-left: 4px solid #f2e394; padding: 16px 20px; border-radius: 0 12px 12px 0; margin-top: 10px;\"><strong style=\"color: #f2e394; display: block; font-size: 0.95rem; margin-bottom: 6px; font-family: 'Outfit', sans-serif;\">ЦЕЛЬ ПРОЕКТА</strong><span style=\"font-size: 0.92rem; color: #ffffff; line-height: 1.6;\">Разработка мобильного приложения для управления умным домом с нодовым редактором сценариев автоматизации, позволяющим пользователю наглядно создавать, редактировать, тестировать и сохранять сложные сценарии взаимодействия устройств без программирования.</span></div></div></div><div class=\"sh-split-img-col\"><img class=\"sh-split-img-raw\" src=\"/media/b98aa7be9d7e-экран-устрои-ства-2.webp\" alt=\"Управление умным чайником\"></div></div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"sh-section-block\"><div class=\"sh-panel\"><h3 class=\"sh-title-lg\">02. КЛЮЧЕВЫЕ ЗАДАЧИ ПРОЕКТА</h3><p style=\"font-size: 0.88rem; color: #f2e394; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 20px;\">От анализа рынка до прототипа и проверки удобства</p><div class=\"sh-tasks-3d-grid\"><div class=\"sh-task-3d-card\"><div><div class=\"sh-task-badge\">01</div><h4 class=\"sh-task-title\">Анализ решений</h4></div><p class=\"sh-task-desc\">Проанализировать существующие решения в области управления умным домом, сценарной автоматизации и визуальных low-code редакторов.</p></div><div class=\"sh-task-3d-card\"><div><div class=\"sh-task-badge\">02</div><h4 class=\"sh-task-title\">Требования к UI</h4></div><p class=\"sh-task-desc\">Сформировать требования к мобильному интерфейсу, позволяющему создавать сценарии без программирования на основе условий и действий.</p></div><div class=\"sh-task-3d-card\"><div><div class=\"sh-task-badge\">03</div><h4 class=\"sh-task-title\">Структура сервиса</h4></div><p class=\"sh-task-desc\">Разработать структуру приложения с разделением на основные режимы: управление устройствами, мониторинг и настройка параметров.</p></div><div class=\"sh-task-3d-card\"><div><div class=\"sh-task-badge\">04</div><h4 class=\"sh-task-title\">Нодовый редактор</h4></div><p class=\"sh-task-desc\">Спроектировать нодовый редактор, в котором пользователь может визуально собирать сценарии из блоков: событие, условие, устройство и действие.</p></div><div class=\"sh-task-3d-card\"><div><div class=\"sh-task-badge\">05</div><h4 class=\"sh-task-title\">Прототипирование</h4></div><p class=\"sh-task-desc\">Реализовать прототип интерфейса, включающий главную панель умного дома, экраны устройств, список сценариев и сценарную логику.</p></div></div></div></div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"sh-section-block\"><div class=\"sh-panel\"><h3 class=\"sh-title-lg\">03. АНАЛИЗ СУЩЕСТВУЮЩИХ РЕШЕНИЙ И ИХ ПРОБЕЛЫ</h3><p style=\"font-size: 0.88rem; color: #f2e394; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 25px;\">Сравнительный анализ рынка и системное обоснование проектируемого решения</p><div class=\"sh-analysis-split-wrapper\"><div class=\"sh-analysis-col\"><h4 class=\"sh-title-md\" style=\"margin-bottom: 12px;\">Сравнение аналогов рынка</h4><div class=\"sh-analysis-col-inner\"><div class=\"sh-analog-card\"><div style=\"display: flex; align-items: center; justify-content: space-between;\"><strong style=\"color: #f2e394; font-size: 1.1rem; font-weight: 800;\">1. Мобильные приложения (Apple Home, Google Home, Яндекс)</strong><span style=\"font-size: 0.75rem; background: rgba(242,227,148,0.15); color: #f2e394; padding: 4px 10px; border-radius: 20px; font-weight: 700; white-space: nowrap;\">ПРИВЫЧНЫЙ UI</span></div><p style=\"font-size: 0.95rem; color: #e2e8e4; line-height: 1.55; margin: 0;\">Доступность и привычный мобильный формат. Однако сложная логика сведена к линейным правилам, без отображения структуры связей между устройствами.</p></div><div class=\"sh-analog-card\"><div style=\"display: flex; align-items: center; justify-content: space-between;\"><strong style=\"color: #f2e394; font-size: 1.1rem; font-weight: 800;\">2. No-Code сервисы (IFTTT и аналоги)</strong><span style=\"font-size: 0.75rem; background: rgba(242,227,148,0.15); color: #f2e394; padding: 4px 10px; border-radius: 20px; font-weight: 700; white-space: nowrap;\">ПРОСТЫЕ СВЯЗКИ</span></div><p style=\"font-size: 0.95rem; color: #e2e8e4; line-height: 1.55; margin: 0;\">Модель «если событие ➔ действие» удобна для базовых правил. При усложнении сценариев невозможно отслеживать разветвления и исключения.</p></div><div class=\"sh-analog-card\"><div style=\"display: flex; align-items: center; justify-content: space-between;\"><strong style=\"color: #f2e394; font-size: 1.1rem; font-weight: 800;\">3. Low-Code редакторы (Node-RED, Home Assistant)</strong><span style=\"font-size: 0.75rem; background: rgba(242,227,148,0.15); color: #f2e394; padding: 4px 10px; border-radius: 20px; font-weight: 700; white-space: nowrap;\">ДЛЯ ИНЖЕНЕРОВ</span></div><p style=\"font-size: 0.95rem; color: #e2e8e4; line-height: 1.55; margin: 0;\">Дают максимальную гибкость в потоках данных, но созданы для технически подготовленных пользователей. Не адаптированы под бытовой мобильный интерфейс.</p></div></div></div><div class=\"sh-analysis-col\"><h4 class=\"sh-title-md\" style=\"margin-bottom: 12px;\">Ключевые пробелы существующих систем</h4><div class=\"sh-analysis-col-inner\"><div class=\"sh-gap-card\"><div style=\"min-width: 32px; height: 32px; border-radius: 10px; background: rgba(242, 227, 148, 0.15); border: 1px solid #f2e394; color: #f2e394; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.95rem; flex-shrink: 0;\">01</div><p style=\"font-size: 0.95rem; color: #e2e8e4; line-height: 1.5; margin: 0;\">Большинство приложений отлично управляют устройствами вручную, но слабо показывают сложную автоматизацию.</p></div><div class=\"sh-gap-card\"><div style=\"min-width: 32px; height: 32px; border-radius: 10px; background: rgba(242, 227, 148, 0.15); border: 1px solid #f2e394; color: #f2e394; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.95rem; flex-shrink: 0;\">02</div><p style=\"font-size: 0.95rem; color: #e2e8e4; line-height: 1.5; margin: 0;\">Готовые сценарии не позволяют точно настроить поведение системы под реальные бытовые привычки владельца.</p></div><div class=\"sh-gap-card\"><div style=\"min-width: 32px; height: 32px; border-radius: 10px; background: rgba(242, 227, 148, 0.15); border: 1px solid #f2e394; color: #f2e394; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.95rem; flex-shrink: 0;\">03</div><p style=\"font-size: 0.95rem; color: #e2e8e4; line-height: 1.5; margin: 0;\">Текстовые и скриптовые редакторы требуют инженерных знаний и не подходят для массового пользователя.</p></div><div class=\"sh-gap-card\"><div style=\"min-width: 32px; height: 32px; border-radius: 10px; background: rgba(242, 227, 148, 0.15); border: 1px solid #f2e394; color: #f2e394; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.95rem; flex-shrink: 0;\">04</div><p style=\"font-size: 0.95rem; color: #e2e8e4; line-height: 1.5; margin: 0;\">При множестве устройств теряется понимание порядка, исключений и условий выполнения команд.</p></div><div class=\"sh-gap-card\"><div style=\"min-width: 32px; height: 32px; border-radius: 10px; background: rgba(242, 227, 148, 0.15); border: 1px solid #f2e394; color: #f2e394; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.95rem; flex-shrink: 0;\">05</div><p style=\"font-size: 0.95rem; color: #e2e8e4; line-height: 1.5; margin: 0;\">Отсутствует единая визуальная среда для наглядной сборки, проверки и сохранения сценарного графа.</p></div></div></div></div></div></div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"sh-section-block\"><div class=\"sh-panel\"><h3 class=\"sh-title-lg\">04. ВИЗУАЛЬНЫЙ ЯЗЫК И ОСНОВНЫЕ КОМПОНЕНТЫ ИНТЕРФЕЙСА</h3><p style=\"font-size: 0.98rem; line-height: 1.65; color: #e2e8e4; margin-bottom: 20px;\">Графическая система строится на спокойной домашней атмосфере: тёмно-зелёные панели создают ощущение технологичности, телесный/палевый цвет выделяет активные состояния, а фиолетовый используется для ключевых управляющих действий. 18 компонентов собраны в единую систему: устройства, условия и действия. На большом экране можно рассмотреть их с лёгким объёмным наклоном.</p><div id=\"sh-3d-floating-stage\" class=\"sh-3d-floating-stage\"><div class=\"sh-3d-floating-scene\"><div class=\"sh-3d-float-card wide-node float-pos-1\"><div class=\"sh-card-inner\"><img src=\"/media/27ec1b19037d-group-1000012472.webp\" alt=\"Нода расписания\"></div></div><div class=\"sh-3d-float-card float-pos-2\"><div class=\"sh-card-inner\"><img src=\"/media/e2abb524787e-property-1-frame-119.webp\" alt=\"Карточка выключателя\"></div></div><div class=\"sh-3d-float-card float-pos-3\"><div class=\"sh-card-inner\"><img src=\"/media/f4de2137ab83-property-1-frame-126.webp\" alt=\"Панель входных сигналов\"></div></div><div class=\"sh-3d-float-card float-pos-4\"><div class=\"sh-card-inner\"><img src=\"/media/1ddf0877ff82-frame-32.webp\" alt=\"Индикатор типа сенсора\"></div></div><div class=\"sh-3d-float-card float-pos-5\"><div class=\"sh-card-inner\"><img src=\"/media/cdf1e80b7953-sdfv.webp\" alt=\"Панель добавления\"></div></div><div class=\"sh-3d-float-card float-pos-6\"><div class=\"sh-card-inner\"><img src=\"/media/16720ba4b1e2-sdfvsdfvsdfv.webp\" alt=\"Виджет быстрого отклика\"></div></div><div class=\"sh-3d-float-card float-pos-7\"><div class=\"sh-card-inner\"><img src=\"/media/38349e2a71e3-frame-137.webp\" alt=\"Оператор условий\"></div></div><div class=\"sh-3d-float-card float-pos-8\"><div class=\"sh-card-inner\"><img src=\"/media/3ca77045babd-property-1-variant9.webp\" alt=\"Вентиль ИЛИ\"></div></div><div class=\"sh-3d-float-card float-pos-9\"><div class=\"sh-card-inner\"><img src=\"/media/e59729d5d322-property-1-variant5.webp\" alt=\"Селектор порогов\"></div></div><div class=\"sh-3d-float-card float-pos-10\"><div class=\"sh-card-inner\"><img src=\"/media/4763a26a2a2c-property-1-variant3.webp\" alt=\"Порт межнодовой связи\"></div></div><div class=\"sh-3d-float-card float-pos-11\"><div class=\"sh-card-inner\"><img src=\"/media/16b57cf32010-property-1-default.webp\" alt=\"Состояние покоя\"></div></div><div class=\"sh-3d-float-card float-pos-12\"><div class=\"sh-card-inner\"><img src=\"/media/608e1cd3c63c-vbwergbwergb.webp\" alt=\"Маркер условия\"></div></div><div class=\"sh-3d-float-card wide-node float-pos-13\"><div class=\"sh-card-inner\"><img src=\"/media/730d810b755c-group-1000012473.webp\" alt=\"Управление лампами\"></div></div><div class=\"sh-3d-float-card float-pos-14\"><div class=\"sh-card-inner\"><img src=\"/media/49239294133a-frame-138.webp\" alt=\"Блок таймера\"></div></div><div class=\"sh-3d-float-card float-pos-15\"><div class=\"sh-card-inner\"><img src=\"/media/237d95b2b104-property-1-variant6.webp\" alt=\"Силовое реле\"></div></div><div class=\"sh-3d-float-card float-pos-16\"><div class=\"sh-card-inner\"><img src=\"/media/f5e0722e3156-property-1-variant2.webp\" alt=\"Индикатор импульса\"></div></div><div class=\"sh-3d-float-card float-pos-17\"><div class=\"sh-card-inner\"><img src=\"/media/7015aa68b11f-property-1-variant4.webp\" alt=\"Виджет питания\"></div></div><div class=\"sh-3d-float-card float-pos-18\"><div class=\"sh-card-inner\"><img src=\"/media/ccee9e52daaa-property-1-variant10.webp\" alt=\"Статус выполнения\"></div></div></div></div></div></div>"
+      },
+      {
+        "type": "text",
+        "value": "<section class=\"sh-section-block sh-auth-section\"><div class=\"sh-auth-gallery\"><figure><img src=\"/media/90dd631814ba-экран-входа-1.webp\" alt=\"Экран входа в аккаунт\"><figcaption>Вход в существующий аккаунт</figcaption></figure><figure><img src=\"/media/a04ff63a35dc-экран-входа-2.webp\" alt=\"Экран регистрации нового пользователя\"><figcaption>Регистрация нового пользователя</figcaption></figure></div><div class=\"sh-auth-copy\"><header class=\"sh-auth-header\"><h3 class=\"sh-title-lg\">05. ГРУППА ЭКРАНОВ: ВХОД И РЕГИСТРАЦИЯ</h3><p class=\"sh-auth-kicker\">Стартовый сценарий для владельца или нового пользователя</p><p class=\"sh-auth-lead\">Первый контакт с системой построен вокруг двух понятных маршрутов. Владелец входит в профиль и получает доступ к квартире, устройствам и сохранённым сценариям. Новый пользователь создаёт защищённый контур дома, после чего система помогает подключить зоны и оборудование. Одинаковая структура экранов делает переход между входом и регистрацией предсказуемым.</p></header><div class=\"sh-auth-points\"><article><div class=\"sh-auth-feature-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3 5 6v5c0 4.5 2.8 7.8 7 10 4.2-2.2 7-5.5 7-10V6l-7-3Z\"/><path d=\"m9 12 2 2 4-4\"/></svg></div><div class=\"sh-auth-feature-copy\"><strong>Безопасный доступ</strong><span>Учётные данные отделяют личные настройки и права владельцев одной квартиры.</span></div></article><article><div class=\"sh-auth-feature-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"m3 11 9-7 9 7\"/><path d=\"M5 10v10h14V10\"/><circle cx=\"9\" cy=\"14\" r=\"1.3\"/><circle cx=\"15\" cy=\"14\" r=\"1.3\"/><path d=\"M10.3 14h3.4\"/></svg></div><div class=\"sh-auth-feature-copy\"><strong>Персональный контур</strong><span>После входа загружаются комнаты, устройства, расписания и сценарии конкретного дома.</span></div></article><article><div class=\"sh-auth-feature-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><circle cx=\"6\" cy=\"6\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/><path d=\"M8 6h5a3 3 0 0 1 3 3v1\"/><path d=\"m13 8 3 3 3-3\"/><path d=\"M16 13v2a3 3 0 0 0 2 3\"/></svg></div><div class=\"sh-auth-feature-copy\"><strong>Единый путь</strong><span>Вход и регистрация используют одинаковые поля, навигацию и подтверждение действия.</span></div></article></div></div></section>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"sh-section-block\"><div class=\"sh-panel\"><h3 class=\"sh-title-lg\">06. ГЛАВНАЯ ПАНЕЛЬ И УПРАВЛЕНИЕ УСТРОЙСТВАМИ</h3><p style=\"font-size: 0.9rem; color: #f2e394; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 30px;\">Единый центр управления, настройки и мониторинга</p><div class=\"sh-device-grid\"><article class=\"sh-device-showcase\"><div class=\"sh-device-copy\"><h4 class=\"sh-title-md\">Главная панель умного дома</h4><p>Главный экран представлен в трёх режимах: <strong>управление устройствами</strong>, <strong>настройка параметров</strong> и <strong>мониторинг энергопотребления</strong>. Верхний блок сохраняет логику выбора по системам и зонам, а нижняя часть адаптируется под задачу пользователя.</p></div><div class=\"sh-screen-gallery sh-screen-gallery-three\"><figure class=\"sh-screen-shot\"><img src=\"/media/f02968434cf4-экран-управления.webp\" alt=\"Главная панель в режиме управления\"><figcaption>Управление устройствами</figcaption></figure><figure class=\"sh-screen-shot\"><img src=\"/media/fe9e5361a863-окно-настрои-ки.webp\" alt=\"Главная панель в режиме настройки\"><figcaption>Настройка параметров</figcaption></figure><figure class=\"sh-screen-shot\"><img src=\"/media/aea58a074393-окно-мониторинга.webp\" alt=\"Главная панель в режиме мониторинга\"><figcaption>Мониторинг энергии</figcaption></figure></div></article><article class=\"sh-device-showcase\"><div class=\"sh-device-copy\"><h4 class=\"sh-title-md\">Управление устройствами: лампа и чайник</h4><p>Экраны устройств раскрывают включение и выключение, яркость лампы, температуру чайника, расписание и режим поддержания параметров. Визуальный образ устройства помогает быстрее понять его текущее состояние.</p></div><div class=\"sh-screen-gallery sh-screen-gallery-two\"><figure class=\"sh-screen-shot\"><img src=\"/media/9b1f7b7eb535-экран-устрои-ства-1.webp\" alt=\"Экран управления умным чайником\"><figcaption>Умный чайник</figcaption></figure><figure class=\"sh-screen-shot\"><img src=\"/media/04c2a1d27dd2-экран-устрои-ства-2.webp\" alt=\"Экран управления умной лампой\"><figcaption>Умная лампа</figcaption></figure></div></article></div></div></div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"sh-section-block\"><section class=\"sh-auth-section sh-scenario-overview\"><div class=\"sh-auth-gallery\"><figure><img src=\"/media/bb913e11aecd-список-сценариев.webp\" alt=\"Список готовых сценариев\"><figcaption>Библиотека готовых сценариев</figcaption></figure><figure><img src=\"/media/2b9bcdabe6b5-нодовыи-редактор.webp\" alt=\"Экран нодового редактора\"><figcaption>Визуальная сборка логики</figcaption></figure></div><div class=\"sh-auth-copy\"><header class=\"sh-auth-header\"><h3 class=\"sh-title-lg\">07. СЦЕНАРИИ АВТОМАТИЗАЦИИ И НОДОВЫЙ РЕДАКТОР</h3><p class=\"sh-auth-kicker\">Готовые шаблоны и графическая сборка сценарной логики</p><p class=\"sh-auth-lead\">Раздел объединяет десять бытовых шаблонов и визуальный редактор для собственных автоматизаций. Пользователь выбирает готовый сценарий или собирает цепочку из событий, условий и действий, видит связи между ними и проверяет результат до сохранения.</p></header><div class=\"sh-auth-points\"><article><div class=\"sh-auth-feature-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"13\" width=\"7\" height=\"7\" rx=\"1.5\"/><path d=\"M15 4v5h5\"/><path d=\"m17.5 2.5 0 3\"/><path d=\"m16 4 3 0\"/></svg></div><div class=\"sh-auth-feature-copy\"><strong>10 готовых сценариев</strong><span>Быстрый старт с шаблонами «Доброе утро», «Я вернулся», «Вечерний фильм» и другими.</span></div></article><article><div class=\"sh-auth-feature-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><circle cx=\"5\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"6\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/><path d=\"m7 11 9-4\"/><path d=\"m7 13 9 4\"/></svg></div><div class=\"sh-auth-feature-copy\"><strong>Наглядная логика</strong><span>События, условия, развилки и действия собираются в единый граф без программирования.</span></div></article><article><div class=\"sh-auth-feature-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"m8 5 10 7-10 7V5Z\"/><path d=\"m15 17 2 2 4-5\"/></svg></div><div class=\"sh-auth-feature-copy\"><strong>Проверка до запуска</strong><span>Редактор валидирует связи и показывает последовательность выполнения сценария.</span></div></article></div></div></section><div style=\"background: rgba(14, 23, 18, 0.95); border: 1px solid rgba(242, 227, 148, 0.3); border-radius: 16px; padding: 25px; margin-top: 25px;\"><div style=\"display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;\"><div><h4 class=\"sh-title-md\" style=\"margin: 0; color: #f2e394; font-size: 1.25rem;\">ЖИВОЙ ИНТЕРАКТИВНЫЙ НОДОВЫЙ СИМУЛЯТОР СЦЕНАРИЯ</h4><div id=\"sh-scenario-status-msg\" style=\"font-size: 0.85rem; color: #c8d3cc; margin-top: 4px;\">Нажмите «ТЕСТИРОВАТЬ СЦЕНАРИЙ» для валидации связей графа</div></div><div style=\"display: flex; gap: 10px; flex-wrap: wrap;\"><button id=\"sh-sim-btn\" class=\"sh-btn-sim\" type=\"button\">▶ ТЕСТИРОВАТЬ СЦЕНАРИЙ</button><button id=\"sh-reset-btn\" class=\"sh-btn-reset\" type=\"button\">СБРОС</button></div></div><div class=\"sh-simulator-split-layout\"><div id=\"sh-canvas-workspace\" class=\"sh-canvas-workspace\" style=\"height: 520px; overflow: hidden; position: relative;\"><svg id=\"sh-canvas-svg-layer\" class=\"sh-canvas-svg-layer\"></svg></div><div class=\"sh-node-library-panel\"><div style=\"color:#f2e394; font-weight:800; font-size:0.92rem; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:12px;\">Каталог Нод</div><div class=\"sh-node-library-top\"><div class=\"sh-search-input-wrap\"><input type=\"text\" id=\"sh-node-search\" placeholder=\"🔍 Поиск нод...\" class=\"sh-search-input\"></div></div><div class=\"sh-category-tabs-bar\"><button class=\"sh-cat-tab active-conditions\" data-cat=\"conditions\" type=\"button\">Условия</button><button class=\"sh-cat-tab\" data-cat=\"logic\" type=\"button\">Логика</button><button class=\"sh-cat-tab\" data-cat=\"actions\" type=\"button\">Действия</button><button class=\"sh-cat-tab\" data-cat=\"devices\" type=\"button\">Устройства</button></div><div id=\"sh-node-pills-list\" class=\"sh-node-pills-list\"></div></div></div></div></div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"sh-section-block\" style=\"width: 100%; max-width: 100%; box-sizing: border-box;\"><div class=\"sh-section05-split-wrapper sh-watch-split-wrapper\" style=\"width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 35px;\"><div class=\"sh-section05-text-col\"><div class=\"sh-text-card\"><h3 class=\"sh-title-lg\" style=\"margin-bottom: 6px;\">08. WEARABLE UI & СИМУЛЯТОР СМАРТ-ЧАСОВ</h3><p style=\"font-size: 1.05rem; color: #f2e394; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; margin: 0;\">Микро-интерфейс носимых устройств для быстрого контроля на запястье</p></div><div class=\"sh-text-card\"><h4 class=\"sh-title-md\" style=\"font-size: 1.3rem; margin-bottom: 8px; color: #f2e394;\">Компактный Wearable UI</h4><p style=\"font-size: 1.15rem; line-height: 1.65; color: #e2e8e4; margin: 0;\">Специально адаптированный круглый микро-интерфейс для смарт-часов (44mm). Обеспечивает быстрый просмотр температуры, замков и запуск сценариев в 1 касание.</p></div><div class=\"sh-text-card\"><h4 class=\"sh-title-md\" style=\"font-size: 1.3rem; margin-bottom: 8px; color: #f2e394;\">Интерактивный Безель</h4><p style=\"font-size: 1.15rem; line-height: 1.65; color: #e2e8e4; margin: 0;\">Нажимайте на безель часов, кнопки навигации или любую миниатюру в сетке ниже для переключения 12 экранов Wearable UI: от кипячения чайника (40°C–100°C) до статуса замков.</p></div><div class=\"sh-text-card\" style=\"border-left: 4px solid #f2e394; background: rgba(242, 227, 148, 0.08);\"><strong style=\"color: #f2e394; display: block; font-size: 1.1rem; margin-bottom: 8px; font-family: 'Outfit', sans-serif; letter-spacing: 0.04em;\">КЛЮЧЕВЫЕ ВОЗМОЖНОСТИ WEARABLE UI</strong><span style=\"font-size: 1.08rem; color: #ffffff; line-height: 1.7; display: block;\">✦ 12 реальных экранов носимого интерфейса<br>✦ Увеличенный симулятор с поворотным безелем<br>✦ Интерактивная галерея всех 12 мокапов часов</span></div></div><div class=\"sh-section05-images-col sh-watch-images-col\"><div id=\"sh-watch-simulator-app\" class=\"sh-watch-simulator-container\"><div class=\"sh-watch-frame-outer\"><div class=\"sh-watch-frame-body\"><div id=\"sh-watch-bezel\" class=\"sh-watch-bezel-ring\" title=\"Кликните для поворота безеля\"></div><div id=\"sh-watch-screen-display\" class=\"sh-watch-screen-viewport\"></div></div></div><div class=\"sh-watch-controls-bar\"><button id=\"sh-watch-prev\" class=\"sh-btn-reset\" type=\"button\">◀ Пред. экран</button><span id=\"sh-watch-counter\" class=\"sh-watch-counter-badge\">Экран 1 / 12</span><button id=\"sh-watch-next\" class=\"sh-btn-sim\" type=\"button\">След. экран ▶</button></div><div class=\"sh-watch-info-panel\"><h5 id=\"sh-watch-title-text\" class=\"sh-watch-info-title\">01. Выбор целевой температуры нагрева (40°C–100°C)</h5><p id=\"sh-watch-desc-text\" class=\"sh-watch-info-desc\">Сегментное колесо калибровки целевого нагрева чайника от 0°C до 100°C с быстрыми метками 40°C, 60°C, 80°C и 100°C.</p></div></div></div></div><div class=\"sh-watch-gallery-section\"><h4 class=\"sh-title-md\" style=\"margin: 0 0 16px 0; color: #f2e394; font-size: 1.25rem;\">ПОЛНАЯ СЕТКА ЭКРАНОВ WEARABLE UI</h4><div id=\"sh-watch-gallery-grid\" class=\"sh-watch-gallery-grid\"></div></div></div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"project-closing-section\" style=\"margin-top: 40px; width: 100%; max-width: 100%; box-sizing: border-box;\"><div class=\"closing-card sh-closing-card\"><span class=\"closing-badge\" style=\"color: #f2e394;\">ФИНАЛ КЕЙСА</span><h2 class=\"closing-title\" style=\"color: #ffffff;\">СПАСИБО ЗА ПРОСМОТР!</h2><p class=\"closing-lead\" style=\"color: #e2e8e4;\">Благодарю за внимание к проекту! Открыт для обсуждения сложных UI/UX-систем, разработки мобильных и носимых приложений (Wearable UI), сценарной автоматизации и коммерческого сотрудничества.</p><div class=\"closing-contacts-grid\"><a href=\"https://t.me/Saske_2k18\" target=\"_blank\" class=\"closing-contact-item sh-contact-item hoverable\"><div class=\"contact-icon sh-contact-icon\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21.5 2L2 9.5l7 3 3 7 3.5-5.5L20 18l1.5-16z\"/></svg></div><div class=\"contact-meta\"><span class=\"contact-type\" style=\"color: #f2e394;\">Telegram</span><span class=\"contact-val\" style=\"color: #ffffff;\">@Saske_2k18</span></div></a><a href=\"mailto:shcherbinindaniil@gmail.com\" class=\"closing-contact-item sh-contact-item hoverable\"><div class=\"contact-icon sh-contact-icon\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z\"/><polyline points=\"22,6 12,13 2,6\"/></svg></div><div class=\"contact-meta\"><span class=\"contact-type\" style=\"color: #f2e394;\">Email</span><span class=\"contact-val\" style=\"color: #ffffff;\">shcherbinindaniil@gmail.com</span></div></a><a href=\"tel:+79029397362\" class=\"closing-contact-item sh-contact-item hoverable\"><div class=\"contact-icon sh-contact-icon\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg></div><div class=\"contact-meta\"><span class=\"contact-type\" style=\"color: #f2e394;\">Телефон</span><span class=\"contact-val\" style=\"color: #ffffff;\">+7 (902) 939-73-62</span></div></a><div class=\"closing-contact-item sh-contact-item\"><div class=\"contact-icon sh-contact-icon\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg></div><div class=\"contact-meta\"><span class=\"contact-type\" style=\"color: #f2e394;\">Локация</span><span class=\"contact-val\" style=\"color: #ffffff;\">Москва, м. Ботанический сад</span></div></div></div></div></div>"
+      }
+    ]
+  },
+  {
+    "id": "vniizht-services-catalog",
+    "title": "Корпоративный каталог услуг АО «ВНИИЖТ»",
+    "category": "Разработка полиграфии",
+    "description": "Дизайн-концепция, верстка и подготовка к печати корпоративного каталога АО «ВНИИЖТ»: 148 полос, семь направлений услуг и единая система визуальной навигации.",
+    "coverImage": "/media/bf7c93749c50-vniizht-project-cover.webp",
+    "client": "АО «ВНИИЖТ» (Холдинг «РЖД»)",
+    "date": "2026",
+    "blocks": [],
+    "catalog": {
+      "eyebrow": "Дизайн издания / 2026",
+      "title": "Наука в одном издании.",
+      "lead": "Каталог услуг АО «ВНИИЖТ»: исследования, технологии и инженерные решения в единой системе. 148 полос о возможностях института — от истории и инфраструктуры до испытаний и образования.",
+      "role": "Дизайн-концепция, верстка, подготовка к печати",
+      "author": "Даниил Щербинин",
+      "pdf": "/media/750a66d850dc-каталог-рус.pdf",
+      "stats": [
+        {
+          "value": "148",
+          "label": "полос в издании"
+        },
+        {
+          "value": "7",
+          "label": "направлений услуг"
+        },
+        {
+          "value": "16",
+          "label": "разворотов в обзоре"
+        }
+      ],
+      "story": {
+        "title": "Сложная информация. Ясная структура.",
+        "body": "В одном каталоге встречаются история института, цифровые сервисы, технические характеристики оборудования и образовательные программы. Задача дизайна — связать этот разный по плотности материал, сохранить точность и помочь читателю быстро найти нужное направление.",
+        "note": "Работа охватывает дизайн-концепцию, верстку и подготовку издания к печати. Основу подачи составляют цветовая навигация, выразительные заголовки и повторяемые модули для изображений, описаний и ключевых показателей."
+      },
+      "system": {
+        "title": "Единый язык для разных задач.",
+        "body": "У каждого из семи направлений свой цвет. Крупные номера отмечают разделы, пиктограммы помогают ориентироваться в содержании, а единая иерархия заголовков, подписей и числовых акцентов связывает развороты. Модули меняют размер под материал: от короткой характеристики до схемы или линии времени."
+      },
+      "production": {
+        "title": "От макета к изданию.",
+        "body": "Каталог подготовлен в PDF: 148 полос с обложкой, содержанием, семью направлениями услуг и контактами института. Полная версия позволяет последовательно рассмотреть все страницы, включая материалы за пределами этого обзора."
+      },
+      "slides": [
+        {
+          "id": "210835",
+          "src": "/media/1f95200ab99c-снимок-экрана-2026-07-27-210835.webp",
+          "title": "ВНИИЖТ — превращаем науку в результат",
+          "pages": "Обложка",
+          "group": "Об институте",
+          "kind": "cover",
+          "note": "Синий градиент, крупное название и геометрический знак задают визуальный характер издания."
+        },
+        {
+          "id": "210843",
+          "src": "/media/421125a713cb-снимок-экрана-2026-07-27-210843.webp",
+          "title": "Содержание. Семь направлений",
+          "pages": "Без номера",
+          "group": "Об институте",
+          "kind": "spread",
+          "note": "Крупные номера и семь цветовых акцентов разделяют направления услуг. Список подразделов сразу показывает структуру каталога."
+        },
+        {
+          "id": "210902",
+          "src": "/media/becb3471763c-снимок-экрана-2026-07-27-210902.webp",
+          "title": "ВНИИЖТ сегодня и миссия",
+          "pages": "3–4",
+          "group": "Об институте",
+          "kind": "spread",
+          "note": "Текст о миссии уравновешен круговой инфографикой. Красный акцент связывает ключевой тезис с цифрами института."
+        },
+        {
+          "id": "210917",
+          "src": "/media/1bbb44dfbe2a-снимок-экрана-2026-07-27-210917.webp",
+          "title": "Стратегические цели и ценности",
+          "pages": "5–6",
+          "group": "Об институте",
+          "kind": "spread",
+          "note": "Стрелки задают ритм стратегическим целям, а цветные пиктограммы собирают ценности в компактную систему."
+        },
+        {
+          "id": "210924",
+          "src": "/media/4075cd9c4431-снимок-экрана-2026-07-27-210924.webp",
+          "title": "Инфраструктура и клиенты",
+          "pages": "7–8",
+          "group": "Об институте",
+          "kind": "spread",
+          "note": "Карточки инфраструктуры соседствуют с изометрической схемой клиентов. Два способа подачи разделяют факты и связи."
+        },
+        {
+          "id": "210941",
+          "src": "/media/f51fe37e62b5-снимок-экрана-2026-07-27-210941.webp",
+          "title": "Международная деятельность",
+          "pages": "9–10",
+          "group": "Об институте",
+          "kind": "spread",
+          "note": "Двухколоночный текст дополнен картой. Цвет и штриховка помогают различать географию сотрудничества."
+        },
+        {
+          "id": "210950",
+          "src": "/media/ae89c6c724ae-снимок-экрана-2026-07-27-210950.webp",
+          "title": "История института",
+          "pages": "11–12",
+          "group": "Об институте",
+          "kind": "spread",
+          "note": "Линия времени проходит через весь разворот. Крупные даты, архивные фотографии и текстовые блоки чередуются вокруг одной оси."
+        },
+        {
+          "id": "210957",
+          "src": "/media/4df852c72f0d-снимок-экрана-2026-07-27-210957.webp",
+          "title": "Научные исследования и разработка технологий",
+          "pages": "Без номера",
+          "group": "Исследования",
+          "kind": "spread",
+          "note": "Раздел открывается крупным номером 01 и голубым градиентом. Краткое содержание и графика связей создают паузу перед плотными страницами."
+        },
+        {
+          "id": "211008",
+          "src": "/media/ebde18fbf50f-снимок-экрана-2026-07-27-211008.webp",
+          "title": "Аналитика и управление данными",
+          "pages": "33–34",
+          "group": "Цифровые решения",
+          "kind": "spread",
+          "note": "Повторяемые светлые модули объединяют изображения и описания услуг. Синий заголовок отмечает направление каталога."
+        },
+        {
+          "id": "211015",
+          "src": "/media/660edb2c17ba-снимок-экрана-2026-07-27-211015.webp",
+          "title": "Беспилотные и роботизированные технологии",
+          "pages": "39–40",
+          "group": "Цифровые решения",
+          "kind": "spread",
+          "note": "Крупная иллюстрация режимных карт ведения поездов занимает левую страницу. Справа компактные карточки раскрывают беспилотные технологии."
+        },
+        {
+          "id": "211023",
+          "src": "/media/5c35ee244b19-снимок-экрана-2026-07-27-211023.webp",
+          "title": "Цифровые решения: реализованные проекты",
+          "pages": "43–44",
+          "group": "Цифровые решения",
+          "kind": "spread",
+          "note": "На синем поле собраны проекты, изображения и короткие описания. Белые карточки с крупными числами выделяют масштаб цифровых систем."
+        },
+        {
+          "id": "211037",
+          "src": "/media/17ffcf2ed619-снимок-экрана-2026-07-27-211037.webp",
+          "title": "Диагностика и дефектоскопия",
+          "pages": "65–66",
+          "group": "Инженерные решения",
+          "kind": "spread",
+          "note": "Оранжевые блоки объединяют фотографии оборудования и технические характеристики. Назначение вынесено отдельно, чтобы упростить сравнение решений."
+        },
+        {
+          "id": "211056",
+          "src": "/media/dbaec4dcd82d-снимок-экрана-2026-07-27-211056.webp",
+          "title": "Инженерные проекты: поезд и вагон-лаборатория",
+          "pages": "86",
+          "group": "Проектирование",
+          "kind": "page",
+          "note": "Две вертикально расположенные карточки показывают реализованные проекты. Зеленый фон связывает страницу с направлением проектирования."
+        },
+        {
+          "id": "211103",
+          "src": "/media/56c80381cbb7-снимок-экрана-2026-07-27-211103.webp",
+          "title": "Испытательный центр в цифрах",
+          "pages": "91–92",
+          "group": "Испытания",
+          "kind": "spread",
+          "note": "Оливковый цвет объединяет разворот, а белые карточки разделяют объекты испытаний и ключевые показатели центра."
+        },
+        {
+          "id": "211119",
+          "src": "/media/6d2fb14d428a-снимок-экрана-2026-07-27-211119.webp",
+          "title": "Испытания пути и контактной сети",
+          "pages": "101–102",
+          "group": "Испытания",
+          "kind": "spread",
+          "note": "Текстовые модули и пиктограммы систематизируют виды испытаний. Три фотографии на правой странице показывают разные условия работы."
+        },
+        {
+          "id": "211140",
+          "src": "/media/a7eace1d1f89-снимок-экрана-2026-07-27-211140.webp",
+          "title": "Комплексное научное сопровождение",
+          "pages": "127–128",
+          "group": "Научное сопровождение",
+          "kind": "spread",
+          "note": "Четыре красных модуля объединяют изображения, описания и короткие тематические метки. Повторяемая структура удерживает насыщенный разворот."
+        },
+        {
+          "id": "211149",
+          "src": "/media/307e8479c18f-снимок-экрана-2026-07-27-211149.webp",
+          "title": "Соискание и подготовка к экзаменам",
+          "pages": "135–136",
+          "group": "Компетенции",
+          "kind": "spread",
+          "note": "Нейтральные серые поля и две крупные фотографии меняют ритм каталога. Короткие подписи оставляют внимание на возможностях обучения."
+        },
+        {
+          "id": "211201",
+          "src": "/media/70584295311b-снимок-экрана-2026-07-27-211201.webp",
+          "title": "Образовательные программы по сварке",
+          "pages": "141–142",
+          "group": "Компетенции",
+          "kind": "spread",
+          "note": "Фотографии практической работы объединены с описаниями программ в четыре модуля. Сдержанный серый фон поддерживает учебный раздел."
+        }
+      ],
+      "narrative": {
+        "title": "От смысла к форме.",
+        "lead": "Как рассказать об институте с вековой историей — и не превратить каталог в архив? В основе издания — движение от научного опыта к технологиям, проверке и передаче знаний.",
+        "chapters": [
+          {
+            "title": "Сначала — понять масштаб.",
+            "body": "История ВНИИЖТ начинается в 1918 году. За этим названием — не одна технология, а целая научная школа. Поэтому первая часть каталога знакомит с институтом: его прошлым, миссией и ценностями. До подробного перечня услуг читатель получает ответ на вопрос: кто стоит за этими решениями?",
+            "decision": "Дизайн-решение: хронология превращает десятилетия в последовательный маршрут, а пиктограммы и короткие тезисы делают ценности наглядными.",
+            "mockups": [
+              "history",
+              "values"
+            ]
+          },
+          {
+            "title": "Затем — упорядочить сложное.",
+            "body": "Цифровые сервисы, роботизированные технологии и диагностическое оборудование требуют разного рассказа. Одному продукту нужна схема, другому — фотография, третьему — перечень возможностей. На этих разворотах общая сетка удерживает разнородный материал, не заставляя все услуги выглядеть одинаково.",
+            "decision": "Дизайн-решение: повторяемые модули и цвет раздела задают ориентиры; размер изображения и плотность текста меняются под конкретную задачу.",
+            "mockups": [
+              "digital",
+              "engineering"
+            ]
+          },
+          {
+            "title": "Показать, чем подтверждён результат.",
+            "body": "Исследования продолжаются в испытаниях: институт проводит сертификационные, приёмочные и ресурсные проверки. В каталоге этот масштаб раскрывается через испытательный центр, его возможности и инфраструктуру. Здесь важны не декоративные обещания, а факты, которые можно быстро увидеть и сопоставить.",
+            "decision": "Дизайн-решение: крупные числовые акценты собирают первый уровень чтения, фотографии дают контекст, пояснения раскрывают детали.",
+            "mockups": [
+              "testing"
+            ]
+          },
+          {
+            "title": "Завершить не продуктом, а знанием.",
+            "body": "Работа института не заканчивается созданием технологии. Научное сопровождение и образовательные программы помогают применять и развивать накопленный опыт. Поэтому заключительная часть каталога переводит внимание с оборудования на людей: специалистов, исследователей и будущих носителей компетенций.",
+            "decision": "Дизайн-решение: та же система заголовков и рубрикации связывает научные услуги и обучение с остальным изданием. Разные направления складываются в один узнаваемый каталог.",
+            "mockups": [
+              "science",
+              "education"
+            ]
+          }
+        ],
+        "sources": [
+          {
+            "title": "История института",
+            "url": "https://vniizht.ru/history/events/"
+          },
+          {
+            "title": "Направления работы ВНИИЖТ",
+            "url": "https://www.vniizht.ru/"
+          }
+        ]
+      },
+      "mockups": [
+        {
+          "id": "cover",
+          "src": "/media/73d2ab696750-cover.webp",
+          "slideId": "210835"
+        },
+        {
+          "id": "values",
+          "src": "/media/795dcb42732e-values.webp",
+          "slideId": "210917"
+        },
+        {
+          "id": "history",
+          "src": "/media/6d5bafc9c54f-spread-210950.webp",
+          "slideId": "210950"
+        },
+        {
+          "id": "digital",
+          "src": "/media/ff622b7b2dac-spread-211015.webp",
+          "slideId": "211015"
+        },
+        {
+          "id": "testing",
+          "src": "/media/e3faf9806fb9-spread-211103.webp",
+          "slideId": "211103"
+        },
+        {
+          "id": "education",
+          "src": "/media/ce3e07ed204b-spread-211149.webp",
+          "slideId": "211149"
+        },
+        {
+          "id": "engineering",
+          "src": "/media/34cd303ea291-spread-211037.webp",
+          "slideId": "211037"
+        },
+        {
+          "id": "science",
+          "src": "/media/5523891c3f0d-spread-211140.webp",
+          "slideId": "211140"
+        }
+      ]
+    }
+  },
+  {
+    "id": "gothic-architecture-interactive-app",
+    "title": "Архитектура. Готика",
+    "category": "3d",
+    "description": "Интерактивное обучающее приложение на UE5: 3D-модель Кёльнского собора с изучением архитектурных элементов, PBR-текстурами и модулем тестирования.",
+    "coverImage": "/media/c2e68043df23-gothic-cover-preview.webp",
+    "client": "Бакалаврская работа, МИЭТ",
+    "date": "2025-06",
+    "blocks": [
+      {
+        "type": "text",
+        "value": "<div class=\"project-editorial-intro\">\n  <div class=\"intro-left\">\n    <span class=\"editorial-label\">БАКАЛАВРСКАЯ РАБОТА • МИЭТ 2025</span>\n    <h3 class=\"editorial-main-title\">ИНТЕРАКТИВНОЕ ЦИФРОВОЕ ОБУЧАЮЩЕЕ ПРИЛОЖЕНИЕ «АРХИТЕКТУРА. ГОТИКА»</h3>\n  </div>\n  <div class=\"intro-right\">\n    <p class=\"editorial-lead\">Готическая архитектура — ключевой этап европейского зодчества. Цель проекта — создать интерактивную 3D-модель Кёльнского собора в Unreal Engine 5 с возможностью детального изучения его конструктивных особенностей и архитектурных элементов.</p>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"project-editorial-grid-1\">\n  <div class=\"editorial-col-7 hoverable\">\n    <img src=\"/media/14e1d7bd4c70-левое-правое-большое.webp\" alt=\"Кёльнский собор — главный ракурс приложения\" loading=\"lazy\">\n  </div>\n  <div class=\"editorial-col-5\">\n    <div class=\"editorial-sub-card hoverable\">\n      <img src=\"/media/cee304146725-второе-фото.webp\" alt=\"Интерфейс приложения — дополнительный вид\" loading=\"lazy\">\n    </div>\n    <div class=\"editorial-sub-card hoverable\">\n      <img src=\"/media/ae59fb115db0-третье-фото.webp\" alt=\"Детализация сцены — дополнительный вид\" loading=\"lazy\">\n    </div>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"metrics-editorial-grid\">\n  <div class=\"metric-card\">\n    <span class=\"metric-num\">157 м</span>\n    <span class=\"metric-desc\">Высота башен Кёльнского собора в масштабе 1:1</span>\n  </div>\n  <div class=\"metric-card\">\n    <span class=\"metric-num\">290 416</span>\n    <span class=\"metric-desc\">Полигонов в детализированной 3D-модели</span>\n  </div>\n  <div class=\"metric-card\">\n    <span class=\"metric-num\">363 006</span>\n    <span class=\"metric-desc\">Вершин для точности архитектурного декора</span>\n  </div>\n  <div class=\"metric-card\">\n    <span class=\"metric-num\">4K</span>\n    <span class=\"metric-desc\">Разрешение PBR-текстур (4096 × 4096 px)</span>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div style=\"width: 100%;\">\n  <h3 class=\"pipeline-section-title\">АРХИТЕКТУРНЫЕ ЧЕРТЕЖИ И ИСТОРИЧЕСКИЕ РЕФЕРЕНСЫ</h3>\n  <div style=\"display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;\">\n    <div class=\"editorial-contain-card\" style=\"padding: 20px;\">\n      <img src=\"/media/8c614f0d3cbe-hasak-der-dom-zu-ko-ln-bild-18-westansicht-boisseree.webp\" alt=\"Западный фасад (Буассере)\" loading=\"lazy\" style=\"max-height: 360px;\">\n      <span class=\"contain-card-caption\">Западный фасад собора</span>\n      <span class=\"contain-card-subtext\">Чертёж С. Буассере (1816–1880 гг.)</span>\n    </div>\n    <div class=\"editorial-contain-card\" style=\"padding: 20px;\">\n      <img src=\"/media/969674c6b98e-architecture-gothic-and-renaissance-1884-illustration-.webp\" alt=\"Срез аркбутана\" loading=\"lazy\" style=\"max-height: 360px;\">\n      <span class=\"contain-card-caption\">Конструкция аркбутана</span>\n      <span class=\"contain-card-subtext\">Гравированный срез (1884 г.)</span>\n    </div>\n    <div class=\"editorial-contain-card\" style=\"padding: 20px;\">\n      <img src=\"/media/b33a1031953e-bd6d018b4163605a7ab35df7ddc16a7f.webp\" alt=\"Декор фасада\" loading=\"lazy\" style=\"max-height: 360px;\">\n      <span class=\"contain-card-caption\">Фрагмент декора фасада</span>\n      <span class=\"contain-card-subtext\">Обмеры стрельчатых арок</span>\n    </div>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"wireframe-feature-grid\">\n  <div class=\"wireframe-specs-card\">\n    <h3 class=\"pipeline-section-title\">3D-КАРКАС И ХАРАКТЕРИСТИКИ МОДЕЛИ</h3>\n    <div class=\"wireframe-spec-item\">\n      <span class=\"wireframe-spec-label\">01. ГЕОМЕТРИЧЕСКАЯ СЛОЖНОСТЬ</span>\n      <span class=\"wireframe-spec-val\">290 416 Полигонов / 363 006 Вершин</span>\n      <p class=\"wireframe-spec-desc\">Оптимальный порог детализации для работы приложения в 60 FPS в Unreal Engine 5.</p>\n    </div>\n    <div class=\"wireframe-spec-item\">\n      <span class=\"wireframe-spec-label\">02. МОДУЛЬНАЯ АРХИТЕКТУРА</span>\n      <span class=\"wireframe-spec-val\">Static Mesh Instancing</span>\n      <p class=\"wireframe-spec-desc\">Повторно используемые модули (контрфорсы, пинакли, арки) снижают нагрузку на VRAM.</p>\n    </div>\n    <div class=\"wireframe-spec-item\">\n      <span class=\"wireframe-spec-label\">03. МАСШТАБИРОВАНИЕ 1:1</span>\n      <span class=\"wireframe-spec-val\">Метрическая система</span>\n      <p class=\"wireframe-spec-desc\">Высота башен — ~157 м, длина — ~144 м для корректной работы света Lumen.</p>\n    </div>\n  </div>\n  <div class=\"wireframe-img-wrapper\">\n    <img src=\"/media/106ba239adc4-wireframe-model.webp\" alt=\"Wireframe модель Кёльнского собора\" loading=\"lazy\">\n    <span class=\"contain-card-caption\">Полный сетчатый каркас (Wireframe) Кёльнского собора</span>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"pipeline-editorial-section\">\n  <h3 class=\"pipeline-section-title\">ПАЙПЛАЙН РАЗРАБОТКИ МОДЕЛИ И СЦЕНЫ</h3>\n  <div class=\"pipeline-cards-grid\">\n    <div class=\"pipeline-card\">\n      <span class=\"pipeline-step\">01</span>\n      <h4 class=\"pipeline-card-title\">Анализ и данные</h4>\n      <p class=\"pipeline-card-desc\">Изучение исторических чертежей и определение модулей.</p>\n    </div>\n    <div class=\"pipeline-card\">\n      <span class=\"pipeline-step\">02</span>\n      <h4 class=\"pipeline-card-title\">3D-моделирование</h4>\n      <p class=\"pipeline-card-desc\">Полигональное моделирование в Blender в масштабе 1:1.</p>\n    </div>\n    <div class=\"pipeline-card\">\n      <span class=\"pipeline-step\">03</span>\n      <h4 class=\"pipeline-card-title\">PBR-текстурирование</h4>\n      <p class=\"pipeline-card-desc\">Процедурные карты камня и металла до 4K в Substance Painter.</p>\n    </div>\n    <div class=\"pipeline-card\">\n      <span class=\"pipeline-step\">04</span>\n      <h4 class=\"pipeline-card-title\">Сборка в UE5</h4>\n      <p class=\"pipeline-card-desc\">Lumen-освещение и Blueprint-интерактивность в Unreal Engine 5.</p>\n    </div>\n    <div class=\"pipeline-card\">\n      <span class=\"pipeline-step\">05</span>\n      <h4 class=\"pipeline-card-title\">UI/UX &amp; Тесты</h4>\n      <p class=\"pipeline-card-desc\">Интерфейс в Figma и модуль проверки знаний.</p>\n    </div>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div style=\"width: 100%;\">\n  <h3 class=\"pipeline-section-title\">КЛЮЧЕВЫЕ 3D-ЭЛЕМЕНТЫ И PBR-МАТЕРИАЛЫ</h3>\n  <div style=\"display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 25px;\">\n    <div class=\"editorial-contain-card\">\n      <img src=\"/media/4c5edbaf9c80-picture3.webp\" alt=\"Шпиль / Пинакль\" loading=\"lazy\">\n      <span class=\"contain-card-caption\">Башенка-пинакль</span>\n    </div>\n    <div class=\"editorial-contain-card\">\n      <img src=\"/media/2c315edbaeeb-picture4.webp\" alt=\"Аркбутан собора\" loading=\"lazy\">\n      <span class=\"contain-card-caption\">Готический аркбутан</span>\n    </div>\n    <div class=\"editorial-contain-card\">\n      <img src=\"/media/995d5b53c9a1-picture5.webp\" alt=\"Оконный проем с масверком\" loading=\"lazy\">\n      <span class=\"contain-card-caption\">Окно со стрельчатой аркой</span>\n    </div>\n  </div>\n  <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 20px;\">\n    <div class=\"editorial-contain-card\">\n      <img src=\"/media/92d353c779a2-picture1.webp\" alt=\"PBR-материал ковки\" loading=\"lazy\">\n      <span class=\"contain-card-caption\">PBR-материал: Кованый металл (4K)</span>\n    </div>\n    <div class=\"editorial-contain-card\">\n      <img src=\"/media/65e875818277-picture2.webp\" alt=\"PBR-материал камня\" loading=\"lazy\">\n      <span class=\"contain-card-caption\">PBR-материал: Известняковая кладка (4K)</span>\n    </div>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"ui-design-system-section\">\n  <div class=\"ui-ds-header\">\n    <h3 class=\"pipeline-section-title\">ДИЗАЙН-СИСТЕМА И ТИПОГРАФИКА UI</h3>\n  </div>\n  <div class=\"ui-ds-grid\">\n    <div class=\"ui-ds-card\">\n      <div class=\"ui-ds-card-title\">Шрифтовая гарнитура UI</div>\n      <div class=\"ui-typo-item\">\n        <span class=\"ui-typo-meta\" style=\"font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-color); opacity: 0.85; margin-bottom: 2px;\">Крупный заголовок UI (H1)</span>\n        <span class=\"ui-typo-sample gothic-title\" style=\"font-family: 'Palatino Linotype', 'Palatino', Georgia, serif; font-size: 1.8rem; font-weight: 700;\">ВЫБЕРИТЕ ЭТАП РАЗВИТИЯ</span>\n        <span class=\"ui-typo-meta\">Гарнитура: <strong>Palatino Linotype Bold</strong> (Антиква). Предназначен для главных разделов, названий модулей и крупных акцентных заголовков.</span>\n      </div>\n      <div class=\"ui-typo-item\">\n        <span class=\"ui-typo-meta\" style=\"font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-color); opacity: 0.85; margin-bottom: 2px;\">Второстепенный заголовок (H2)</span>\n        <span class=\"ui-typo-sample gothic-title\" style=\"font-family: 'Palatino Linotype', 'Palatino', Georgia, serif; font-size: 1.35rem; font-weight: 700;\">КЁЛЬНСКИЙ СОБОР И ЕГО ЭЛЕМЕНТЫ</span>\n        <span class=\"ui-typo-meta\">Гарнитура: <strong>Palatino Linotype Semibold</strong> (Антиква). Используется для подзаголовков карточек, списков и описания конструктивных элементов.</span>\n      </div>\n      <div class=\"ui-typo-item\">\n        <span class=\"ui-typo-meta\" style=\"font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-color); opacity: 0.85; margin-bottom: 2px;\">Основной текст и описания</span>\n        <span class=\"ui-typo-sample\" style=\"font-family: 'Gilroy', var(--font-body); font-size: 1.1rem; font-weight: 500; line-height: 1.6; color: #ffffff;\">Аркбутан — в готической архитектуре наружная полуарка, передающая давление свода на опорный столб (контрфорс). Интерактивная модель позволяет детально изучить каждый элемент каркаса собора в реальном времени.</span>\n        <span class=\"ui-typo-meta\">Гарнитура: <strong>Gilroy Regular / Medium</strong> (Гротеск). Используется для основного массива текстовой информации, описаний и подсказок в интерфейсе.</span>\n      </div>\n      <div class=\"ui-typo-item\">\n        <span class=\"ui-typo-meta\" style=\"font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-color); opacity: 0.85; margin-bottom: 2px;\">Кнопки и служебный интерфейс</span>\n        <span class=\"ui-typo-sample\" style=\"font-family: 'Gilroy', var(--font-body); font-size: 0.9rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--accent-color);\">НАЧАТЬ ОБУЧЕНИЕ • ПОДТВЕРДИТЬ ВЫБОР</span>\n        <span class=\"ui-typo-meta\">Гарнитура: <strong>Gilroy Bold Uppercase</strong> (Гротеск). Применяется для кликабельных кнопок, вкладок меню, тегов и технического UI.</span>\n      </div>\n    </div>\n    <div class=\"ui-ds-card\" style=\"display: flex; flex-direction: column;\">\n      <div class=\"ui-ds-card-title\">Цветовая палитра</div>\n      <div class=\"ui-swatches-list\" style=\"display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(2, 1fr); gap: 16px; flex: 1;\">\n        <div class=\"ui-swatch-item\" style=\"display: flex; flex-direction: column; justify-content: space-between; padding: 14px; box-sizing: border-box; height: 100%;\">\n          <div class=\"ui-swatch-color\" style=\"background: #0D0D0D; width: 100%; flex: 1; min-height: 110px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); box-shadow: inset 0 2px 8px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.3); margin: 0;\"></div>\n          <div style=\"display: flex; flex-direction: column; gap: 3px; margin-top: 10px; text-align: left;\">\n            <div style=\"display: flex; justify-content: space-between; align-items: baseline;\">\n              <span class=\"ui-swatch-name\" style=\"font-weight: 700; color: #ffffff; font-size: 1.05rem; line-height: 1.2;\">Темно-серый</span>\n              <span class=\"ui-swatch-hex\" style=\"font-size: 0.9rem; font-family: var(--font-mono); font-weight: 700; color: var(--accent-color);\">#0D0D0D</span>\n            </div>\n            <span class=\"ui-swatch-name\" style=\"font-size: 0.82rem; opacity: 0.7; line-height: 1.3;\">Фон интерфейса</span>\n          </div>\n        </div>\n        <div class=\"ui-swatch-item\" style=\"display: flex; flex-direction: column; justify-content: space-between; padding: 14px; box-sizing: border-box; height: 100%;\">\n          <div class=\"ui-swatch-color\" style=\"background: #1A1A1A; width: 100%; flex: 1; min-height: 110px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); box-shadow: inset 0 2px 8px rgba(0,0,0,0.5), 0 4px 12px rgba(0,0,0,0.3); margin: 0;\"></div>\n          <div style=\"display: flex; flex-direction: column; gap: 3px; margin-top: 10px; text-align: left;\">\n            <div style=\"display: flex; justify-content: space-between; align-items: baseline;\">\n              <span class=\"ui-swatch-name\" style=\"font-weight: 700; color: #ffffff; font-size: 1.05rem; line-height: 1.2;\">Угольно-черный</span>\n              <span class=\"ui-swatch-hex\" style=\"font-size: 0.9rem; font-family: var(--font-mono); font-weight: 700; color: var(--accent-color);\">#1A1A1A</span>\n            </div>\n            <span class=\"ui-swatch-name\" style=\"font-size: 0.82rem; opacity: 0.7; line-height: 1.3;\">Фон карточек</span>\n          </div>\n        </div>\n        <div class=\"ui-swatch-item\" style=\"display: flex; flex-direction: column; justify-content: space-between; padding: 14px; box-sizing: border-box; height: 100%;\">\n          <div class=\"ui-swatch-color\" style=\"background: #DFB26C; width: 100%; flex: 1; min-height: 110px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); box-shadow: inset 0 2px 8px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.2); margin: 0;\"></div>\n          <div style=\"display: flex; flex-direction: column; gap: 3px; margin-top: 10px; text-align: left;\">\n            <div style=\"display: flex; justify-content: space-between; align-items: baseline;\">\n              <span class=\"ui-swatch-name\" style=\"font-weight: 700; color: #ffffff; font-size: 1.05rem; line-height: 1.2;\">Золотой</span>\n              <span class=\"ui-swatch-hex\" style=\"font-size: 0.9rem; font-family: var(--font-mono); font-weight: 700; color: var(--accent-color);\">#DFB26C</span>\n            </div>\n            <span class=\"ui-swatch-name\" style=\"font-size: 0.82rem; opacity: 0.7; line-height: 1.3;\">Акценты и заголовки</span>\n          </div>\n        </div>\n        <div class=\"ui-swatch-item\" style=\"display: flex; flex-direction: column; justify-content: space-between; padding: 14px; box-sizing: border-box; height: 100%;\">\n          <div class=\"ui-swatch-color\" style=\"background: #E6C594; width: 100%; flex: 1; min-height: 110px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); box-shadow: inset 0 2px 8px rgba(0,0,0,0.3), 0 4px 12px rgba(0,0,0,0.2); margin: 0;\"></div>\n          <div style=\"display: flex; flex-direction: column; gap: 3px; margin-top: 10px; text-align: left;\">\n            <div style=\"display: flex; justify-content: space-between; align-items: baseline;\">\n              <span class=\"ui-swatch-name\" style=\"font-weight: 700; color: #ffffff; font-size: 1.05rem; line-height: 1.2;\">Светло-золотой</span>\n              <span class=\"ui-swatch-hex\" style=\"font-size: 0.9rem; font-family: var(--font-mono); font-weight: 700; color: var(--accent-color);\">#E6C594</span>\n            </div>\n            <span class=\"ui-swatch-name\" style=\"font-size: 0.82rem; opacity: 0.7; line-height: 1.3;\">Текст и детали</span>\n          </div>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div style=\"width: 100%; margin-top: 35px;\">\n  <h3 class=\"pipeline-section-title\">КОМПОНЕНТЫ И ЭЛЕМЕНТЫ ИНТЕРФЕЙСА UI</h3>\n  <div class=\"bento-ui-grid\">\n    <div class=\"bento-card bento-card-full\">\n      <img src=\"/media/59c0e61e1b81-кнопки-18.webp\" alt=\"Заголовок модуля UI — Кёльнский собор\" loading=\"lazy\">\n    </div>\n    <div class=\"bento-card bento-card-span-2\">\n      <img src=\"/media/d4b02c46d559-кнопки-13.webp\" alt=\"Кнопка выбора этапа — Чехия\" loading=\"lazy\">\n    </div>\n    <div class=\"bento-card bento-card-square icon-card\">\n      <img src=\"/media/06d9518eed5f-кнопки-26.webp\" alt=\"Переключатель вида — Снаружи\" loading=\"lazy\">\n    </div>\n    <div class=\"bento-card bento-card-square icon-card\">\n      <img src=\"/media/40df4bf79115-кнопки-28.webp\" alt=\"Переключатель вида — Внутри\" loading=\"lazy\">\n    </div>\n    <div class=\"bento-card bento-card-square icon-card\">\n      <img src=\"/media/2dc754e387bf-кнопки-30.webp\" alt=\"Иконка собора\" loading=\"lazy\">\n    </div>\n    <div class=\"bento-card bento-card-square icon-card bento-card-max-fill\">\n      <img src=\"/media/d0b247eca030-кнопки-23.webp\" alt=\"Кнопка справки (Info)\" loading=\"lazy\">\n    </div>\n    <div class=\"bento-card bento-card-square icon-card bento-card-max-fill\">\n      <img src=\"/media/2a27046dfea9-кнопки-25.webp\" alt=\"Кнопка возврата в меню\" loading=\"lazy\">\n    </div>\n    <div class=\"bento-card bento-card-square icon-card bento-card-max-fill\">\n      <img src=\"/media/aa58aa060bca-кнопки1-67.webp\" alt=\"Иконка элемента интерфейса\" loading=\"lazy\">\n    </div>\n    <div class=\"bento-card bento-card-square icon-card bento-card-max-fill\">\n      <img src=\"/media/435e325e1bd0-кнопки5-91.webp\" alt=\"Вспомогательная иконка UI\" loading=\"lazy\">\n    </div>\n    <div class=\"bento-card bento-card-compact icon-card\">\n      <img src=\"/media/3915f522e736-кнопки-53.webp\" alt=\"Кнопка действия UI\" loading=\"lazy\">\n    </div>\n    <div class=\"bento-card bento-card-span-2\">\n      <img src=\"/media/094493ef7a6d-кнопки-52.webp\" alt=\"Панель навигации и управления\" loading=\"lazy\">\n    </div>\n    <div class=\"bento-card bento-card-span-3\">\n      <img src=\"/media/1de64d195a46-кнопки1-72.webp\" alt=\"Информационное модальное окно собора\" loading=\"lazy\">\n    </div>\n    <div class=\"bento-card bento-card-span-3\">\n      <img src=\"/media/5c61ed9825e0-кнопки1-83.webp\" alt=\"Карточка конструктивного элемента\" loading=\"lazy\">\n    </div>\n    <div class=\"bento-card bento-card-span-2\">\n      <img src=\"/media/fe8910ed0373-кнопки-77.webp\" alt=\"Элемент списка архитектурных модулей\" loading=\"lazy\">\n    </div>\n    <div class=\"bento-card bento-card-span-4 bento-card-progress-bar\">\n      <img src=\"/media/8461fc3533d1-кнопки5-93.webp\" alt=\"Шкала прогресса и состояния\" loading=\"lazy\">\n    </div>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div style=\"width: 100%;\">\n  <h3 class=\"pipeline-section-title\">РАЗРАБОТКА ИНТЕРАКТИВНОГО МОДУЛЯ В UNREAL ENGINE 5</h3>\n  <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 20px;\">\n    <div class=\"editorial-contain-card\" style=\"aspect-ratio: 16/9; padding: 0; overflow: hidden;\">\n      <img src=\"/media/81dfccb97a87-ue5-blueprint-logic.webp\" alt=\"Blueprint логика\" loading=\"lazy\" style=\"width: 100%; height: 100%; object-fit: cover;\">\n    </div>\n    <div class=\"editorial-contain-card\" style=\"aspect-ratio: 16/9; padding: 0; overflow: hidden;\">\n      <img src=\"/media/3cc5a461166a-ue5-viewport-cesium.webp\" alt=\"Рельеф Cesium 3D\" loading=\"lazy\" style=\"width: 100%; height: 100%; object-fit: cover;\">\n    </div>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"ue5-modules-section\">\n  <div class=\"ue5-plaques-grid\">\n    <div class=\"ue5-plaque-card\">\n      <div class=\"ue5-plaque-header\">\n        <span class=\"ue5-plaque-num\">01</span>\n        <h4 class=\"ue5-plaque-title\">Динамическое управление камерой (Spring Arm &amp; Zoom)</h4>\n      </div>\n      <div class=\"ue5-plaque-body\">\n        <div class=\"ue5-plaque-row\">\n          <span class=\"ue5-plaque-tag tag-what\">ЧТО РЕАЛИЗОВАНО</span>\n          <p class=\"ue5-plaque-text\">Специальный актер-камера с виртуальным кронштейном <strong>Spring Arm</strong> для 360° вращения и регулировки дистанции обзора собора.</p>\n        </div>\n        <div class=\"ue5-plaque-row\">\n          <span class=\"ue5-plaque-tag tag-how\">КАК РЕАЛИЗОВАНО</span>\n          <p class=\"ue5-plaque-text\">Blueprint обрабатывает события <code>InputAxis Turn</code> (Yaw) и <code>InputAxis LookUp</code> (Pitch) при зажатой средней кнопке мыши (MMB). Прокрутка колеса (<code>MouseWheelUp/Down</code>) меняет длину кронштейна через <code>SetTargetArmLength</code>.</p>\n        </div>\n        <div class=\"ue5-plaque-row\">\n          <span class=\"ue5-plaque-tag tag-why\">ДЛЯ ЧЕГО И ПРЕИМУЩЕСТВА</span>\n          <p class=\"ue5-plaque-text\">Spring Arm автоматически предотвращает прохождение камеры сквозь стены и колонны, упрощая навигацию и плавный переход между детальным взглядом и общим планом.</p>\n        </div>\n      </div>\n    </div>\n    <div class=\"ue5-plaque-card\">\n      <div class=\"ue5-plaque-header\">\n        <span class=\"ue5-plaque-num\">02</span>\n        <h4 class=\"ue5-plaque-title\">Интерактивная подсветка (Post Process Material)</h4>\n      </div>\n      <div class=\"ue5-plaque-body\">\n        <div class=\"ue5-plaque-row\">\n          <span class=\"ue5-plaque-tag tag-what\">ЧТО РЕАЛИЗОВАНО</span>\n          <p class=\"ue5-plaque-text\">Система подсвечивания однотипных конструктивных элементов собора ярко выраженным контурным эффектом.</p>\n        </div>\n        <div class=\"ue5-plaque-row\">\n          <span class=\"ue5-plaque-tag tag-how\">КАК РЕАЛИЗОВАНО</span>\n          <p class=\"ue5-plaque-text\">Материал постобработки (Post Process Material). При клике в UI Blueprint берет индекс элемента и через <code>For-Each Loop</code> находит соответствующие меши, активируя на них постпроцесс-шейдер контура.</p>\n        </div>\n        <div class=\"ue5-plaque-row\">\n          <span class=\"ue5-plaque-tag tag-why\">ДЛЯ ЧЕГО И ПРЕИМУЩЕСТВА</span>\n          <p class=\"ue5-plaque-text\">Исключает ручное назначение материалов каждому объекту. Позволяет выделять разрозненные группы мешей (аркбутаны, пинакли) одним кликом и легко масштабируется под новые индексы.</p>\n        </div>\n      </div>\n    </div>\n    <div class=\"ue5-plaque-card\">\n      <div class=\"ue5-plaque-header\">\n        <span class=\"ue5-plaque-num\">03</span>\n        <h4 class=\"ue5-plaque-title\">Смена окружения и геопривязка (Cesium 3D Tiles)</h4>\n      </div>\n      <div class=\"ue5-plaque-body\">\n        <div class=\"ue5-plaque-row\">\n          <span class=\"ue5-plaque-tag tag-what\">ЧТО РЕАЛИЗОВАНО</span>\n          <p class=\"ue5-plaque-text\">Переключение между реалистичным географическим окружением собора и абстрактным схематичным ландшафтом.</p>\n        </div>\n        <div class=\"ue5-plaque-row\">\n          <span class=\"ue5-plaque-tag tag-how\">КАК РЕАЛИЗОВАНО</span>\n          <p class=\"ue5-plaque-text\">Плагин <strong>Cesium Ion</strong> с акторами <code>Cesium3DTileset</code> и <code>CesiumGeoreference</code> загружает спутниковые данные Google Maps в реальном времени. Кнопки UI переключают видимость слоев и настраивают <code>SkyLight</code> и <code>Directional Light</code>.</p>\n        </div>\n        <div class=\"ue5-plaque-row\">\n          <span class=\"ue5-plaque-tag tag-why\">ДЛЯ ЧЕГО И ПРЕИМУЩЕСТВА</span>\n          <p class=\"ue5-plaque-text\">Обеспечивает точную географическую посадку 3D-модели на рельеф местности с корректными координатами либо легкий переход к схематичному стилю для наглядности.</p>\n        </div>\n      </div>\n    </div>\n    <div class=\"ue5-plaque-card\">\n      <div class=\"ue5-plaque-header\">\n        <span class=\"ue5-plaque-num\">04</span>\n        <h4 class=\"ue5-plaque-title\">Изолированный просмотр (Dual Player Controller)</h4>\n      </div>\n      <div class=\"ue5-plaque-body\">\n        <div class=\"ue5-plaque-row\">\n          <span class=\"ue5-plaque-tag tag-what\">ЧТО РЕАЛИЗОВАНО</span>\n          <p class=\"ue5-plaque-text\">Режим автономного изучения выбранных архитектурных фрагментов (например, аркбутана) в центре экрана отдельно от здания.</p>\n        </div>\n        <div class=\"ue5-plaque-row\">\n          <span class=\"ue5-plaque-tag tag-how\">КАК РЕАЛИЗОВАНО</span>\n          <p class=\"ue5-plaque-text\">Разделение на два <code>Player Controller</code>. При активации вызовы <code>Enable Input</code> и <code>Disable Input</code> передают ввод второму актору со своим Spring Arm, скрывая остальную геометрию.</p>\n        </div>\n        <div class=\"ue5-plaque-row\">\n          <span class=\"ue5-plaque-tag tag-why\">ДЛЯ ЧЕГО И ПРЕИМУЩЕСТВА</span>\n          <p class=\"ue5-plaque-text\">Устраняет дублирование и конфликты событий ввода в Unreal Engine, обеспечивая чистую валидацию управления и независимое вращение одного объекта.</p>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>"
+      },
+      {
+        "type": "video",
+        "url": "/media/bdbe8d855956-итд-42-щербинин-даниил-демонстрационныи-видеоролик.mp4",
+        "caption": "Демонстрация интерактивного обучающего приложения «Архитектура. Готика» в Unreal Engine 5"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"project-closing-section\">\n  <div class=\"closing-card\">\n    <span class=\"closing-badge\">ФИНАЛ КЕЙСА</span>\n    <h2 class=\"closing-title\">СПАСИБО ЗА ПРОСМОТР!</h2>\n    <p class=\"closing-lead\">Благодарю за внимание к проекту! Открыт для обсуждения новых 3D-проектов, разработки интерактивных приложений на Unreal Engine 5 и коммерческого сотрудничества.</p>\n    <div class=\"closing-contacts-grid\">\n      <a href=\"https://t.me/Saske_2k18\" target=\"_blank\" class=\"closing-contact-item hoverable\">\n        <div class=\"contact-icon\">\n          <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21.5 2L2 9.5l7 3 3 7 3.5-5.5L20 18l1.5-16z\"/></svg>\n        </div>\n        <div class=\"contact-meta\">\n          <span class=\"contact-type\">Telegram</span>\n          <span class=\"contact-val\">@Saske_2k18</span>\n        </div>\n      </a>\n      <a href=\"mailto:shcherbinindaniil@gmail.com\" class=\"closing-contact-item hoverable\">\n        <div class=\"contact-icon\">\n          <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z\"/><polyline points=\"22,6 12,13 2,6\"/></svg>\n        </div>\n        <div class=\"contact-meta\">\n          <span class=\"contact-type\">Email</span>\n          <span class=\"contact-val\">shcherbinindaniil@gmail.com</span>\n        </div>\n      </a>\n      <a href=\"tel:+79029397362\" class=\"closing-contact-item hoverable\">\n        <div class=\"contact-icon\">\n          <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg>\n        </div>\n        <div class=\"contact-meta\">\n          <span class=\"contact-type\">Телефон</span>\n          <span class=\"contact-val\">+7 (902) 939-73-62</span>\n        </div>\n      </a>\n      <div class=\"closing-contact-item\">\n        <div class=\"contact-icon\">\n          <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>\n        </div>\n        <div class=\"contact-meta\">\n          <span class=\"contact-type\">Локация</span>\n          <span class=\"contact-val\">Москва, м. Ботанический сад</span>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>"
+      }
+    ]
+  },
+  {
+    "id": "moscow-3-architectural-visualization",
+    "title": "Москва-3",
+    "category": "3d",
+    "description": "Концепция комплексного благоустройства и 3D-визуализации территории АО «ВНИИЖТ» площадью 42 га: регенерация пространства, озеленение и обновление научно-исследовательского кластера.",
+    "coverImage": "/media/e7ee213c1551-123123123123231.webp",
+    "client": "Территория института ВНИИЖТ",
+    "date": "2026-07",
+    "blocks": [
+      {
+        "type": "text",
+        "value": "<div class=\"project-editorial-intro\">\n  <div class=\"intro-left\">\n    <span class=\"editorial-label\">КОНЦЕПЦИЯ РАЗВИТИЯ И БЛАГОУСТРОЙСТВА</span>\n    <h3 class=\"editorial-main-title\">РЕГЕНЕРАЦИЯ ТЕРРИТОРИИ АО «ВНИИЖТ» (МОСКВА-3)</h3>\n  </div>\n  <div class=\"intro-right\">\n    <p class=\"editorial-lead\">Проект представляет собой комплексную концепцию архитектурного развития и благоустройства территории Всероссийского научно-исследовательского института железнодорожного транспорта (АО «ВНИИЖТ») в районе станции Москва-3. Визуализация разработана как наглядный мастер-план будущей модернизации, капитального ремонта корпусов, создания зеленых рекреационных парков и комфортной пространственной среды института.</p>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"project-editorial-grid-1\">\n  <div class=\"editorial-col-7 hoverable\">\n    <img src=\"/media/ee3030b0eefb-seedream-5-0-pro-transform-this-architectural-render-i.webp\" alt=\"Главная аллея и центральный корпус ВНИИЖТ\" loading=\"lazy\">\n  </div>\n  <div class=\"editorial-col-5\">\n    <div class=\"editorial-sub-card hoverable\">\n      <img src=\"/media/e7b14609273e-seedream-5-0-pro-transform-this-architectural-render-i.webp\" alt=\"Пешеходная эстакада и благоустроенные парковые переходы\" loading=\"lazy\">\n    </div>\n    <div class=\"editorial-sub-card hoverable\">\n      <img src=\"/media/91d14a541099-seedream-5-0-pro-transform-this-architectural-render-i.webp\" alt=\"Озелененная рекреационная зона у парковой границы\" loading=\"lazy\">\n    </div>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"metrics-editorial-grid\">\n  <div class=\"metric-card\">\n    <span class=\"metric-num\">42 Га</span>\n    <span class=\"metric-desc\">Площадь благоустраиваемой территории института ВНИИЖТ</span>\n  </div>\n  <div class=\"metric-card\">\n    <span class=\"metric-num\">14 Га</span>\n    <span class=\"metric-desc\">Площадь ландшафтного озеленения, эко-парков и скверов</span>\n  </div>\n  <div class=\"metric-card\">\n    <span class=\"metric-num\">120к м²</span>\n    <span class=\"metric-desc\">Модернизируемые площади лабораторных и учебных корпусов</span>\n  </div>\n  <div class=\"metric-card\">\n    <span class=\"metric-num\">100%</span>\n    <span class=\"metric-desc\">Бесшовное пешеходное связывание всех зон института</span>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div style=\"width: 100%;\">\n  <h3 class=\"pipeline-section-title\">КОНТЕКСТ, ИСТОРИЯ И ЦЕЛИ РАЗВИТИЯ ТЕРРИТОРИИ</h3>\n  <div style=\"display: grid; grid-template-columns: 1fr 1fr; gap: 30px;\">\n    <div class=\"wireframe-specs-card\">\n      <h4 style=\"font-family: var(--font-outfit); font-size: 1.4rem; font-weight: 800; color: #1b5e3a; margin-bottom: 12px; text-transform: uppercase;\">Научный потенциал и наследие ВНИИЖТ</h4>\n      <p style=\"font-size: 1.15rem; line-height: 1.7; margin-bottom: 10px;\">АО «ВНИИЖТ» — крупнейший научно-исследовательский центр с более чем вековой историей (основан в 1918 году). На территории института у станции Москва-3 (3-я Мытищинская ул., 10) расположены ключевые испытательные базы, научно-технические лаборатории и инжиниринговые подразделения.</p>\n      <p style=\"font-size: 1.15rem; line-height: 1.7;\">Настоящий проект разработан как перспективная 3D-концепция капитального ремонта, обновления фасадов и организации качественной благоустроенной среды на территории института.</p>\n    </div>\n    <div class=\"wireframe-specs-card\">\n      <h4 style=\"font-family: var(--font-outfit); font-size: 1.4rem; font-weight: 800; color: #1b5e3a; margin-bottom: 12px; text-transform: uppercase;\">Принципы пространственного благоустройства</h4>\n      <p style=\"font-size: 1.15rem; line-height: 1.7; margin-bottom: 10px;\">Концепция преобразует ранее технологические участки в удобный, экологичный и гармоничный научно-производственный кластер.</p>\n      <p style=\"font-size: 1.15rem; line-height: 1.7;\">Предусмотрено создание прогулочных зеленых аллей, шумозащитных эко-экранов, современное мощение, вечернее подсветка зданий и естественная интеграция с прилегающей лесопарковой зоной Сокольников.</p>\n    </div>\n  </div>\n</div>"
+      },
+      {
+        "type": "carousel",
+        "title": "Часть I. Рекреационные парки, пешеходные аллеи и зелёные скверы",
+        "urls": [
+          "/media/b4acb6859a18-seedream-5-0-pro-transform-this-architectural-render-i.webp",
+          "/media/9f1594a0755f-seedream-5-0-pro-transform-this-architectural-render-i.webp",
+          "/media/0a9ef74aa244-seedream-5-0-pro-transform-this-architectural-render-i.webp",
+          "/media/ddaa42c6519a-seedream-5-0-pro-transform-this-architectural-render-i.webp",
+          "/media/e2cfcb28bf44-seedream-5-0-pro-transform-this-architectural-render-i.webp"
+        ]
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"wireframe-feature-grid\">\n  <div class=\"wireframe-specs-card\">\n    <h3 class=\"pipeline-section-title\">АРХИТЕКТУРНЫЕ И ЭКОЛОГИЧЕСКИЕ СТАНДАРТЫ</h3>\n    <div class=\"wireframe-spec-item\">\n      <span class=\"wireframe-spec-label\">01. ОЗЕЛЕНЕНИЕ И СВЯЗНОСТЬ</span>\n      <span class=\"wireframe-spec-val\">Парковый буфер ВНИИЖТ</span>\n      <p class=\"wireframe-spec-desc\">Формирование непрерывного зеленого каркаса с высадкой крупномерных деревьев, газонов и кустарников вдоль лабораторных корпусов.</p>\n    </div>\n    <div class=\"wireframe-spec-item\">\n      <span class=\"wireframe-spec-label\">02. ФАСАДЫ И МОДЕРНИЗАЦИЯ</span>\n      <span class=\"wireframe-spec-val\">Капитальный ремонт зданий</span>\n      <p class=\"wireframe-spec-desc\">Обновление наружной отделки корпусов институтского комплекса с применением композитных панелей, энергоэффективного остекления и архитектурной подсветки.</p>\n    </div>\n    <div class=\"wireframe-spec-item\">\n      <span class=\"wireframe-spec-label\">03. БЕЗОПАСНОСТЬ И ЛОГИСТИКА</span>\n      <span class=\"wireframe-spec-val\">Разделение потоков</span>\n      <p class=\"wireframe-spec-desc\">Разведение пешеходных прогулочных маршрутов сотрудников и внутреннего технологического транспорта института.</p>\n    </div>\n  </div>\n  <div class=\"wireframe-img-wrapper\">\n    <img src=\"/media/fc11794446e0-vniizht-architecture-render.webp\" alt=\"3D-визуализация комплекса ВНИИЖТ\" loading=\"lazy\">\n    <span class=\"contain-card-caption\">Архитектурная 3D-визуализация пространственного развития территории</span>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"pipeline-editorial-section\">\n  <h3 class=\"pipeline-section-title\">ПАЙПЛАЙН РАЗРАБОТКИ И ВИЗУАЛИЗАЦИИ</h3>\n  <div class=\"pipeline-cards-grid\">\n    <div class=\"pipeline-card\">\n      <span class=\"pipeline-step\">01</span>\n      <h4 class=\"pipeline-card-title\">Анализ и топография</h4>\n      <p class=\"pipeline-card-desc\">Топографический анализ территории ВНИИЖТ (Москва-3), обмер фасадов корпусов и границ прилегающего парка Сокольники.</p>\n    </div>\n    <div class=\"pipeline-card\">\n      <span class=\"pipeline-step\">02</span>\n      <h4 class=\"pipeline-card-title\">Мастер-план 3D</h4>\n      <p class=\"pipeline-card-desc\">Построение объемно-пространственного каркаса района в 3ds Max: рельеф, ландшафтные перепады, геометрия корпусов и мостов.</p>\n    </div>\n    <div class=\"pipeline-card\">\n      <span class=\"pipeline-step\">03</span>\n      <h4 class=\"pipeline-card-title\">Материалы и PBR</h4>\n      <p class=\"pipeline-card-desc\">Настройка PBR-материалов мощения, газонов, керамогранита и фасадного остекления в Substance Painter.</p>\n    </div>\n    <div class=\"pipeline-card\">\n      <span class=\"pipeline-step\">04</span>\n      <h4 class=\"pipeline-card-title\">Corona Sun/Sky</h4>\n      <p class=\"pipeline-card-desc\">Рендеринг в Corona Renderer с детальной физикой естественного освещения, атмосферной дымкой и подсветкой.</p>\n    </div>\n    <div class=\"pipeline-card\">\n      <span class=\"pipeline-step\">05</span>\n      <h4 class=\"pipeline-card-title\">AI & Post-production</h4>\n      <p class=\"pipeline-card-desc\">Постобработка в Photoshop и интеграция Stable Diffusion / ControlNet для финализации фактуры зелени и окружения.</p>\n    </div>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"project-editorial-grid-2\">\n  <div class=\"editorial-col-5\">\n    <div class=\"editorial-sub-card hoverable\">\n      <img src=\"/media/48a362b48a82-seedream-5-0-pro-transform-this-architectural-render-i.webp\" alt=\"Модернизированный фасад лабораторного корпуса\" loading=\"lazy\">\n    </div>\n    <div class=\"editorial-sub-card hoverable\">\n      <img src=\"/media/dc357e608e88-seedream-5-0-pro-transform-this-architectural-render-i.webp\" alt=\"Пешеходный мост над парковым пространством\" loading=\"lazy\">\n    </div>\n  </div>\n  <div class=\"editorial-col-7 hoverable\">\n    <img src=\"/media/34779545f76f-seedream-5-0-pro-transform-this-architectural-render-i.webp\" alt=\"Научно-административный кластер ВНИИЖТ\" loading=\"lazy\">\n  </div>\n</div>"
+      },
+      {
+        "type": "carousel",
+        "title": "Часть II. Вечернее освещение, подсветка фасадов и детализация",
+        "urls": [
+          "/media/5c5d736af9d7-seedream-5-0-pro-transform-this-architectural-render-i.webp",
+          "/media/2f9cfa58c8d3-seedream-5-0-pro-transform-this-architectural-render-i.webp",
+          "/media/7b6249f7e039-seedream-5-0-pro-transform-this-architectural-render-i.webp",
+          "/media/e9e486003084-seedream-5-0-pro-transform-this-architectural-render-i.webp",
+          "/media/92b590399aa8-seedream-5-0-pro-transform-this-architectural-render-i.webp"
+        ]
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"ui-design-system-section\">\n  <div class=\"ui-ds-header\">\n    <h3 class=\"pipeline-section-title\">ДИЗАЙН-ПАЛИТРА И КОНЦЕПЦИЯ БЛАГОУСТРОЙСТВА</h3>\n  </div>\n  <div class=\"ui-ds-grid\">\n    <div class=\"ui-ds-card\">\n      <div class=\"ui-ds-card-title\" style=\"color: #1b5e3a;\">Архитектурно-ландшафтные ориентиры</div>\n      <div class=\"ui-typo-item\">\n        <span class=\"ui-typo-sample\" style=\"font-family: var(--font-outfit); font-weight: 800; color: #1b5e3a;\">ЭКОЛОГИЧЕСКИЙ КАРКАС И ПРИРОДНЫЕ МАТЕРИАЛЫ</span>\n        <span class=\"ui-typo-meta\">Применение натурального камня, термодерева, матового композита и энергоэффективного панорамного остекления. Высадка крупномерных деревьев и укладка газонов.</span>\n      </div>\n      <div class=\"ui-typo-item\">\n        <span class=\"ui-typo-sample\" style=\"font-family: var(--font-outfit); font-weight: 800; color: #1b5e3a; font-size: 1.35rem; margin-top: 10px;\">ПАРКОВАЯ АРХИТЕКТУРА И ЭКО-БУФЕР</span>\n        <span class=\"ui-typo-meta\">Формирование защитного паркового буфера института ВНИИЖТ у станции Москва-3, объединяющего рекреационные скверы, пешеходные аллеи и удобные зоны отдыха.</span>\n      </div>\n      <div class=\"ui-typo-item\">\n        <span class=\"ui-typo-sample\" style=\"font-family: var(--font-outfit); font-weight: 800; color: #1b5e3a; font-size: 1.35rem; margin-top: 10px;\">ИНТЕГРАЦИЯ С ПАРКОМ СОКОЛЬНИКИ</span>\n        <span class=\"ui-typo-meta\">Единый прогулочный ландшафтный маршрут с велодорожками, вечерней подсветкой фасадов и малых архитектурных форм.</span>\n      </div>\n    </div>\n    <div class=\"ui-ds-card\">\n      <div class=\"ui-ds-card-title\" style=\"color: #1b5e3a;\">Цветовая палитра проекта</div>\n      <div class=\"ui-swatches-list\">\n        <div class=\"ui-swatch-item\"><div class=\"ui-swatch-color\" style=\"background: #E8F0EB;\"></div><span class=\"ui-swatch-hex\" style=\"color: #1b5e3a;\">#E8F0EB</span><span class=\"ui-swatch-name\">Светлый шалфей</span></div>\n        <div class=\"ui-swatch-item\"><div class=\"ui-swatch-color\" style=\"background: #1B5E3A;\"></div><span class=\"ui-swatch-hex\" style=\"color: #1b5e3a;\">#1B5E3A</span><span class=\"ui-swatch-name\">Изумрудный акцент</span></div>\n        <div class=\"ui-swatch-item\"><div class=\"ui-swatch-color\" style=\"background: #2D6A4F;\"></div><span class=\"ui-swatch-hex\" style=\"color: #1b5e3a;\">#2D6A4F</span><span class=\"ui-swatch-name\">Лесной зеленый</span></div>\n        <div class=\"ui-swatch-item\"><div class=\"ui-swatch-color\" style=\"background: #121E17;\"></div><span class=\"ui-swatch-hex\" style=\"color: #1b5e3a;\">#121E17</span><span class=\"ui-swatch-name\">Глубокий графит</span></div>\n      </div>\n    </div>\n  </div>\n</div>"
+      },
+      {
+        "type": "image",
+        "url": "/media/cb1cce65542e-seedream-5-0-pro-transform-this-architectural-render-i.webp",
+        "caption": "Ночной панорамный вид на благоустроенную территорию института ВНИИЖТ с высоты птичьего полета"
+      },
+      {
+        "type": "image",
+        "url": "/media/6107c22ecaed-seedream-5-0-pro-transform-this-architectural-render-i.webp",
+        "caption": "Закат над парковым сквером и научно-исследовательским комплексом"
+      },
+      {
+        "type": "image",
+        "url": "/media/92bb024c0e1e-seedream-5-0-pro-transform-this-architectural-render-i.webp",
+        "caption": "Детализация фасадной отделки, тротуарного мощения и элементов озеленения"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"project-closing-section\">\n  <div class=\"closing-card\">\n    <span class=\"closing-badge\">ФИНАЛ КЕЙСА</span>\n    <h2 class=\"closing-title\">СПАСИБО ЗА ПРОСМОТР!</h2>\n    <p class=\"closing-lead\">Благодарю за внимание к проекту! Открыт для обсуждения новых архитектурных концепций, 3D-визуализации территорий, проектов благоустройства и коммерческого сотрудничества.</p>\n    <div class=\"closing-contacts-grid\">\n      <a href=\"https://t.me/Saske_2k18\" target=\"_blank\" class=\"closing-contact-item hoverable\">\n        <div class=\"contact-icon\">\n          <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21.5 2L2 9.5l7 3 3 7 3.5-5.5L20 18l1.5-16z\"/></svg>\n        </div>\n        <div class=\"contact-meta\">\n          <span class=\"contact-type\">Telegram</span>\n          <span class=\"contact-val\">@Saske_2k18</span>\n        </div>\n      </a>\n      <a href=\"mailto:shcherbinindaniil@gmail.com\" class=\"closing-contact-item hoverable\">\n        <div class=\"contact-icon\">\n          <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z\"/><polyline points=\"22,6 12,13 2,6\"/></svg>\n        </div>\n        <div class=\"contact-meta\">\n          <span class=\"contact-type\">Email</span>\n          <span class=\"contact-val\">shcherbinindaniil@gmail.com</span>\n        </div>\n      </a>\n      <a href=\"tel:+79029397362\" class=\"closing-contact-item hoverable\">\n        <div class=\"contact-icon\">\n          <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg>\n        </div>\n        <div class=\"contact-meta\">\n          <span class=\"contact-type\">Телефон</span>\n          <span class=\"contact-val\">+7 (902) 939-73-62</span>\n        </div>\n      </a>\n      <div class=\"closing-contact-item\">\n        <div class=\"contact-icon\">\n          <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>\n        </div>\n        <div class=\"contact-meta\">\n          <span class=\"contact-type\">Локация</span>\n          <span class=\"contact-val\">Москва, м. Ботанический сад</span>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>"
+      }
+    ]
+  },
+  {
+    "id": "project-cobra-3d-pipeline",
+    "title": "Project Cobra",
+    "category": "3d",
+    "description": "Производственный пайплайн создания 3D-персонажа: от AI-генерации и ретопологии до арматурного риггинга, позовой анимации и FX-симуляций.",
+    "coverImage": "/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде.webp",
+    "client": "AI Production Suite",
+    "date": "2026-07",
+    "blocks": [
+      {
+        "type": "text",
+        "value": "<div class=\"cobra-stage-card\">\n  <div class=\"cobra-blob cobra-blob-1\"></div>\n  <div class=\"cobra-blob cobra-blob-2\"></div>\n  <div class=\"cobra-card-inner\">\n    <div class=\"project-editorial-intro\" style=\"margin-bottom: 35px;\">\n      <div class=\"intro-left\">\n        <span class=\"editorial-label\" style=\"color: #00ff88;\">ПРОИЗВОДСТВЕННЫЙ ПАЙПЛАЙН 3D-ПЕРСОНАЖА</span>\n        <h3 class=\"editorial-main-title\" style=\"color: #ffffff;\">PROJECT COBRA</h3>\n      </div>\n      <div class=\"intro-right\">\n        <p class=\"editorial-lead\" style=\"color: rgba(255, 255, 255, 0.92);\">\n          Детальный разбор полного процесса создания 3D-персонажа: от AI-генерации базовой формы до оптимизации, запекания PBR-текстур, скелетного риггинга, позовой динамики и физических FX-симуляций среды.\n        </p>\n      </div>\n    </div>\n    <div class=\"metrics-editorial-grid\">\n      <div class=\"metric-card\" style=\"background: rgba(15, 20, 17, 0.8); border: 1px solid rgba(0, 255, 136, 0.25);\">\n        <span class=\"metric-num\" style=\"color: #00ff88;\">4 586</span>\n        <span class=\"metric-desc\" style=\"color: #ffffff;\">Полигонов в оптимизированном Low-Poly меше</span>\n      </div>\n      <div class=\"metric-card\" style=\"background: rgba(15, 20, 17, 0.8); border: 1px solid rgba(0, 255, 136, 0.25);\">\n        <span class=\"metric-num\" style=\"color: #00ff88;\">PBR BAKE</span>\n        <span class=\"metric-desc\" style=\"color: #ffffff;\">Normal Map, Relier и Diffuse карты рельефа</span>\n      </div>\n      <div class=\"metric-card\" style=\"background: rgba(15, 20, 17, 0.8); border: 1px solid rgba(0, 255, 136, 0.25);\">\n        <span class=\"metric-num\" style=\"color: #00ff88;\">CUSTOM RIG</span>\n        <span class=\"metric-desc\" style=\"color: #ffffff;\">Ведущая кость головы и 2 кости капюшона</span>\n      </div>\n      <div class=\"metric-card\" style=\"background: rgba(15, 20, 17, 0.8); border: 1px solid rgba(0, 255, 136, 0.25);\">\n        <span class=\"metric-num\" style=\"color: #00ff88;\">FX DYNAMICS</span>\n        <span class=\"metric-desc\" style=\"color: #ffffff;\">Симуляция капель яда (Liquids) и пыли</span>\n      </div>\n    </div>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"cobra-stage-split-row\">\n  <div class=\"cobra-stage-card-text\">\n    <div class=\"cobra-blob cobra-blob-1\"></div>\n    <div class=\"cobra-stage-header\">\n      <span class=\"cobra-stage-number\">ЭТАП 01</span>\n      <h3 class=\"cobra-stage-title\">ГЕНЕРАЦИЯ МОДЕЛИ</h3>\n      <span class=\"cobra-stage-subtitle\">AI MODELING &amp; SCAN</span>\n    </div>\n    <p class=\"cobra-stage-desc\">\n      Использование нейросетевых алгоритмов и AI-генерации для первичного формирования высокополигональной 3D-модели персонажа.\n    </p>\n    <ul class=\"cobra-feature-list\">\n      <li class=\"cobra-feature-item\">\n        <span class=\"cobra-feature-icon\">✓</span>\n        <span>Глубокий анализ органических форм и пластики кобры</span>\n      </li>\n      <li class=\"cobra-feature-item\">\n        <span class=\"cobra-feature-icon\">✓</span>\n        <span>Точное соблюдение анатомических пропорций головы и капюшона</span>\n      </li>\n      <li class=\"cobra-feature-item\">\n        <span class=\"cobra-feature-icon\">✓</span>\n        <span>Генерация первичного High-Poly скульпта с высокой плотностью деталей</span>\n      </li>\n    </ul>\n  </div>\n  <div class=\"cobra-stage-card-media hoverable\">\n    <span class=\"cobra-img-badge\">01. AI SCAN / HIGH-POLY</span>\n    <img src=\"/media/c8090130d821-1-генерация-модели.webp\" alt=\"Генерация модели кобры\" loading=\"lazy\">\n    <div class=\"cobra-img-caption\">Первичный AI-скульпт и базовая геометрия модели</div>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"cobra-stage-split-row reversed\">\n  <div class=\"cobra-stage-card-media hoverable\">\n    <span class=\"cobra-img-badge\">02. RETOPOLOGY / 4586 POLYS</span>\n    <img src=\"/media/dd91b0afea02-2-ремеш-и-разрезы.webp\" alt=\"Ремеш и разрезы топологии\" loading=\"lazy\">\n    <div class=\"cobra-img-caption\">Оптимизированный Low-Poly меш и нарезка UV-швов</div>\n  </div>\n  <div class=\"cobra-stage-card-text\">\n    <div class=\"cobra-blob cobra-blob-2\"></div>\n    <div class=\"cobra-stage-header\">\n      <span class=\"cobra-stage-number\">ЭТАП 02</span>\n      <h3 class=\"cobra-stage-title\">ОПТИМИЗАЦИЯ СЕТКИ</h3>\n      <span class=\"cobra-stage-subtitle\">RETOPOLOGY &amp; UV CUTS</span>\n    </div>\n    <p class=\"cobra-stage-desc\">\n      Преобразование хаотичной сетки в чистую топологию (Quads), пригодную для анимации и физических деформаций.\n    </p>\n    <div style=\"background: rgba(0, 255, 136, 0.08); border-left: 4px solid #00ff88; padding: 16px 20px; border-radius: 8px; margin-bottom: 20px;\">\n      <div style=\"font-family: var(--font-mono); font-size: 1.4rem; font-weight: 800; color: #00ff88;\">4 586 ПОЛИГОНОВ</div>\n      <div style=\"font-size: 0.95rem; color: rgba(255, 255, 255, 0.85); margin-top: 4px;\">Идеальный баланс между высокой детализацией формы и максимальной производительностью в реальном времени.</div>\n    </div>\n    <ul class=\"cobra-feature-list\">\n      <li class=\"cobra-feature-item\">\n        <span class=\"cobra-feature-icon\">✓</span>\n        <span>Равномерное распределение квадов по всей длине тела</span>\n      </li>\n      <li class=\"cobra-feature-item\">\n        <span class=\"cobra-feature-icon\">✓</span>\n        <span>Нарезка UV-развертки с минимальными потяжками текстур</span>\n      </li>\n    </ul>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"cobra-stage-card\">\n  <div class=\"cobra-blob cobra-blob-3\"></div>\n  <div class=\"cobra-card-inner\">\n    <div class=\"cobra-stage-header\">\n      <span class=\"cobra-stage-number\">ЭТАП 03</span>\n      <h3 class=\"cobra-stage-title\">ТЕКСТУРНЫЕ КАРТЫ И РЕТЕКСТУРИНГ</h3>\n      <span class=\"cobra-stage-subtitle\">UNWRAP / BAKE &amp; BAKED TEXTURES</span>\n    </div>\n    <p class=\"cobra-stage-desc\">\n      Запекание высокополигональных деталей (Normal Map / Relief) и диффузного цвета (Diffuse / Wireframe) с High-Poly модели на оптимизированный Low-Poly меш. Создание фотореалистичного отображения чешуек и микрорельефа змеи.\n    </p>\n    <div class=\"cobra-grid-3\">\n      <div class=\"cobra-img-box hoverable\">\n        <span class=\"cobra-img-badge\">03. RE-BAKING</span>\n        <img src=\"/media/b3adaebf018e-3-перезапекание-текстур.webp\" alt=\"Перезапекание текстур\" loading=\"lazy\">\n        <div class=\"cobra-img-caption\">Процесс перезапекания и сведения карт</div>\n      </div>\n      <div class=\"cobra-img-box hoverable\">\n        <span class=\"cobra-img-badge\">03. NORMAL MAP</span>\n        <img src=\"/media/40290691c2ac-3-текстура-нормалеи.webp\" alt=\"Текстура нормалей\" loading=\"lazy\">\n        <div class=\"cobra-img-caption\">Карта нормалей (Relief) — микрорельеф чешуи</div>\n      </div>\n      <div class=\"cobra-img-box hoverable\">\n        <span class=\"cobra-img-badge\">03. DIFFUSE COLOR</span>\n        <img src=\"/media/ebcbc85000d5-3-текстура-цвета.webp\" alt=\"Текстура цвета\" loading=\"lazy\">\n        <div class=\"cobra-img-caption\">Диффузная карта цвета и органических пигментов</div>\n      </div>\n    </div>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"cobra-stage-split-row\">\n  <div class=\"cobra-stage-card-text\">\n    <div class=\"cobra-blob cobra-blob-1\"></div>\n    <div class=\"cobra-stage-header\">\n      <span class=\"cobra-stage-number\">ЭТАП 04</span>\n      <h3 class=\"cobra-stage-title\">СКЕЛЕТ И МЕХАНИКА РИГГИНГА</h3>\n      <span class=\"cobra-stage-subtitle\">ARMATURE STRUCTURE &amp; RIG MECHANICS</span>\n    </div>\n    <p class=\"cobra-stage-desc\">\n      Разработка скелетной структуры и иерархии костей (Armature). Скелет спроектирован специальным образом для точной передачи волнообразного движения змеи.\n    </p>\n    <div style=\"display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px;\">\n      <div style=\"background: rgba(15, 20, 17, 0.9); border: 1px solid rgba(0, 255, 136, 0.25); padding: 18px; border-radius: 12px;\">\n        <div style=\"font-family: var(--font-mono); font-weight: 700; color: #00ff88; font-size: 0.95rem; text-transform: uppercase; margin-bottom: 6px;\">УПРАВЛЕНИЕ ТЕЛОМ</div>\n        <div style=\"font-size: 0.98rem; color: #e2ece6; line-height: 1.5;\">Всё движение персонажа осуществляется за счет одной главной кости головы. Тело автоматически следует за траекторией ведущего элемента.</div>\n      </div>\n      <div style=\"background: rgba(15, 20, 17, 0.9); border: 1px solid rgba(0, 255, 136, 0.25); padding: 18px; border-radius: 12px;\">\n        <div style=\"font-family: var(--font-mono); font-weight: 700; color: #00ff88; font-size: 0.95rem; text-transform: uppercase; margin-bottom: 6px;\">КАПЮШОН (HOOD MECHANISM)</div>\n        <div style=\"font-size: 0.98rem; color: #e2ece6; line-height: 1.5;\">Раскрывание реализовано через 2 дополнительные кости, привязанные к контроллеру Null Object.</div>\n      </div>\n    </div>\n  </div>\n  <div class=\"cobra-stage-card-media hoverable\">\n    <span class=\"cobra-img-badge\">04. ARMATURE / RIG</span>\n    <img src=\"/media/2af6482ca02e-4-риг.webp\" alt=\"Скелет и риг кобры\" loading=\"lazy\">\n    <div class=\"cobra-img-caption\">Иерархия костей и контроллеров скелета (Blender Armature)</div>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"cobra-stage-split-row\">\n  <div class=\"cobra-stage-card-text\">\n    <div class=\"cobra-blob cobra-blob-2\"></div>\n    <div class=\"cobra-stage-header\">\n      <span class=\"cobra-stage-number\">ЭТАП 05</span>\n      <h3 class=\"cobra-stage-title\">АНИМАЦИЯ И ПОЗОВАЯ ДИНАМИКА</h3>\n      <span class=\"cobra-stage-subtitle\">POSE-BASED MOTION &amp; TONGUE ANIMATION</span>\n    </div>\n    <p class=\"cobra-stage-desc\">\n      Создание плавных естественных переходов между ключевыми позами (Keyframes) в Graph Editor. Использование IK-цепей для автоматизации изгибов тела и точной настройки параметров анимации языка.\n    </p>\n    <div style=\"background: rgba(0, 255, 136, 0.08); border-left: 4px solid #00ff88; padding: 16px 20px; border-radius: 8px; margin-top: 12px;\">\n      <div style=\"font-family: var(--font-mono); font-size: 1.1rem; font-weight: 800; color: #00ff88; white-space: nowrap;\">GRAPH EDITOR &amp; IK CHAINS</div>\n      <div style=\"font-size: 0.95rem; color: rgba(255, 255, 255, 0.85); margin-top: 4px;\">Точная настройка амплитуды и фазы колебаний языка персонажа с использованием Bezier-кривых.</div>\n    </div>\n  </div>\n  <div class=\"cobra-stage-card-media hoverable\">\n    <span class=\"cobra-img-badge\">05. TONGUE ANIMATION</span>\n    <img src=\"/media/e0c987bf56b5-5-анимация-языка.webp\" alt=\"Анимация языка кобры\" loading=\"lazy\">\n    <div class=\"cobra-img-caption\">Траектории и сплайны движения языка персонажа (полный вид)</div>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"cobra-stage-card\">\n  <div class=\"cobra-blob cobra-blob-3\"></div>\n  <div class=\"cobra-card-inner\">\n    <div class=\"cobra-stage-header\">\n      <span class=\"cobra-stage-number\">ЭТАП 06</span>\n      <h3 class=\"cobra-stage-title\">ФИНАЛЬНЫЙ РЕНДЕР И FX-СИМУЛЯЦИИ</h3>\n      <span class=\"cobra-stage-subtitle\">FX &amp; SIMULATION &amp; FINAL RENDER</span>\n    </div>\n    <p class=\"cobra-stage-desc\">\n      Дополнительные динамические эффекты для максимальной иммерсивности персонажа в среде: симуляция яда (Liquids), частицы пыли при движении (Particles) и финальный видеоролик персонажа.\n    </p>\n    <div class=\"cobra-grid-2\" style=\"margin-bottom: 28px;\">\n      <div class=\"cobra-img-box hoverable\">\n        <span class=\"cobra-img-badge\">06. STUDIO RENDER</span>\n        <img src=\"/media/8b048bf100ba-итоговыи-рендер.webp\" alt=\"Итоговый рендер кобры\" loading=\"lazy\">\n        <div class=\"cobra-img-caption\">Финальный студийный 3D-рендер персонажа</div>\n      </div>\n      <div class=\"cobra-img-box hoverable\">\n        <span class=\"cobra-img-badge\">06. ENVIRONMENT RENDER</span>\n        <img src=\"/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде.webp\" alt=\"Финальный рендер в среде\" loading=\"lazy\">\n        <div class=\"cobra-img-caption\">Финальный рендер кобры в естественной среде окружения</div>\n      </div>\n    </div>\n    <div class=\"cobra-video-box\">\n      <video src=\"/media/6f7c6b451cff-итоговая-анимация.mp4\" controls playsinline preload=\"metadata\" poster=\"/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде.webp\"></video>\n      <div class=\"cobra-img-caption\">Финальная видео-демонстрация 3D-анимации персонажа Project Cobra</div>\n    </div>\n  </div>\n</div>"
+      },
+      {
+        "type": "text",
+        "value": "<div class=\"project-closing-section\" style=\"margin-top: 20px;\">\n  <div class=\"closing-card\" style=\"background: rgba(15, 20, 17, 0.95); border: 1px solid rgba(0, 255, 136, 0.35);\">\n    <span class=\"closing-badge\" style=\"color: #00ff88; border-color: #00ff88; box-shadow: 0 0 15px rgba(0,255,136,0.2);\">PROJECT COBRA</span>\n    <h2 class=\"closing-title\" style=\"color: #ffffff;\">СПАСИБО ЗА ПРОСМОТР!</h2>\n    <p class=\"closing-lead\" style=\"color: #e2ece6;\">Благодарю за внимание к проекту! Открыт для обсуждения новых 3D-проектов, анимации и коммерческого сотрудничества.</p>\n    <div class=\"closing-contacts-grid\">\n      <a href=\"https://t.me/Saske_2k18\" target=\"_blank\" class=\"closing-contact-item hoverable\" style=\"border-color: rgba(0,255,136,0.25);\">\n        <div class=\"contact-icon\" style=\"color: #00ff88;\">\n          <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21.5 2L2 9.5l7 3 3 7 3.5-5.5L20 18l1.5-16z\"/></svg>\n        </div>\n        <div class=\"contact-meta\">\n          <span class=\"contact-type\" style=\"color: #00ff88;\">Telegram</span>\n          <span class=\"contact-val\" style=\"color: #ffffff;\">@Saske_2k18</span>\n        </div>\n      </a>\n      <a href=\"mailto:shcherbinindaniil@gmail.com\" class=\"closing-contact-item hoverable\" style=\"border-color: rgba(0,255,136,0.25);\">\n        <div class=\"contact-icon\" style=\"color: #00ff88;\">\n          <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z\"/><polyline points=\"22,6 12,13 2,6\"/></svg>\n        </div>\n        <div class=\"contact-meta\">\n          <span class=\"contact-type\" style=\"color: #00ff88;\">Email</span>\n          <span class=\"contact-val\" style=\"color: #ffffff;\">shcherbinindaniil@gmail.com</span>\n        </div>\n      </a>\n      <a href=\"tel:+79029397362\" class=\"closing-contact-item hoverable\" style=\"border-color: rgba(0,255,136,0.25);\">\n        <div class=\"contact-icon\" style=\"color: #00ff88;\">\n          <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z\"/></svg>\n        </div>\n        <div class=\"contact-meta\">\n          <span class=\"contact-type\" style=\"color: #00ff88;\">Телефон</span>\n          <span class=\"contact-val\" style=\"color: #ffffff;\">+7 (902) 939-73-62</span>\n        </div>\n      </a>\n      <div class=\"closing-contact-item\" style=\"border-color: rgba(0,255,136,0.25);\">\n        <div class=\"contact-icon\" style=\"color: #00ff88;\">\n          <svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/></svg>\n        </div>\n        <div class=\"contact-meta\">\n          <span class=\"contact-type\" style=\"color: #00ff88;\">Локация</span>\n          <span class=\"contact-val\" style=\"color: #ffffff;\">Москва, м. Ботанический сад</span>\n        </div>\n      </div>\n    </div>\n  </div>\n</div>"
+      }
+    ]
+  }
+]
