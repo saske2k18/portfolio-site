@@ -9,7 +9,20 @@ async function get(origin, route, contentType) {
   if (!response.headers.get('content-type')?.includes(contentType)) {
     throw new Error(`Unexpected content type: ${response.url}`);
   }
-  const body = await response.text();
+  let body;
+  if (contentType === 'application/pdf') {
+    const reader = response.body.getReader();
+    const prefix = [];
+    while (prefix.length < 5) {
+      const chunk = await reader.read();
+      if (chunk.done) break;
+      prefix.push(...chunk.value.subarray(0, 5 - prefix.length));
+    }
+    await reader.cancel();
+    body = Buffer.from(prefix).toString('ascii');
+  } else {
+    body = await response.text();
+  }
   if (/DEPLOYMENT_NOT_FOUND/u.test(body)) throw new Error(`Missing deployment: ${response.url}`);
   console.log(`PASS ${response.status} ${route}`);
   return body;
