@@ -23,6 +23,10 @@ const jsonLd = (value) => JSON.stringify(value).replace(/</gu, '\\u003c');
 const yearFrom = (value) => String(value ?? '').match(/\d{4}/u)?.[0];
 
 for (const project of projects) {
+  if (project.id === 'smart-home-interactive-system') {
+    require('./build-smart-home.cjs')(project, origin);
+    continue;
+  }
   const editorial = project.editorial;
   if (!editorial) throw new Error(`Missing editorial content: ${project.id}`);
 

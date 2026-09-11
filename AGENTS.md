@@ -52,6 +52,10 @@ This repository is the source of truth for **Daniil Shcherbinin's** (Дании�
    - *Moscow-3 Territory*: Architectural 3D visualization and territory improvement concept for VNIIZHT.
 
 ## Core Commands
+
+### Approved Smart Home presentation (September 2026)
+
+The Smart Home simulator description above is historical. Its approved public presentation is now a standalone case at `/projects/smart-home-interactive-system/`; the legacy hash link redirects there. Edit `src/smart-home/`, build with `scripts/build-smart-home.cjs` through `npm run build`. Do not restore the removed node simulator or watch switcher. Models and lossless screens live beside the generated case; editable Blender sources are in `design/smart-home/`. Design decisions and release workflow are documented in `docs/SMART-HOME-DESIGN-PROCESS.md`. The local `artifacts/smart-concept` prototype is no longer the production source of truth.
 ```bash
 npm install              # Install dependencies (express, sharp)
 npm run dev              # Run local preview at http://localhost:3000

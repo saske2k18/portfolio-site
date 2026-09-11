@@ -27,6 +27,11 @@ for (const project of projects) {
   test(`interactive case works: ${project.id}`, async ({page}, testInfo)=>{
     const errors=[];page.on('pageerror',error=>errors.push(error.message));
     await page.goto('/#project/'+project.id);
+    if(project.id==='smart-home-interactive-system') {
+      await expect(page).toHaveURL(/\/projects\/smart-home-interactive-system\/$/);
+      await expect(page.locator('.device-canvas.ready')).toHaveCount(2);
+      expect(errors).toEqual([]);return;
+    }
     const modal=page.locator('#project-modal');
     await expect(modal).toHaveClass(/active/);
     await expect(modal.locator('.case-ending')).toBeVisible();

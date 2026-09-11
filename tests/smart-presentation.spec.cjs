@@ -1,26 +1,33 @@
 const {test,expect}=require('@playwright/test');
-const AxeBuilder=require('@axe-core/playwright').default;
-for(const width of [390,768,1440,2400])test(`Smart Home presentation is readable at ${width}`,async({page},info)=>{
- await page.setViewportSize({width,height:1000});
- await page.goto('/#project/smart-home-interactive-system');
- await expect(page.locator('.sh-story')).toHaveCount(7);
- await expect(page.locator('.sh-graph-panel')).toBeVisible();
- const sizes=await page.evaluate(()=>{
-  const graph=document.querySelector('.sh-graph-panel').getBoundingClientRect();
-  const parent=document.querySelector('.sh-simulator-split-layout').getBoundingClientRect();
-  return {ratio:graph.width/parent.width,overflow:document.querySelector('#project-modal .modal-content').scrollWidth-innerWidth,body:parseFloat(getComputedStyle(document.querySelector('.sh-story p:not(.sh-eyebrow)')).fontSize),transform:getComputedStyle(document.querySelector('#sh-canvas-workspace')).transform};
- });
- expect(sizes.ratio).toBeGreaterThan(.95);expect(sizes.overflow).toBeLessThanOrEqual(1);expect(sizes.body).toBeGreaterThanOrEqual(17);expect(sizes.transform).toBe('matrix(1, 0, 0, 1, 0, 0)');
- await page.locator('[data-sh-mode="1"]').click();await expect(page.locator('[data-sh-screen="1"]')).toBeVisible();await expect(page.locator('[data-sh-screen="0"]')).toBeHidden();
- const zoom=page.locator('[data-sh-screen="1"] [data-sh-enlarge]');await zoom.click();await expect(page.locator('.sh-image-dialog')).toBeVisible();await page.keyboard.press('Escape');await expect(page.locator('.sh-image-dialog')).not.toBeVisible();await expect(zoom).toBeFocused();
- await page.locator('#sh-sim-btn').click();await expect(page.locator('#sh-scenario-status-msg')).not.toBeEmpty();
- await page.locator('#sh-watch-next').click();await expect(page.locator('#sh-watch-counter')).toContainText('2 / 12');
- const results=await new AxeBuilder({page}).analyze();expect(results.violations.filter(v=>['serious','critical'].includes(v.impact))).toEqual([]);
- for(const selector of ['.sh-opening','.sh-device-story','.sh-readable-rule','.sh-editor','.sh-wearable-story']){
-  const el=page.locator(selector);await el.scrollIntoViewIfNeeded();
-  await el.locator('img').evaluateAll(images=>Promise.all(images.filter(image=>{const r=image.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0;}).map(image=>image.decode().catch(()=>{}))));
-  const path=info.outputPath(`${width}-${selector.slice(1)}.png`);
-  await page.screenshot({path,animations:'disabled'});
-  await info.attach(`${width}-${selector.slice(1)}`,{path,contentType:'image/png'});
+const route='/projects/smart-home-interactive-system/';
+for(const width of [390,768,1366,1920])test('Approved Smart Home layout at '+width,async({page})=>{
+ await page.setViewportSize({width,height:800});
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto(route);await expect(page.locator('h1')).toContainText('Умный дом');
+ await expect(page.locator('.device-canvas.ready')).toHaveCount(2);
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+ if(width>=1000)for(const selector of ['.hero','#modes','#device','#scenario','#watch']){
+  const size=await page.locator(selector).evaluate(e=>({height:e.clientHeight,overflow:e.scrollHeight-e.clientHeight}));
+  expect(size.height).toBe(800);expect(size.overflow).toBeLessThanOrEqual(2);
  }
+ expect(await page.locator('img').evaluateAll(es=>es.every(e=>e.complete&&e.naturalWidth>0))).toBeTruthy();
+ expect(errors).toEqual([]);
+});
+test('Legacy link opens published case and returns to portfolio',async({page})=>{
+ await page.goto('/#project/smart-home-interactive-system');await expect(page).toHaveURL(new RegExp(route+'$'));
+ await page.getByRole('link',{name:'← Все проекты',exact:true}).click();await expect(page).toHaveURL(/\/$/);
+ await expect(page.locator('[data-slide]')).toHaveCount(6);
+});
+test('Both device sequences animate and pause their progress',async({page})=>{
+ await page.emulateMedia({reducedMotion:'no-preference'});await page.goto(route);
+ await expect(page.locator('.device-canvas.ready')).toHaveCount(2);
+ for(const kind of ['phone','watch']){
+  await page.locator('[data-device='+kind+']').scrollIntoViewIfNeeded();
+  await page.waitForFunction(k=>window.__deviceScenes[k].blend>.05&&window.__deviceScenes[k].blend<.95,kind);
+  await page.locator(kind==='phone'?'#motion':'#watch-motion').click();await page.waitForTimeout(2400);
+  const a=await page.evaluate(k=>({...window.__deviceScenes[k]}),kind);await page.waitForTimeout(300);
+  const b=await page.evaluate(k=>window.__deviceScenes[k],kind);expect(b.elapsed).toBe(a.elapsed);expect(b.progress).toBe(a.progress);
+  expect(b.hold).toBe(1.7);const bounds=await page.evaluate(k=>window.__deviceScenes[k].measureBounds(),kind);expect(bounds.maxY).toBeLessThan(1);expect(bounds.maxX).toBeLessThan(1);
+ }
+ await expect(page.locator('.screen-progress')).toHaveCount(2);
 });

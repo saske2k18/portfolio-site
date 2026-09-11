@@ -33,7 +33,7 @@ function copy(relativePath, filter) {
 }
 
 for (const file of ['package.json', 'package-lock.json', 'server.js', 'vercel.json']) copy(file);
-for (const directory of ['database', 'scripts']) copy(directory);
+for (const directory of ['database', 'scripts', 'src']) copy(directory);
 copy('public', (source) => {
   const relative = path.relative(path.join(root, 'public'), source);
   if (!relative.startsWith(`media${path.sep}`)) return true;

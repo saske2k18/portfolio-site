@@ -26,7 +26,8 @@ for (const project of projects) {
   test(`static case is crawlable: ${project.id}`, async ({ page }) => {
     const response = await page.goto(`/projects/${project.id}/`);
     expect(response?.ok()).toBeTruthy();
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText(project.editorial.title);
+    if(project.id==='smart-home-interactive-system') await expect(page.getByRole('heading', { level: 1 })).toContainText('Умный дом');
+    else await expect(page.getByRole('heading', { level: 1 })).toHaveText(project.editorial.title);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`/projects/${project.id}/$`, 'u'));
     await expect(page.locator('script[type="application/ld+json"]')).toHaveCount(1);
   });
