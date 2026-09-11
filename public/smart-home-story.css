@@ -1,0 +1,121 @@
+/* Smart Home presentation: bounded reading measure, real screen proportions, full-width graph. */
+#project-modal.modal-smart-home{--sh-ink:#f1f2e9;--sh-muted:#bac7bc;--sh-line:#435348;--sh-paper:#e3e8dd;--sh-deep:#16271e}
+#project-modal.modal-smart-home .sh-story :is(li,span,strong,small,label,summary,button,select,div),#project-modal.modal-smart-home .case-navigation{font-family:Arial,sans-serif!important}
+#project-modal.modal-smart-home .modal-body{padding-top:80px}
+#project-modal.modal-smart-home .block-text{max-width:1360px;margin:0 auto;padding:0 40px;width:100%;font:18px/1.6 Arial,sans-serif}
+#project-modal.modal-smart-home .case-overview{max-width:1360px;margin:auto;padding:54px 40px 24px}
+#project-modal.modal-smart-home .case-overview>h2{font-size:clamp(38px,4.5vw,68px);max-width:850px;line-height:1.06}
+#project-modal.modal-smart-home .case-overview .case-brief{display:none}
+#project-modal.modal-smart-home .case-passport{margin:24px 0 12px}
+#project-modal.modal-smart-home .sh-story{padding:64px 0;border-top:1px solid var(--sh-line);margin:0;color:var(--sh-ink)}
+#project-modal.modal-smart-home .sh-story h3{font:500 clamp(30px,3vw,46px)/1.12 Arial,sans-serif!important;letter-spacing:-.04em!important;color:var(--sh-ink)!important;margin:0 0 24px!important;max-width:800px}
+#project-modal.modal-smart-home .sh-story h4{font:500 25px/1.2 Arial,sans-serif!important;letter-spacing:-.02em!important;color:var(--sh-ink)!important;margin:0 0 18px!important;text-transform:none!important}
+#project-modal.modal-smart-home .sh-story p{font:400 18px/1.6 Arial,sans-serif!important;color:var(--sh-muted)!important;max-width:62ch;margin:0 0 20px}
+#project-modal.modal-smart-home .sh-story .sh-eyebrow{font:600 12px/1.5 Arial,sans-serif!important;letter-spacing:.1em!important;text-transform:uppercase!important;color:#dbdfa7!important;margin:0 0 22px}
+#project-modal.modal-smart-home .sh-story .sh-note,#project-modal.modal-smart-home .sh-story figcaption{font:400 14px/1.55 Arial,sans-serif!important;color:var(--sh-muted)!important}
+#project-modal.modal-smart-home .sh-story figure{margin:0;min-width:0}
+#project-modal.modal-smart-home .sh-story figcaption{margin:14px 0 0;max-width:56ch}
+#project-modal.modal-smart-home .sh-opening{display:grid;grid-template-columns:1fr 1.05fr;gap:72px;align-items:center}
+#project-modal.modal-smart-home .sh-opening .sh-artwork img{max-height:620px;width:100%;object-fit:contain}
+#project-modal.modal-smart-home .sh-chapter-list{list-style:none;padding:0;margin:32px 0 0}
+#project-modal.modal-smart-home .sh-chapter-list li{display:flex;gap:18px;border-top:1px solid var(--sh-line);padding:14px 0;font-size:16px}
+#project-modal.modal-smart-home .sh-chapter-list span{color:#dbdfa7}
+#project-modal.modal-smart-home .sh-artwork{display:block;position:relative;padding:0;border:0;background:transparent;color:inherit;cursor:zoom-in;width:100%;margin:0}
+#project-modal.modal-smart-home .sh-artwork img{display:block;width:100%;height:auto;object-fit:contain;border-radius:0;transform:none!important}
+#project-modal.modal-smart-home .sh-artwork>span{position:absolute;bottom:12px;right:12px;background:#f4f3e9;color:#16271e;padding:8px 12px;font:13px/1.3 Arial,sans-serif;border:1px solid #9ba896}
+#project-modal.modal-smart-home .sh-question{max-width:760px;margin-bottom:44px}
+#project-modal.modal-smart-home .sh-principles{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+#project-modal.modal-smart-home .sh-principles article{border-top:1px solid var(--sh-line);padding-top:20px}
+#project-modal.modal-smart-home .sh-principles span{font-size:20px;display:block;margin-bottom:12px}
+#project-modal.modal-smart-home .sh-story-heading{max-width:850px;margin-bottom:44px}
+#project-modal.modal-smart-home .sh-device-story{display:grid;grid-template-columns:1fr 1fr;gap:64px;background:#20362a;padding:40px;align-items:center}
+#project-modal.modal-smart-home .sh-mode-buttons{display:grid;gap:0;margin-bottom:28px}
+#project-modal.modal-smart-home .sh-mode-buttons button{display:grid;grid-template-columns:32px 1fr;gap:8px 16px;text-align:left;padding:24px 18px;border:0;border-top:1px solid #536554;background:transparent;color:#d0dacd;font:16px/1.4 Arial,sans-serif;cursor:pointer}
+#project-modal.modal-smart-home .sh-mode-buttons button[aria-pressed=true]{background:var(--sh-paper);color:#16271e}
+#project-modal.modal-smart-home .sh-mode-buttons strong{font-size:23px;font-weight:500}
+#project-modal.modal-smart-home .sh-mode-buttons small{grid-column:2;font-size:16px}
+#project-modal.modal-smart-home .sh-mode-preview{min-width:0;display:grid;justify-items:center}
+#project-modal.modal-smart-home .sh-mode-preview figure{width:252px;max-width:100%}
+#project-modal.modal-smart-home [data-sh-screen][hidden]{display:none!important}
+#project-modal.modal-smart-home .sh-screen-pair{display:grid;grid-template-columns:repeat(2,minmax(0,240px));gap:24px;justify-content:center;align-items:start}
+#project-modal.modal-smart-home .sh-device-detail,#project-modal.modal-smart-home .sh-scenario-story{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;margin-top:64px}
+#project-modal.modal-smart-home .sh-device-detail>div:first-child,#project-modal.modal-smart-home .sh-scenario-story>div:first-child{max-width:480px}
+#project-modal.modal-smart-home .sh-readable-rule{display:grid;grid-template-columns:1fr 1fr 1.15fr;list-style:none;padding:0;margin:0;background:var(--sh-paper);color:#182b20}
+#project-modal.modal-smart-home .sh-readable-rule li{position:relative;padding:32px;border-right:1px solid #a2b19f}
+#project-modal.modal-smart-home .sh-readable-rule li:last-child{border:0}
+#project-modal.modal-smart-home .sh-readable-rule li:not(:last-child):after{content:'→';position:absolute;right:-15px;top:61px;background:var(--sh-paper);padding:0 6px;z-index:1;font-size:24px}
+#project-modal.modal-smart-home .sh-readable-rule span{display:block;font-size:13px;margin-bottom:18px}
+#project-modal.modal-smart-home .sh-readable-rule strong{font-size:24px;line-height:1.25;font-weight:500;display:block;margin-bottom:16px}
+#project-modal.modal-smart-home .sh-readable-rule p{color:#3d5142!important;font-size:16px!important;margin:0}
+#project-modal.modal-smart-home .sh-editor{border:1px solid var(--sh-line);padding:24px;background:#101e16}
+#project-modal.modal-smart-home .sh-editor-toolbar{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:20px}
+#project-modal.modal-smart-home .sh-editor-toolbar>div{display:flex;gap:8px;flex-shrink:0}
+#project-modal.modal-smart-home .sh-editor-toolbar p{margin:0;font-size:16px!important}
+#project-modal.modal-smart-home .sh-editor button,#project-modal.modal-smart-home .sh-wearable-story button{font:500 15px/1.3 Arial,sans-serif;min-height:44px}
+#project-modal.modal-smart-home .sh-simulator-split-layout{display:flex!important;flex-direction:column!important;gap:20px!important;align-items:stretch!important}
+#project-modal.modal-smart-home .sh-graph-panel{width:100%;min-width:0;order:0}
+#project-modal.modal-smart-home .sh-graph-scroll{min-height:430px;max-height:430px;border-radius:0}
+#project-modal.modal-smart-home .sh-canvas-workspace{height:430px!important}
+#project-modal.modal-smart-home .sh-node{box-shadow:none!important;border-radius:6px;background:#1e3327;padding:16px 12px}
+#project-modal.modal-smart-home .sh-node-header{display:block;font-size:16px;font-weight:500;padding-right:22px;color:#f1f2e9}
+#project-modal.modal-smart-home .sh-node-status{display:block;font-size:11px;margin-top:7px;letter-spacing:.03em}
+#project-modal.modal-smart-home .sh-node-body{font-size:14px;line-height:1.45}
+#project-modal.modal-smart-home .sh-node-delete-btn{right:4px!important;top:4px!important;width:28px!important;height:28px!important;min-height:28px!important;padding:0;border:0!important;border-radius:3px!important;background:transparent!important;color:#c3d1c3!important;font:20px/28px Arial,sans-serif!important;box-shadow:none!important}
+#project-modal.modal-smart-home .sh-node-delete-btn:hover,#project-modal.modal-smart-home .sh-node-delete-btn:focus-visible{background:#543229!important;color:#fff!important;transform:none!important}
+#project-modal.modal-smart-home .sh-wiring-tools{order:1;display:flex;align-items:end;gap:12px;margin:0;border-top:1px solid var(--sh-line);padding-top:20px}
+#project-modal.modal-smart-home .sh-wiring-tools p{width:100%;max-width:100%;font-size:15px!important;margin-bottom:8px}
+#project-modal.modal-smart-home .sh-wiring-tools label{display:grid;gap:6px;font-size:14px;min-width:180px}
+#project-modal.modal-smart-home .sh-wiring-tools select{max-width:100%;min-height:44px;background:#e3e8dd;color:#182b20;border:0;padding:8px;font:15px Arial,sans-serif}
+#project-modal.modal-smart-home .sh-node-library-panel{order:2;background:transparent!important;padding:20px 0 0!important;border:0!important;border-top:1px solid var(--sh-line)!important;border-radius:0!important}
+#project-modal.modal-smart-home .sh-node-library-panel summary{cursor:pointer;font-size:18px;font-weight:500;padding:8px 0}
+#project-modal.modal-smart-home .sh-node-library-top{display:block;margin-top:20px}
+#project-modal.modal-smart-home .sh-node-library-top label{display:block;margin-bottom:8px;font-size:14px}
+#project-modal.modal-smart-home .sh-category-tabs-bar{display:flex!important;flex-wrap:wrap;padding:12px 0;gap:8px}
+#project-modal.modal-smart-home .sh-node-pills-list{max-height:300px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#project-modal.modal-smart-home .sh-wearable-story{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+#project-modal.modal-smart-home .sh-watch-simulator-container{padding:28px!important;max-width:520px;width:100%;justify-self:center;border-radius:0!important;min-width:0}
+#project-modal.modal-smart-home .sh-watch-controls-bar{display:flex!important;justify-content:center;align-items:center;gap:16px}
+#project-modal.modal-smart-home .sh-watch-controls-bar button{min-width:48px}
+#project-modal.modal-smart-home .sh-watch-info-title{font-size:18px!important}
+#project-modal.modal-smart-home .sh-watch-info-desc{font-size:15px!important}
+#project-modal.modal-smart-home .sh-plain-list{padding-left:20px;font-size:18px;line-height:1.6;margin:24px 0}
+#project-modal.modal-smart-home .sh-more{border-top:1px solid var(--sh-line);padding:20px 0;margin-top:24px}
+#project-modal.modal-smart-home .sh-more summary{cursor:pointer;font:500 20px/1.4 Arial,sans-serif;padding:12px 0}
+#project-modal.modal-smart-home .sh-more[open]>summary{margin-bottom:28px}
+#project-modal.modal-smart-home .sh-auth-appendix{justify-content:start}
+#project-modal.modal-smart-home .sh-component-samples{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+#project-modal.modal-smart-home .sh-component-samples img{height:180px;object-fit:contain}
+#project-modal.modal-smart-home .sh-watch-gallery-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#project-modal.modal-smart-home .sh-image-dialog{width:min(1200px,94vw);max-height:94vh;padding:24px;border:1px solid #62715f;background:#e3e8dd;color:#182b20;overflow:auto}
+#project-modal.modal-smart-home .sh-image-dialog::backdrop{background:#000b}
+#project-modal.modal-smart-home .sh-image-dialog button{position:sticky;top:0;display:block;margin-left:auto;min-height:44px;padding:10px 20px;color:#f1f2e9;background:#16271e;border:0;font:16px Arial,sans-serif;cursor:pointer}
+#project-modal.modal-smart-home .sh-image-dialog img{display:block;margin:20px auto;max-width:100%;width:auto;max-height:none;height:auto}
+#project-modal.modal-smart-home :is(button,summary,select,a):focus-visible{outline:3px solid #e5de95;outline-offset:5px}
+@media(max-width:900px){
+ #project-modal.modal-smart-home .sh-opening,#project-modal.modal-smart-home .sh-device-story,#project-modal.modal-smart-home .sh-device-detail,#project-modal.modal-smart-home .sh-scenario-story,#project-modal.modal-smart-home .sh-wearable-story{grid-template-columns:1fr;gap:32px}
+ #project-modal.modal-smart-home .sh-opening>figure{max-width:520px;justify-self:center}
+ #project-modal.modal-smart-home .sh-principles{grid-template-columns:1fr;gap:20px}
+ #project-modal.modal-smart-home .sh-principles p{margin:0}
+ #project-modal.modal-smart-home .sh-readable-rule{grid-template-columns:1fr}
+ #project-modal.modal-smart-home .sh-readable-rule li{border:0;border-bottom:1px solid #a2b19f}
+ #project-modal.modal-smart-home .sh-readable-rule li:not(:last-child):after{content:'↓';right:24px;top:auto;bottom:-18px}
+ #project-modal.modal-smart-home .sh-editor-toolbar{display:block}
+ #project-modal.modal-smart-home .sh-editor-toolbar>div{margin-top:20px;flex-wrap:wrap}
+ #project-modal.modal-smart-home .sh-node-pills-list{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ #project-modal.modal-smart-home .block-text{padding:0 20px}
+ #project-modal.modal-smart-home .case-overview{padding:32px 20px 24px}
+ #project-modal.modal-smart-home .sh-story{padding:40px 0}
+ #project-modal.modal-smart-home .sh-story p{font-size:17px!important}
+ #project-modal.modal-smart-home .sh-device-story{padding:20px}
+ #project-modal.modal-smart-home .sh-screen-pair{gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #project-modal.modal-smart-home .sh-screen-pair .sh-artwork>span{position:static;font-size:12px;display:block;padding:8px 3px}
+ #project-modal.modal-smart-home .sh-editor{padding:14px}
+ #project-modal.modal-smart-home .sh-wiring-tools label{min-width:0;width:100%}
+ #project-modal.modal-smart-home .sh-graph-scroll{min-height:430px;max-height:430px}
+ #project-modal.modal-smart-home .sh-node-pills-list{grid-template-columns:1fr}
+ #project-modal.modal-smart-home .sh-watch-simulator-container{padding:16px!important}
+ #project-modal.modal-smart-home .sh-watch-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #project-modal.modal-smart-home .sh-component-samples{grid-template-columns:1fr 1fr}
+}

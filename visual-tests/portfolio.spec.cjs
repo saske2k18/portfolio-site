@@ -15,7 +15,7 @@ for(const width of [390,768,1440]){
     await expect(page.locator('#project-modal')).toHaveClass(/active/);
     await expect(page.locator('#project-modal .case-ending')).toBeVisible();
    }
-   await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(i=>i.getBoundingClientRect().top<innerHeight).map(i=>i.decode().catch(()=>{})));});
+   await page.evaluate(async()=>{await document.fonts.ready;await Promise.all([...document.images].filter(i=>{const r=i.getBoundingClientRect();return r.width>0&&r.top<innerHeight&&r.bottom>0;}).map(i=>i.decode().catch(()=>{})));});
    await expect(page).toHaveScreenshot(`${width}-${target}.png`,{mask:[page.locator('canvas'),page.locator('video')]});
   });
  }

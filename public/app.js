@@ -418,7 +418,7 @@ async function openProjectModal(project, trigger = null) {
     await Promise.all([loadStyles('style.css'), ...({
       'social-motion-collection':['social-motion.css'],
       'vniizht-services-catalog':['vniizht.css'],
-      'smart-home-interactive-system':['smart-home.css'],
+      'smart-home-interactive-system':['smart-home.css','smart-home-story.css'],
       'project-cobra-3d-pipeline':['cobra.css']
     }[project.id] || []).map(loadStyles)]);
     const { mountCaseLab } = await import('./case-labs.js');
@@ -497,7 +497,7 @@ function renderProjectContent(project, trigger, { mountCaseLab, renderMotion, re
       link.textContent = 'Текстовое сопровождение видеодемонстрации';
       bodyContainer.querySelector('.case-demo')?.append(link);
     }
-    mountCaseLab(project, bodyContainer);
+    if (project.id !== 'smart-home-interactive-system') mountCaseLab(project, bodyContainer);
     bodyContainer.querySelectorAll('img').forEach(image => {
       const metadata = project.imageMetadata?.[image.getAttribute('src')];
       if (!metadata) return;

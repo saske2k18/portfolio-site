@@ -1,7 +1,27 @@
 let modalScrollAbort;
+function initSmartHomePresentation(container, signal) {
+  container.querySelectorAll('[data-sh-mode]').forEach(button => button.addEventListener('click', () => {
+    container.querySelectorAll('[data-sh-mode]').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    container.querySelectorAll('[data-sh-screen]').forEach(item => { item.hidden = item.dataset.shScreen !== button.dataset.shMode; });
+  }, { signal }));
+  const dialog = document.createElement('dialog');
+  dialog.className = 'sh-image-dialog';
+  dialog.setAttribute('aria-label', 'Увеличенный экран проекта');
+  dialog.innerHTML = '<button type="button">Закрыть ×</button><img alt="">';
+  container.append(dialog);
+  dialog.querySelector('button').addEventListener('click', () => dialog.close(), { signal });
+  container.querySelectorAll('[data-sh-enlarge]').forEach(button => button.addEventListener('click', () => {
+    const source = button.querySelector('img');
+    const target = dialog.querySelector('img');
+    target.src = source.src; target.alt = source.alt;
+    dialog.showModal();
+  }, { signal }));
+  signal?.addEventListener('abort', () => { if (dialog.open) dialog.close(); dialog.remove(); }, { once:true });
+}
 export function initSmartHomeInteractiveFeatures(container, signal) {
   if (!container) return;
   modalScrollAbort = { signal };
+  initSmartHomePresentation(container, signal);
 
   initSmartHomeNodeCanvas(container);
   initSmartHomeFloorplan(container);
@@ -20,7 +40,7 @@ function initSmartHomeNodeCanvas(container) {
   graphPanel.className = 'sh-graph-panel';
   workspace.before(graphPanel);
   graphPanel.innerHTML = `<div class="sh-graph-tools" aria-label="Масштаб графа">
-    <button type="button" data-zoom="fit">Весь граф</button>
+    <button type="button" data-zoom="fit">Начало графа</button>
     <button type="button" data-zoom="out" aria-label="Уменьшить граф">−</button>
     <button type="button" data-zoom="in" aria-label="Увеличить граф">+</button>
     <button type="button" data-zoom="actual">100%</button><output aria-live="polite"></output>
@@ -29,14 +49,14 @@ function initSmartHomeNodeCanvas(container) {
   const graphPlane = graphPanel.querySelector('.sh-graph-plane');
   graphPlane.append(workspace);
   const GRAPH_BASE_WIDTH = 1100;
-  const GRAPH_HEIGHT = 560;
+  const GRAPH_HEIGHT = 430;
   const NODE_WIDTH = 210;
   const NODE_PORT_Y = 43;
   let graphScale = 1;
   let fitGraph = true;
   function updateGraphScale() {
     const viewportWidth = Math.max(320, graphScroll.clientWidth - 2);
-    if (fitGraph) graphScale = Math.min(1, viewportWidth / GRAPH_BASE_WIDTH);
+    if (fitGraph) graphScale = 1;
     graphScale = Math.max(.15, Math.min(1.5, graphScale));
     const logicalWidth = Math.max(GRAPH_BASE_WIDTH, Math.ceil(viewportWidth / graphScale));
     workspace.style.width = `${logicalWidth}px`;
@@ -50,6 +70,7 @@ function initSmartHomeNodeCanvas(container) {
     button.addEventListener('click', () => {
       const action = button.dataset.zoom;
       fitGraph = action === 'fit';
+      if (fitGraph) graphScroll.scrollTo(0, 0);
       if (action === 'actual') graphScale = 1;
       if (action === 'in') graphScale += .15;
       if (action === 'out') graphScale -= .15;
@@ -186,11 +207,11 @@ function initSmartHomeNodeCanvas(container) {
   }
 
   const defaultNodes = [
-    createNode('node-1', 'voice', 35, 220),
-    createNode('node-2', 'location', 255, 220, { name: 'Зона квартиры', desc: 'Гостиная' }),
-    createNode('node-3', 'temp-low', 475, 220),
-    createNode('node-4', 'floor', 745, 110),
-    createNode('node-5', 'heating', 745, 330)
+    createNode('node-1', 'voice', 35, 170),
+    createNode('node-2', 'location', 255, 170, { name: 'Зона квартиры', desc: 'Гостиная' }),
+    createNode('node-3', 'temp-low', 475, 170),
+    createNode('node-4', 'floor', 745, 60),
+    createNode('node-5', 'heating', 745, 280)
   ];
   const defaultConnections = [
     { from: 'node-1', to: 'node-2' },
@@ -290,9 +311,9 @@ function initSmartHomeNodeCanvas(container) {
   }
 
   const wiring = document.createElement('div');
-  wiring.className = 'sh-graph-tools';
+  wiring.className = 'sh-graph-tools sh-wiring-tools';
   wiring.innerHTML = '<p>Событие → условие → действие. Выберите две ноды для связи; стрелки перемещают выбранную ноду. Это симулятор, команды устройствам не отправляются.</p><label>Откуда <select data-from></select></label><label>Куда <select data-to></select></label><button type="button" data-connect>Соединить</button><button type="button" data-disconnect>Удалить связь</button>';
-  graphPanel.before(wiring);
+  graphPanel.after(wiring);
   const updateChoices = () => {
     for (const [name, test] of [['from', nodeHasOutput], ['to', nodeHasInput]]) {
       const select = wiring.querySelector('[data-' + name + ']'); const previous = select.value;
