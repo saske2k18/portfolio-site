@@ -6,3 +6,14 @@ scratch/
 uploads/
 .vercel/
 npm-debug.log*
+
+artifacts/
+.lighthouseci/
+playwright-report/
+test-results/
+.deploy-staging/
+
+.vercel
+.env*
+
+public/assets/

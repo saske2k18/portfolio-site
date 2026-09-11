@@ -1,0 +1,9 @@
+:root {
+  --paper:#f2f0e9;--ink:#24251f;--accent:#a34732;--muted:#56594e;--line:#b8baad;
+  --font-body:Arial,Helvetica,sans-serif;--font-outfit:Arial,Helvetica,sans-serif;
+  --font-serif-dm:Georgia,serif;--font-serif-playfair:Georgia,serif;--font-mono:monospace;--font-syne:Arial,sans-serif;
+  --bg-dark:#0d0d0d;--text-light:#fff;--text-dark:#0d0d0d;--text-muted:#b9bdb7;--accent-color:#a34732;
+  --space-1:8px;--space-2:16px;--space-3:24px;--space-4:40px;--space-5:72px;
+  --radius:0;--z-header:900;--z-modal:1000;--duration-fast:180ms;--duration-normal:320ms;
+  --ease-out-expo:cubic-bezier(.16,1,.3,1);
+}

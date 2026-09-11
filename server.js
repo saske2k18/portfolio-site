@@ -16,6 +16,8 @@ app.use(express.static(publicDir, {
   }
 }));
 
+app.use((request, response) => response.status(404).sendFile(path.join(publicDir, '404.html')));
+
 app.listen(port, () => {
   console.log(`Portfolio is available at http://localhost:${port}`);
 });

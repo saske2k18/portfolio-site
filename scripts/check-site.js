@@ -10,6 +10,9 @@ const requiredFiles = [
   'style.css',
   'vniizht.js',
   'vniizht.css',
+  'social-motion.js',
+  'social-motion.css',
+  'split-home-v2.js',
   'favicon.ico',
   'robots.txt',
   'sitemap.xml',
@@ -51,10 +54,43 @@ if (!fs.existsSync(projectsFile)) {
       }
       if (ids.has(project.id)) errors.push(`Duplicate project id: ${project.id}`);
       ids.add(project.id);
+      if (!Number.isFinite(project.coverWidth) || !Number.isFinite(project.coverHeight)) {
+        errors.push(`Project ${project.id} is missing numeric cover dimensions.`);
+      }
+      const staticPage = path.join(publicDir, 'projects', project.id, 'index.html');
+      if (!fs.existsSync(staticPage)) {
+        errors.push(`Missing static project page: projects/${project.id}/index.html`);
+      } else {
+        const pageHtml = fs.readFileSync(staticPage, 'utf8');
+        if (!pageHtml.includes('application/ld+json')) errors.push(`Static project page is missing JSON-LD: ${project.id}`);
+        if (!pageHtml.includes('<h1>')) errors.push(`Static project page is missing H1: ${project.id}`);
+        if (!pageHtml.includes('rel="canonical"')) errors.push(`Static project page is missing canonical URL: ${project.id}`);
+      }
     });
   }
 
   const serialized = JSON.stringify(projects);
+  const motion = projects.find((project) => project.id === 'social-motion-collection')?.motion;
+  const motionEntries = motion?.entries || [];
+  const motionUrls = new Set();
+  if (motionEntries.length !== 30) {
+    errors.push(`Social motion collection must contain 30 curated works, found ${motionEntries.length}.`);
+  }
+  for (const [index, entry] of motionEntries.entries()) {
+    for (const key of ['title', 'description', 'group', 'label', 'url', 'poster']) {
+      if (typeof entry[key] !== 'string' || !entry[key].trim()) {
+        errors.push(`Social motion entry ${index + 1} is missing ${key}.`);
+      }
+    }
+    if (!Number.isFinite(entry.width) || !Number.isFinite(entry.height) || !Number.isFinite(entry.duration)) {
+      errors.push(`Social motion entry ${index + 1} has invalid media metadata.`);
+    }
+    if (motionUrls.has(entry.url)) errors.push(`Duplicate social motion video: ${entry.url}`);
+    motionUrls.add(entry.url);
+  }
+  if (motionEntries.some((entry) => entry.height > entry.width)) {
+    errors.push('Primary social motion videos must use horizontal versions only.');
+  }
   const catalog = projects.find((project) => project.id === 'vniizht-services-catalog')?.catalog;
   const expectedCatalogImages = ['210835', '210843', '210902', '210917', '210924', '210941', '210950', '210957', '211008', '211015', '211023', '211037', '211056', '211103', '211119', '211140', '211149', '211201'];
   const slideIds = new Set(catalog?.slides?.map((slide) => slide.id) || []);
@@ -80,6 +116,8 @@ if (!fs.existsSync(projectsFile)) {
 
 const html = fs.readFileSync(path.join(publicDir, 'index.html'), 'utf8');
 const app = fs.readFileSync(path.join(publicDir, 'app.js'), 'utf8');
+if (!html.includes('application/ld+json')) errors.push('Homepage is missing JSON-LD structured data.');
+if (!html.includes('class="skip-link"')) errors.push('Homepage is missing a keyboard skip link.');
 for (const forbidden of ['admin.html', 'config.js', '@supabase/supabase-js', '/uploads/', '/api/']) {
   if (html.includes(forbidden) || app.includes(forbidden)) {
     errors.push(`Public application still references removed feature: ${forbidden}`);

@@ -29,7 +29,7 @@ export function renderCatalog(project, container) {
       <header class="vcat-topbar">
         <a class="vcat-brand" href="#project/vniizht-services-catalog" data-jump="vcat-overview">ВНИИЖТ<span> / КАТАЛОГ УСЛУГ</span></a>
         <nav aria-label="Разделы кейса"><button type="button" data-jump="vcat-reader">Полистать <sup>${slides.length}</sup></button><button type="button" data-jump="vcat-system">Дизайн-система</button><button type="button" data-jump="vcat-edition">История создания</button></nav>
-        <a class="vcat-pdf-link" href="${escape(catalog.pdf)}" target="_blank" rel="noopener">PDF ↗</a>
+        <a class="vcat-pdf-link" href="${escape(catalog.pdf)}" target="_blank" rel="noopener">PDF · ${(catalog.pdfBytes / 1024 / 1024).toFixed(1)} МБ ↗</a>
       </header>
 
       <section class="vcat-hero vcat-wrap" id="vcat-overview">
@@ -44,7 +44,7 @@ export function renderCatalog(project, container) {
 
       <section class="vcat-reader-section" id="vcat-reader">
         <div class="vcat-wrap"><div class="vcat-section-head"><div><p class="vcat-eyebrow">02 / Открытое издание</p><h2>Разворот за разворотом.</h2></div><p>Листайте, выбирайте миниатюры<br>и приближайте детали.</p></div>
-          <div class="vcat-reader-top"><span class="vcat-mono" data-reader-pages></span><div class="vcat-switch" role="group" aria-label="Вид разворота"><button type="button" data-mode="book" aria-pressed="true">Книга</button><button type="button" data-mode="flat" aria-pressed="false">Макет</button></div><span class="vcat-mono" data-reader-count></span></div>
+          <label class="vcat-page-picker">Выбрать разворот <select data-page-picker>${slides.map((slide,index)=>`<option value="${index}">${escape(label(slide))} · ${escape(slide.title)}</option>`).join('')}</select></label><div class="vcat-reader-top"><span class="vcat-mono" data-reader-pages></span><div class="vcat-switch" role="group" aria-label="Вид разворота"><button type="button" data-mode="book" aria-pressed="true">Книга</button><button type="button" data-mode="flat" aria-pressed="false">Макет</button></div><span class="vcat-mono" data-reader-count></span></div>
           <div class="vcat-reader" data-reader data-mode="book"><button class="vcat-arrow vcat-arrow--prev" type="button" data-prev aria-label="Предыдущая страница">←</button><button class="vcat-book" type="button" data-reader-open aria-label="Увеличить страницу"><span class="vcat-book-paper" data-book-paper>${image(slides[1]?.src || slides[0].src, slides[1]?.title || slides[0].title)}</span><span class="vcat-book-hint">Рассмотреть ↗</span></button><button class="vcat-arrow vcat-arrow--next" type="button" data-next aria-label="Следующая страница">→</button></div>
           <div class="vcat-reader-caption" aria-live="polite"><h3 data-reader-title></h3><p data-reader-note></p></div>
           <div class="vcat-filmstrip" aria-label="Все страницы каталога">${slides.map((slide,index)=>`<button type="button" data-select="${index}" aria-label="${escape(slide.title)}, ${escape(label(slide))}" aria-pressed="false">${image(slide.src,'')}<span>${number(index+1)}</span></button>`).join('')}</div>
@@ -145,6 +145,7 @@ function bindCatalog(container, catalog, label) {
     else readerImage.src=slide.src;
     readerImage.alt=slide.title;
     paper.dataset.kind=slide.kind;
+    find('[data-page-picker]').value=String(index);
     find('[data-reader-pages]').textContent=label(slide);
     find('[data-reader-count]').textContent=`${number(index+1)} / ${number(slides.length)}`;
     find('[data-reader-title]').textContent=slide.title;
@@ -204,6 +205,7 @@ function bindCatalog(container, catalog, label) {
     section.focus({preventScroll:true});
     scrollPanel.scrollTo({top:Math.max(0,top),behavior:reduce.matches?'auto':'smooth'});
   }));
+  on(find('[data-page-picker]'),'change',event=>select(Number(event.target.value)));
   on(find('[data-dialog-close]'),'click',()=>dialog.close());
   on(find('[data-dialog-prev]'),'click',()=>showDialogSlide(dialogIndex-1));
   on(find('[data-dialog-next]'),'click',()=>showDialogSlide(dialogIndex+1));

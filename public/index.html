@@ -1,12 +1,13 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+  <meta name="google-site-verification" content="qu8NyA8BnMuVEM_5DLilCNzXXay6zYyfTmE9h_KdKwE">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Даниил Щербинин | Мультимедийный Дизайнер | 3D, Моушн, Графика, Презентации</title>
-  <meta name="description" content="Премиальное портфолио Даниила Щербинина. Работы в сферах 3D графики, моушн-дизайна, графического дизайна, презентаций и верстки полиграфии в стиле Robin Noguier.">
+  <title>Даниил Щербинин — мультимедийный дизайнер и арт-директор</title>
+  <meta name="description" content="Портфолио Даниила Щербинина: визуальные системы, 3D, моушн-дизайн и интерфейсы.">
   <meta property="og:title" content="Даниил Щербинин | Мультимедийный Дизайнер">
-  <meta property="og:description" content="Премиальное портфолио Даниила Щербинина. Работы в сферах 3D графики, моушн-дизайна, графического дизайна, презентаций и верстки полиграфии.">
+  <meta property="og:description" content="Портфолио Даниила Щербинина: визуальные системы, 3D, моушн-дизайн и интерфейсы.">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
   <meta property="og:url" content="https://shcherbinin.vercel.app/">
@@ -16,38 +17,50 @@
   <meta property="og:image:alt" content="SHCHERBININ — Creative portfolio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Даниил Щербинин | Мультимедийный Дизайнер">
-  <meta name="twitter:description" content="Премиальное портфолио. 3D графика, моушн-дизайн, презентации и полиграфия.">
+  <meta name="twitter:description" content="Портфолио Даниила Щербинина: визуальные системы, 3D, моушн-дизайн и интерфейсы.">
   <meta name="twitter:image" content="https://shcherbinin.vercel.app/og-image.webp">
-  <meta name="theme-color" content="#0d0d0d">
+  <meta name="theme-color" content="#f2f0e9">
   <link rel="canonical" href="https://shcherbinin.vercel.app/">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="stylesheet" href="style.css?v=20260905-catalog">
-  <link rel="stylesheet" href="vniizht.css?v=20260906-flip">
-  <link rel="stylesheet" href="smart-home.css?v=20260904-auth-scenarios">
-  <link rel="stylesheet" href="cobra.css?v=20260906-editorial">
-  <!-- Google Fonts: DM Serif Display, Playfair Display, Space Mono, Syne, Outfit, Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700&family=Space+Mono:ital,wght@0,700;1,700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
-  <!-- Three.js CDN Library -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <!-- PDF.js library for seamless rendering -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
-  <script>
-    // Load worker via blob to bypass CORS/Origin issues on localhost
-    const workerUrl = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
-    fetch(workerUrl)
-      .then(res => res.blob())
-      .then(blob => {
-        const blobUrl = URL.createObjectURL(blob);
-        pdfjsLib.GlobalWorkerOptions.workerSrc = blobUrl;
-      })
-      .catch(() => {
-        console.warn('Fallback to synchronous fake worker mode');
-      });
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://shcherbinin.vercel.app/#person",
+        "name": "Даниил Щербинин",
+        "url": "https://shcherbinin.vercel.app/",
+        "jobTitle": "Мультимедийный дизайнер и арт-директор",
+        "email": "mailto:shcherbinindaniil@gmail.com",
+        "address": { "@type": "PostalAddress", "addressLocality": "Москва", "addressCountry": "RU" },
+        "sameAs": ["https://t.me/Saske_2k18"]
+      },
+      {
+        "@type": "ProfilePage",
+        "@id": "https://shcherbinin.vercel.app/#profile",
+        "url": "https://shcherbinin.vercel.app/",
+        "name": "Портфолио Даниила Щербинина",
+        "description": "Визуальные системы, 3D, моушн-дизайн и интерфейсы.",
+        "inLanguage": "ru-RU",
+        "mainEntity": { "@id": "https://shcherbinin.vercel.app/#person" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://shcherbinin.vercel.app/#website",
+        "url": "https://shcherbinin.vercel.app/",
+        "name": "Даниил Щербинин — портфолио",
+        "inLanguage": "ru-RU",
+        "publisher": { "@id": "https://shcherbinin.vercel.app/#person" }
+      }
+    ]
+  }
   </script>
-</head>
-<body>
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/assets/home.css" id="home-styles">
+<link rel="alternate" hreflang="ru" href="https://shcherbinin.vercel.app/"><link rel="alternate" hreflang="en" href="https://shcherbinin.vercel.app/en/"><link rel="alternate" hreflang="x-default" href="https://shcherbinin.vercel.app/"></head>
+<body class="journal-layout split-layout">
+  <a class="skip-link" href="#main-content">К содержанию</a>
 
   <!-- Custom Cursor -->
   <div class="custom-cursor-container" id="custom-cursor-container" aria-hidden="true">
@@ -172,8 +185,14 @@
         <span></span>
       </button>
       <nav class="main-nav" id="main-navigation" aria-label="Основная навигация">
-        <ul>
-          <li><a href="#" class="hoverable active">Проекты</a></li>
+        <div class="project-filters" role="group" aria-label="Категории проектов">
+          <button type="button" class="project-filter hoverable active" data-project-filter="all" aria-pressed="true">Все проекты</button>
+          <button type="button" class="project-filter hoverable" data-project-filter="motion" aria-pressed="false">Моушн-дизайн</button>
+          <button type="button" class="project-filter hoverable" data-project-filter="ui-ux" aria-pressed="false">UI/UX-дизайн</button>
+          <button type="button" class="project-filter hoverable" data-project-filter="print" aria-pressed="false">Печатный дизайн</button>
+          <button type="button" class="project-filter hoverable" data-project-filter="3d" aria-pressed="false">3D-визуализация</button>
+        </div>
+        <ul class="utility-nav"><li><a href="/en/" lang="en">EN</a></li>
           <li><button type="button" class="hoverable modal-trigger" data-modal="resume">Опыт</button></li>
           <li><button type="button" class="hoverable modal-trigger" data-modal="contact">Контакты</button></li>
         </ul>
@@ -181,7 +200,7 @@
     </div>
   </header>
 
-  <h1 class="sr-only">Даниил Щербинин — Мультимедийный Дизайнер: 3D, Моушн, Графика, Презентации</h1>
+
 
   <!-- Fixed Left Panel for Project Metadata (Robin Noguier style) -->
   <div class="fixed-info-panel" id="project-info-container">
@@ -196,14 +215,19 @@
     <!-- Dynamic dots will be rendered here -->
   </div>
 
-  <main class="sections-wrapper">
+  <main class="sections-wrapper" id="main-content">
+    <p class="sr-only" id="project-filter-status" aria-live="polite"></p>
     <!-- Right Scrolling Section (Scroll Snap Enabled) -->
     <div id="portfolio-grid" class="projects-visual-list">
-      <!-- Dynamically generated 3D visuals will be placed here -->
-      <div class="loading-status">
-        <div class="spinner"></div>
-        <span>Загрузка проектов...</span>
-      </div>
+      <header class="journal-intro">
+        <p class="journal-kicker">Даниил Щербинин · Москва</p>
+        <h1>Дизайн, который<br>обретает <em>форму.</em></h1>
+        <div class="journal-intro-bottom">
+          <p>Мультимедийный дизайнер и арт-директор.<br>Создаю визуальные системы, 3D и анимацию для технологических и культурных проектов.</p>
+          <a href="#work-index">Смотреть работы ↓</a>
+        </div>
+      </header>
+      <p class="loading-status" role="status">Загружаю проекты…</p>
     </div>
   </main>
 
@@ -253,11 +277,11 @@
                 <ul class="experience-bullets">
                   <li class="bullet-item">
                     <strong class="bullet-tag">Корпоративные издания.</strong>
-                    <span class="bullet-text">Спроектировал многоязычный каталог услуг RU / EN / ZH: структура, визуальная система и верстка 140+ полос.</span>
+                    <span class="bullet-text">Разработал структуру, визуальную систему и вёрстку каталога услуг на 148 полос. В портфолио представлена русскоязычная версия. <a href="/projects/vniizht-services-catalog/">Смотреть кейс ↗</a></span>
                   </li>
                   <li class="bullet-item">
                     <strong class="bullet-tag">3D-визуализация.</strong>
-                    <span class="bullet-text">Разработал концепцию и фотореалистичную визуализацию благоустройства территории «Москва-3» для презентации руководству.</span>
+                    <span class="bullet-text">Разработал концепцию и фотореалистичную визуализацию благоустройства территории «Москва-3» для презентации руководству. <a href="/projects/moscow-3-architectural-visualization/">Смотреть кейс ↗</a></span>
                   </li>
                   <li class="bullet-item">
                     <strong class="bullet-tag">Выставочные проекты.</strong>
@@ -839,6 +863,6 @@
     </div>
   </noscript>
 
-  <script type="module" src="app.js?v=20260906-flip"></script>
+  <script type="module" src="/assets/app.js"></script>
 </body>
 </html>

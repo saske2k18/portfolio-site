@@ -5,15 +5,27 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "build": "node scripts/check-site.js",
+    "build": "node scripts/build-client.cjs && node scripts/build-captions.cjs && node scripts/build-case-pages-v2.cjs && node scripts/build-english.cjs && node scripts/check-site.js",
     "check": "node scripts/check-site.js",
-    "optimize:media": "node scripts/optimize-media.js",
-    "test": "node scripts/check-site.js"
+    "check:production": "node scripts/check-production.cjs",
+    "audit:media": "node scripts/audit-media.cjs",
+    "lhci": "lhci autorun --config=./lighthouserc.cjs",
+    "optimize:media": "node scripts/optimize-media.js && npm run build",
+    "test": "node scripts/check-site.js",
+    "test:e2e": "playwright test",
+    "test:quality": "node scripts/check-site.js && node scripts/audit-media.cjs && playwright test"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.13.0",
+    "@lhci/cli": "^0.15.1",
+    "@playwright/test": "^1.63.0",
+    "esbuild": "^0.28.2",
     "express": "^4.19.2",
     "sharp": "^0.35.3"
   },
   "author": "Daniil Shcherbinin",
-  "license": "ISC"
+  "license": "ISC",
+  "engines": {
+    "node": "22.x"
+  }
 }

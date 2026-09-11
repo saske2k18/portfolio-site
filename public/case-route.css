@@ -1,0 +1,11 @@
+@import './tokens.css';
+@import './journal.css';
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font-body)}a{color:inherit}
+.skip-link{position:fixed;z-index:100;top:8px;left:8px;transform:translateY(-160%);background:#fff;color:#111;padding:12px 16px}.skip-link:focus{transform:none}
+.case-overview{padding-top:45px}nav{padding:24px 6vw;border-bottom:1px solid #bbb}h1{font-size:clamp(38px,6vw,80px);line-height:1.05;letter-spacing:-.04em}
+footer{padding:35px 6vw;border-top:1px solid #bbb}.route-action{display:inline-block;background:#252a23;color:#fff;padding:18px 24px;margin:20px 0;text-decoration:none}
+.case-hero-media{margin:28px 0}.case-hero-media img,.case-hero-media video{display:block;width:100%;height:auto;background:#ddd}.case-hero-media figcaption{margin-top:8px;font-size:.85rem}
+.case-related{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}.case-related a,summary{padding:12px 0;min-height:44px}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}.case-steps{padding-left:24px;line-height:1.8}.case-steps li{margin:18px 0}
+.case-passport dt{opacity:1;color:inherit}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

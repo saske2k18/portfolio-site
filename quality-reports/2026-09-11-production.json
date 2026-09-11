@@ -1,0 +1,86 @@
+[
+  {
+    "route": "/",
+    "scores": {
+      "performance": 0.98,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "LCP": 1561.451,
+    "CLS": 0.07776427703523693,
+    "TBT": 8
+  },
+  {
+    "route": "/projects/social-motion-collection/",
+    "scores": {
+      "performance": 0.98,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "LCP": 1380,
+    "CLS": 0,
+    "TBT": 0
+  },
+  {
+    "route": "/projects/smart-home-interactive-system/",
+    "scores": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "LCP": 892.6345,
+    "CLS": 0,
+    "TBT": 0
+  },
+  {
+    "route": "/projects/vniizht-services-catalog/",
+    "scores": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "LCP": 1132.1390000000001,
+    "CLS": 0,
+    "TBT": 0
+  },
+  {
+    "route": "/projects/gothic-architecture-interactive-app/",
+    "scores": {
+      "performance": 0.98,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "LCP": 1276.2849999999999,
+    "CLS": 0,
+    "TBT": 0
+  },
+  {
+    "route": "/projects/moscow-3-architectural-visualization/",
+    "scores": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "LCP": 1230,
+    "CLS": 0,
+    "TBT": 0
+  },
+  {
+    "route": "/projects/project-cobra-3d-pipeline/",
+    "scores": {
+      "performance": 1,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1
+    },
+    "LCP": 1541.6635,
+    "CLS": 0,
+    "TBT": 0
+  }
+]

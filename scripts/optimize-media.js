@@ -23,6 +23,7 @@ const staticAssets = [
     output: `smart-home-watch-${index + 1}.webp`
   }))
 ];
+const preferredOutputBySource = new Map(staticAssets.map((asset) => [asset.source, asset.output]));
 
 function safeSlug(value) {
   const normalized = value
@@ -129,11 +130,46 @@ async function main() {
     if (!fs.existsSync(sourcePath)) {
       throw new Error(`Referenced file does not exist: ${url}`);
     }
-    replacements.set(url, await convertAsset(sourcePath, url));
+    replacements.set(url, await convertAsset(sourcePath, url, preferredOutputBySource.get(url) || null));
     process.stdout.write(`\rOptimized ${index + 1}/${urls.length}`);
   }
 
   const publicProjects = replaceUrls(projects, replacements);
+  for (const project of publicProjects) {
+    if (project.catalog?.pdf) project.catalog.pdfBytes = fs.statSync(path.join(rootDir, 'public', project.catalog.pdf)).size;
+    const coverPath = path.join(rootDir, 'public', project.coverImage);
+    const metadata = await sharp(coverPath).metadata();
+    project.coverWidth = metadata.width;
+    project.coverHeight = metadata.height;
+    project.coverVariants = [];
+    const ogName = `${path.basename(project.coverImage, '.webp')}-og.webp`;
+    await sharp(coverPath).resize(1200, 630, { fit: 'contain', background: '#f2f0e9' }).webp({ quality: 84 }).toFile(path.join(outputMediaDir, ogName));
+    project.ogImage = `/media/${ogName}`;
+    for (const width of [480, 960, 1600].filter(width => width <= metadata.width)) {
+      const name = `${path.basename(project.coverImage, '.webp')}-w${width}.webp`;
+      const destination = path.join(outputMediaDir, name);
+      if (!fs.existsSync(destination)) await sharp(coverPath).resize({ width }).webp({ quality: 76, effort: 5 }).toFile(destination);
+      project.coverVariants.push({ url: `/media/${name}`, width, height: Math.round(metadata.height * width / metadata.width) });
+    }
+    project.imageMetadata = {};
+    const imageUrls = new Set(JSON.stringify(project).match(/\/media\/[^"'<>\\]+\.webp/gu) || []);
+    const galleryUrls = new Set((project.blocks || []).filter(block => block.type === 'carousel').flatMap(block => block.urls));
+    for (const url of imageUrls) {
+      const imagePath = path.join(rootDir, 'public', url);
+      const info = await sharp(imagePath).metadata();
+      const entry = { width: info.width, height: info.height };
+      if (galleryUrls.has(url)) {
+        entry.variants = [];
+        for (const width of [480, 960, 1600].filter(width => width <= info.width)) {
+          const name = `${path.basename(url, '.webp')}-w${width}.webp`;
+          const destination = path.join(outputMediaDir, name);
+          if (!fs.existsSync(destination)) await sharp(imagePath).resize({ width }).webp({ quality: 78 }).toFile(destination);
+          entry.variants.push({ url: `/media/${name}`, width });
+        }
+      }
+      project.imageMetadata[url] = entry;
+    }
+  }
   fs.writeFileSync(outputFile, `${JSON.stringify(publicProjects, null, 2)}\n`);
 
   for (const asset of staticAssets) {

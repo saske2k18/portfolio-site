@@ -1,0 +1,74 @@
+{
+  "social-motion-collection": {
+    "title": "For the occasion",
+    "summary": "Thirty short motion pieces about people, professions and railways.",
+    "context": "VNIIZHT · social communications · 2024–2026",
+    "role": "Motion design and visual presentation",
+    "status": "A collection of completed videos",
+    "task": "Give different calendar and professional events a clear visual identity in a short social media format.",
+    "solution": "Build each piece around one recognisable object, a deliberate rhythm and a composition that remains legible in a feed.",
+    "result": "A collection of finished motion work, organised around a short reel, selected pieces and thematic groups.",
+    "limitations": "The portfolio demonstrates visual work. Audience reach and campaign effectiveness have not been measured here.",
+    "steps": ["Start with the event and its audience: professional celebrations, calendar dates and railway stories.", "Develop a central visual symbol that also works as a still poster.", "Use movement to guide attention within a short running time.", "Compare three selected pieces, then explore the broader collection in the Russian interactive case."]
+  },
+  "smart-home-interactive-system": {
+    "title": "A home that understands the scenario",
+    "summary": "A visual approach to home automation, with a node editor, watch interfaces and 3D components.",
+    "context": "MIET · academic project · 2026",
+    "role": "Scenario UX, visual system, interactive prototyping and 3D components",
+    "status": "Academic prototype; expected master's completion in 2027",
+    "task": "Make the relationship between a household event, a condition and a device action easier to understand.",
+    "solution": "Represent automation as connected nodes and demonstrate an everyday arrival-home scenario with explicit conditions and error states.",
+    "result": "A visual prototype connects rule construction with a wearable interface and a consistent component language.",
+    "limitations": "The browser simulator does not connect to real devices. User testing and physical 44 mm readability checks remain separate validation tasks.",
+    "steps": ["Begin with a concrete scenario: arrive home, turn on the lights and check the temperature.", "Represent the event, condition and action as nodes with visible connections.", "Explore twelve watch screens using the bezel and screen selector.", "Evaluate the interaction, visual language and 3D elements as parts of an academic prototype, not a deployed home automation product."]
+  },
+  "vniizht-services-catalog": {
+    "title": "Science in one publication",
+    "summary": "A 148-page services catalogue connecting seven areas through a consistent navigation system.",
+    "context": "VNIIZHT · corporate publication",
+    "role": "Design concept, page layout and print preparation",
+    "status": "Publication layout; Russian-language source material is presented",
+    "task": "Organise a large body of scientific and technical services so readers can move from a discipline to a specific offering.",
+    "solution": "Combine colour-coded sections, a repeated grid and a clear hierarchy of headings, descriptions and illustrations.",
+    "result": "A consistent reading system across a complex technical publication.",
+    "limitations": "The interactive reader presents selected source spreads, not every page. Mockups do not replace a print proof or reader testing.",
+    "steps": ["Use contents and section colours as the first level of navigation.", "Repeat margins and text hierarchy to connect different technical subjects.", "Inspect selected spreads in book mode, flat mode and enlarged view.", "Open the full Russian PDF on demand to inspect the publication in detail."]
+  },
+  "gothic-architecture-interactive-app": {
+    "title": "Gothic architecture to explore",
+    "summary": "An educational Unreal Engine 5 application that connects architecture with spatial exploration.",
+    "context": "MIET · graduation project · 2025",
+    "role": "3D modelling, materials and interactive assembly",
+    "status": "Academic application and video demonstration",
+    "task": "Move the study of architectural elements beyond flat illustrations into an explorable three-dimensional model.",
+    "solution": "Connect the cathedral model, explanatory material and knowledge checks within one interactive environment.",
+    "result": "An architectural model becomes the setting for an educational experience.",
+    "limitations": "Learning outcomes and performance figures require independent testing. Video and still images provide access without installing the application.",
+    "steps": ["Choose an architectural element and read its explanation.", "Inspect the model from different viewpoints, then return to the explanation.", "Combine geometry, materials and interface elements in Unreal Engine 5.", "Use the demonstration to follow the application flow; assess educational effectiveness separately."]
+  },
+  "moscow-3-architectural-visualization": {
+    "title": "Moscow-3: a vision for the site",
+    "summary": "A visual concept for the renewal of a scientific research campus.",
+    "context": "VNIIZHT · Moscow-3 site",
+    "role": "3D visualisation and visual concept development",
+    "status": "Concept images, not photographs of completed construction",
+    "task": "Communicate a possible character for the site through architecture, planting, routes and public spaces.",
+    "solution": "Present wide and close views that move from spatial organisation to materials, lighting and details.",
+    "result": "Several scales of observation support a discussion of one site concept.",
+    "limitations": "The images are not an approved masterplan. Surveys, engineering constraints, accessibility and seasonal use require project documentation.",
+    "steps": ["Begin with wide views to understand the relationship between spaces.", "Move towards individual zones and details using the viewpoint selector.", "Read materials, light and planting as elements of the proposed atmosphere.", "Treat different camera positions as complementary views, not a before-and-after comparison."]
+  },
+  "project-cobra-3d-pipeline": {
+    "title": "Project Cobra",
+    "summary": "From an AI-generated starting form to an animated 3D character.",
+    "context": "Independent project · 3D workflow",
+    "role": "Geometry refinement, textures, rigging and animation",
+    "status": "An experimental production case study",
+    "task": "Turn a generated form into a character suitable for controlled animation and a final scene.",
+    "solution": "Separate generation, mesh preparation, texture transfer, rigging and movement, showing the stages through source material.",
+    "result": "The value lies in moving from a convincing surface to a structure that can be controlled.",
+    "limitations": "The working scene is not distributed. Extreme-pose deformation and performance measurements need a separate technical review.",
+    "steps": ["Use the generated form as a visual starting point.", "Refine geometry and transfer textures before animation.", "Build the rig and assemble poses, motion and the final scene.", "Inspect wireframes and process images in the interactive case; distinguish visual evidence from independently measured performance."]
+  }
+}

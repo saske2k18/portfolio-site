@@ -1,0 +1,254 @@
+[
+  {
+    "slug": "energy",
+    "width": 1368,
+    "height": 1104,
+    "duration": 15.015
+  },
+  {
+    "slug": "engineer",
+    "width": 1026,
+    "height": 828,
+    "duration": 15
+  },
+  {
+    "slug": "expo-render",
+    "width": 2816,
+    "height": 512,
+    "duration": 8.5085
+  },
+  {
+    "slug": "expo-story",
+    "width": 1080,
+    "height": 1920,
+    "duration": 10
+  },
+  {
+    "slug": "expo-wide",
+    "width": 2816,
+    "height": 512,
+    "duration": 11
+  },
+  {
+    "slug": "family-2026",
+    "width": 1368,
+    "height": 1104,
+    "duration": 15.015
+  },
+  {
+    "slug": "family",
+    "width": 1026,
+    "height": 828,
+    "duration": 6.006
+  },
+  {
+    "slug": "february",
+    "width": 1368,
+    "height": 1104,
+    "duration": 15.015
+  },
+  {
+    "slug": "flag",
+    "width": 1368,
+    "height": 1104,
+    "duration": 10
+  },
+  {
+    "slug": "inspection",
+    "width": 1368,
+    "height": 1104,
+    "duration": 15.015
+  },
+  {
+    "slug": "inventor-2026",
+    "width": 1368,
+    "height": 1104,
+    "duration": 15.015
+  },
+  {
+    "slug": "inventor",
+    "width": 1026,
+    "height": 828,
+    "duration": 6.006
+  },
+  {
+    "slug": "knowledge-wide",
+    "width": 1026,
+    "height": 828,
+    "duration": 10
+  },
+  {
+    "slug": "knowledge",
+    "width": 1080,
+    "height": 1920,
+    "duration": 10
+  },
+  {
+    "slug": "machine",
+    "width": 1026,
+    "height": 828,
+    "duration": 10.01
+  },
+  {
+    "slug": "march",
+    "width": 1026,
+    "height": 828,
+    "duration": 14.014
+  },
+  {
+    "slug": "max",
+    "width": 1368,
+    "height": 1104,
+    "duration": 15.015
+  },
+  {
+    "slug": "may",
+    "width": 1368,
+    "height": 1104,
+    "duration": 15.015
+  },
+  {
+    "slug": "metrology",
+    "width": 1368,
+    "height": 1104,
+    "duration": 15.015
+  },
+  {
+    "slug": "misc-560x480",
+    "width": 560,
+    "height": 480,
+    "duration": 30.03
+  },
+  {
+    "slug": "moscow-transport-2026",
+    "width": 1368,
+    "height": 1104,
+    "duration": 15.015
+  },
+  {
+    "slug": "moscow-transport",
+    "width": 1026,
+    "height": 828,
+    "duration": 6.006
+  },
+  {
+    "slug": "moscow-wide",
+    "width": 1026,
+    "height": 828,
+    "duration": 15.033333
+  },
+  {
+    "slug": "moscow",
+    "width": 1080,
+    "height": 1920,
+    "duration": 15
+  },
+  {
+    "slug": "niias",
+    "width": 1368,
+    "height": 1104,
+    "duration": 15.015
+  },
+  {
+    "slug": "opzt",
+    "width": 1368,
+    "height": 1104,
+    "duration": 15.015
+  },
+  {
+    "slug": "quality",
+    "width": 1026,
+    "height": 828,
+    "duration": 15
+  },
+  {
+    "slug": "railway",
+    "width": 1024,
+    "height": 1024,
+    "duration": 10
+  },
+  {
+    "slug": "rzd",
+    "width": 2736,
+    "height": 2208,
+    "duration": 10
+  },
+  {
+    "slug": "science",
+    "width": 1368,
+    "height": 1104,
+    "duration": 15.015
+  },
+  {
+    "slug": "space",
+    "width": 1368,
+    "height": 1104,
+    "duration": 15.015
+  },
+  {
+    "slug": "speed",
+    "width": 1368,
+    "height": 1104,
+    "duration": 15.015
+  },
+  {
+    "slug": "standards",
+    "width": 1026,
+    "height": 828,
+    "duration": 14.766667
+  },
+  {
+    "slug": "transport",
+    "width": 1026,
+    "height": 828,
+    "duration": 15.015
+  },
+  {
+    "slug": "tsarskoye",
+    "width": 1026,
+    "height": 828,
+    "duration": 15
+  },
+  {
+    "slug": "victory",
+    "width": 1920,
+    "height": 1080,
+    "duration": 59.993267
+  },
+  {
+    "slug": "wagon-2026",
+    "width": 1368,
+    "height": 1104,
+    "duration": 15.015
+  },
+  {
+    "slug": "wagon",
+    "width": 1026,
+    "height": 828,
+    "duration": 6.006
+  },
+  {
+    "slug": "welder",
+    "width": 1368,
+    "height": 1104,
+    "duration": 15.015
+  },
+  {
+    "slug": "whistle",
+    "width": 1026,
+    "height": 828,
+    "duration": 15.015
+  },
+  {
+    "slug": "youth-2026",
+    "width": 1368,
+    "height": 1104,
+    "duration": 15.015
+  },
+  {
+    "slug": "youth",
+    "width": 1026,
+    "height": 828,
+    "duration": 6.006
+  }
+]

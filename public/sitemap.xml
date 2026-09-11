@@ -1,8 +1,2 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://shcherbinin.vercel.app/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
-</urlset>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://shcherbinin.vercel.app/</loc></url><url><loc>https://shcherbinin.vercel.app/projects/social-motion-collection/</loc></url><url><loc>https://shcherbinin.vercel.app/projects/smart-home-interactive-system/</loc></url><url><loc>https://shcherbinin.vercel.app/projects/vniizht-services-catalog/</loc></url><url><loc>https://shcherbinin.vercel.app/projects/gothic-architecture-interactive-app/</loc></url><url><loc>https://shcherbinin.vercel.app/projects/moscow-3-architectural-visualization/</loc></url><url><loc>https://shcherbinin.vercel.app/projects/project-cobra-3d-pipeline/</loc></url><url><loc>https://shcherbinin.vercel.app/en/</loc></url><url><loc>https://shcherbinin.vercel.app/en/projects/social-motion-collection/</loc></url><url><loc>https://shcherbinin.vercel.app/en/projects/smart-home-interactive-system/</loc></url><url><loc>https://shcherbinin.vercel.app/en/projects/vniizht-services-catalog/</loc></url><url><loc>https://shcherbinin.vercel.app/en/projects/gothic-architecture-interactive-app/</loc></url><url><loc>https://shcherbinin.vercel.app/en/projects/moscow-3-architectural-visualization/</loc></url><url><loc>https://shcherbinin.vercel.app/en/projects/project-cobra-3d-pipeline/</loc></url></urlset>
