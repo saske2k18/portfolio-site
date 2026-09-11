@@ -42,7 +42,11 @@ async function main() {
     const pdf = await get(origin, route, 'application/pdf');
     if (!pdf.startsWith('%PDF-')) throw new Error(`Invalid PDF: ${route}`);
   }
-  console.log(`Production check passed: ${origin} (${routes.length} pages, sitemap, robots, 2 PDFs)`);
+  const missing = await fetch(`${origin}/definitely-missing-release-check`, { signal: AbortSignal.timeout(15000) });
+  if (missing.status !== 404 || !(await missing.text()).includes('Вернуться к работам')) {
+    throw new Error('Unknown URLs must return the branded page with HTTP 404');
+  }
+  console.log(`Production check passed: ${origin} (${routes.length} pages, sitemap, robots, 2 PDFs, branded 404)`);
 }
 
 main().catch((error) => {

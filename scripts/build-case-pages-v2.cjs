@@ -127,7 +127,7 @@ for (const project of projects) {
 </body>
 </html>`;
 
-  fs.writeFileSync(path.join(directory, 'index.html'), html.replace(/  <style>[\s\S]*?<\/style>/u, ''));
+  fs.writeFileSync(path.join(directory, 'index.html'), html.replace(/  <style>[\s\S]*?<\/style>/u, '').replace(/[ \t]+$/gmu, ''));
 }
 
 const routes = ['/', ...projects.map((project) => `/projects/${project.id}/`)];
