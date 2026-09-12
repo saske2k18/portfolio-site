@@ -413,8 +413,8 @@ function setupModal() {
 // Render dynamic project blocks in modal (Swiping full screen overlay inheriting project styles)
 let openingCase = 0;
 async function openProjectModal(project, trigger = null) {
-  if (project.id === 'smart-home-interactive-system') {
-    location.assign('/projects/smart-home-interactive-system/');
+  if (['smart-home-interactive-system','gothic-architecture-interactive-app'].includes(project.id)) {
+    location.assign('/projects/' + project.id + '/');
     return;
   }
   const request = ++openingCase;

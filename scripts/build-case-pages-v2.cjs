@@ -23,6 +23,10 @@ const jsonLd = (value) => JSON.stringify(value).replace(/</gu, '\\u003c');
 const yearFrom = (value) => String(value ?? '').match(/\d{4}/u)?.[0];
 
 for (const project of projects) {
+  if (project.id === 'gothic-architecture-interactive-app') {
+    require('./build-gothic.cjs')(project, origin);
+    continue;
+  }
   if (project.id === 'smart-home-interactive-system') {
     require('./build-smart-home.cjs')(project, origin);
     continue;
