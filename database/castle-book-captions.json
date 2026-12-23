@@ -1,0 +1,32 @@
+[
+  {
+    "start": 0.15,
+    "end": 1.3,
+    "text": "[Тихая музыка]",
+    "en": "[Soft music]"
+  },
+  {
+    "start": 1.35,
+    "end": 3.8,
+    "text": "Посмотрим, какие секреты в ней спрятаны.",
+    "en": "Let’s see what secrets it holds."
+  },
+  {
+    "start": 3.95,
+    "end": 6.6,
+    "text": "Надеюсь, не рецепты бабушкиных пирожков.",
+    "en": "I hope it’s not Grandma’s pie recipes."
+  },
+  {
+    "start": 12.6,
+    "end": 13.7,
+    "text": "[Щёлкает ящик]",
+    "en": "[A drawer clicks]"
+  },
+  {
+    "start": 13.72,
+    "end": 16.3,
+    "text": "Кажется, тут для меня ничего нет.",
+    "en": "Looks like there’s nothing here for me."
+  }
+]

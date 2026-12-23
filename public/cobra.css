@@ -1,258 +1,52 @@
-/* Cobra editorial layout. Content and media order remain in projects.json.
-   Scoped overrides also neutralize legacy inline presentation styles. */
-#project-modal.modal-cobra {
-  --cobra-rule: rgba(213, 232, 221, .18);
-  font-family: 'Inter', Arial, sans-serif;
-  color: #edf2ee;
+.case-root[data-project="project-cobra-3d-pipeline"] .cobra-case {--spot:#cfdea1;--space:clamp(54px,6.6vw,120px);--gap:clamp(24px,4vw,80px);--out:calc(-1 * var(--margin))}
+.cobra-case .folio-intro h1,.cobra-case h2 {font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1;letter-spacing:-.05em}
+.cobra-case .folio-intro h1 {font-size:clamp(66px,8.5vw,150px)}
+.cobra-cover {margin-inline:var(--out)}
+.cobra-cover .study-image img {height:clamp(370px,46vw,815px);object-fit:cover;object-position:44% 49%}
+.cobra-feature,.cobra-process,.cobra-return {padding-block:var(--space);border-top:1px solid var(--line)}
+.cobra-feature,.cobra-return {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:var(--gap);align-items:center}
+.cobra-geometry,.cobra-close {grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+.cobra-geometry>div:first-child,.cobra-close>.study-heading {grid-area:1/2}
+.cobra-case figcaption,.cobra-case .cobra-caption {font-size:15px;line-height:1.55;color:var(--muted);max-width:47ch;margin-top:12px}
+.cobra-case .cobra-caption {margin-top:22px;color:var(--spot)}
+.cobra-process .study-heading {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 var(--gap);margin-bottom:var(--gap)}
+.cobra-process .study-heading p {margin:0}
+.cobra-process .study-index {grid-column:1/-1}
+.cobra-maps {display:grid;align-items:end;grid-template-columns:1.55fr 1fr;gap:clamp(18px,2.4vw,40px)}
+.cobra-maps>div {display:grid;grid-template-columns:1fr 1fr;gap:16px;align-self:start}
+.cobra-maps>div figure img {aspect-ratio:1/1;object-fit:contain;background:#0d1010}
+.cobra-maps>div figure:nth-child(2) {margin-top:clamp(36px,6vw,99px)}
+.cobra-process details {margin-top:42px;border-block:1px solid var(--line)}
+.cobra-process summary {cursor:pointer;padding:18px 0;color:var(--spot)}
+.cobra-workshop {display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-bottom:24px}
+.cobra-workshop img {aspect-ratio:1.7;object-fit:contain;background:#090a09}
+.cobra-skeleton {background:#080e0f;margin-inline:var(--out);padding-inline:var(--margin);--head:#ffc866;--body:#95ecd0;--hood:#fc9487}
+.cobra-guide {display:grid;gap:6px;list-style:none;padding:0;margin:24px 0}
+.cobra-guide li {display:flex;align-items:center;gap:12px;font-size:16px}
+.cobra-guide li::before {content:'';width:30px;height:7px;border-radius:1px;background:var(--body)}
+.cobra-guide li:first-child::before {background:var(--head)}
+.cobra-guide li:nth-child(2)::before {background:var(--hood)}
+.cobra-render {position:relative;overflow:hidden}
+.cobra-render img {display:block;width:100%;height:auto;margin:-6% 0}
+.cobra-bones {position:absolute;inset:50% auto auto 50%;transform:translate(-50%,-50%);width:100%;height:auto;fill:var(--body);stroke:#0a1e18;stroke-width:3px;pointer-events:none}
+.cobra-bones .hood {fill:var(--hood)}
+.cobra-bones .head {fill:var(--head)}
+.cobra-control {min-width:0}
+.cobra-control label {display:inline-flex;gap:12px;align-items:center;min-height:44px;margin-top:14px;cursor:pointer}
+.cobra-control label input {width:20px;height:20px;margin:0;accent-color:var(--spot)}
+.cobra-control:has(input:not(:checked)) .cobra-bones {visibility:hidden}
+.cobra-animation a {display:inline-block;margin-top:25px;padding-block:10px;color:var(--spot);text-decoration:underline;text-underline-offset:5px}
+.cobra-return .study-image {aspect-ratio:1.84;overflow:hidden}
+.cobra-return .study-image img {transform-origin:37% 56%;transform:scale(1.63)}
+@media(max-width:950px){
+ .cobra-case .folio-intro,.cobra-feature,.cobra-process .study-heading,.cobra-return,.cobra-maps {grid-template-columns:minmax(0,1fr)}
+ .cobra-geometry>div:first-child,.cobra-close>.study-heading {grid-area:auto}
+ .cobra-process .study-heading p {margin-top:16px}
+ .cobra-maps>div figure:nth-child(2) {margin-top:0}
+ .cobra-cover .study-image img {height:clamp(255px,60vw,490px)}
 }
-.modal-cobra #modal-project-body {
-  max-width: none;
-  margin: 0 auto;
-  /* 86% of the desktop viewport: 7% breathing room on each side. */
-  padding: 140px 7vw 80px;
-}
-.modal-cobra .block-text {
-  max-width: none;
-  padding: 0;
-  margin: 0;
-  font-size: 17px;
-  line-height: 1.65;
-}
-.modal-cobra .block-text + .block-text {
-  margin-top: 112px;
-  padding-top: 40px;
-  border-top: 1px solid var(--cobra-rule);
-}
-#project-modal.modal-cobra .block-text :is(h2, h3, h4) {
-  font-family: 'Inter', Arial, sans-serif;
-  font-style: normal;
-  font-weight: 500;
-  text-shadow: none;
-}
-.modal-cobra :is(.cobra-stage-card, .cobra-stage-card-text, .cobra-stage-card-media, .cobra-img-box, .cobra-video-box, .closing-card) {
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0;
-  box-shadow: none;
-  backdrop-filter: none;
-  padding: 0;
-  margin-bottom: 0;
-  overflow: visible;
-  transform: none;
-  transition: none;
-  min-width: 0;
-}
-.modal-cobra .cobra-blob,
-.modal-cobra > .background-blobs,
-.modal-cobra .closing-card::before { display: none; }
-.modal-cobra .cobra-stage-split-row {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
-  gap: 64px;
-  align-items: start;
-  margin: 0;
-}
-.modal-cobra .cobra-stage-split-row.reversed {
-  grid-template-columns: minmax(0, 1.8fr) minmax(0, 1fr);
-}
-.modal-cobra .cobra-stage-card-text { justify-content: flex-start; }
-.modal-cobra .cobra-stage-header {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 14px;
-  margin-bottom: 28px;
-}
-.modal-cobra .cobra-stage-number {
-  align-self: flex-start;
-  background: none;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  padding: 0;
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: .14em;
-}
-.modal-cobra .block-text .cobra-stage-title {
-  display: block;
-  align-self: auto;
-  margin: 0;
-  font-size: clamp(25px, 2.6vw, 38px);
-  line-height: 1.16;
-  letter-spacing: -.045em;
-  overflow-wrap: anywhere;
-}
-.modal-cobra .cobra-stage-subtitle {
-  align-self: auto;
-  margin: 0;
-  color: #a1b0a7;
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: .05em;
-  line-height: 1.6;
-  white-space: normal;
-}
-.modal-cobra .block-text p {
-  font-size: 17px;
-  line-height: 1.75;
-  color: #bdc9c1;
-  margin: 0 0 28px;
-}
-.modal-cobra .cobra-card-inner > .cobra-stage-desc { max-width: 720px; margin-bottom: 44px; }
-.modal-cobra .cobra-feature-list { gap: 16px; margin: 28px 0 0; }
-.modal-cobra .cobra-feature-item { font-size: 15px; line-height: 1.65; color: #bdc9c1; gap: 12px; }
-.modal-cobra .cobra-feature-icon { font-size: 13px; line-height: 1.9; font-weight: 400; }
-/* Legacy callouts become simple editorial notes, keeping all their text. */
-.modal-cobra .cobra-stage-card-text div[style*="background:"] {
-  background: transparent !important;
-  border: 0 !important;
-  border-top: 1px solid var(--cobra-rule) !important;
-  border-radius: 0 !important;
-  padding: 20px 0 0 !important;
-}
-.modal-cobra .cobra-stage-card-text div[style*="white-space:"] { white-space: normal !important; }
-.modal-cobra .cobra-stage-card-text div[style*="font-size:"] { line-height: 1.65; }
-/* Contain preserves the full image, including in equal-sized texture frames. */
-.modal-cobra :is(.cobra-stage-card-media, .cobra-img-box, .cobra-media-item) {
-  height: auto;
-  min-height: 0;
-  max-height: none;
-  display: flex;
-  flex-direction: column;
-}
-.modal-cobra #modal-project-body img,
-.modal-cobra #modal-project-body img:hover {
-  display: block;
-  width: 100%;
-  height: auto;
-  min-height: 0;
-  max-height: none;
-  max-width: 100%;
-  object-fit: contain;
-  border-radius: 0;
-  transform: none;
-  transition: none;
-  flex: none;
-}
-.modal-cobra .cobra-img-badge {
-  position: static;
-  align-self: flex-start;
-  padding: 0 0 12px;
-  background: none;
-  backdrop-filter: none;
-  border: 0;
-  border-radius: 0;
-  color: #a1b0a7;
-  font-size: 10px;
-  font-weight: 400;
-  letter-spacing: .08em;
-  white-space: normal;
-}
-.modal-cobra .cobra-img-caption {
-  position: static;
-  padding: 14px 0 0;
-  background: none;
-  border: 0;
-  color: #a1b0a7;
-  font-size: 12px;
-  font-weight: 400;
-  line-height: 1.6;
-}
-.modal-cobra .cobra-grid-3 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 40px 32px;
-  align-items: start;
-}
-.modal-cobra .cobra-grid-3 > :first-child { grid-column: 1 / -1; }
-.modal-cobra .cobra-grid-3 > :not(:first-child) {
-  background: #0b0e0c !important;
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  align-items: stretch;
-}
-.modal-cobra #modal-project-body .cobra-grid-3 > :not(:first-child) img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: fill;
-}
-.modal-cobra .cobra-grid-2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
-  align-items: start;
-}
-.modal-cobra .cobra-video-box { margin-top: 48px; }
-.modal-cobra .cobra-video-box video { width: 100%; height: auto; object-fit: contain; }
-.modal-cobra .project-editorial-intro {
-  grid-template-columns: 1.2fr 1fr;
-  gap: 64px;
-  align-items: end;
-  margin-bottom: 64px !important;
-}
-.modal-cobra .editorial-label { display: block; max-width: 310px; font-size: 10px; line-height: 1.8; letter-spacing: .12em; font-weight: 400; }
-.modal-cobra .block-text .editorial-main-title {
-  font-size: clamp(56px, 6.5vw, 94px);
-  letter-spacing: -.065em;
-  line-height: .98;
-  font-weight: 500;
-  margin: 28px 0 0;
-}
-.modal-cobra .block-text .editorial-lead { font-size: 18px; margin: 0; line-height: 1.75; }
-.modal-cobra .metrics-editorial-grid { gap: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--cobra-rule); }
-.modal-cobra .metric-card {
-  background: transparent !important;
-  border: 0 !important;
-  border-radius: 0;
-  padding: 26px 24px;
-  min-height: 0;
-  justify-content: flex-start;
-  backdrop-filter: none;
-}
-.modal-cobra .metric-card:first-child { padding-left: 0; }
-.modal-cobra .metric-card + .metric-card { border-left: 1px solid var(--cobra-rule) !important; }
-.modal-cobra .metric-num { font-family: 'Inter', Arial, sans-serif; font-size: clamp(20px, 2.1vw, 30px); font-weight: 500; letter-spacing: -.04em; line-height: 1.2; }
-.modal-cobra .metric-desc { font-size: 13px; line-height: 1.65; margin-top: 14px; color: #bdc9c1 !important; }
-.modal-cobra .closing-card { align-items: flex-start; text-align: left; }
-.modal-cobra .closing-badge { box-shadow: none !important; font: 11px var(--font-mono); letter-spacing: .12em; margin: 0 0 24px; }
-.modal-cobra .closing-title { font-size: clamp(32px, 4.5vw, 64px); letter-spacing: -.05em; line-height: 1.1; margin: 0 0 24px; }
-.modal-cobra .closing-lead { max-width: 640px; }
-.modal-cobra .closing-contacts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 48px; margin-top: 20px; }
-.modal-cobra .closing-contact-item {
-  background: transparent;
-  border: 0;
-  border-top: 1px solid var(--cobra-rule) !important;
-  border-radius: 0;
-  padding: 22px 0;
-  transform: none;
-  min-width: 0;
-}
-.modal-cobra .contact-icon { background: none; border: 0; width: 24px; border-radius: 0; }
-.modal-cobra .contact-meta { min-width: 0; }
-.modal-cobra .contact-val { font-size: 15px; overflow-wrap: anywhere; }
-.modal-cobra .closing-contact-item:hover { background: transparent; transform: none; }
-.modal-cobra a:focus-visible { outline: 2px solid #00ff88; outline-offset: 5px; }
-@media (max-width: 1000px) {
-  .modal-cobra #modal-project-body { padding: 120px 32px 64px; }
-  .modal-cobra .cobra-stage-split-row,
-  .modal-cobra .cobra-stage-split-row.reversed { grid-template-columns: minmax(0, 1fr); gap: 36px; }
-  .modal-cobra .cobra-stage-card-text { max-width: 720px; }
-  .modal-cobra .project-editorial-intro { gap: 32px; }
-}
-@media (max-width: 600px) {
-  .modal-cobra #modal-project-body { padding: 112px 22px 48px; }
-  .modal-cobra .block-text + .block-text { margin-top: 64px; padding-top: 28px; }
-  .modal-cobra .project-editorial-intro { grid-template-columns: minmax(0, 1fr); gap: 28px; margin-bottom: 36px !important; }
-  .modal-cobra .block-text .editorial-main-title { font-size: clamp(44px, 14vw, 76px); }
-  .modal-cobra .block-text .editorial-lead,
-  .modal-cobra .block-text p { font-size: 16px; }
-  .modal-cobra .metrics-editorial-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .modal-cobra .metric-card { padding: 22px 14px; }
-  .modal-cobra .metric-card:nth-child(odd) { padding-left: 0; border-left: 0 !important; }
-  .modal-cobra .metric-card:nth-child(n+3) { border-top: 1px solid var(--cobra-rule) !important; }
-  .modal-cobra .metric-num { font-size: 22px; }
-  .modal-cobra .metric-desc { font-size: 12px; }
-  .modal-cobra .cobra-grid-3 { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .modal-cobra .cobra-grid-2 { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-  .modal-cobra .cobra-stage-header { gap: 12px; }
-  .modal-cobra .closing-contacts-grid { grid-template-columns: minmax(0, 1fr); }
+@media(max-width:580px){
+ .cobra-workshop {grid-template-columns:1fr}
+ .cobra-case .folio-intro h1 {font-size:clamp(43px,12.7vw,72px)}
+ .cobra-maps figcaption {font-size:14px}
 }

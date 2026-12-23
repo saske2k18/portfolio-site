@@ -102,7 +102,8 @@ async function convertAsset(sourcePath, originalUrl, preferredName = null) {
 
     return `/media/${outputName}`;
   } catch (error) {
-    const extension = path.extname(sourcePath).toLowerCase() || '.bin';
+    const extension = path.extname(sourcePath).toLowerCase();
+    if (!['.mp4', '.webm', '.pdf'].includes(extension)) throw error;
     const outputName = preferredName || `${hash}-${safeSlug(sourceName)}${extension}`;
     const outputPath = path.join(outputMediaDir, outputName);
 
@@ -110,9 +111,6 @@ async function convertAsset(sourcePath, originalUrl, preferredName = null) {
       fs.copyFileSync(sourcePath, outputPath);
     }
 
-    if (!['.mp4', '.webm', '.pdf'].includes(extension)) {
-      console.warn(`Copied without image optimization: ${originalUrl} (${error.message})`);
-    }
     return `/media/${outputName}`;
   }
 }
@@ -136,6 +134,7 @@ async function main() {
 
   const publicProjects = replaceUrls(projects, replacements);
   for (const project of publicProjects) {
+    if (project.presentation) project.presentationBytes = fs.statSync(path.join(rootDir, 'public', project.presentation)).size;
     if (project.catalog?.pdf) project.catalog.pdfBytes = fs.statSync(path.join(rootDir, 'public', project.catalog.pdf)).size;
     const coverPath = path.join(rootDir, 'public', project.coverImage);
     const metadata = await sharp(coverPath).metadata();
@@ -153,14 +152,22 @@ async function main() {
     }
     project.imageMetadata = {};
     const imageUrls = new Set(JSON.stringify(project).match(/\/media\/[^"'<>\\]+\.webp/gu) || []);
-    const galleryUrls = new Set((project.blocks || []).filter(block => block.type === 'carousel').flatMap(block => block.urls));
+    // Serve reduced images on mobile, retaining the full artwork for zoom.
+    const galleryUrls = new Set((project.blocks || []).flatMap(block =>
+      [...(block.assets || []), ...(block.cues || []), ...(block.clean || [])]
+        .map(asset => asset.src).concat(block.urls || [])));
+    for (const mockup of project.catalog?.mockups || []) galleryUrls.add(mockup.src);
+    for (const slide of project.catalog?.slides || []) galleryUrls.add(slide.src);
+    for (const entry of project.motion?.entries || []) galleryUrls.add(entry.poster);
     for (const url of imageUrls) {
       const imagePath = path.join(rootDir, 'public', url);
       const info = await sharp(imagePath).metadata();
       const entry = { width: info.width, height: info.height };
-      if (galleryUrls.has(url)) {
+      if (url === project.coverImage) {
+        entry.variants = project.coverVariants;
+      } else if (galleryUrls.has(url)) {
         entry.variants = [];
-        for (const width of [480, 960, 1600].filter(width => width <= info.width)) {
+        for (const width of [480, 960, 1600].filter(width => width * 1.12 < info.width)) {
           const name = `${path.basename(url, '.webp')}-w${width}.webp`;
           const destination = path.join(outputMediaDir, name);
           if (!fs.existsSync(destination)) await sharp(imagePath).resize({ width }).webp({ quality: 78 }).toFile(destination);

@@ -1,0 +1,14 @@
+[
+  {"start":0,"end":2.7,"text":"Умный дом по твоим правилам.","en":"A smart home on your terms."},
+  {"start":2.7,"end":7.6,"text":"Управляй устройствами и собирай привычные действия в наглядные сценарии.","en":"Control your devices and turn everyday actions into visual routines."},
+  {"start":7.6,"end":10.8,"text":"Устройства собраны по системам и зонам.","en":"Devices are grouped by system and zone."},
+  {"start":10.8,"end":14.1,"text":"На карточках — состояние и основные показатели.","en":"Cards show their current status and key readings."},
+  {"start":15.6,"end":18.8,"text":"В центре приложения — нодовый редактор.","en":"The node editor is at the heart of the app."},
+  {"start":18.8,"end":23,"text":"События, условия, команды и устройства становятся блоками.","en":"Events, conditions, commands and devices appear as blocks."},
+  {"start":23,"end":26,"text":"Связи между ними показывают логику сценария.","en":"Their connections show how the routine works."},
+  {"start":26,"end":28.3,"text":"Например, ты вернулся домой.","en":"For example, you come home."},
+  {"start":28.3,"end":33,"text":"Если в квартире прохладнее 20 градусов, включается отопление.","en":"If the room temperature is below 20 °C, the heating comes on."},
+  {"start":33,"end":37,"text":"Параметры блока можно изменить в отдельной форме.","en":"Edit a block’s settings in a separate form."},
+  {"start":37,"end":40,"text":"Перед применением проверь сценарий.","en":"Test a routine before activating it."},
+  {"start":40,"end":45.9,"text":"Пробный запуск показывает ожидаемые команды и шаги выполнения, не меняя состояние устройств.","en":"A test run shows the expected commands and steps without changing the state of any device."}
+]

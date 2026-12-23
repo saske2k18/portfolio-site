@@ -1,0 +1,26 @@
+[
+  {
+    "start": 0.05,
+    "end": 1.7,
+    "text": "[Тихая музыка]",
+    "en": "[Soft music]"
+  },
+  {
+    "start": 2.15,
+    "end": 3.79,
+    "text": "Это что-то новенькое.",
+    "en": "This is new."
+  },
+  {
+    "start": 3.83,
+    "end": 5.51,
+    "text": "Интересно, как это решить?",
+    "en": "I wonder how to solve it."
+  },
+  {
+    "start": 10.9,
+    "end": 12.9,
+    "text": "[Щелчок замка. Открывается дверь.]",
+    "en": "[The lock clicks. A door opens.]"
+  }
+]

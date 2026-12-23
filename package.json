@@ -5,7 +5,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node --watch server.js",
-    "build": "node scripts/build-client.cjs && node scripts/build-captions.cjs && node scripts/build-case-pages-v2.cjs && node scripts/build-english.cjs && node scripts/check-site.js",
+    "build": "node scripts/build-client.cjs && node scripts/build-captions.cjs && node scripts/build-case-pages-v2.cjs && node scripts/check-site.js",
     "check": "node scripts/check-site.js",
     "check:production": "node scripts/check-production.cjs",
     "audit:media": "node scripts/audit-media.cjs",

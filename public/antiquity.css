@@ -1,0 +1,66 @@
+.case-root[data-project="ancient-gods"] .antiquity {--gold:#e4c28a;--hair:#a78a535f}
+.antiquity :is(h1,h2) {font-family:Georgia,'Times New Roman',serif;color:#f6e1bb;font-weight:400;letter-spacing:-.043em;line-height:1}
+.antiquity .folio-intro h1 {font-size:clamp(50px,5.6vw,96px);max-width:14ch}
+.antiquity .folio-intro {padding-bottom:0}
+.antiquity>section {position:relative;padding-block:clamp(48px,7vw,120px)}
+.antiquity>section+section {border-top:1px solid var(--hair)}
+.antiquity>section+section::before {content:'';position:absolute;top:-6px;left:calc(50% - 6px);width:10px;height:10px;transform:rotate(45deg);background:var(--sheet);border:1px solid var(--gold)}
+.antiquity .study-index,.deck-row small {font-size:14px;letter-spacing:.075em;font-weight:400;text-transform:uppercase;color:var(--gold)}
+.deck-hand,.deck-face {display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:6%}
+.deck-face {grid-template-columns:1fr 1.65fr}
+.deck-fan {position:relative;aspect-ratio:1.59;isolation:isolate;margin:3% 0}
+.deck-fan::before {content:'';position:absolute;inset:2% 2%;background:radial-gradient(closest-side,#60401f70,transparent);border:1px solid var(--hair);border-radius:100%;outline:1px solid var(--hair);outline-offset:10px}
+.deck-fan>div {position:absolute;left:34%;top:5%;width:32%;transform-origin:50% 130%;transform:rotate(calc(var(--splay) * 13deg));transition:transform .32s ease}
+.deck-fan img,.deck-row img {border-radius:5%;box-shadow:0 12px 26px #07040380}
+.deck-fan img {outline:.75px solid #c2966170}
+.deck-fan>div:is(:hover,:focus-within) {z-index:1;transform:rotate(calc(var(--splay) * 15deg)) translateY(-11%)}
+.antiquity .deck-fan .study-image {border-radius:5%}
+.deck-fan .study-image span {display:none}
+.deck-face .study-image {overflow:hidden;mix-blend-mode:lighten}
+.deck-top {display:flex;align-items:end;justify-content:space-between;gap:24px}
+.deck-index .deck-list {display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.32em;color:var(--gold)}
+.deck-index .deck-groups {margin-top:42px}
+.deck-groups .study-choices {display:grid;grid-template-columns:repeat(8,1fr);gap:0;align-items:stretch}
+.deck-groups .study-choices [data-choice] {border-block:1px solid var(--hair);text-align:center;min-height:52px;font-size:clamp(16px,1.65vw,24px);font-family:Georgia,serif}
+.deck-groups .study-choices [data-choice="5"] {position:relative}
+.deck-groups .study-choices [data-choice="4"] {border-left:1px solid var(--hair)}
+.deck-groups .study-choices [aria-pressed=true] {color:var(--sheet);background:var(--gold)}
+.deck-row {display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;text-align:center;padding:14px 0 30px}
+.deck-row figure {min-width:0}
+.deck-row figcaption {position:relative;font-size:clamp(18px,1.8vw,32px);line-height:1.16;font-family:Georgia,serif;text-wrap:balance}
+.deck-row small {display:block;margin:20px auto 8px;font-family:var(--font-body)}
+.deck-row+p {max-width:64ch;text-align:center;margin:auto;color:var(--muted)}
+.deck-game .study-heading {display:grid;grid-template-columns:1fr 1fr;gap:0 6%;margin-bottom:44px}
+.deck-game .study-index {grid-column:1/-1}
+.deck-game .study-heading p {margin-top:0}
+@media(min-width:761px) and (prefers-reduced-motion:no-preference) {
+ .deck-row .study-image {transition:transform .3s ease}
+ .deck-row .study-image:hover {transform:translateY(-8px)}
+}
+@media(max-width:940px) {
+ .deck-groups .study-choices {grid-template-columns:repeat(4,1fr)}
+ .deck-groups .study-choices [data-choice] {border:0;border-bottom:1px solid var(--hair)}
+ .deck-groups .study-choices [data-choice="4"] {border-left:0}
+ .antiquity .folio-intro h1 {font-size:clamp(36px,6.1vw,56px)}
+ .deck-row small {font-size:12px}
+}
+@media(max-width:760px) {
+ .antiquity .folio-intro h1 {font-size:clamp(36px,9vw,66px)}
+ .antiquity .folio-intro {padding-top:36px}
+ .antiquity .deck-hand {padding-top:28px}
+ .deck-hand,.deck-face,.deck-game .study-heading {display:flex;flex-direction:column;gap:32px}
+ .deck-game .study-heading {gap:0;margin-bottom:32px}
+ .deck-game .study-heading p {margin-top:16px}
+ .deck-fan {width:100%;max-width:500px}
+ .deck-top {display:block}
+ .deck-index .deck-list {margin-top:12px}
+ .deck-index .deck-groups {margin-top:20px}
+ .deck-groups .study-choices [data-choice] {font-size:clamp(15px,4vw,20px)}
+ .deck-row {grid-template-columns:1fr 1fr;gap:24px 16px;padding-top:0}
+ .deck-row small {margin-top:12px}
+ .deck-row figcaption {font-size:clamp(16px,4.7vw,22px)}
+}
+@media(prefers-reduced-motion:reduce) {
+ .deck-fan>div {transition:none}
+ .deck-fan>div:is(:hover,:focus-within) {transform:rotate(calc(var(--splay) * 13deg))}
+}

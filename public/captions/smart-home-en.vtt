@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.700
+A smart home on your terms.
+
+2
+00:00:02.700 --> 00:00:07.600
+Control your devices and turn everyday actions into visual routines.
+
+3
+00:00:07.600 --> 00:00:10.800
+Devices are grouped by system and zone.
+
+4
+00:00:10.800 --> 00:00:14.100
+Cards show their current status and key readings.
+
+5
+00:00:15.600 --> 00:00:18.800
+The node editor is at the heart of the app.
+
+6
+00:00:18.800 --> 00:00:23.000
+Events, conditions, commands and devices appear as blocks.
+
+7
+00:00:23.000 --> 00:00:26.000
+Their connections show how the routine works.
+
+8
+00:00:26.000 --> 00:00:28.300
+For example, you come home.
+
+9
+00:00:28.300 --> 00:00:33.000
+If the room temperature is below 20 °C, the heating comes on.
+
+10
+00:00:33.000 --> 00:00:37.000
+Edit a block’s settings in a separate form.
+
+11
+00:00:37.000 --> 00:00:40.000
+Test a routine before activating it.
+
+12
+00:00:40.000 --> 00:00:45.900
+A test run shows the expected commands and steps without changing the state of any device.

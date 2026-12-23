@@ -1,0 +1,26 @@
+[
+  {
+    "start": 0.05,
+    "end": 2,
+    "text": "[Тихая музыка]",
+    "en": "[Soft music]"
+  },
+  {
+    "start": 9.05,
+    "end": 11.46,
+    "text": "Кажется, все кусочки найдены.",
+    "en": "I think I’ve found all the pieces."
+  },
+  {
+    "start": 15.48,
+    "end": 17.4,
+    "text": "[Звон при сборке статуэтки]",
+    "en": "[A chime as the figurine comes together]"
+  },
+  {
+    "start": 19.3,
+    "end": 21.5,
+    "text": "[Открывается тайник]",
+    "en": "[A compartment slides open]"
+  }
+]

@@ -1,0 +1,12 @@
+A smart home on your terms.
+Control your devices and turn everyday actions into visual routines.
+Devices are grouped by system and zone.
+Cards show their current status and key readings.
+The node editor is at the heart of the app.
+Events, conditions, commands and devices appear as blocks.
+Their connections show how the routine works.
+For example, you come home.
+If the room temperature is below 20 °C, the heating comes on.
+Edit a block’s settings in a separate form.
+Test a routine before activating it.
+A test run shows the expected commands and steps without changing the state of any device.

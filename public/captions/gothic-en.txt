@@ -1,0 +1,32 @@
+The user opens the application.
+A menu presents six sections.
+From ancient pyramids to soaring Gothic cathedrals.
+Select Gothic to choose a monument.
+Let’s take Cologne Cathedral, the largest one.
+Here is the interactive 3D model of Cologne Cathedral.
+History and photographs of the building are on the left.
+A model you can control is on the right.
+Selecting a part in the list highlights it in lilac on the model,
+revealing the Gothic structural system.
+Select the flying buttresses.
+Hide the other parts.
+One flying buttress remains, as if suspended above the ground.
+The information panel gives us more detail.
+It explains when flying buttresses appeared, how they distribute loads
+and why they became central to Gothic architecture.
+You can also switch between a schematic model
+and an urban setting, using the buttons at the bottom.
+One click takes the cathedral from a plain dark background
+to a model or a cityscape.
+The model sits in its place on the map.
+Select “Check yourself” to launch the quiz.
+A set of question cards appears,
+based on the material we have just covered.
+Some questions have a single answer,
+others have several correct options.
+You can also match architectural features to their descriptions.
+The application responds immediately.
+Correct answers turn green and mistakes turn red.
+Thank you for joining the interactive tour.
+We hope this will encourage you
+to explore more of the world’s architectural heritage.

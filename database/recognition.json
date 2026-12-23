@@ -1,0 +1,42 @@
+{
+  "festival": {
+    "year": 2026,
+    "ru": "«Красный проспект» · WEB-design",
+    "en": "Krasny Prospekt · Web design",
+    "url": "https://www.miet.ru/news/206391",
+    "portfolio": {
+      "ru": "Диплом II степени за проект «Портфолио как цифровой опыт»",
+      "en": "Second-degree diploma for Portfolio as a Digital Experience"
+    },
+    "smart": {
+      "ru": "Диплом III степени за «Умный дом» с нодовым редактором сценариев",
+      "en": "Third-degree diploma for Smart Home and its node-based routine editor"
+    }
+  },
+  "forum": {
+    "year": 2022,
+    "ru": "ДИСК · Экодизайн",
+    "en": "DISK · Ecodesign",
+    "url": "https://www.miet.ru/news/149328",
+    "credit": {
+      "ru": "Диплом лауреата III степени в составе команды МИЭТ. Мы иллюстрировали термины городской экологии с помощью букв русского алфавита.",
+      "en": "Third-degree diploma as part of a MIET team. We used Cyrillic letters to illustrate concepts from urban ecology."
+    }
+  },
+  "conference": {
+    "year": 2026,
+    "ru": "«Развитие креативных индустрий в современном мире»",
+    "en": "Development of Creative Industries in the Modern World",
+    "url": "https://kp.nsuada.ru/conference2026",
+    "topics": [
+      {
+        "ru": "Мобильный графовый редактор сценариев домашней автоматизации: структура и взаимодействие",
+        "en": "Structure and interaction in a mobile node editor for home automation"
+      },
+      {
+        "ru": "Методы и практики визуального программирования в дизайне графического приложения системы умного дома",
+        "en": "Visual programming methods and practices in the design of a smart home application"
+      }
+    ]
+  }
+}
