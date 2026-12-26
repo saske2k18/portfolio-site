@@ -201,6 +201,8 @@
 .vcat-editions .study-choices {border-bottom:1px solid var(--line)}
 .vcat-pair {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--g);align-items:center}
 .vcat-pair p {text-wrap:pretty}
+.vcat-pair small {display:block;margin-top:12px;color:var(--muted);font-size:14px;line-height:1.35}
+.vcat-proofs .vcat-versions button {padding:8px 11px}
 .vcat-pair .study-image {box-shadow:0 10px 24px #102e4617}
 .vcat-pair .study-image img {object-fit:contain;aspect-ratio:1.8;background:#fff}
 .vcat-versions {display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px}
@@ -283,3 +285,7 @@
  .vcat-leaf-base>span {font-size:11px}
 }
 
+@media(max-width:380px) {
+  .vcat-editions .vcat-proofs .study-choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:13px}
+  .vcat-editions summary span {text-wrap:balance}
+}

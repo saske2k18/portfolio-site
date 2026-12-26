@@ -7,7 +7,7 @@ module.exports=function catalogue(ctx) {
   const entries=p.catalog.slides.map(s=>local(s,lang));
   const spreads=entries.filter(s=>s.kind==='spread');
   const label=s=>/^\d/.test(s.pages)?t('Полосы ','Pages ')+s.pages:s.pages;
-  const [key,pair,grid,reader,gutter,finish,editions,leaflet]=blocks;
+  const [key,pair,grid,reader,gutter,finish,editions,leaflet,revision]=blocks;
   const steps=[
     [t('Обложка','Cover'),t('В сложенном виде остаётся полоса шириной 99 мм. Я увеличил знак здания на всю ширину и оставил название сверху.','The folded cover is 99 mm wide. I let the building symbol fill the width and kept the name at the top.')],
     [t('Первый сгиб','First fold'),t('Справа появляется круг с цифрами об институте. Напротив я поставил две площадки и показал, чем они отличаются.','A circular graphic on the right introduces the institute in figures. Opposite it, two sites sit side by side so readers can compare their facilities.')],
@@ -47,7 +47,20 @@ module.exports=function catalogue(ctx) {
     </div>
   </section>`;
 
-  const versions=tabs(editions.assets.map(row=>({name:local(row,lang).short,row:local(row,lang)})),({row})=>{
+  const pairs=editions.assets.map(row=>({name:local(row,lang).short,row:local(row,lang)}));
+  const versions=tabs([...pairs,{name:revision.title}],({row})=>{
+    if(!row){
+      const months=[t('Февраль','February'),t('Декабрь','December')];
+      return `<div class="vcat-pair">
+        <div>
+          <div class="vcat-versions" role="group" aria-label="${t('Редакция английского макета','English layout revision')}">
+            ${months.map((month,i)=>`<button type="button" data-proof-month="${i}" aria-pressed="${i===1}">${month}</button>`).join('')}
+          </div>
+          <p>${esc(revision.text)}</p>
+        </div>
+        ${revision.assets.map((a,i)=>`<div data-month-page="${i}"${i?'':' hidden'}>${enlarge(a,false,'(max-width:760px) 90vw, 55vw')}</div>`).join('')}
+      </div>`;
+    }
     const ru=entries.find(x=>x.id===row.ref);
     const pageTitle=t('Русская вёрстка, полосы ','Russian layout, pages ')+ru.pages;
     const proofs=[{src:ru.src,alt:pageTitle,altEn:pageTitle,folio:ru.pages},row];
@@ -57,6 +70,7 @@ module.exports=function catalogue(ctx) {
           ${proofs.map((a,i)=>`<button type="button" data-proof-lang="${i}" aria-pressed="${Number(en)===i}">${i?'EN':'RU'} · ${esc(a.folio)}</button>`).join('')}
         </div>
         <p>${esc(row.note)}</p>
+        <small>${t('Английский макет от февраля 2026 года','English layout from February 2026')}</small>
       </div>
       ${proofs.map((a,i)=>`<div data-proof-page="${i}"${Number(en)===i?'':' hidden'}>${enlarge(a,false,'(max-width:760px) 90vw, 55vw')}</div>`).join('')}
     </div>`;
@@ -151,7 +165,7 @@ module.exports=function catalogue(ctx) {
    }).join('')}</div>
   </section>
   <details class="vcat-editions" id="vcat-editions"${en?' open':''}>
-    <summary>${esc(editions.title)}<span>${t('Три пары разворотов','Three spread pairs')}</span></summary>
+    <summary>${esc(editions.title)}<span>${t('Три пары разворотов и правки за 2026 год','Three spread pairs and the 2026 revisions')}</span></summary>
     <p>${esc(editions.text)}</p>
     ${versions}
   </details>

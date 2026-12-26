@@ -318,14 +318,14 @@
         "summary": "Finding a specific instrument in 148 pages across seven service areas.",
         "context": "VNIIZHT Railway Research Institute",
         "task": "Clients need to find a service across seven disciplines, then check its specifications. I linked the contents, section openers and service entries across 148 pages with matching colours and numbers.",
-        "role": "I designed the grid, laid out the Russian catalogue for print and adapted the service cards for the English edition.",
+        "role": "I designed the grid and prepared the Russian catalogue for print. For the English edition I rebuilt the text frames in InDesign and set the supplied translation.",
         "result": "The Russian edition is ready for print. The complete PDF includes every page beyond the selected spreads."
       },
       "title": "Каталог услуг ВНИИЖТ",
       "summary": "148 полос и семь направлений. Как довести читателя от рубрики в оглавлении до характеристик прибора.",
       "context": "АО «ВНИИЖТ»",
       "task": "Заказчику института нужно найти услугу среди семи направлений и разобраться в технических условиях. На 148 полосах я связал оглавление, рубрикатор и карточки услуг цветом и номером раздела.",
-      "role": "Я разработал сетку, сверстал русский каталог для печати и адаптировал карточки услуг для английского издания.",
+      "role": "Я разработал сетку и сверстал русский каталог для печати. Для английского издания восстановил текстовые блоки в InDesign и разместил готовый перевод.",
       "result": "Русская версия каталога готова к печати. Ниже можно открыть полный PDF, в том числе полосы, которые не вошли в подборку."
     },
     "blocks": [
@@ -498,10 +498,10 @@
       {
         "type": "editions",
         "title": "Вёрстка на двух языках",
-        "text": "У английского макета другой состав услуг и своя нумерация. Сравните, что меняется в подписях и иллюстрациях внутри одной сетки.",
+        "text": "В исходном макете буквы были переведены в кривые. Чтобы править перевод, я заново собрал текстовые блоки. Затем проверил отступы на всех 148 полосах и исправил наложения колонтитулов.",
         "en": {
           "title": "Two languages, one grid",
-          "text": "The English layout has a different mix of services and its own pagination. Switch between the two layouts to compare the captions and illustrations."
+          "text": "The original type had been converted to outlines. I rebuilt the text frames so the translation could be edited, then checked spacing on all 148 pages and fixed overlapping running heads."
         },
         "assets": [
           {
@@ -573,6 +573,27 @@
             "src": "/media/032ac94d444c-leaflet-en-outside.webp",
             "alt": "Английский буклет · обложка, контакты и круговая диаграмма",
             "altEn": "English leaflet · cover, contact details and circular diagram"
+          }
+        ]
+      },
+      {
+        "type": "revision",
+        "title": "Две редакции",
+        "text": "В февральском макете на полосах 23–24 стояли четыре проекта. В декабрьском слева заканчивается раздел услуг. Я оставил здесь одну крупную иллюстрацию расчётов, а синюю подложку начал справа. Граница разделов теперь проходит по сгибу.",
+        "en": {
+          "title": "Two revisions",
+          "text": "In February, pages 23–24 held four projects. In December, the services section ends on the left. I gave the calculation example a full-width image and started the blue background on the right, so the fold marks the transition."
+        },
+        "assets": [
+          {
+            "src": "/media/fb181bcca1f1-english-feb-23.webp",
+            "alt": "Английская вёрстка, февраль 2026 года, полосы 23–24",
+            "altEn": "English layout, February 2026, pages 23–24"
+          },
+          {
+            "src": "/media/8ce7d4e52cbc-english-dec-23.webp",
+            "alt": "Английское издание 2026–2027 годов, полосы 23–24",
+            "altEn": "2026–2027 English edition, pages 23–24"
           }
         ]
       }
@@ -1455,6 +1476,42 @@
           },
           {
             "url": "/media/032ac94d444c-leaflet-en-outside-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/fb181bcca1f1-english-feb-23.webp": {
+        "width": 2215,
+        "height": 1213,
+        "variants": [
+          {
+            "url": "/media/fb181bcca1f1-english-feb-23-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/fb181bcca1f1-english-feb-23-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/fb181bcca1f1-english-feb-23-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/8ce7d4e52cbc-english-dec-23.webp": {
+        "width": 2400,
+        "height": 1305,
+        "variants": [
+          {
+            "url": "/media/8ce7d4e52cbc-english-dec-23-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/8ce7d4e52cbc-english-dec-23-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/8ce7d4e52cbc-english-dec-23-w1600.webp",
             "width": 1600
           }
         ]

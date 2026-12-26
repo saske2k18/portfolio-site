@@ -32,7 +32,24 @@ for(const [width,path] of [[1440,'/projects/'+slug+'/'],[320,'/projects/'+slug+'
     }
     await expect(labels.first()).toHaveText('RU · 65–66');
     await expect(labels.last()).toHaveText('EN · 63–64');
-    expect(pages.size).toEqual(6);
+    await expect(pairs).toHaveCount(4);
+    await pairs.last().click();
+    const months=root.locator('[data-proof-month]');
+    await expect(months.last()).toHaveAttribute('aria-pressed','true');
+    for(const j of [0,1]){
+      await months.nth(j).click();
+      const pageImage=root.locator('[data-month-page]:visible');
+      await expect(pageImage).toHaveAttribute('data-month-page',String(j));
+      const focus=pageImage.locator('[data-zoom]');
+      const src=await focus.getAttribute('data-zoom');
+      await focus.click();
+      await expect(page.locator('.folio-lightbox:visible img')).toHaveAttribute('src',src);
+      await page.keyboard.press('Escape');
+      pages.add(src);
+    }
+    await pairs.first().click();
+    await expect(labels.last()).toHaveAttribute('aria-pressed','true');
+    expect(pages.size).toEqual(8);
     await root.locator('summary').click();
     await expect(spread).toHaveCount(0);
     expect(issues).toEqual([]);
@@ -81,3 +98,15 @@ for(const [width,path] of [[1440,'/projects/'+slug+'/'],[320,'/projects/'+slug+'
     expect(issues).toEqual([]);
   });
 }
+
+test('The catalogue revision link opens the December proof in both languages', async({page})=>{
+  for(const start of ['/','/en/']){
+    await page.setViewportSize({width:390,height:844});
+    await page.goto(start+'projects/'+slug+'/#vcat-editions',{waitUntil:'domcontentloaded'});
+    await expect(page.locator('[data-month-page="1"]')).toBeInViewport();
+    await expect(page.locator('[data-month-page="1"] img')).toHaveAttribute('src',/english-dec-23/);
+    await page.locator('[data-proof-month="0"]').click();
+    await expect(page.locator('[data-month-page="0"] img')).toHaveAttribute('src',/english-feb-23/);
+    await expect(page.locator('[data-month-page="0"]')).toBeInViewport();
+  }
+});

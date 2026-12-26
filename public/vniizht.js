@@ -18,6 +18,21 @@ export function bindCatalog(container) {
     for(const choice of editions)choice.setAttribute('aria-pressed',String(choice.dataset.proofLang===button.dataset.proofLang));
     for(const item of layouts)item.hidden=item.dataset.proofPage!==button.dataset.proofLang;
   });
+  const months=all('[data-proof-month]');
+  const revisions=all('[data-month-page]');
+  for(const button of months)on(button,'click',()=>{
+    for(const choice of months)choice.setAttribute('aria-pressed',String(choice===button));
+    for(const item of revisions)item.hidden=item.dataset.monthPage!==button.dataset.proofMonth;
+  });
+  const revealEditions=()=>{
+    if(location.hash!=='#vcat-editions')return;
+    const block=find('#vcat-editions');
+    block.open=true;
+    block.querySelector('[data-choice]:last-child').click();
+    block.scrollIntoView({block:'start'});
+  };
+  if(location.hash==='#vcat-editions')requestAnimationFrame(revealEditions);
+  on(window,'hashchange',revealEditions);
   const handout=find('#vcat-leaflet');
   const stages=all('[data-fold-choice]');
   const languages=all('[data-leaf-lang]');
