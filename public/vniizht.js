@@ -138,7 +138,7 @@ export function bindCatalog(container) {
     reader.dataset.mode=button.dataset.mode;
     all('button[data-mode]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
   }));
-  all('[data-jump]').forEach(button=>on(button,'click',(event)=>{
+  all('a[data-jump]').forEach(button=>on(button,'click',(event)=>{
     event.preventDefault();
     const section=find(`#${button.dataset.jump}`);
     if (!section) return;

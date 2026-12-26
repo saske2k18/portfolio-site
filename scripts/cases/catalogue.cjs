@@ -1,10 +1,17 @@
 const {esc,num,local,img}=require('../layout.cjs');
-module.exports=function catalogue({p,e,lang,t,en,title,blocks}) {
+const frames=require('./frames.cjs');
+module.exports=function catalogue(ctx) {
+  const {p,e,lang,t,en,title,blocks}=ctx;
+  const {enlarge,tabs}=require('./controls.cjs')(ctx);
   const {directions,mockups,pdf}=p.catalog;
   const entries=p.catalog.slides.map(s=>local(s,lang));
   const spreads=entries.filter(s=>s.kind==='spread');
   const label=s=>/^\d/.test(s.pages)?t('Полосы ','Pages ')+s.pages:s.pages;
-  const [key,pair,grid,reader,gutter]=blocks;
+  const [key,pair,grid,reader,gutter,finish]=blocks;
+  const papers=[t('Печать','Print'),t('С лаком','With varnish'),t('С лаком и тиснением','Varnish and embossing')];
+  const layers=tabs(papers.map((name,i)=>({name,film:finish.assets[i+1]})),({film})=>
+    frames(ctx,film,{fps:24,count:72,start:34,name:t('Положение света','Light position'),duration:'0:03'}),
+    {kind:'vcat-finishes',name:t('Отделка обложки','Cover finishing'),index:2});
   const cover=mockups.find(m=>m.id==='cover');
   const mock=m=>entries.find(s=>s.id===m.slideId);
   const scene=(m,hero=false)=>`<button type="button" class="vcat-scene" data-scene="${m.id}" data-full="${esc(m.src)}" data-flat="${esc(mock(m).src)}" data-pages="${esc(mock(m).pages)}" data-title="${esc(mock(m).title)}" data-reference="${spreads.indexOf(mock(m))}" aria-label="${t('Рассмотреть макет','View mockup')} · ${esc(mock(m).title)}">
@@ -93,6 +100,19 @@ module.exports=function catalogue({p,e,lang,t,en,title,blocks}) {
   <section class="vcat-section">
    ${heading(gutter)}
    <div class="vcat-scenes">${gutter.assets.filter(a=>a.src!==cover.src).map(a=>scene(mockups.find(m=>m.src===a.src))).join('')}</div>
+  </section>
+  <section class="vcat-section vcat-material" id="vcat-material">
+   ${heading(finish)}
+   <div class="vcat-sample">
+    <div>${layers}</div>
+    <figure>
+     ${enlarge(finish.assets[0],false,'(max-width:750px) 88vw, 32vw')}
+     <figcaption>
+      <strong>${t('Обложка 210 × 230 мм, корешок 20 мм','Cover 210 × 230 mm, spine 20 mm')}</strong>
+      ${t('Перемещайте свет ползунком и переключайте отделку. Это 3D-макет по контурам для типографии. Для наглядности я увеличил высоту рельефа.','Drag the light across the cover and switch finishes. I built this 3D mockup from the print separations and exaggerated the relief to make it easier to see.')}
+     </figcaption>
+    </figure>
+   </div>
   </section>
   <dialog class="vcat-dialog" aria-label="${t('Просмотр каталога','Catalogue viewer')}">
    <div class="vcat-dialog-toolbar"><div aria-live="polite"><span data-dialog-count></span><h2 data-dialog-title></h2></div>

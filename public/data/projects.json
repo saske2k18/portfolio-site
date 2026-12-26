@@ -359,6 +359,40 @@
             "source": "/media/vniizht-211140.webp"
           }
         ]
+      },
+      {
+        "type": "finishes",
+        "title": "Как свет проявляет знак",
+        "text": "Для обложки выпуска 2026–2027 я разделил знак на две части. Тёмную рамку и 16 квадратов отвёл под выборочный лак, светлую часть — под тиснение. При повороте книги блик перемещается по квадратам, а рельеф читается по тени.",
+        "en": {
+          "title": "How light reveals the mark",
+          "text": "For the 2026–2027 cover I split the mark in two. I specified spot varnish for the dark border and sixteen squares, and embossing for the lighter shape. As the book turns, the squares catch the light while a shadow reveals the relief."
+        },
+        "assets": [
+          {
+            "src": "/media/aefce1c1e06c-press-overview.webp",
+            "alt": "Обложка выпуска 2026–2027 с объёмным знаком на синем фоне",
+            "altEn": "The 2026–2027 cover with a raised mark against a blue background"
+          },
+          {
+            "src": "/media/60cd53117622-cover-flat.webp",
+            "alt": "Печать на обложке при боковом свете",
+            "altEn": "Printed cover in raking light",
+            "video": "/media/14eaf4fa4cf1-cover-flat.mp4"
+          },
+          {
+            "src": "/media/db3341778e96-cover-gloss.webp",
+            "alt": "Блик на рамке и шестнадцати квадратах",
+            "altEn": "A reflection on the border and sixteen squares",
+            "video": "/media/6b2b63811951-cover-gloss.mp4"
+          },
+          {
+            "src": "/media/78b4326c2e24-cover-relief.webp",
+            "alt": "Лак и тиснение при перемещении источника света",
+            "altEn": "Spot varnish and relief under a moving light",
+            "video": "/media/cfcfbf52e5cb-cover-relief.mp4"
+          }
+        ]
       }
     ],
     "template": "catalog",
@@ -1054,6 +1088,66 @@
           {
             "url": "/media/vniizht-211140-w1600.webp",
             "width": 1600
+          }
+        ]
+      },
+      "/media/aefce1c1e06c-press-overview.webp": {
+        "width": 1920,
+        "height": 1280,
+        "variants": [
+          {
+            "url": "/media/aefce1c1e06c-press-overview-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/aefce1c1e06c-press-overview-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/aefce1c1e06c-press-overview-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/60cd53117622-cover-flat.webp": {
+        "width": 1440,
+        "height": 960,
+        "variants": [
+          {
+            "url": "/media/60cd53117622-cover-flat-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/60cd53117622-cover-flat-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/db3341778e96-cover-gloss.webp": {
+        "width": 1440,
+        "height": 960,
+        "variants": [
+          {
+            "url": "/media/db3341778e96-cover-gloss-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/db3341778e96-cover-gloss-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/78b4326c2e24-cover-relief.webp": {
+        "width": 1440,
+        "height": 960,
+        "variants": [
+          {
+            "url": "/media/78b4326c2e24-cover-relief-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/78b4326c2e24-cover-relief-w960.webp",
+            "width": 960
           }
         ]
       },

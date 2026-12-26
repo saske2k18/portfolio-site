@@ -240,6 +240,40 @@
             "source": "/uploads/каталог услуг ВНИИЖТ/фото сраниц и разворотов/Снимок экрана 2026-07-27 211140.png"
           }
         ]
+      },
+      {
+        "type": "finishes",
+        "title": "Как свет проявляет знак",
+        "text": "Для обложки выпуска 2026–2027 я разделил знак на две части. Тёмную рамку и 16 квадратов отвёл под выборочный лак, светлую часть — под тиснение. При повороте книги блик перемещается по квадратам, а рельеф читается по тени.",
+        "en": {
+          "title": "How light reveals the mark",
+          "text": "For the 2026–2027 cover I split the mark in two. I specified spot varnish for the dark border and sixteen squares, and embossing for the lighter shape. As the book turns, the squares catch the light while a shadow reveals the relief."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/press-overview.png",
+            "alt": "Обложка выпуска 2026–2027 с объёмным знаком на синем фоне",
+            "altEn": "The 2026–2027 cover with a raised mark against a blue background"
+          },
+          {
+            "src": "/uploads/portfolio-2026/cover-flat.png",
+            "alt": "Печать на обложке при боковом свете",
+            "altEn": "Printed cover in raking light",
+            "video": "/uploads/portfolio-2026/cover-flat.mp4"
+          },
+          {
+            "src": "/uploads/portfolio-2026/cover-gloss.png",
+            "alt": "Блик на рамке и шестнадцати квадратах",
+            "altEn": "A reflection on the border and sixteen squares",
+            "video": "/uploads/portfolio-2026/cover-gloss.mp4"
+          },
+          {
+            "src": "/uploads/portfolio-2026/cover-relief.png",
+            "alt": "Лак и тиснение при перемещении источника света",
+            "altEn": "Spot varnish and relief under a moving light",
+            "video": "/uploads/portfolio-2026/cover-relief.mp4"
+          }
+        ]
       }
     ],
     "template": "catalog",

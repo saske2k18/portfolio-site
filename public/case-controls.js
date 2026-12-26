@@ -58,7 +58,7 @@ export function bindControls(root,on) {
       section.style.setProperty('--icon-width',button.dataset.iconSize+'px');
     });
   }
-  for(const set of root.querySelectorAll('.stone-reels,.gift-mugs')){
+  for(const set of root.querySelectorAll('.stone-reels,.gift-mugs,.vcat-finishes')){
     let current=set.querySelector('[data-choice-panel]:not([hidden]) input');
     on(set,'selection',()=>{
       const next=set.querySelector('[data-choice-panel]:not([hidden]) input');
