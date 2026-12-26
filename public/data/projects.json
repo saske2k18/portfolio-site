@@ -7091,6 +7091,558 @@
     }
   },
   {
+    "id": "railway-dictionary",
+    "title": "Железнодорожный словарь",
+    "category": "motion",
+    "date": "2025",
+    "client": "Серия роликов для ВНИИЖТ",
+    "description": "Почему электровоз прозвали крокодилом и что общего у моста с фермой. Шесть выпусков с загадками.",
+    "coverImage": "/media/4ce44f51ec7f-lexicon-jacket.webp",
+    "secondary": [
+      "print"
+    ],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Railway dictionary",
+        "context": "Motion series for VNIIZHT",
+        "summary": "A locomotive called a crocodile and a farm on a bridge. Six visual riddles about railway terms.",
+        "task": "How do you explain railway terminology to someone hearing it for the first time? I started with a familiar meaning and invited viewers to guess the second one.",
+        "role": "I devised the visual riddles, composed the graphics and animated each reveal. I adjusted the layout and timing for different screens.",
+        "result": "This selection includes six episodes and two additional cuts of Crocodile. For this case study I added the option to reveal the answer before playing the film. The cover visualises the idea as a pair of cards."
+      },
+      "title": "Железнодорожный словарь",
+      "context": "Серия роликов для ВНИИЖТ",
+      "summary": "Почему электровоз прозвали крокодилом и что общего у моста с фермой. Шесть выпусков с загадками.",
+      "task": "Как объяснить железнодорожный термин человеку, который впервые его слышит? Я начал со знакомого значения слова и предложил угадать второе.",
+      "role": "Я придумал визуальные загадки, собрал графику и анимировал переход к ответу. Для разных экранов менял вёрстку и длительность пауз.",
+      "result": "В подборке шесть выпусков и ещё две версии «Крокодила». Для портфолио я добавил возможность открыть ответ до просмотра ролика. Карточки на обложке — визуализация этого приёма."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "Crocodile",
+          "text": "Both have a long snout. I showed the crocodile in profile and turned the locomotive towards the viewer to bring out the long bonnet that gave it its nickname."
+        },
+        "title": "Крокодил",
+        "text": "Оба силуэта вытянуты. Сначала я показал крокодила в профиль, а электровоз развернул к зрителю. В этом ракурсе хорошо видно длинный капот, за который машина получила прозвище.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/db8f50cb69ac-lexicon-crocodile-clue.webp",
+            "alt": "Что общего у крокодила и электровоза?",
+            "altEn": "What does a crocodile have in common with an electric locomotive?"
+          },
+          {
+            "src": "/media/020910d2ae08-lexicon-crocodile-reveal.webp",
+            "alt": "Зелёный электровоз с вытянутым капотом",
+            "altEn": "A green locomotive with a long bonnet"
+          },
+          {
+            "src": "/media/db8f50cb69ac-lexicon-crocodile-clue.webp",
+            "alt": "Выпуск «Крокодил»",
+            "altEn": "Episode · Crocodile",
+            "video": "/media/74b130627131-lexicon-crocodile.mp4",
+            "seconds": 11
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Rerailing shoe",
+          "text": "A rerailing shoe guides a wheel back onto the rail. The boot is a play on the name. Two views of the tool show where the wheel runs."
+        },
+        "title": "Накаточный башмак",
+        "text": "Башмак помогает вернуть колесо на рельс. Сходство с ботинком здесь только в названии. Поэтому я показал приспособление с двух сторон, чтобы было видно, куда заходит колесо.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/2c530ee103c2-lexicon-shoe-clue.webp",
+            "alt": "Зачем железнодорожникам башмак из металла?",
+            "altEn": "What would a railway worker do with a metal shoe?"
+          },
+          {
+            "src": "/media/78c48abbdc4d-lexicon-shoe-reveal.webp",
+            "alt": "Два вида накаточного башмака",
+            "altEn": "Two views of a rerailing shoe"
+          },
+          {
+            "src": "/media/2c530ee103c2-lexicon-shoe-clue.webp",
+            "alt": "Выпуск «Накаточный башмак»",
+            "altEn": "Episode · Rerailing shoe",
+            "video": "/media/7198f25da832-lexicon-shoe.mp4",
+            "seconds": 11
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Truss",
+          "text": "In Russian, ferma means both a farm and a structural truss. A bridge span replaces the farmhouse. Without scenery, the row of triangles stands out."
+        },
+        "title": "Ферма",
+        "text": "Фермой называют и хозяйство, и несущую конструкцию. На смену домику приходит пролёт моста. Я убрал окружение, чтобы взгляд сразу попал на решётку из треугольников.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/976daca80e54-lexicon-truss-clue.webp",
+            "alt": "Где искать ферму на железнодорожном мосту?",
+            "altEn": "Why does a railway bridge have a “farm”?"
+          },
+          {
+            "src": "/media/e286901115c7-lexicon-truss-reveal.webp",
+            "alt": "Треугольная решётка мостовой фермы",
+            "altEn": "The triangular lattice of a bridge truss"
+          },
+          {
+            "src": "/media/976daca80e54-lexicon-truss-clue.webp",
+            "alt": "Выпуск «Ферма»",
+            "altEn": "Episode · Truss",
+            "video": "/media/1117ff77e07a-lexicon-truss.mp4",
+            "seconds": 11
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Ballast",
+          "text": "The link is ballast. For the answer I used a photograph of the track. It shows where the crushed stone sits beneath the sleepers and spreads their load."
+        },
+        "title": "Балласт",
+        "text": "Связующее слово здесь «балласт». Вместо третьего предмета в ответе я дал фотографию пути. На ней видно, где лежит щебень, который распределяет нагрузку от шпал.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/c19ee615ac7b-lexicon-ballast-clue.webp",
+            "alt": "Как связаны воздушный шар, корабль и железная дорога?",
+            "altEn": "What links a balloon, a ship and a railway line?"
+          },
+          {
+            "src": "/media/c89640f82cca-lexicon-ballast-reveal.webp",
+            "alt": "Каменный балласт под шпалами",
+            "altEn": "Stone ballast under the sleepers"
+          },
+          {
+            "src": "/media/c19ee615ac7b-lexicon-ballast-clue.webp",
+            "alt": "Выпуск «Балласт»",
+            "altEn": "Episode · Ballast",
+            "video": "/media/e4751e427acc-lexicon-ballast.mp4",
+            "seconds": 11
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Dropper clamp",
+          "text": "The vertical wires in overhead equipment are called droppers, or “strings” in Russian. At the scale of the whole system the tiny clamp would disappear, so a red detail and a magnified view link it to its location."
+        },
+        "title": "Струновой зажим",
+        "text": "Струна есть и в контактной подвеске. На общей схеме зажим почти пропадает. Я соединил его с укрупнённой выноской и выделил красным, чтобы можно было найти деталь на проводе.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/1ff40cc13e56-lexicon-clamp-clue.webp",
+            "alt": "Где над поездом натянуты струны?",
+            "altEn": "What kind of strings hang above a train?"
+          },
+          {
+            "src": "/media/2855a5a86326-lexicon-clamp-reveal.webp",
+            "alt": "Схема подвески с увеличенной деталью зажима",
+            "altEn": "Overhead line diagram and a close-up of the clamp"
+          },
+          {
+            "src": "/media/1ff40cc13e56-lexicon-clamp-clue.webp",
+            "alt": "Выпуск «Струновой зажим»",
+            "altEn": "Episode · Dropper clamp",
+            "video": "/media/5cabbd6bd154-lexicon-clamp.mp4",
+            "seconds": 13
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Packet of trains",
+          "text": "The Russian word for a bag also describes a group of trains following one another at set intervals. I put miniature trains in a bag first, then switched to a timetable diagram that shows the gaps."
+        },
+        "title": "Пакет поездов",
+        "text": "Здесь «пакет» означает несколько поездов, которые идут друг за другом с заданным интервалом. Сначала я буквально сложил поезда в пакет. В ответе перешёл к графику, где виден интервал между ними.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/7a5173880974-lexicon-pack-clue.webp",
+            "alt": "Сколько поездов поместится в один пакет?",
+            "altEn": "How do you fit several trains into a bag?"
+          },
+          {
+            "src": "/media/cd916e83af77-lexicon-pack-reveal.webp",
+            "alt": "Поезда на графике движения",
+            "altEn": "A group of trains on a timetable diagram"
+          },
+          {
+            "src": "/media/7a5173880974-lexicon-pack-clue.webp",
+            "alt": "Выпуск «Пакет поездов»",
+            "altEn": "Episode · Packet of trains",
+            "video": "/media/055394933cc1-lexicon-pack.mp4",
+            "seconds": 11
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Making room for the definition",
+          "text": "The question puts one object in the centre. The blue panel shrinks away and opens again with the answer. The illustration now sits at the bottom right, leaving the left side free for the definition."
+        },
+        "title": "Как я освободил место для текста",
+        "text": "В вопросе по центру стоит один предмет. Синяя плашка сжимается, и на её месте раскрывается ответ. Теперь круг с иллюстрацией справа внизу, а слева есть место для определения.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/db8f50cb69ac-lexicon-crocodile-clue.webp",
+            "alt": "Что общего у крокодила и электровоза?",
+            "altEn": "What does a crocodile have in common with an electric locomotive?"
+          },
+          {
+            "src": "/media/3a97d2d8855e-lexicon-shrink.webp",
+            "alt": "Уход вопроса",
+            "altEn": "The question shrinks"
+          },
+          {
+            "src": "/media/487bfd9e94a8-lexicon-flip.webp",
+            "alt": "Появление ответа",
+            "altEn": "The answer opens"
+          },
+          {
+            "src": "/media/020910d2ae08-lexicon-crocodile-reveal.webp",
+            "alt": "Зелёный электровоз с вытянутым капотом",
+            "altEn": "A green locomotive with a long bonnet"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Giving the answer time",
+          "text": "For phones I put the definition above the locomotive to avoid a thin column of text. On the wide screen the copy sits on the left again. The finished answer stays in view for about 16 seconds, compared with about four in the short cut."
+        },
+        "title": "Сколько времени оставить на ответ",
+        "text": "На телефоне я поставил определение над электровозом, чтобы строки не сжимались в узкую колонку. На широком экране вернул текст влево и задержал готовый ответ примерно на 16 секунд. В короткой версии на него остаётся около четырёх.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/5bd50949f19c-lexicon-portrait-clue.webp",
+            "alt": "Вертикальный выпуск «Крокодил»",
+            "altEn": "Crocodile · vertical cut",
+            "video": "/media/1902cda81d27-lexicon-portrait.mp4",
+            "seconds": 11
+          },
+          {
+            "src": "/media/21be62b9098d-lexicon-wide-clue.webp",
+            "alt": "Широкоэкранный выпуск «Крокодил»",
+            "altEn": "Crocodile · wide cut",
+            "video": "/media/ee790e2de6fb-lexicon-wide.mp4",
+            "seconds": 40
+          },
+          {
+            "src": "/media/3e4b5a881f74-lexicon-portrait-reveal.webp",
+            "alt": "Текст над изображением",
+            "altEn": "Definition above the image"
+          },
+          {
+            "src": "/media/d44d8b9515d5-lexicon-wide-reveal.webp",
+            "alt": "Текст слева от изображения",
+            "altEn": "Definition to the left of the image"
+          }
+        ]
+      }
+    ],
+    "coverWidth": 1824,
+    "coverHeight": 1120,
+    "coverVariants": [
+      {
+        "url": "/media/4ce44f51ec7f-lexicon-jacket-w480.webp",
+        "width": 480,
+        "height": 295
+      },
+      {
+        "url": "/media/4ce44f51ec7f-lexicon-jacket-w960.webp",
+        "width": 960,
+        "height": 589
+      },
+      {
+        "url": "/media/4ce44f51ec7f-lexicon-jacket-w1600.webp",
+        "width": 1600,
+        "height": 982
+      }
+    ],
+    "ogImage": "/media/4ce44f51ec7f-lexicon-jacket-og.webp",
+    "imageMetadata": {
+      "/media/4ce44f51ec7f-lexicon-jacket.webp": {
+        "width": 1824,
+        "height": 1120,
+        "variants": [
+          {
+            "url": "/media/4ce44f51ec7f-lexicon-jacket-w480.webp",
+            "width": 480,
+            "height": 295
+          },
+          {
+            "url": "/media/4ce44f51ec7f-lexicon-jacket-w960.webp",
+            "width": 960,
+            "height": 589
+          },
+          {
+            "url": "/media/4ce44f51ec7f-lexicon-jacket-w1600.webp",
+            "width": 1600,
+            "height": 982
+          }
+        ]
+      },
+      "/media/db8f50cb69ac-lexicon-crocodile-clue.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/db8f50cb69ac-lexicon-crocodile-clue-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/db8f50cb69ac-lexicon-crocodile-clue-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/020910d2ae08-lexicon-crocodile-reveal.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/020910d2ae08-lexicon-crocodile-reveal-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/020910d2ae08-lexicon-crocodile-reveal-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/2c530ee103c2-lexicon-shoe-clue.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/2c530ee103c2-lexicon-shoe-clue-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/2c530ee103c2-lexicon-shoe-clue-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/78c48abbdc4d-lexicon-shoe-reveal.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/78c48abbdc4d-lexicon-shoe-reveal-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/78c48abbdc4d-lexicon-shoe-reveal-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/976daca80e54-lexicon-truss-clue.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/976daca80e54-lexicon-truss-clue-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/976daca80e54-lexicon-truss-clue-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/e286901115c7-lexicon-truss-reveal.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/e286901115c7-lexicon-truss-reveal-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/e286901115c7-lexicon-truss-reveal-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/c19ee615ac7b-lexicon-ballast-clue.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/c19ee615ac7b-lexicon-ballast-clue-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/c19ee615ac7b-lexicon-ballast-clue-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/c89640f82cca-lexicon-ballast-reveal.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/c89640f82cca-lexicon-ballast-reveal-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/c89640f82cca-lexicon-ballast-reveal-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/1ff40cc13e56-lexicon-clamp-clue.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/1ff40cc13e56-lexicon-clamp-clue-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/1ff40cc13e56-lexicon-clamp-clue-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/2855a5a86326-lexicon-clamp-reveal.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/2855a5a86326-lexicon-clamp-reveal-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/2855a5a86326-lexicon-clamp-reveal-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/7a5173880974-lexicon-pack-clue.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/7a5173880974-lexicon-pack-clue-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/7a5173880974-lexicon-pack-clue-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/cd916e83af77-lexicon-pack-reveal.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/cd916e83af77-lexicon-pack-reveal-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/cd916e83af77-lexicon-pack-reveal-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/3a97d2d8855e-lexicon-shrink.webp": {
+        "width": 910,
+        "height": 734,
+        "variants": [
+          {
+            "url": "/media/3a97d2d8855e-lexicon-shrink-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/487bfd9e94a8-lexicon-flip.webp": {
+        "width": 910,
+        "height": 734,
+        "variants": [
+          {
+            "url": "/media/487bfd9e94a8-lexicon-flip-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/5bd50949f19c-lexicon-portrait-clue.webp": {
+        "width": 810,
+        "height": 1440,
+        "variants": [
+          {
+            "url": "/media/5bd50949f19c-lexicon-portrait-clue-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/21be62b9098d-lexicon-wide-clue.webp": {
+        "width": 960,
+        "height": 574,
+        "variants": [
+          {
+            "url": "/media/21be62b9098d-lexicon-wide-clue-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/3e4b5a881f74-lexicon-portrait-reveal.webp": {
+        "width": 810,
+        "height": 1440,
+        "variants": [
+          {
+            "url": "/media/3e4b5a881f74-lexicon-portrait-reveal-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/d44d8b9515d5-lexicon-wide-reveal.webp": {
+        "width": 960,
+        "height": 574,
+        "variants": [
+          {
+            "url": "/media/d44d8b9515d5-lexicon-wide-reveal-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/4ce44f51ec7f-lexicon-jacket-w480.webp": {
+        "width": 480,
+        "height": 295
+      },
+      "/media/4ce44f51ec7f-lexicon-jacket-w960.webp": {
+        "width": 960,
+        "height": 589
+      },
+      "/media/4ce44f51ec7f-lexicon-jacket-w1600.webp": {
+        "width": 1600,
+        "height": 982
+      },
+      "/media/4ce44f51ec7f-lexicon-jacket-og.webp": {
+        "width": 1200,
+        "height": 630
+      }
+    }
+  },
+  {
     "id": "signal-home",
     "title": "Сигнал домой",
     "category": "motion",

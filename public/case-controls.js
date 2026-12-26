@@ -1,6 +1,33 @@
 // Scoped to a single mounted article. Keyboard navigation is local to each group.
 export function bindControls(root,on) {
   bindFrameReaders(root,on);
+  for(const card of root.querySelectorAll('.lex-card')){
+    const reveal=card.querySelector('.lex-reveal');
+    const play=card.querySelector('.lex-play');
+    const movie=card.querySelector('video');
+    const solution=card.querySelector('.lex-solution');
+    const face=side=>{
+      if(side!=='film')movie.pause();
+      for(const field of card.querySelectorAll('[data-face]'))field.hidden=field.dataset.face!==side;
+      const isAnswer=side==='answer';
+      solution.hidden=!isAnswer;
+      reveal.setAttribute('aria-expanded',String(isAnswer));
+      reveal.firstElementChild.hidden=isAnswer;
+      reveal.lastElementChild.hidden=!isAnswer;
+      play.hidden=side==='film';
+    };
+    on(reveal,'click',()=>face(solution.hidden?'answer':'question'));
+    on(play,'click',()=>{
+      face('film');
+      card.querySelector('.lex-screen').scrollIntoView({block:'nearest',behavior:'instant'});
+      if(movie.readyState)movie.currentTime=0;
+      movie.focus({preventScroll:true});
+      movie.play().catch(()=>{ /* The visible video has native controls. */ });
+    });
+    on(card.closest('[data-options]'),'selection',()=>{
+      if(card.closest('[data-choice-panel]').hidden)face('question');
+    });
+  }
   for(const town of root.querySelectorAll('.campus-town')){
     const train=town.querySelector('.campus-train');
     const toggle=town.querySelector('[data-mask]');
