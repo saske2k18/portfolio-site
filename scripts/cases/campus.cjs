@@ -1,8 +1,8 @@
 const {esc,num,urlFor}=require('../layout.cjs');
 module.exports=function campus(ctx) {
   const {brief,blocks,t,lang,image,label,asset}=ctx;
-  const {heading,enlarge,tabs}=require('./controls.cjs')(ctx);
-  const [map,entry,turn,time,world]=blocks;
+  const {heading,enlarge,tabs,compare}=require('./controls.cjs')(ctx);
+  const [map,entry,turn,time,world,proof]=blocks;
   const [town,train,front,...layers]=map.assets;
   const subject=p=>t(p.name,p.labelEn);
   const keys=map.points.map((p,i)=>`<button type="button" class="campus-pin" data-choice="${i}"
@@ -45,6 +45,13 @@ module.exports=function campus(ctx) {
         <p>${esc(map.text)}</p>
         <p>${t('Поезд идёт между двумя слоями. Отключите передний план, чтобы увидеть, где фасад закрывает вагоны.','The train moves between two layers. Hide the foreground to see where the station façade masks the carriages.')}</p>
       </div>
+      <details class="campus-drawing">
+        <summary>${esc(proof.title)}</summary>
+        <div>
+          <p>${esc(proof.text)}</p>
+          ${compare(...proof.assets,t('Сопоставить модель и карту','Compare model and map'),46)}
+        </div>
+      </details>
     </section>
     <section class="campus-entrances">
       ${heading(entry,'01 / '+t('Навигация','Navigation'))}

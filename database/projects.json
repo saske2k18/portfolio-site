@@ -1490,6 +1490,27 @@
             "altEn": "Country cards beneath the globe in the geography section"
           }
         ]
+      },
+      {
+        "type": "feature",
+        "title": "Сравнить 3D-модель и карту прототипа",
+        "text": "В модели я задал расстояния между депо, вокзалом и площадью. На карте добавил осеннюю листву по краям, сохранил светлые фасады и оставил пути открытыми. Красный поезд видно на всём маршруте, кроме короткого прохода за вокзалом.",
+        "en": {
+          "title": "Compare the 3D model with the prototype map",
+          "text": "I established the spacing between the depot, station and square in Blender. For the map I kept the façades pale, added autumn foliage along the edges and left the tracks clear. The red train stays in view except when it passes behind the station."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/campus-model.png",
+            "alt": "Исходная сцена без текстур",
+            "altEn": "Original scene without textures"
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-town.webp",
+            "alt": "Карта для прототипа",
+            "altEn": "Prototype map"
+          }
+        ]
       }
     ]
   },

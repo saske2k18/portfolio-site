@@ -43,7 +43,27 @@ for(const [width,path] of [[1440,'/projects/vniizht-website/'],[320,'/projects/v
   await page.emulateMedia({reducedMotion:'reduce'});
   await expect.poll(()=>train.evaluate(o=>o.getAnimations().length)).toBe(0);
   const movie=campus.locator('.campus-player video');
-  const slider=campus.getByRole('slider');
+  const drawing=campus.locator('.campus-drawing');
+  const summary=drawing.locator('summary');
+  await summary.press('Enter');
+  const swipe=drawing.getByRole('slider');
+  await expect(swipe).toBeVisible();
+  for(const image of await drawing.locator('img').all()){
+    await image.scrollIntoViewIfNeeded();
+    await expect.poll(()=>image.evaluate(img=>img.naturalWidth)).toBeGreaterThan(1);
+    // srcset density correction rounds natural sizes to whole CSS pixels.
+    const rect=await image.boundingBox();
+    expect(rect.width/rect.height).toBeCloseTo(20/9,2);
+    expect(await image.evaluate(img=>Math.abs(img.naturalHeight-img.naturalWidth*9/20))).toBeLessThanOrEqual(1);
+  }
+  await swipe.press('ArrowRight');
+  await expect(drawing.locator('.study-compare')).toHaveCSS('--split','47%');
+  await drawing.locator('.compare-links button').first().click();
+  await expect(page.locator('.folio-lightbox:visible')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await summary.press('Enter');
+  await expect(swipe).toBeHidden();
+  const slider=campus.locator('.campus-player').getByRole('slider');
   if(width<400) {
     await campus.locator('.campus-player .film-start').click();
     await expect.poll(()=>movie.evaluate(v=>v.currentTime)).toBeGreaterThan(.1);
