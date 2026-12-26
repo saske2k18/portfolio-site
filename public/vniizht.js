@@ -11,6 +11,13 @@ export function bindCatalog(container) {
   const find = (selector) => container.querySelector(selector);
   const all = (selector) => [...container.querySelectorAll(selector)];
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // The English proof has its own pagination, independent of the Russian reader.
+  const editions=all('[data-proof-lang]');
+  const layouts=all('[data-proof-page]');
+  for(const button of editions)on(button,'click',()=>{
+    for(const choice of editions)choice.setAttribute('aria-pressed',String(choice.dataset.proofLang===button.dataset.proofLang));
+    for(const item of layouts)item.hidden=item.dataset.proofPage!==button.dataset.proofLang;
+  });
   const reader = find('[data-reader]');
   const paper = find('[data-book-paper]');
   const readerImage = paper.querySelector('img');

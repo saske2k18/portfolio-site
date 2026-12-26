@@ -7,7 +7,21 @@ module.exports=function catalogue(ctx) {
   const entries=p.catalog.slides.map(s=>local(s,lang));
   const spreads=entries.filter(s=>s.kind==='spread');
   const label=s=>/^\d/.test(s.pages)?t('Полосы ','Pages ')+s.pages:s.pages;
-  const [key,pair,grid,reader,gutter,finish]=blocks;
+  const [key,pair,grid,reader,gutter,finish,editions]=blocks;
+  const versions=tabs(editions.assets.map(row=>({name:local(row,lang).short,row:local(row,lang)})),({row})=>{
+    const ru=entries.find(x=>x.id===row.ref);
+    const pageTitle=t('Русская вёрстка, полосы ','Russian layout, pages ')+ru.pages;
+    const proofs=[{src:ru.src,alt:pageTitle,altEn:pageTitle,folio:ru.pages},row];
+    return `<div class="vcat-pair">
+      <div>
+        <div class="vcat-versions" role="group" aria-label="${t('Язык макета','Layout language')}">
+          ${proofs.map((a,i)=>`<button type="button" data-proof-lang="${i}" aria-pressed="${Number(en)===i}">${i?'EN':'RU'} · ${esc(a.folio)}</button>`).join('')}
+        </div>
+        <p>${esc(row.note)}</p>
+      </div>
+      ${proofs.map((a,i)=>`<div data-proof-page="${i}"${Number(en)===i?'':' hidden'}>${enlarge(a,false,'(max-width:760px) 90vw, 55vw')}</div>`).join('')}
+    </div>`;
+  },{name:editions.title,kind:'vcat-proofs'});
   const papers=[t('Печать','Print'),t('С лаком','With varnish'),t('С лаком и тиснением','Varnish and embossing')];
   const layers=tabs(papers.map((name,i)=>({name,film:finish.assets[i+1]})),({film})=>
     frames(ctx,film,{fps:24,count:72,start:34,name:t('Положение света','Light position'),duration:'0:03'}),
@@ -97,6 +111,11 @@ module.exports=function catalogue(ctx) {
     return `<figure>${opener(s)}<figcaption><span class="story-label">${s.pages}</span><h3>${caption[i]}</h3><p>${esc(s.note)}</p></figcaption></figure>`;
    }).join('')}</div>
   </section>
+  <details class="vcat-editions" id="vcat-editions"${en?' open':''}>
+    <summary>${esc(editions.title)}<span>${t('Три пары разворотов','Three spread pairs')}</span></summary>
+    <p>${esc(editions.text)}</p>
+    ${versions}
+  </details>
   <section class="vcat-section">
    ${heading(gutter)}
    <div class="vcat-scenes">${gutter.assets.filter(a=>a.src!==cover.src).map(a=>scene(mockups.find(m=>m.src===a.src))).join('')}</div>

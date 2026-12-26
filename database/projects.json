@@ -98,14 +98,14 @@
         "summary": "Finding a specific instrument in 148 pages across seven service areas.",
         "context": "VNIIZHT Railway Research Institute",
         "task": "Clients need to find a service across seven disciplines, then check its specifications. I linked the contents, section openers and service entries across 148 pages with matching colours and numbers.",
-        "role": "I designed the publication, grid and navigation, laid out the Russian edition and prepared the files for print.",
+        "role": "I designed the grid, laid out the Russian catalogue for print and adapted the service cards for the English edition.",
         "result": "The Russian edition is ready for print. The complete PDF includes every page beyond the selected spreads."
       },
       "title": "Каталог услуг ВНИИЖТ",
       "summary": "148 полос и семь направлений. Как довести читателя от рубрики в оглавлении до характеристик прибора.",
       "context": "АО «ВНИИЖТ»",
       "task": "Заказчику института нужно найти услугу среди семи направлений и разобраться в технических условиях. На 148 полосах я связал оглавление, рубрикатор и карточки услуг цветом и номером раздела.",
-      "role": "Я разработал концепцию издания, сетку и навигацию, сверстал русскую версию и подготовил макет к печати.",
+      "role": "Я разработал сетку, сверстал русский каталог для печати и адаптировал карточки услуг для английского издания.",
       "result": "Русская версия каталога готова к печати. Ниже можно открыть полный PDF, в том числе полосы, которые не вошли в подборку."
     },
     "blocks": [
@@ -272,6 +272,56 @@
             "alt": "Лак и тиснение при перемещении источника света",
             "altEn": "Spot varnish and relief under a moving light",
             "video": "/uploads/portfolio-2026/cover-relief.mp4"
+          }
+        ]
+      },
+      {
+        "type": "editions",
+        "title": "Вёрстка на двух языках",
+        "text": "У английского макета другой состав услуг и своя нумерация. Сравните, что меняется в подписях и иллюстрациях внутри одной сетки.",
+        "en": {
+          "title": "Two languages, one grid",
+          "text": "The English layout has a different mix of services and its own pagination. Switch between the two layouts to compare the captions and illustrations."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/english-print-11.png",
+            "alt": "История · Английский макет, полосы 11–12",
+            "altEn": "History · English layout, pages 11–12",
+            "ref": "210950",
+            "folio": "11–12",
+            "short": "История",
+            "note": "Даты стоят на одной линии в обоих макетах. В русском заголовке над 1968 годом четыре строки, в английском две. Я опустил фотографию ближе к шкале, сохранив привязку к дате.",
+            "en": {
+              "short": "History",
+              "note": "The dates stay on one line in both layouts. The 1968 heading takes four lines in Russian and two in English. I moved the photograph closer to the timeline and kept the caption aligned with its date."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/english-print-33.png",
+            "alt": "Аналитика · Английский макет, полосы 33–34",
+            "altEn": "Data analytics · English layout, pages 33–34",
+            "ref": "211008",
+            "folio": "33–34",
+            "short": "Аналитика",
+            "note": "На правой полосе русского разворота две карточки. В английском макете здесь осталась одна услуга. Я растянул иллюстрацию на всю ширину карточки и поставил пояснение под ней.",
+            "en": {
+              "short": "Data analytics",
+              "note": "The right-hand page of the Russian spread has two cards. The English layout has just one service here. I made the illustration span the width of the card and put the description below it."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/english-print-63.png",
+            "alt": "Диагностика · Английский макет, полосы 63–64",
+            "altEn": "Diagnostics · English layout, pages 63–64",
+            "ref": "211037",
+            "folio": "63–64",
+            "short": "Диагностика",
+            "note": "В английской версии этот разворот на две полосы раньше. Справа обе модели по-прежнему стоят одна над другой. Маркировку я вынес в начало названия, чтобы при сравнении было видно разницу между MD-12PSH и MD-12PS.",
+            "en": {
+              "short": "Diagnostics",
+              "note": "The spread comes two pages earlier in English. On the right the two instruments are still stacked vertically. I put the codes first in the English headings so the difference between MD-12PSH and MD-12PS is easy to spot."
+            }
           }
         ]
       }
