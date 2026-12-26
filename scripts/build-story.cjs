@@ -65,11 +65,12 @@ module.exports=function buildCase(lang,p,index) {
     return `<section class="story story-${b.type}">${copy}<div class="story-art">${art}</div></section>`;
   }
   const action=p.release?`<a class="folio-button" href="${esc(p.release)}" rel="noopener" target="_blank">${t('Выпуск 1.21 на GitHub','Release 1.21 on GitHub')} ↗</a>`:p.catalog?`<a class="folio-button" href="${esc(p.catalog.pdf)}" target="_blank" rel="noopener">${t('Открыть каталог','Open catalogue')} · PDF ↗</a>`:'';
-  const brief=`<header class="folio-intro">
+  const intro=(extra='')=>`<header class="folio-intro">
   <div><p class="story-label">${esc(e.context)}${p.date?' · '+esc(p.date):''}</p><h1>${title}</h1></div>
-  <div class="folio-brief"><p>${esc(e.task)}</p><p>${esc(e.role)}</p>${action}</div>
+  <div class="folio-brief"><p>${esc(e.task)}</p><p>${esc(e.role)}</p>${action}${extra}</div>
  </header>`;
-  const content=templates[p.id]?.({p,e,lang,t,en,title,label,asset,image,block,brief,action,blocks:p.blocks.map(b=>local(b,lang))}) || (brief+p.blocks.map(block).join('\n'));
+  const brief=intro();
+  const content=templates[p.id]?.({p,e,lang,t,en,title,label,asset,image,block,brief,intro,action,blocks:p.blocks.map(b=>local(b,lang))}) || (brief+p.blocks.map(block).join('\n'));
   return `${head(lang,'case-route',p)}
 <body class="folio-page">
 <div class="case-root" data-project="${p.id}">

@@ -10185,7 +10185,7 @@
     "category": "print",
     "date": "2026",
     "client": "Сезонное оформление",
-    "description": "Три палитры для поздравлений, анонсов и сезонного знака. Зимняя версия карты института.",
+    "description": "Три зимние панорамы, праздничная графика и шесть карточек для викторины.",
     "coverImage": "/media/b011a16dbd64-winter-warm-city.webp",
     "secondary": [],
     "featured": false,
@@ -10193,17 +10193,17 @@
       "en": {
         "title": "Winter at VNIIZHT",
         "context": "Seasonal graphics",
-        "summary": "Three palettes for greetings, announcements and the seasonal mark, plus winter versions of the institute map.",
+        "summary": "Three winter panoramas, seasonal graphics and six quiz cards.",
         "task": "VNIIZHT needed a consistent look for its 2027 greetings in the feed, announcements and emails. The website map still had to show the familiar buildings and tracks.",
-        "role": "I developed three visual directions, adapted the illustrations to each format and prepared winter versions of the VNIIZHT panorama.",
-        "result": "I prepared three winter maps and layouts for posts, announcements, emails and the seasonal mark. These are design proposals."
+        "role": "I made three winter versions of the panorama, chose palettes for the greetings and laid out six quiz questions in Figma.",
+        "result": "I made three sets of layouts for the feed, emails and website. The blue quiz series has six cards and six alternative clues for the first three questions."
       },
       "title": "Новый год в ВНИИЖТ",
       "context": "Сезонное оформление",
-      "summary": "Три палитры для поздравлений, анонсов и сезонного знака. Зимняя версия карты института.",
+      "summary": "Три зимние панорамы, праздничная графика и шесть карточек для викторины.",
       "task": "К 2027 году ВНИИЖТ нужен был общий стиль для поздравлений в ленте, анонсов и писем. На карте сайта важно было сохранить знакомые здания и пути.",
-      "role": "Я разработал три варианта оформления, разложил иллюстрации по форматам и подготовил зимние версии панорамы ВНИИЖТ.",
-      "result": "Я подготовил три варианта зимней карты и макеты для постов, анонсов, писем и сезонного знака. В кейсе показаны варианты дизайна до публикации."
+      "role": "Я подготовил три зимние версии панорамы, подобрал палитры для поздравлений и оформил в Figma серию из шести вопросов для викторины.",
+      "result": "Для ленты, писем и сайта я собрал три комплекта макетов. В синей серии викторины шесть карточек и ещё шесть вариантов подсказок к первым трём вопросам."
     },
     "blocks": [
       {
@@ -10386,6 +10386,92 @@
             "src": "/media/644968969aab-winter-ice-brand.webp",
             "alt": "Знак с голубым инеем",
             "altEn": "Blue frost"
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "title": "Откуда и куда едет поезд?",
+        "text": "На карточке только рисунок и номер вопроса. Из трёх подсказок я бы выбрал маяк. Весь путь до него можно проследить пальцем.",
+        "notes": [
+          "У моста рельсы широко расходятся, у маяка почти сходятся в точку. Благодаря этим изгибам длинный путь помещается на небольшой карточке.",
+          "Поезд огибает целую деревню. Круглый силуэт заметен даже в миниатюре, но без начала и конца маршрут похож на аттракцион.",
+          "Поезд пересекает сгибы открытки. Слева встаёт солнце, справа уже ночь. Смена света показывает, что в дороге проходит целый день."
+        ],
+        "en": {
+          "title": "Where is the train headed?",
+          "text": "Each card has just a picture and a question number. I’d choose the lighthouse out of these three clues. You can trace the whole route to it with a finger.",
+          "notes": [
+            "The rails are wide apart at the bridge and almost meet at the lighthouse. The bends fit a long journey into a small card.",
+            "The train circles an entire village. The globe stands out at thumbnail size, but without a start or a finish the track looks like a fairground ride.",
+            "The train crosses the folds of a postcard. The sun rises on the left and night falls on the right. The changing light suggests a full day on the road."
+          ]
+        },
+        "assets": [
+          {
+            "src": "/media/f1e09024b8f2-quiz-lighthouse.webp",
+            "alt": "Вопрос 3. Железная дорога от моста до маяка",
+            "altEn": "Question 3. The railway from a bridge to the lighthouse"
+          },
+          {
+            "src": "/media/f864ad20cfa9-quiz-globe.webp",
+            "alt": "Вопрос 3. Кольцевая дорога вокруг снежной деревни",
+            "altEn": "Question 3. A circular line around a snowy village"
+          },
+          {
+            "src": "/media/39454dd820cd-quiz-fold.webp",
+            "alt": "Вопрос 3. Рассвет, день и ночь на складной открытке",
+            "altEn": "Question 3. A folding card from sunrise to nightfall"
+          },
+          {
+            "src": "/media/c7fddae6a5e4-quiz-lighthouse-ink.webp",
+            "alt": "Северное сияние и путь к маяку без рамки",
+            "altEn": "The northern lights and the track to the lighthouse without a border"
+          },
+          {
+            "src": "/media/c787ffbb2d51-quiz-globe-ink.webp",
+            "alt": "Зимняя планета до наложения рамки",
+            "altEn": "The winter globe before adding the frame"
+          },
+          {
+            "src": "/media/101432a7c229-quiz-fold-ink.webp",
+            "alt": "Складная панорама без рамки и номера",
+            "altEn": "The foldout panorama without a border or number"
+          },
+          {
+            "src": "/media/51d8b8ad3ddf-quiz-toy.webp",
+            "alt": "Вопрос 1. Паровозик на ёлочной ветке",
+            "altEn": "Question 1. A toy engine hanging from a fir branch"
+          },
+          {
+            "src": "/media/b2c508aa6999-quiz-case.webp",
+            "alt": "Вопрос 2. Чемоданы на заснеженном перроне",
+            "altEn": "Question 2. Suitcases on a snowy platform"
+          },
+          {
+            "src": "/media/894af9725cd6-quiz-car.webp",
+            "alt": "Вопрос 4. Снежные горы за окном вагона",
+            "altEn": "Question 4. Snowy mountains through a carriage window"
+          },
+          {
+            "src": "/media/1007352be678-quiz-city.webp",
+            "alt": "Вопрос 5. Ёлка на городской площади",
+            "altEn": "Question 5. A Christmas tree in the town square"
+          },
+          {
+            "src": "/media/296de6ad5ec0-quiz-window.webp",
+            "alt": "Вопрос 6. Резные наличники и звезда за окном",
+            "altEn": "Question 6. A star beyond a carved wooden window frame"
+          },
+          {
+            "src": "/media/6d9ebba97507-quiz-frame-inset.webp",
+            "alt": "Рамка с тёмным полем и подписью RussianRail G Pro Extended",
+            "altEn": "Frame with a dark margin and RussianRail G Pro Extended lettering"
+          },
+          {
+            "src": "/media/22a64556f157-quiz-frame-wide.webp",
+            "alt": "Рамка с широким окном и подписью RussianRail G Pro Extended Bold",
+            "altEn": "Frame with a wider opening and RussianRail G Pro Extended Bold lettering"
           }
         ]
       }
@@ -10783,6 +10869,188 @@
           {
             "url": "/media/644968969aab-winter-ice-brand-w480.webp",
             "width": 480
+          }
+        ]
+      },
+      "/media/f1e09024b8f2-quiz-lighthouse.webp": {
+        "width": 1368,
+        "height": 1108,
+        "variants": [
+          {
+            "url": "/media/f1e09024b8f2-quiz-lighthouse-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/f1e09024b8f2-quiz-lighthouse-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/f864ad20cfa9-quiz-globe.webp": {
+        "width": 1368,
+        "height": 1108,
+        "variants": [
+          {
+            "url": "/media/f864ad20cfa9-quiz-globe-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/f864ad20cfa9-quiz-globe-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/39454dd820cd-quiz-fold.webp": {
+        "width": 1368,
+        "height": 1108,
+        "variants": [
+          {
+            "url": "/media/39454dd820cd-quiz-fold-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/39454dd820cd-quiz-fold-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/c7fddae6a5e4-quiz-lighthouse-ink.webp": {
+        "width": 1402,
+        "height": 1122,
+        "variants": [
+          {
+            "url": "/media/c7fddae6a5e4-quiz-lighthouse-ink-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/c7fddae6a5e4-quiz-lighthouse-ink-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/c787ffbb2d51-quiz-globe-ink.webp": {
+        "width": 1402,
+        "height": 1122,
+        "variants": [
+          {
+            "url": "/media/c787ffbb2d51-quiz-globe-ink-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/c787ffbb2d51-quiz-globe-ink-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/101432a7c229-quiz-fold-ink.webp": {
+        "width": 1402,
+        "height": 1122,
+        "variants": [
+          {
+            "url": "/media/101432a7c229-quiz-fold-ink-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/101432a7c229-quiz-fold-ink-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/51d8b8ad3ddf-quiz-toy.webp": {
+        "width": 1368,
+        "height": 1108,
+        "variants": [
+          {
+            "url": "/media/51d8b8ad3ddf-quiz-toy-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/51d8b8ad3ddf-quiz-toy-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/b2c508aa6999-quiz-case.webp": {
+        "width": 1368,
+        "height": 1108,
+        "variants": [
+          {
+            "url": "/media/b2c508aa6999-quiz-case-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/b2c508aa6999-quiz-case-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/894af9725cd6-quiz-car.webp": {
+        "width": 1368,
+        "height": 1108,
+        "variants": [
+          {
+            "url": "/media/894af9725cd6-quiz-car-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/894af9725cd6-quiz-car-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/1007352be678-quiz-city.webp": {
+        "width": 1368,
+        "height": 1108,
+        "variants": [
+          {
+            "url": "/media/1007352be678-quiz-city-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/1007352be678-quiz-city-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/296de6ad5ec0-quiz-window.webp": {
+        "width": 1368,
+        "height": 1108,
+        "variants": [
+          {
+            "url": "/media/296de6ad5ec0-quiz-window-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/296de6ad5ec0-quiz-window-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/6d9ebba97507-quiz-frame-inset.webp": {
+        "width": 1368,
+        "height": 1108,
+        "variants": [
+          {
+            "url": "/media/6d9ebba97507-quiz-frame-inset-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/6d9ebba97507-quiz-frame-inset-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/22a64556f157-quiz-frame-wide.webp": {
+        "width": 1368,
+        "height": 1108,
+        "variants": [
+          {
+            "url": "/media/22a64556f157-quiz-frame-wide-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/22a64556f157-quiz-frame-wide-w960.webp",
+            "width": 960
           }
         ]
       },

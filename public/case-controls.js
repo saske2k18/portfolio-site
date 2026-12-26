@@ -155,6 +155,31 @@ export function bindControls(root,on) {
     on(colours,'selection',event=>winter.dataset.tone=event.detail.index);
     const guide=winter.querySelector('.frost-guide');
     on(guide,'click',()=>guide.setAttribute('aria-pressed',String(guide.getAttribute('aria-pressed')!=='true')));
+    const quiz=winter.querySelector('.frost-quiz');
+    const modes=quiz.querySelectorAll('[data-quiz-mode]');
+    for(const mode of modes)on(mode,'click',()=>{
+      const view=mode.dataset.quizMode;
+      for(const button of modes)button.setAttribute('aria-pressed',String(button===mode));
+      // Keep the selected view as the reader moves between drawings.
+      for(const panel of quiz.querySelectorAll('[data-choice-panel]')){
+        panel.querySelector('.quiz-ink').hidden=view!=='art';
+        panel.querySelector('.quiz-card').hidden=view==='art'||view==='frame';
+        panel.querySelector('.quiz-trace').hidden=view!=='line';
+        panel.querySelector('.quiz-frame').hidden=view!=='frame';
+        panel.querySelector('.quiz-desc').hidden=view==='frame';
+        panel.querySelector('.quiz-font').hidden=view!=='frame';
+      }
+      for(const measure of quiz.querySelectorAll('[data-view]'))measure.hidden=measure.dataset.view!==view;
+    });
+    const shortcut=winter.querySelector('.quiz-link');
+    if(root.closest('#project-modal'))on(shortcut,'click',event=>{
+      event.preventDefault();
+      history.replaceState(history.state,'',prefix+quiz.id);
+      if(language)language.hash=quiz.id;
+      quiz.focus({preventScroll:true});
+      quiz.scrollIntoView({block:'start'});
+    });
+    if(location.hash===prefix+quiz.id)requestAnimationFrame(()=>quiz.scrollIntoView({block:'start'}));
   }
   bindExhibition(root,on);
   for(const section of root.querySelectorAll('.deck-translation')){

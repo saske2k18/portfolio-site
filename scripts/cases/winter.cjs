@@ -1,8 +1,8 @@
 const {esc,urlFor}=require('../layout.cjs');
 module.exports=function winter(ctx) {
-  const {t,lang,brief,blocks,image,label}=ctx;
+  const {t,lang,intro,blocks,image,label}=ctx;
   const {enlarge,tabs,heading}=require('./controls.cjs')(ctx);
-  const [city,series,letter,seal]=blocks;
+  const [city,series,letter,seal,quiz]=blocks;
   const trims=[t('Ленты','Ribbons'),t('Венки','Wreaths'),t('Снежинки','Snowflakes')];
   const colours=[t('Вечер','Dusk'),t('Тепло','Warmth'),t('Иней','Frost')];
   const link=id=>urlFor(lang,{id});
@@ -46,7 +46,7 @@ module.exports=function winter(ctx) {
       </div>
     </section>`,{kind:'frost-family',name:t('Цветовая серия','Colour direction')});
   return `<article class="frost">
-    ${brief}
+    ${intro(`<a class="quiz-link" href="#winter-quiz">${t('К новогодней викторине','Jump to the New Year quiz')} ↓</a>`)}
     <section class="frost-city">
       ${map}
       ${heading(city,t('Сайт института','Institute website'))}
@@ -59,5 +59,6 @@ module.exports=function winter(ctx) {
         ${display}
       </div>
     </section>
+    ${require('./winter-quiz.cjs')(ctx,quiz)}
   </article>`;
 };

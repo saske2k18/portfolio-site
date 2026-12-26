@@ -4615,7 +4615,7 @@
     "category": "print",
     "date": "2026",
     "client": "Сезонное оформление",
-    "description": "Три палитры для поздравлений, анонсов и сезонного знака. Зимняя версия карты института.",
+    "description": "Три зимние панорамы, праздничная графика и шесть карточек для викторины.",
     "coverImage": "/uploads/portfolio-2026/winter-warm-city.png",
     "secondary": [],
     "featured": false,
@@ -4623,17 +4623,17 @@
       "en": {
         "title": "Winter at VNIIZHT",
         "context": "Seasonal graphics",
-        "summary": "Three palettes for greetings, announcements and the seasonal mark, plus winter versions of the institute map.",
+        "summary": "Three winter panoramas, seasonal graphics and six quiz cards.",
         "task": "VNIIZHT needed a consistent look for its 2027 greetings in the feed, announcements and emails. The website map still had to show the familiar buildings and tracks.",
-        "role": "I developed three visual directions, adapted the illustrations to each format and prepared winter versions of the VNIIZHT panorama.",
-        "result": "I prepared three winter maps and layouts for posts, announcements, emails and the seasonal mark. These are design proposals."
+        "role": "I made three winter versions of the panorama, chose palettes for the greetings and laid out six quiz questions in Figma.",
+        "result": "I made three sets of layouts for the feed, emails and website. The blue quiz series has six cards and six alternative clues for the first three questions."
       },
       "title": "Новый год в ВНИИЖТ",
       "context": "Сезонное оформление",
-      "summary": "Три палитры для поздравлений, анонсов и сезонного знака. Зимняя версия карты института.",
+      "summary": "Три зимние панорамы, праздничная графика и шесть карточек для викторины.",
       "task": "К 2027 году ВНИИЖТ нужен был общий стиль для поздравлений в ленте, анонсов и писем. На карте сайта важно было сохранить знакомые здания и пути.",
-      "role": "Я разработал три варианта оформления, разложил иллюстрации по форматам и подготовил зимние версии панорамы ВНИИЖТ.",
-      "result": "Я подготовил три варианта зимней карты и макеты для постов, анонсов, писем и сезонного знака. В кейсе показаны варианты дизайна до публикации."
+      "role": "Я подготовил три зимние версии панорамы, подобрал палитры для поздравлений и оформил в Figma серию из шести вопросов для викторины.",
+      "result": "Для ленты, писем и сайта я собрал три комплекта макетов. В синей серии викторины шесть карточек и ещё шесть вариантов подсказок к первым трём вопросам."
     },
     "blocks": [
       {
@@ -4816,6 +4816,92 @@
             "src": "/uploads/portfolio-2026/winter-ice-brand.png",
             "alt": "Знак с голубым инеем",
             "altEn": "Blue frost"
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "title": "Откуда и куда едет поезд?",
+        "text": "На карточке только рисунок и номер вопроса. Из трёх подсказок я бы выбрал маяк. Весь путь до него можно проследить пальцем.",
+        "notes": [
+          "У моста рельсы широко расходятся, у маяка почти сходятся в точку. Благодаря этим изгибам длинный путь помещается на небольшой карточке.",
+          "Поезд огибает целую деревню. Круглый силуэт заметен даже в миниатюре, но без начала и конца маршрут похож на аттракцион.",
+          "Поезд пересекает сгибы открытки. Слева встаёт солнце, справа уже ночь. Смена света показывает, что в дороге проходит целый день."
+        ],
+        "en": {
+          "title": "Where is the train headed?",
+          "text": "Each card has just a picture and a question number. I’d choose the lighthouse out of these three clues. You can trace the whole route to it with a finger.",
+          "notes": [
+            "The rails are wide apart at the bridge and almost meet at the lighthouse. The bends fit a long journey into a small card.",
+            "The train circles an entire village. The globe stands out at thumbnail size, but without a start or a finish the track looks like a fairground ride.",
+            "The train crosses the folds of a postcard. The sun rises on the left and night falls on the right. The changing light suggests a full day on the road."
+          ]
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/quiz-lighthouse.png",
+            "alt": "Вопрос 3. Железная дорога от моста до маяка",
+            "altEn": "Question 3. The railway from a bridge to the lighthouse"
+          },
+          {
+            "src": "/uploads/portfolio-2026/quiz-globe.png",
+            "alt": "Вопрос 3. Кольцевая дорога вокруг снежной деревни",
+            "altEn": "Question 3. A circular line around a snowy village"
+          },
+          {
+            "src": "/uploads/portfolio-2026/quiz-fold.png",
+            "alt": "Вопрос 3. Рассвет, день и ночь на складной открытке",
+            "altEn": "Question 3. A folding card from sunrise to nightfall"
+          },
+          {
+            "src": "/uploads/portfolio-2026/quiz-lighthouse-ink.png",
+            "alt": "Северное сияние и путь к маяку без рамки",
+            "altEn": "The northern lights and the track to the lighthouse without a border"
+          },
+          {
+            "src": "/uploads/portfolio-2026/quiz-globe-ink.png",
+            "alt": "Зимняя планета до наложения рамки",
+            "altEn": "The winter globe before adding the frame"
+          },
+          {
+            "src": "/uploads/portfolio-2026/quiz-fold-ink.png",
+            "alt": "Складная панорама без рамки и номера",
+            "altEn": "The foldout panorama without a border or number"
+          },
+          {
+            "src": "/uploads/portfolio-2026/quiz-toy.png",
+            "alt": "Вопрос 1. Паровозик на ёлочной ветке",
+            "altEn": "Question 1. A toy engine hanging from a fir branch"
+          },
+          {
+            "src": "/uploads/portfolio-2026/quiz-case.png",
+            "alt": "Вопрос 2. Чемоданы на заснеженном перроне",
+            "altEn": "Question 2. Suitcases on a snowy platform"
+          },
+          {
+            "src": "/uploads/portfolio-2026/quiz-car.png",
+            "alt": "Вопрос 4. Снежные горы за окном вагона",
+            "altEn": "Question 4. Snowy mountains through a carriage window"
+          },
+          {
+            "src": "/uploads/portfolio-2026/quiz-city.png",
+            "alt": "Вопрос 5. Ёлка на городской площади",
+            "altEn": "Question 5. A Christmas tree in the town square"
+          },
+          {
+            "src": "/uploads/portfolio-2026/quiz-window.png",
+            "alt": "Вопрос 6. Резные наличники и звезда за окном",
+            "altEn": "Question 6. A star beyond a carved wooden window frame"
+          },
+          {
+            "src": "/uploads/portfolio-2026/quiz-frame-inset.png",
+            "alt": "Рамка с тёмным полем и подписью RussianRail G Pro Extended",
+            "altEn": "Frame with a dark margin and RussianRail G Pro Extended lettering"
+          },
+          {
+            "src": "/uploads/portfolio-2026/quiz-frame-wide.png",
+            "alt": "Рамка с широким окном и подписью RussianRail G Pro Extended Bold",
+            "altEn": "Frame with a wider opening and RussianRail G Pro Extended Bold lettering"
           }
         ]
       }
