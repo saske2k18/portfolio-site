@@ -5350,67 +5350,115 @@
     "category": "motion",
     "date": "2022",
     "client": "Учебный проект · МИЭТ",
-    "description": "Социальный ролик о пути упаковки от мусорного бака до переработки.",
-    "coverImage": "/uploads/portfolio-2026/recycle.png",
+    "description": "Два пути пластиковой бутылки в 48-секундном учебном ролике.",
+    "coverImage": "/uploads/portfolio-2026/eco-bins.png",
     "secondary": [],
     "featured": false,
     "editorial": {
       "en": {
         "title": "A Second Life for Plastic",
-        "summary": "A public information animation following packaging from bin to recycling plant.",
+        "summary": "Two possible routes for a plastic bottle in a 48-second student film.",
         "context": "Course project · MIET",
-        "task": "It is hard to connect a discarded bottle with a factory process. I followed the waste stream to the moment a viewer can change its route.",
-        "role": "I planned the sequence, illustrated the scenes and animated the people, vehicles and machinery.",
-        "result": "A short educational film about sorting and recycling waste."
+        "task": "For a student film about sorting waste, I started with a familiar action. Someone throws away a bottle. What happens next if there is just one bin, or several?",
+        "role": "I planned the sequence, drew the illustrations and timed the movement of people, vehicles and machinery to the narration.",
+        "result": "The 48-second film shows two simplified routes for household waste. Russian and English captions make it possible to follow the story without sound."
       },
       "title": "Вторая жизнь пластика",
-      "summary": "Социальный ролик о пути упаковки от мусорного бака до переработки.",
+      "summary": "Два пути пластиковой бутылки в 48-секундном учебном ролике.",
       "context": "Учебный проект · МИЭТ",
-      "task": "Связь между выброшенной бутылкой и работой завода редко видна. Я построил рассказ вокруг движения отходов и показал момент, когда зритель может изменить их маршрут.",
-      "role": "Я выстроил последовательность сцен, нарисовал и анимировал персонажей, транспорт и оборудование.",
-      "result": "Короткий учебный ролик о сортировке и переработке отходов."
+      "task": "Как объяснить раздельный сбор за 48 секунд? В учебном ролике я дважды показал одну и ту же ситуацию. Сначала во дворе стоит один бак, потом появляются три.",
+      "role": "Я выстроил последовательность сцен, нарисовал иллюстрации и подстроил движение персонажей, машин и конвейера под закадровый текст.",
+      "result": "Получился 48-секундный ролик о раздельном сборе. В нём я показал два условных маршрута отходов. Смотреть без звука можно с русскими или английскими субтитрами."
     },
     "blocks": [
       {
+        "type": "gallery",
+        "title": "Куда уезжает мусоровоз",
+        "text": "В учебном ролике путь отходов показан условно.",
         "en": {
-          "title": "After the bin",
-          "text": "A truck connects the street and landfill. The film returns to the bins, now in different colours. Repeating the action makes the change in route visible."
+          "title": "Where does the truck go?",
+          "text": "This student film simplifies the journey of waste."
         },
-        "title": "Что происходит после бака",
-        "text": "Мусоровоз связывает двор и свалку. В следующей части я возвращаю зрителя к контейнерам — теперь разного цвета. Смена маршрута понятна по повторяющемуся действию.",
-        "type": "wide",
         "assets": [
           {
-            "src": "/uploads/portfolio-2026/recycle.png",
-            "alt": "От сбора мусора до линии переработки",
-            "altEn": "From refuse collection to the recycling line",
-            "video": "/uploads/portfolio-2026/recycle.mp4"
+            "src": "/uploads/portfolio-2026/eco-truck.png",
+            "alt": "Вторая жизнь пластика. Учебная анимация с закадровым текстом",
+            "altEn": "A Second Life for Plastic. Student animation with voice-over",
+            "video": "/uploads/portfolio-2026/recycle.mp4",
+            "track": "eco",
+            "width": 1440,
+            "height": 810
           }
         ]
       },
       {
-        "en": {
-          "title": "Changing the viewpoint",
-          "text": "Seen from a distance, smoke from the landfill covers part of the skyline. At the sorting line the camera moves close to the workers’ hands. An overhead view connects the factory and vehicles."
-        },
-        "title": "Масштаб под задачу кадра",
-        "text": "Свалку я показал издалека, чтобы дым закрыл часть города. На линии сортировки камера уже рядом с руками работников. Только в конце вид сверху собирает цеха и транспорт в одну схему.",
         "type": "gallery",
+        "title": "Маршрут пакета",
+        "text": "Кухонное ведро и бак во дворе похожи по форме и цвету. Так я связал два разных места. Дальше за пакетом можно следить по зелёному мусоровозу. За городом машина становится крошечной, а дым постепенно закрывает весь экран.",
+        "en": {
+          "title": "Following the bag",
+          "text": "I gave the kitchen bin and the one in the yard the same shape and colour to link the two locations. The green truck then carries the story. Outside town it shrinks into the distance as smoke fills the screen."
+        },
         "assets": [
           {
-            "src": "/uploads/portfolio-2026/study-26.png",
+            "src": "/uploads/portfolio-2026/eco-kitchen.png",
+            "alt": "Ведро на кухне",
+            "altEn": "In the kitchen"
+          },
+          {
+            "src": "/uploads/portfolio-2026/eco-truck.png",
+            "alt": "Погрузка во дворе",
+            "altEn": "Collection in the yard"
+          },
+          {
+            "src": "/uploads/portfolio-2026/eco-dump.png",
             "alt": "Дым над свалкой",
-            "altEn": "Smoke over a landfill"
+            "altEn": "Smoke over the landfill"
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "title": "Момент выбора",
+        "text": "После вопроса диктора я вернулся во двор. Теперь на фоне светлого города видны три цветных бака. Сначала зритель видит выбор, затем работу людей у конвейера. В конце точки на карте связывают историю с привычным действием — найти место для сбора рядом с домом.",
+        "en": {
+          "title": "A second choice",
+          "text": "The narrator asks a question and we return to the street. Three colourful bins now stand out against the pale skyline. We see people make a choice, then workers at the belt. Pins on a map suggest how to find a collection point near home."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/eco-bins.png",
+            "alt": "Раздельный сбор",
+            "altEn": "Separate bins"
           },
           {
-            "src": "/uploads/portfolio-2026/study-28.png",
-            "alt": "Работники у конвейера",
-            "altEn": "Workers at a conveyor"
+            "src": "/uploads/portfolio-2026/eco-line.png",
+            "alt": "Бутылки на конвейере",
+            "altEn": "Bottles on the belt"
           },
           {
-            "src": "/uploads/portfolio-2026/study-29.png",
-            "alt": "Изометрия завода",
-            "altEn": "Isometric view of the plant"
+            "src": "/uploads/portfolio-2026/eco-map.png",
+            "alt": "Метки на карте",
+            "altEn": "Pins on a map"
+          }
+        ]
+      },
+      {
+        "type": "gallery",
+        "title": "С улицы в цех за четыре секунды",
+        "text": "На общем плане видно, как машина подъезжает к заводу. Я приблизил ворота вплотную, затемнил кадр и в следующем плане показал конвейер. Этот переход связывает грузовик у здания с бутылками на ленте.",
+        "en": {
+          "title": "Inside the plant in four seconds",
+          "text": "A wide shot shows the truck approaching the plant. I pushed in on the doors and faded to black before cutting to the conveyor. The change in scale connects the arriving load with the bottles on the belt."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/eco-yard.png",
+            "alt": "Увеличение и переход к сортировочной линии",
+            "altEn": "From a wide shot to the sorting line",
+            "video": "/uploads/portfolio-2026/eco-zoom.mp4",
+            "width": 1440,
+            "height": 810
           }
         ]
       }

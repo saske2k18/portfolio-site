@@ -33,11 +33,11 @@ export function bindControls(root,on) {
     }
     turn();
   }
-  for(const screen of root.querySelectorAll('.otr-programme')){
+  for(const screen of root.querySelectorAll('.otr-programme, .eco-premiere')){
     const movie=screen.querySelector('video');
     const play=document.createElement('button');
     play.type='button';
-    play.className='otr-start';
+    play.className=screen.matches('.eco-premiere')?'eco-start':'otr-start';
     play.setAttribute('aria-label',(document.documentElement.lang==='en'?'Play · ':'Смотреть · ')+movie.getAttribute('aria-label'));
     screen.append(play);
     movie.controls=false;
