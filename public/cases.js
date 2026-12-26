@@ -25,6 +25,9 @@ export function mountCase(root) {
     picture.alt=button.dataset.alt||button.querySelector('img')?.alt||button.getAttribute('aria-label');
     zoom.querySelector('p').textContent=picture.alt;
     setSize(false);
+    // A pointer click in WebKit does not focus a button. Give the native
+    // dialog a return target for both the close button and Escape.
+    button.focus({preventScroll:true});
     zoom.showModal();
   });
   on(root,'play',e=>root.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()}),{capture:true});

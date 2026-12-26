@@ -100,7 +100,12 @@ for(const [width,locale,modal] of [[390,'',true],[1440,'/en',true],[320,'/en',fa
       await expect(selected(next)).toHaveAttribute('aria-pressed','true');
       const alternate=(locale?'':'/en')+'/projects/'+id+'/#'+next;
       await expect(page.locator('.folio-bar a[lang]')).toHaveJSProperty('href',new URL(alternate,page.url()).href);
-      await expect(selected(next)).toBeInViewport();
+      // The sticky header can cover a button even when it intersects the viewport.
+      await expect.poll(()=>selected(next).evaluate(el=>{
+        const bar=el.closest('.case-root').querySelector('.folio-bar');
+        const rect=el.getBoundingClientRect();
+        return rect.top>=bar.getBoundingClientRect().bottom-1&&rect.bottom<=innerHeight+1;
+      })).toBe(true);
       if(id==='social-motion-collection'){
         // A deferred poster must not push the target down as it loads.
         const ratios=await page.locator('.motion-feature .cue-player>video').evaluateAll(videos=>videos.map(v=>{

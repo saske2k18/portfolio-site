@@ -18,9 +18,20 @@ export function bindControls(root,on) {
     const choice=target.closest('[data-choice]');
     if(!choice)return;
     choose(choice);
-    requestAnimationFrame(()=>{
-      if(root.isConnected&&location.hash===prefix+id)gallery.scrollIntoView({block:'start'});
-    });
+    // WebKit can restore its own scroll offset after the first animation frame.
+    // Once the page is shown, correct only links that are still behind the bar
+    // or offscreen. Leave the reader's own scrolling alone.
+    const align=()=>{
+      if(root.isConnected&&location.hash===prefix+id)gallery.scrollIntoView({block:'start',behavior:'instant'});
+    };
+    requestAnimationFrame(align);
+    if(document.readyState!=='complete')on(window,'pageshow',event=>{
+      if(event.persisted)return;
+      requestAnimationFrame(()=>{
+        const rect=choice.getBoundingClientRect();
+        if(rect.top<60||rect.bottom>innerHeight||gallery.getBoundingClientRect().top<0)align();
+      });
+    },{once:true});
   };
   if(location.hash)restore();
   on(window,'hashchange',restore);
@@ -500,6 +511,39 @@ function bindFrameReaders(root,on) {
     const needle=viewer.querySelector('[data-needle]');
     const path=needle?viewer.querySelector('polyline').points:null;
     let queued=null;
+    // Some video decoders keep the previous picture when seeking close to
+    // zero. Use the actual frame exported from this cut for editorial stops.
+    // Only the requested still is fetched, and playback stays on the video.
+    const stills=viewer.dataset.stills?JSON.parse(viewer.dataset.stills):null;
+    const enlarge=viewer.querySelector('.frame-open');
+    const label=viewer.querySelector('[data-frame-name]');
+    let still,retry;
+    const hold=url=>{
+      clearTimeout(retry);
+      still?.remove();
+      still=null;
+      label.hidden=false;
+      enlarge.hidden=true;
+      delete enlarge.dataset.zoom;
+      if(!url)return;
+      const img=new Image();
+      img.className='frame-still';
+      img.alt='';
+      img.hidden=true;
+      img.onload=()=>{
+        if(img!==still)return;
+        img.hidden=false;
+        label.hidden=true;
+        enlarge.hidden=false;
+        enlarge.dataset.zoom=url;
+        enlarge.dataset.alt=movie.getAttribute('aria-label')+' · '+display.textContent+' / '+count;
+      };
+      img.onerror=()=>{if(still===img)hold()};
+      still=img;
+      movie.after(img);
+      img.src=url;
+    };
+    if(stills)on(movie,'play',()=>hold());
     const show=index=>{
       slider.value=String(Math.max(1,Math.min(index,count)));
       if(viewer.dataset.degrees){
@@ -514,15 +558,23 @@ function bindFrameReaders(root,on) {
         needle.style.setProperty('--level',(point.y/box.height*100)+'%');
       }
     };
+    // A busy native decoder may land after the selected frame. Let it settle
+    // before realigning the resume point. Dragging or playing cancels the retry.
+    let corrections=0;
     const seek=()=>{
       if(movie.readyState<1||queued===null)return;
-      movie.currentTime=Math.max(0,Math.min(movie.duration-0.005,(queued-.75)/fps));
+      const frame=queued;
       queued=null;
+      movie.currentTime=Math.max(0,Math.min(movie.duration-0.005,(frame-(still ? 0.90 : 0.75))/fps));
     };
     const select=index=>{
       movie.pause();
       show(index);
       queued=Number(slider.value);
+      if(stills){
+        hold(stills[slider.value]);
+        corrections=still?2:0;
+      }
       if(movie.readyState>=1)seek();
       else if(movie.networkState!==movie.NETWORK_LOADING)movie.load();
     };
@@ -531,9 +583,19 @@ function bindFrameReaders(root,on) {
     for(const step of viewer.querySelectorAll('[data-jump]'))on(step,'click',()=>select(Number(slider.value)+Number(step.dataset.jump)));
     on(movie,'loadedmetadata',seek);
     if(viewer.dataset.degrees||viewer.hasAttribute('data-strip'))show(slider.value);
-    const sync=()=>{if(queued===null&&!movie.seeking)show(1+Math.floor(movie.currentTime*fps+1e-4))};
+    const sync=()=>{if(queued===null&&!still&&!movie.seeking)show(1+Math.floor(movie.currentTime*fps+1e-4))};
     on(movie,'timeupdate',sync);
-    on(movie,'seeked',sync);
+    on(movie,'seeked',()=>{
+      if(!still||!movie.paused||queued!==null||corrections===0)return sync();
+      if(1+Math.floor(movie.currentTime*fps)===Number(slider.value))return;
+      clearTimeout(retry);
+      retry=setTimeout(()=>{
+        if(!movie.isConnected||!movie.paused||movie.seeking||!still)return;
+        corrections--;
+        queued=Number(slider.value);
+        seek();
+      },corrections===2?120:360);
+    });
     on(movie,'ended',sync);
   }
 }

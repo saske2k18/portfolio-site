@@ -160,7 +160,6 @@
  .board-pair {grid-template-columns:minmax(0,1fr);grid-template-areas:"note" "source" "movie";row-gap:18px}
  .board-set .study-panels {margin-top:22px}
  .board-source figcaption {margin-top:8px}
- .board-marks {margin-top:12px}
  .board-set .study-choices {justify-content:space-between;gap:0 9px}
 }
 @media (max-width:482px){

@@ -1,4 +1,5 @@
 const {test,expect}=require('@playwright/test');
+const checkFilmStop=require('./film-stop.cjs');
 const slug='social-graphics';
 for(const [width,path] of [[1440,'/projects/'+slug+'/'],[390,'/en/projects/'+slug+'/'],[320,'/projects/'+slug+'/'],[1070,'/#project/'+slug]]){
   test('Feed artwork uses original widths, crop preview and object guides at '+width,async({page})=>{
@@ -74,11 +75,13 @@ for(const [width,path] of [[1440,'/projects/'+slug+'/'],[390,'/en/projects/'+slu
     for(const n of [54,30,39]){
       await reel.locator('[data-sign-frame="'+n+'"]').click();
       await expect.poll(()=>movie.evaluate(v=>v.paused&&!v.seeking&&v.readyState>=2&&Math.floor(v.currentTime*30000/1001)+1)).toBe(n);
+      await checkFilmStop(reel,n,'quality',n===39);
       await expect(reel.locator('[data-frame]')).toHaveText('0'+n);
       await expect(reel.locator('[data-sign-frame][aria-current]')).toHaveAttribute('data-sign-frame',String(n));
     }
     await reel.locator('[data-jump="1"]').click();
     await expect(reel.locator('[data-frame]')).toHaveText('040');
+    await expect(reel.locator('.frame-still')).toHaveCount(0);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
     await root.locator('.feed-films').click();
     await expect(page.locator('.motion-page:visible')).toBeVisible();

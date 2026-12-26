@@ -6238,7 +6238,12 @@
             "altEn": "Moscow Transport Day. Feed and Story edits side by side",
             "video": "/uploads/portfolio-2026/transit-split.mp4",
             "width": 2014,
-            "height": 1104
+            "height": 1104,
+            "stills": {
+              "1": "/uploads/portfolio-2026/still-transit-001.png",
+              "45": "/uploads/portfolio-2026/still-transit-045.png",
+              "115": "/uploads/portfolio-2026/transit-split.png"
+            }
           }
         ]
       },
@@ -6255,7 +6260,12 @@
             "src": "/uploads/portfolio-2026/feed-quality.png",
             "alt": "Всемирный день качества, ролик для ленты",
             "altEn": "World Quality Day feed animation",
-            "video": "/uploads/portfolio-2026/feed-quality.mp4"
+            "video": "/uploads/portfolio-2026/feed-quality.mp4",
+            "stills": {
+              "30": "/uploads/portfolio-2026/still-quality-030.png",
+              "39": "/uploads/portfolio-2026/still-quality-039.png",
+              "54": "/uploads/portfolio-2026/still-quality-054.png"
+            }
           },
           {
             "src": "/uploads/portfolio-2026/feed-sign-0.png",
@@ -7507,10 +7517,10 @@
       {
         "type": "artboards",
         "title": "Из открытки в ролик",
-        "text": "На этих пяти открытках из Figma всё видно сразу. Для роликов я выбрал, что показать первым и что оставить на месте, пока зритель читает текст. Под каждым роликом отметил три кадра для сравнения.",
+        "text": "На открытке из Figma весь сюжет виден сразу. В After Effects я выбрал, что показать первым и что оставить на месте, пока зритель читает поздравление. Под каждым роликом можно выбрать и увеличить один из трёх кадров.",
         "en": {
           "title": "From card to film",
-          "text": "I laid out the cards in Figma. In After Effects I chose which parts to hold still while the viewer reads the text. Three frames below each film show how the motion unfolds."
+          "text": "The Figma cards show the whole scene at once. In After Effects I chose what appears first and what stays still while people read the greeting. Select any of the three frames below each film to see it up close."
         },
         "assets": [
           {
@@ -7555,7 +7565,12 @@
               ]
             },
             "start": 293,
-            "anchor": "space-in-motion"
+            "anchor": "space-in-motion",
+            "stills": {
+              "45": "/uploads/portfolio-2026/still-space-045.png",
+              "137": "/uploads/portfolio-2026/still-space-137.png",
+              "293": "/uploads/portfolio-2026/still-space-293.png"
+            }
           },
           {
             "src": "/uploads/portfolio-2026/feed-metrology.png",
@@ -7599,7 +7614,12 @@
               ]
             },
             "start": 293,
-            "anchor": "metrology-in-motion"
+            "anchor": "metrology-in-motion",
+            "stills": {
+              "20": "/uploads/portfolio-2026/still-metrology-020.png",
+              "73": "/uploads/portfolio-2026/still-metrology-073.png",
+              "293": "/uploads/portfolio-2026/still-metrology-293.png"
+            }
           },
           {
             "src": "/uploads/portfolio-2026/post-daisies.png",
@@ -7643,7 +7663,12 @@
               ]
             },
             "start": 294,
-            "anchor": "family-in-motion"
+            "anchor": "family-in-motion",
+            "stills": {
+              "20": "/uploads/portfolio-2026/still-family-020.png",
+              "45": "/uploads/portfolio-2026/still-family-045.png",
+              "73": "/uploads/portfolio-2026/still-family-073.png"
+            }
           },
           {
             "src": "/uploads/portfolio-2026/feed-first-0.png",
@@ -7687,6 +7712,11 @@
                   "Star"
                 ]
               ]
+            },
+            "stills": {
+              "20": "/uploads/portfolio-2026/still-may-020.png",
+              "57": "/uploads/portfolio-2026/still-may-057.png",
+              "106": "/uploads/portfolio-2026/still-may-106.png"
             }
           },
           {
@@ -7731,6 +7761,11 @@
                   "Carriages"
                 ]
               ]
+            },
+            "stills": {
+              "20": "/uploads/portfolio-2026/still-opzt-020.png",
+              "57": "/uploads/portfolio-2026/still-opzt-057.png",
+              "117": "/uploads/portfolio-2026/still-opzt-117.png"
             }
           }
         ]

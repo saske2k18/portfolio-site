@@ -245,7 +245,7 @@
 .transit-table .frame-reader {margin:0}
 .transit-table .film-launch {background:#f8f8fb}
 .transit-table .frame-reader figcaption {min-height:20px}
-.transit-stops {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:7px;gap:14px}
+.transit-stops {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px;gap:14px}
 .transit-stops button {display:flex;align-items:center;justify-content:start;flex-wrap:wrap;gap:4px 10px;text-align:left;border-top:1px solid var(--line);padding-block:10px;font-size:clamp(15px,1.17vw,19px);line-height:1.25;min-height:44px}
 .transit-stops button span {font:14px var(--font-mono);color:var(--muted)}
 .transit-stops button[aria-current] {border-top-color:var(--spot)}

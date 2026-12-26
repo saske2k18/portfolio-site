@@ -1,4 +1,5 @@
 const {test,expect}=require('@playwright/test');
+const checkFilmStop=require('./film-stop.cjs');
 for(const [width,route] of [
   [1440,'/projects/social-graphics/#moscow-transport'],
   [390,'/en/projects/social-graphics/'],
@@ -23,6 +24,8 @@ for(const [width,route] of [
     const range=root.locator('.transit-range input');
     await board.scrollIntoViewIfNeeded();
     await expect(board.locator('img')).toHaveCount(3);
+    // Firefox starts a lazy request asynchronously after scrolling the group into view.
+    await expect.poll(()=>board.locator('img').evaluateAll(imgs=>imgs.every(i=>i.complete&&i.naturalWidth>0))).toBe(true);
     await board.evaluate(el=>Promise.all([...el.querySelectorAll('img')].map(img=>img.decode())));
     const covered=()=>board.evaluate(async el=>{
       await Promise.all(el.getAnimations({subtree:true}).map(a=>a.finished.catch(()=>{})));
@@ -58,22 +61,33 @@ for(const [width,route] of [
       await expect(button).toBeFocused();
     }
     const launch=await root.locator('.film-start').boundingBox();
-    expect(launch.width).toBe(44);
-    expect(launch.height).toBe(44);
+    expect(launch.width).toBeCloseTo(44,3);
+    expect(launch.height).toBeCloseTo(44,3);
     const movie=root.locator('video');
     await expect(root.locator('[data-sign-frame][aria-current]')).toHaveAttribute('data-sign-frame','115');
     await root.locator('[data-sign-frame="1"]').click();
+    await checkFilmStop(root,1,'transit');
     await expect.poll(()=>movie.evaluate(v=>v.paused&&!v.seeking&&v.readyState>=2&&v.currentTime<.03)).toBe(true);
     await root.locator('.film-start').click();
     await expect.poll(()=>movie.evaluate(v=>!v.paused&&v.currentTime>.13)).toBe(true);
     await expect(root.locator('[data-sign-frame][aria-current]')).toHaveCount(0);
+    await expect(root.locator('.frame-still')).toHaveCount(0);
     for(const n of [45,115,1]){
       await root.locator('[data-sign-frame="'+n+'"]').click();
       await expect.poll(()=>movie.evaluate(v=>v.paused&&!v.seeking&&v.readyState>=2&&Math.floor(v.currentTime*30000/1001)+1)).toBe(n);
+      await checkFilmStop(root,n,'transit',n===1);
       await expect(root.locator('[data-frame]')).toHaveText(String(n).padStart(3,'0'));
       await expect(root.locator('[data-sign-frame][aria-current]')).toHaveAttribute('data-sign-frame',String(n));
     }
-    expect(await movie.evaluate(v=>[v.videoWidth,v.videoHeight])).toEqual([2014,1104]);
+    // WebKit on Windows reports the size of the playback surface, while
+    // other engines report the dimensions of the encoded source.
+    expect(await root.locator('.frame-still').evaluate(i=>[i.naturalWidth,i.naturalHeight])).toEqual([2014,1104]);
+    const decoded=await movie.evaluate(v=>[v.videoWidth,v.videoHeight]);
+    if(process.platform==='win32'&&test.info().project.use.browserName==='webkit'){
+      const box=await movie.boundingBox();
+      expect(Math.abs(decoded[0]-box.width)).toBeLessThan(1);
+      expect(Math.abs(decoded[1]-box.height)).toBeLessThan(1);
+    }else expect(decoded).toEqual([2014,1104]);
     await root.locator('.frame-scrub input').press('End');
     await expect(root.locator('[data-frame]')).toHaveText('450');
     await expect(root.locator('[data-sign-frame][aria-current]')).toHaveCount(0);

@@ -7,6 +7,7 @@
 .study-index {display:block;margin-bottom:20px;font-size:15px;line-height:1.4;color:var(--spot)}
 .study-choice,.study-panels,.study-panel {min-width:0}
 .study-choices {display:flex;align-items:stretch;gap:8px 26px;flex-wrap:wrap}
+.study-choices [data-choice] [id] {scroll-margin-top:84px}
 .study-choices [data-choice] {min-height:44px;font-size:16px;text-align:left;line-height:1.25;color:var(--muted);padding:10px 0;border-bottom:2px solid transparent}
 .study-choices [aria-pressed=true] {border-bottom-color:currentColor;color:var(--spot)}
 .study-choices button:hover {color:var(--type)}
@@ -71,6 +72,13 @@
 
 .frame-reader {min-width:0}
 .frame-reader video {display:block;width:100%;height:auto}
+.frame-reader .frame-still {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.frame-reader .frame-still[hidden],.frame-reader .frame-open[hidden],.frame-reader [data-frame-name][hidden] {display:none}
+.frame-reader[data-stills] .frame-scrub {padding-bottom:16px}
+.frame-reader[data-stills] figcaption {min-height:28px}
+.frame-reader [data-frame-name] {display:inline-flex;align-items:center;min-height:28px}
+.frame-reader .frame-open {font:inherit;color:inherit;min-height:44px;margin-block:-8px;text-decoration:underline;text-underline-offset:.2em}
+.frame-reader .frame-open:hover {text-decoration-thickness:2px}
 .frame-scrub {display:flex;align-items:center;gap:12px;padding:12px 0}
 .frame-scrub input {display:block;flex:1;min-width:32px;height:40px;margin:0;accent-color:var(--spot);cursor:ew-resize}
 .frame-scrub button {padding:0;width:44px;height:44px;font-size:23px;border:1px solid var(--line);border-radius:100%}

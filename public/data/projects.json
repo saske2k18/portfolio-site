@@ -13538,7 +13538,12 @@
             "altEn": "Moscow Transport Day. Feed and Story edits side by side",
             "video": "/media/2376b832d1fd-transit-split.mp4",
             "width": 2014,
-            "height": 1104
+            "height": 1104,
+            "stills": {
+              "1": "/media/128db20c8cac-still-transit-001.webp",
+              "45": "/media/d944888566f3-still-transit-045.webp",
+              "115": "/media/9a4362044e13-transit-split.webp"
+            }
           }
         ]
       },
@@ -13555,7 +13560,12 @@
             "src": "/media/95bd23e44562-feed-quality.webp",
             "alt": "Всемирный день качества, ролик для ленты",
             "altEn": "World Quality Day feed animation",
-            "video": "/media/a97b2b55cae8-feed-quality.mp4"
+            "video": "/media/a97b2b55cae8-feed-quality.mp4",
+            "stills": {
+              "30": "/media/21f1d1decdbd-still-quality-030.webp",
+              "39": "/media/a98ed32653a2-still-quality-039.webp",
+              "54": "/media/6be309bd1218-still-quality-054.webp"
+            }
           },
           {
             "src": "/media/02f22b9f1b30-feed-sign-0.webp",
@@ -14211,6 +14221,14 @@
           }
         ]
       },
+      "/media/128db20c8cac-still-transit-001.webp": {
+        "width": 2014,
+        "height": 1104
+      },
+      "/media/d944888566f3-still-transit-045.webp": {
+        "width": 2014,
+        "height": 1104
+      },
       "/media/95bd23e44562-feed-quality.webp": {
         "width": 1254,
         "height": 1012,
@@ -14224,6 +14242,18 @@
             "width": 960
           }
         ]
+      },
+      "/media/21f1d1decdbd-still-quality-030.webp": {
+        "width": 1254,
+        "height": 1012
+      },
+      "/media/a98ed32653a2-still-quality-039.webp": {
+        "width": 1254,
+        "height": 1012
+      },
+      "/media/6be309bd1218-still-quality-054.webp": {
+        "width": 1254,
+        "height": 1012
       },
       "/media/02f22b9f1b30-feed-sign-0.webp": {
         "width": 434,
@@ -15484,10 +15514,10 @@
       {
         "type": "artboards",
         "title": "Из открытки в ролик",
-        "text": "На этих пяти открытках из Figma всё видно сразу. Для роликов я выбрал, что показать первым и что оставить на месте, пока зритель читает текст. Под каждым роликом отметил три кадра для сравнения.",
+        "text": "На открытке из Figma весь сюжет виден сразу. В After Effects я выбрал, что показать первым и что оставить на месте, пока зритель читает поздравление. Под каждым роликом можно выбрать и увеличить один из трёх кадров.",
         "en": {
           "title": "From card to film",
-          "text": "I laid out the cards in Figma. In After Effects I chose which parts to hold still while the viewer reads the text. Three frames below each film show how the motion unfolds."
+          "text": "The Figma cards show the whole scene at once. In After Effects I chose what appears first and what stays still while people read the greeting. Select any of the three frames below each film to see it up close."
         },
         "assets": [
           {
@@ -15532,7 +15562,12 @@
               ]
             },
             "start": 293,
-            "anchor": "space-in-motion"
+            "anchor": "space-in-motion",
+            "stills": {
+              "45": "/media/7dc0371b65e9-still-space-045.webp",
+              "137": "/media/d4be2d0c7956-still-space-137.webp",
+              "293": "/media/a98c636fd737-still-space-293.webp"
+            }
           },
           {
             "src": "/media/faafc2a3ee88-feed-metrology.webp",
@@ -15576,7 +15611,12 @@
               ]
             },
             "start": 293,
-            "anchor": "metrology-in-motion"
+            "anchor": "metrology-in-motion",
+            "stills": {
+              "20": "/media/c17b90bf2fb1-still-metrology-020.webp",
+              "73": "/media/b8dc7bc49954-still-metrology-073.webp",
+              "293": "/media/5a696817d290-still-metrology-293.webp"
+            }
           },
           {
             "src": "/media/807871e89604-post-daisies.webp",
@@ -15620,7 +15660,12 @@
               ]
             },
             "start": 294,
-            "anchor": "family-in-motion"
+            "anchor": "family-in-motion",
+            "stills": {
+              "20": "/media/57a8902b50ae-still-family-020.webp",
+              "45": "/media/b4e66651cf04-still-family-045.webp",
+              "73": "/media/e9bf88b70630-still-family-073.webp"
+            }
           },
           {
             "src": "/media/3ab1143cb8b8-feed-first-0.webp",
@@ -15664,6 +15709,11 @@
                   "Star"
                 ]
               ]
+            },
+            "stills": {
+              "20": "/media/3bc339b7e5f2-still-may-020.webp",
+              "57": "/media/f573f17bee9c-still-may-057.webp",
+              "106": "/media/6d7103baf8ed-still-may-106.webp"
             }
           },
           {
@@ -15708,6 +15758,11 @@
                   "Carriages"
                 ]
               ]
+            },
+            "stills": {
+              "20": "/media/b4256f031917-still-opzt-020.webp",
+              "57": "/media/e3a231755e1e-still-opzt-057.webp",
+              "117": "/media/66ce607800e3-still-opzt-117.webp"
             }
           }
         ]
@@ -16473,6 +16528,18 @@
           }
         ]
       },
+      "/media/7dc0371b65e9-still-space-045.webp": {
+        "width": 1280,
+        "height": 1032
+      },
+      "/media/d4be2d0c7956-still-space-137.webp": {
+        "width": 1280,
+        "height": 1032
+      },
+      "/media/a98c636fd737-still-space-293.webp": {
+        "width": 1280,
+        "height": 1032
+      },
       "/media/faafc2a3ee88-feed-metrology.webp": {
         "width": 1368,
         "height": 1104,
@@ -16487,6 +16554,18 @@
           }
         ]
       },
+      "/media/c17b90bf2fb1-still-metrology-020.webp": {
+        "width": 1280,
+        "height": 1032
+      },
+      "/media/b8dc7bc49954-still-metrology-073.webp": {
+        "width": 1280,
+        "height": 1032
+      },
+      "/media/5a696817d290-still-metrology-293.webp": {
+        "width": 1280,
+        "height": 1032
+      },
       "/media/807871e89604-post-daisies.webp": {
         "width": 1368,
         "height": 1104,
@@ -16500,6 +16579,18 @@
             "width": 960
           }
         ]
+      },
+      "/media/57a8902b50ae-still-family-020.webp": {
+        "width": 1280,
+        "height": 1032
+      },
+      "/media/b4e66651cf04-still-family-045.webp": {
+        "width": 1280,
+        "height": 1032
+      },
+      "/media/e9bf88b70630-still-family-073.webp": {
+        "width": 1280,
+        "height": 1032
       },
       "/media/3ab1143cb8b8-feed-first-0.webp": {
         "width": 2052,
@@ -16519,6 +16610,18 @@
           }
         ]
       },
+      "/media/3bc339b7e5f2-still-may-020.webp": {
+        "width": 1280,
+        "height": 1032
+      },
+      "/media/f573f17bee9c-still-may-057.webp": {
+        "width": 1280,
+        "height": 1032
+      },
+      "/media/6d7103baf8ed-still-may-106.webp": {
+        "width": 1280,
+        "height": 1032
+      },
       "/media/80d41f7334ba-feed-industry-0.webp": {
         "width": 1368,
         "height": 1104,
@@ -16532,6 +16635,18 @@
             "width": 960
           }
         ]
+      },
+      "/media/b4256f031917-still-opzt-020.webp": {
+        "width": 1280,
+        "height": 1032
+      },
+      "/media/e3a231755e1e-still-opzt-057.webp": {
+        "width": 1280,
+        "height": 1032
+      },
+      "/media/66ce607800e3-still-opzt-117.webp": {
+        "width": 1280,
+        "height": 1032
       },
       "/media/5520170f8634-wagon-2026.webp": {
         "width": 1368,

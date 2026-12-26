@@ -14,7 +14,7 @@ module.exports=function artboards(ctx,set,films){
     ${heading(set)}
     ${tabs(items,({board,movie})=>{
       const {width,height}=ctx.p.imageMetadata[board.src];
-      const clip={src:movie.poster,alt:movie.title,altEn:movie.title,video:movie.url,width:movie.width,height:movie.height};
+      const clip={src:movie.poster,stills:board.stills,alt:movie.title,altEn:movie.title,video:movie.url,width:movie.width,height:movie.height};
       const film=frames(ctx,clip,{
         fps:30000/1001,count:450,start:board.start,
         name:t('Ролик','Film')+' · 0:15',duration:'0:15'

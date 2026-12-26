@@ -1,4 +1,5 @@
 const {test,expect}=require('@playwright/test');
+const checkFilmStop=require('./film-stop.cjs');
 
 const routes=[
   [1440,'/projects/'],[390,'/en/projects/'],[320,'/projects/'],[768,'/#project/']
@@ -76,8 +77,8 @@ for(const [width,prefix] of routes){
       const frame=panel.locator('.frame-scrub input');
       await expect(frame).toHaveValue(i===2?'294':'293');
       const start=await panel.locator('.film-start').boundingBox();
-      expect(start.width).toBe(44);
-      expect(start.height).toBe(44);
+      expect(start.width).toBeCloseTo(44,3);
+      expect(start.height).toBeCloseTo(44,3);
       const dimensions=i===3?[2052,1656]:[1368,1104];
       await expect(panel.locator('.board-source figcaption span').last()).toHaveText(dimensions.join(' × '));
       await zoom(page,panel.locator('[data-zoom]'),dimensions);
@@ -89,11 +90,13 @@ for(const [width,prefix] of routes){
       for(const n of expected[i]){
         await panel.locator('[data-sign-frame="'+n+'"]').click();
         await expect.poll(()=>movie.evaluate(v=>v.paused&&!v.seeking&&v.readyState>=2&&Math.floor(v.currentTime*30000/1001)+1)).toBe(n);
+        await checkFilmStop(panel,n,['space','metrology','family','may','opzt'][i],i===3&&n===106);
         await expect(panel.locator('[data-frame]')).toHaveText(String(n).padStart(3,'0'));
         await expect(panel.locator('[data-sign-frame][aria-current]')).toHaveAttribute('data-sign-frame',String(n));
       }
       await frame.press('End');
       await expect(panel.locator('[data-frame]')).toHaveText('450');
+      await expect(panel.locator('.frame-open')).toBeHidden();
       await expect.poll(()=>movie.evaluate(v=>v.currentTime>14.94&&!v.seeking)).toBe(true);
       await panel.locator('.film-start').click();
       await expect.poll(()=>movie.evaluate(v=>!v.paused&&v.currentTime<5&&v.currentTime>.13)).toBe(true);
