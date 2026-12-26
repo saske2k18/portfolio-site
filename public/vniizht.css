@@ -219,3 +219,67 @@
   .vcat-editions .study-choices {gap:4px 14px}
   .vcat-editions .study-choices button {font-size:14px}
 }
+
+/* One A4 sheet, viewed in the order each printed panel becomes visible. */
+@property --vcat-step {syntax:"<number>";inherits:true;initial-value:0}
+.vcat-leaflet {display:grid;grid-template-columns:1fr 1.52fr;grid-template-rows:auto auto;gap:26px var(--g);align-items:center}
+.vcat-leaf-intro {align-self:end}
+.vcat-leaf-intro h2 {max-width:14ch;font-size:clamp(34px,4vw,78px);margin-bottom:24px}
+.vcat-leaf-intro p,.vcat-leaf-note {max-width:48ch;color:var(--muted);text-wrap:pretty}
+.vcat-leaf-controls {align-self:start}
+.vcat-fold-steps {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:var(--rule)}
+.vcat-fold-steps button {display:flex;align-items:center;gap:12px;padding:12px 4px;min-height:48px;text-align:left;font-size:clamp(16px,1.3vw,24px);border-bottom:var(--rule)}
+.vcat-fold-steps button span {font:13px var(--font-mono)}
+.vcat-fold-steps button[aria-pressed=true] {border-bottom:2px solid;color:#004881;padding-block-end:11px}
+.vcat-fold-steps button:hover,.vcat-leaf-base button:hover {text-decoration:underline;text-underline-offset:5px}
+.vcat-leaf-note {font-size:clamp(16px,1.3vw,21px);line-height:1.55;padding-top:20px;min-height:9em}
+.vcat-leaf-mat {grid-column:2;grid-row:1/3;background:#e4e6e2;min-width:0}
+.vcat-leaf-base {display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 6% 3%;font-size:16px}
+.vcat-leaf-base>span {font:13px var(--font-mono);color:var(--muted)}
+.vcat-leaf-base button {min-height:44px;color:#004881}
+.vcat-leaf-turn {position:absolute;top:3%;right:5%;font:24px/1.1 Arial,sans-serif;color:#004881}
+.vcat-leaf-stage:hover .vcat-leaf-turn {transform:rotate(25deg)}
+.vcat-leaf-stage:focus-visible {outline-offset:-3px}
+.vcat-leaf-stage {position:relative;width:100%;padding:0;cursor:pointer;aspect-ratio:1.26;display:grid;place-items:center;perspective:1800px;overflow:clip;--vcat-step:0}
+[data-fold="1"] .vcat-leaf-stage {--vcat-step:1}
+[data-fold="2"] .vcat-leaf-stage {--vcat-step:2}
+[data-fold="3"] .vcat-leaf-stage {--vcat-step:3}
+.vcat-fold {
+  --open:clamp(0,var(--vcat-step),1);
+  --spread:clamp(0,calc(var(--vcat-step) - 1),1);
+  --turn:clamp(0,calc(var(--vcat-step) - 2),1);
+  position:relative;width:87%;aspect-ratio:297/210;transform-style:preserve-3d;
+  transform:translateX(calc(16.666667% * (var(--open) - var(--spread)))) rotateZ(calc(-4deg * (1 - var(--spread)))) rotateY(calc(-180deg * var(--turn))) scale(calc(1.09 - .09 * var(--spread)));
+}
+.vcat-panel {position:absolute;inset:0 auto 0 0;width:33.333334%;transform-style:preserve-3d}
+.vcat-panel:nth-child(1) {transform-origin:right;transform:translateZ(calc(1.8px * (1 - var(--open)))) rotateY(calc(180deg * (1 - var(--open))))}
+.vcat-panel:nth-child(2) {left:33.333333%}
+.vcat-panel:nth-child(3) {left:66.666666%;transform-origin:left;transform:translateZ(calc(.9px * (1 - var(--spread)))) rotateY(calc(-180deg * (1 - var(--spread))))}
+.vcat-ink {position:absolute;inset:0;display:block;background:white;overflow:hidden;backface-visibility:hidden;box-shadow:0 14px 19px -10px #081c2c31,0 2px 6px #081c2c18}
+.vcat-ink:nth-child(2) {transform:rotateY(180deg)}
+.vcat-ink::after {content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(8,28,44,.075),transparent 5%,transparent 98%,rgba(8,28,44,.06))}
+.vcat .vcat-ink img {position:absolute;top:0;left:calc(-100% * var(--column));width:300%;height:100%;max-width:none;object-fit:fill}
+@media(prefers-reduced-motion:no-preference) {
+ .vcat-leaf-stage {transition:--vcat-step .85s cubic-bezier(.36,.02,.28,1)}
+}
+@media(max-width:980px) {
+ .vcat-leaflet {grid-template-columns:minmax(0,1fr) minmax(0,1.14fr)}
+ .vcat-fold-steps button {gap:8px;font-size:15px}
+}
+@media(max-width:820px) {
+ .vcat-leaflet {grid-template-columns:minmax(0,1fr);gap:22px}
+ .vcat-leaf-mat {grid-row:2;grid-column:1;align-self:start}
+ .vcat-leaf-intro h2 {max-width:18ch;margin-bottom:16px}
+ .vcat-leaf-controls .vcat-versions {margin-bottom:14px}
+ .vcat-leaf-note {min-height:7.8em;padding-top:14px}
+ .vcat-leaf-base {padding-inline:5%;font-size:15px}
+ .vcat-leaf-turn {font-size:18px}
+ .vcat-side {display:none}
+ .vcat-leaf-base>span {font-size:12px}
+}
+@media(max-width:400px) {
+ .vcat-fold-steps button {font-size:14px;gap:6px}
+ .vcat-leaf-base {font-size:14px;gap:6px}
+ .vcat-leaf-base>span {font-size:11px}
+}
+

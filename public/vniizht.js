@@ -18,6 +18,23 @@ export function bindCatalog(container) {
     for(const choice of editions)choice.setAttribute('aria-pressed',String(choice.dataset.proofLang===button.dataset.proofLang));
     for(const item of layouts)item.hidden=item.dataset.proofPage!==button.dataset.proofLang;
   });
+  const handout=find('#vcat-leaflet');
+  const stages=all('[data-fold-choice]');
+  const languages=all('[data-leaf-lang]');
+  const leafStage=find('[data-leaf-actions]');
+  on(leafStage,'click',()=>stages[(Number(handout.dataset.fold)+1)%stages.length].click());
+  function showLeaflet(fold,language) {
+    leafStage.setAttribute('aria-label',leafStage.dataset.leafActions.split('|')[Number(fold)]);
+    handout.dataset.fold=fold;
+    for(const button of stages)button.setAttribute('aria-pressed',String(button.dataset.foldChoice===fold));
+    for(const button of languages)button.setAttribute('aria-pressed',String(button.dataset.leafLang===language));
+    for(const item of all('[data-leaf-language]'))item.hidden=item.dataset.leafLanguage!==language;
+    for(const item of all('[data-fold-caption]'))item.hidden=item.dataset.foldCaption!==fold;
+    const side=Number(language)*2+Number(fold!=='2');
+    for(const button of all('[data-leaf-image]'))button.hidden=Number(button.dataset.leafImage)!==side;
+  }
+  for(const button of stages)on(button,'click',()=>showLeaflet(button.dataset.foldChoice,find('[data-leaf-lang][aria-pressed=true]').dataset.leafLang));
+  for(const button of languages)on(button,'click',()=>showLeaflet(handout.dataset.fold,button.dataset.leafLang));
   const reader = find('[data-reader]');
   const paper = find('[data-book-paper]');
   const readerImage = paper.querySelector('img');

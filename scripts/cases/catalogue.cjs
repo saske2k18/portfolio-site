@@ -7,7 +7,46 @@ module.exports=function catalogue(ctx) {
   const entries=p.catalog.slides.map(s=>local(s,lang));
   const spreads=entries.filter(s=>s.kind==='spread');
   const label=s=>/^\d/.test(s.pages)?t('Полосы ','Pages ')+s.pages:s.pages;
-  const [key,pair,grid,reader,gutter,finish,editions]=blocks;
+  const [key,pair,grid,reader,gutter,finish,editions,leaflet]=blocks;
+  const steps=[
+    [t('Обложка','Cover'),t('В сложенном виде остаётся полоса шириной 99 мм. Я увеличил знак здания на всю ширину и оставил название сверху.','The folded cover is 99 mm wide. I let the building symbol fill the width and kept the name at the top.')],
+    [t('Первый сгиб','First fold'),t('Справа появляется круг с цифрами об институте. Напротив я поставил две площадки и показал, чем они отличаются.','A circular graphic on the right introduces the institute in figures. Opposite it, two sites sit side by side so readers can compare their facilities.')],
+    [t('Разворот','Full spread'),t('Среднюю колонку занимают три направления, правую — четыре. Я оставил сгибы в белых полях, чтобы при чтении не пришлось распрямлять лист.','Three service areas fit in the middle column and four on the right. The folds run through the white margins, so there’s no need to press the sheet flat to read it.')],
+    [t('Оборот','Reverse'),t('На задней панели я собрал контакты и оставил место для записей. Внизу стоят коды для перехода на сайт, в каталог и в канал института.','The back panel keeps the contact details and space for notes together. Three codes along the lower edge lead to the website, catalogue and institute channel.')]
+  ];
+  const leafletProof=(i)=>{
+    const [inside,outside]=leaflet.assets.slice(i*2,i*2+2);
+    const surface=(a,c)=>`<span class="vcat-ink" style="--column:${c}">${img(p,a.src,'','(max-width:820px) 90vw, 52vw')}</span>`;
+    return `<span class="vcat-fold" data-leaf-language="${i}"${i===Number(en)?'':' hidden'} aria-hidden="true">
+      ${[0,1,2].map(c=>`<span class="vcat-panel">${surface(inside,c)}${surface(outside,2-c)}</span>`).join('')}
+    </span>`;
+  };
+  const actions=[t('Раскрыть буклет','Open the leaflet'),t('Развернуть лист','Unfold the sheet'),t('Перевернуть лист','Turn the sheet over'),t('Сложить буклет','Close the leaflet')];
+  const handout=`<section class="vcat-section vcat-leaflet" id="vcat-leaflet" data-fold="0">
+    <div class="vcat-leaf-intro"><h2>${esc(leaflet.title)}</h2><p>${esc(leaflet.text)}</p></div>
+    <div class="vcat-leaf-controls">
+      <div class="vcat-versions" role="group" aria-label="${t('Язык буклета','Leaflet language')}">
+        ${['RU','EN'].map((l,i)=>`<button type="button" data-leaf-lang="${i}" aria-pressed="${i===Number(en)}">${l}</button>`).join('')}
+      </div>
+      <div class="vcat-fold-steps" role="group" aria-label="${t('Раскрыть буклет','Unfold the leaflet')}">
+        ${steps.map(([name],i)=>`<button type="button" data-fold-choice="${i}" aria-pressed="${i===0}"><span aria-hidden="true">${num(i+1)}</span>${name}</button>`).join('')}
+      </div>
+      <div class="vcat-leaf-note" aria-live="polite">
+        ${steps.map(([,note],i)=>`<p data-fold-caption="${i}"${i?' hidden':''}>${esc(note)}</p>`).join('')}
+      </div>
+    </div>
+    <div class="vcat-leaf-mat">
+      <button type="button" class="vcat-leaf-stage" aria-label="${actions[0]}" data-leaf-actions="${esc(actions.join('|'))}">
+        ${leafletProof(0)}${leafletProof(1)}
+        <span class="vcat-leaf-turn" aria-hidden="true">↷</span>
+      </button>
+      <div class="vcat-leaf-base">
+        <span>297 × 210 ${t('мм','mm')}</span>
+        ${leaflet.assets.map((a,i)=>`<button type="button" data-leaf-image="${i}" data-zoom="${esc(a.src)}" data-alt="${esc(ctx.label(a))}"${i===Number(en)*2+1?'':' hidden'}>${t('Увеличить','Enlarge')}<span class="vcat-side"> ${i%2?t('оборот','outside'):t('разворот','inside')}</span> ↗</button>`).join('')}
+      </div>
+    </div>
+  </section>`;
+
   const versions=tabs(editions.assets.map(row=>({name:local(row,lang).short,row:local(row,lang)})),({row})=>{
     const ru=entries.find(x=>x.id===row.ref);
     const pageTitle=t('Русская вёрстка, полосы ','Russian layout, pages ')+ru.pages;
@@ -133,6 +172,7 @@ module.exports=function catalogue(ctx) {
     </figure>
    </div>
   </section>
+  ${handout}
   <dialog class="vcat-dialog" aria-label="${t('Просмотр каталога','Catalogue viewer')}">
    <div class="vcat-dialog-toolbar"><div aria-live="polite"><span data-dialog-count></span><h2 data-dialog-title></h2></div>
     <div class="vcat-dialog-actions">

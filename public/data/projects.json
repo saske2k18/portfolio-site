@@ -443,6 +443,37 @@
             }
           }
         ]
+      },
+      {
+        "type": "leaflet",
+        "title": "Буклет в два сгиба",
+        "text": "Для первого знакомства с институтом я сверстал буклет на листе А4. Снаружи оставил короткую справку, а внутри разложил семь направлений работы по колонкам.",
+        "en": {
+          "title": "Two folds in an A4 sheet",
+          "text": "For a quick introduction to the institute, I designed a leaflet in Russian and English. A few facts sit on the outside. The full spread groups seven service areas into columns."
+        },
+        "assets": [
+          {
+            "src": "/media/6630d927bf76-leaflet-ru-inside.webp",
+            "alt": "Русский буклет · инфраструктура и семь направлений работы",
+            "altEn": "Russian leaflet · infrastructure and seven service areas"
+          },
+          {
+            "src": "/media/4296fb6c5fba-leaflet-ru-outside.webp",
+            "alt": "Русский буклет · обложка, контакты и круговая диаграмма",
+            "altEn": "Russian leaflet · cover, contact details and circular diagram"
+          },
+          {
+            "src": "/media/e192b4c7a907-leaflet-en-inside.webp",
+            "alt": "Английский буклет · инфраструктура и семь направлений работы",
+            "altEn": "English leaflet · infrastructure and seven service areas"
+          },
+          {
+            "src": "/media/032ac94d444c-leaflet-en-outside.webp",
+            "alt": "Английский буклет · обложка, контакты и круговая диаграмма",
+            "altEn": "English leaflet · cover, contact details and circular diagram"
+          }
+        ]
       }
     ],
     "template": "catalog",
@@ -1251,6 +1282,78 @@
           },
           {
             "url": "/media/779fd6538557-english-print-63-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/6630d927bf76-leaflet-ru-inside.webp": {
+        "width": 2376,
+        "height": 1680,
+        "variants": [
+          {
+            "url": "/media/6630d927bf76-leaflet-ru-inside-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/6630d927bf76-leaflet-ru-inside-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/6630d927bf76-leaflet-ru-inside-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/4296fb6c5fba-leaflet-ru-outside.webp": {
+        "width": 2376,
+        "height": 1680,
+        "variants": [
+          {
+            "url": "/media/4296fb6c5fba-leaflet-ru-outside-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/4296fb6c5fba-leaflet-ru-outside-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/4296fb6c5fba-leaflet-ru-outside-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/e192b4c7a907-leaflet-en-inside.webp": {
+        "width": 2376,
+        "height": 1680,
+        "variants": [
+          {
+            "url": "/media/e192b4c7a907-leaflet-en-inside-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/e192b4c7a907-leaflet-en-inside-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/e192b4c7a907-leaflet-en-inside-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/032ac94d444c-leaflet-en-outside.webp": {
+        "width": 2376,
+        "height": 1680,
+        "variants": [
+          {
+            "url": "/media/032ac94d444c-leaflet-en-outside-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/032ac94d444c-leaflet-en-outside-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/032ac94d444c-leaflet-en-outside-w1600.webp",
             "width": 1600
           }
         ]

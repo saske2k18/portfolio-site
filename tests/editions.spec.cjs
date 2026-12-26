@@ -38,3 +38,46 @@ for(const [width,path] of [[1440,'/projects/'+slug+'/'],[320,'/projects/'+slug+'
     expect(issues).toEqual([]);
   });
 }
+
+for(const [width,path] of [[1440,'/projects/'+slug+'/'],[320,'/projects/'+slug+'/'],[390,'/en/projects/'+slug+'/'],[780,'/#project/'+slug]]){
+  test('Fold both printed leaflets and enlarge the correct side at '+width,async({page})=>{
+    const issues=[];
+    page.on('pageerror',err=>issues.push(err.message));
+    await page.setViewportSize({width,height:width<600?844:930});
+    if(width===1440)await page.emulateMedia({reducedMotion:'no-preference'});
+    await page.goto(path,{waitUntil:'domcontentloaded'});
+    const leaf=page.locator('.vcat-leaflet:visible');
+    const stage=leaf.locator('[data-leaf-actions]');
+    const variants=leaf.locator('[data-leaf-lang]');
+    const visible=leaf.locator('[data-leaf-language]:visible');
+    const zoom=leaf.locator('[data-leaf-image]:visible');
+    await expect(stage).toBeVisible();
+    await expect(visible).toHaveAttribute('data-leaf-language',path.startsWith('/en/')?'1':'0');
+    await expect(visible.locator('img')).toHaveCount(6);
+    await stage.scrollIntoViewIfNeeded();
+    const box=await stage.boundingBox();
+    expect(box.height/box.width).toBeCloseTo(1/1.26,2);
+    for(let i=0;i<4;i++){
+      await expect(leaf).toHaveAttribute('data-fold',String(i));
+      await expect(leaf.locator('[data-fold-choice][aria-pressed=true]')).toHaveAttribute('data-fold-choice',String(i));
+      await expect(leaf.locator('[data-fold-caption]:visible')).toHaveAttribute('data-fold-caption',String(i));
+      await variants.nth(i%2).click();
+      await expect(visible).toHaveAttribute('data-leaf-language',String(i%2));
+      await expect(zoom).toHaveAttribute('data-leaf-image',String((i%2)*2+Number(i!==2)));
+      if(i===2||i===3) {
+        const src=await zoom.getAttribute('data-zoom');
+        await zoom.click();
+        await expect(page.locator('.folio-lightbox:visible img')).toHaveAttribute('src',src);
+        await page.keyboard.press('Escape');
+        await expect(zoom).toBeFocused();
+      }
+      if(i%2)await stage.press('Enter');else await stage.click();
+    }
+    await expect(leaf).toHaveAttribute('data-fold','0');
+    await leaf.locator('[data-fold-choice="2"]').click();
+    await expect(leaf).toHaveAttribute('data-fold','2');
+    await expect.poll(()=>stage.evaluate(el=>Number(getComputedStyle(el).getPropertyValue('--vcat-step')))).toBe(2);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    expect(issues).toEqual([]);
+  });
+}

@@ -324,6 +324,37 @@
             }
           }
         ]
+      },
+      {
+        "type": "leaflet",
+        "title": "Буклет в два сгиба",
+        "text": "Для первого знакомства с институтом я сверстал буклет на листе А4. Снаружи оставил короткую справку, а внутри разложил семь направлений работы по колонкам.",
+        "en": {
+          "title": "Two folds in an A4 sheet",
+          "text": "For a quick introduction to the institute, I designed a leaflet in Russian and English. A few facts sit on the outside. The full spread groups seven service areas into columns."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/leaflet-ru-inside.png",
+            "alt": "Русский буклет · инфраструктура и семь направлений работы",
+            "altEn": "Russian leaflet · infrastructure and seven service areas"
+          },
+          {
+            "src": "/uploads/portfolio-2026/leaflet-ru-outside.png",
+            "alt": "Русский буклет · обложка, контакты и круговая диаграмма",
+            "altEn": "Russian leaflet · cover, contact details and circular diagram"
+          },
+          {
+            "src": "/uploads/portfolio-2026/leaflet-en-inside.png",
+            "alt": "Английский буклет · инфраструктура и семь направлений работы",
+            "altEn": "English leaflet · infrastructure and seven service areas"
+          },
+          {
+            "src": "/uploads/portfolio-2026/leaflet-en-outside.png",
+            "alt": "Английский буклет · обложка, контакты и круговая диаграмма",
+            "altEn": "English leaflet · cover, contact details and circular diagram"
+          }
+        ]
       }
     ],
     "template": "catalog",
