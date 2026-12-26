@@ -1,6 +1,13 @@
 // Scoped to a single mounted article. Keyboard navigation is local to each group.
 export function bindControls(root,on) {
   bindFrameReaders(root,on);
+  for(const tray of root.querySelectorAll('.express-tray')){
+    for(const button of tray.querySelectorAll('[data-small],[data-night]'))on(button,'click',()=>{
+      const pressed=button.getAttribute('aria-pressed')!=='true';
+      button.setAttribute('aria-pressed',String(pressed));
+      tray.classList.toggle(button.hasAttribute('data-small')?'is-small':'is-night',pressed);
+    });
+  }
   for(const card of root.querySelectorAll('.lex-card')){
     const reveal=card.querySelector('.lex-reveal');
     const play=card.querySelector('.lex-play');

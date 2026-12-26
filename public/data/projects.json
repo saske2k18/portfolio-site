@@ -7130,6 +7130,450 @@
     }
   },
   {
+    "id": "expressik",
+    "title": "Экспрессик",
+    "category": "print",
+    "date": "2025",
+    "client": "Маскот и стикеры для ВНИИЖТ",
+    "description": "Восемь реакций персонажа, фигурные наклейки и обложка настольного календаря.",
+    "coverImage": "/media/8d7ee28f026c-express-jacket.webp",
+    "secondary": [],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Expressik",
+        "context": "Mascot and stickers for VNIIZHT",
+        "summary": "Eight chat reactions, die-cut stickers and a desk calendar cover.",
+        "task": "Support staff need to ask people to wait and let them know when a problem is solved. I wanted the two replies to read differently from the gesture alone, even at thumbnail size.",
+        "role": "I developed the Express mascot, designed its poses and replies, prepared the cut paths and adapted the character for a calendar.",
+        "result": "I made eight chat reactions, a sheet of eight stickers and the 2026 Express NP desk calendar. The 3D views of the sheet and calendar use the original print layouts."
+      },
+      "title": "Экспрессик",
+      "context": "Маскот и стикеры для ВНИИЖТ",
+      "summary": "Восемь реакций персонажа, фигурные наклейки и обложка настольного календаря.",
+      "task": "В чате поддержки нужно и попросить подождать, и сообщить, что вопрос решён. Я хотел, чтобы даже в маленьком стикере эти ответы можно было отличить по жесту.",
+      "role": "Я разработал маскота для «Экспресса», придумал позы и реплики, подготовил контуры для резки и перенёс героя на календарь.",
+      "result": "Я собрал восемь реакций для чата, лист из восьми наклеек и календарь «Экспресс НП» на 2026 год. Лист и календарь показаны в 3D по исходным печатным макетам."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "Welcome",
+          "text": "The raised hand reads as a greeting. A ticket in the other hand suggests the kind of help on offer."
+        },
+        "title": "Встреча",
+        "text": "Сначала видна поднятая ладонь. Билет в другой руке подсказывает, с чем здесь могут помочь.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/1a38229f4d52-express-chat-1.webp",
+            "alt": "Привет! Чем могу помочь?",
+            "altEn": "Hello! How can I help?"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A short wait",
+          "text": "A lit bulb turns a request to wait into a sign that someone is already working on a solution."
+        },
+        "title": "Пауза",
+        "text": "Чтобы просьба подождать не выглядела отказом, я добавил горящую лампочку. Ответ ещё в работе.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/82f84bb5a780-express-chat-2.webp",
+            "alt": "Одну секунду, подбираю решение",
+            "altEn": "One moment, I’m working on it"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Listening",
+          "text": "I kept the ticket and the wave, adding dark frames around the eyes. Even at a small size, the glasses distinguish this reply from the greeting."
+        },
+        "title": "Внимание к вопросу",
+        "text": "Я оставил билет и жест приветствия, а глаза подчеркнул тёмной оправой. Даже в маленьком размере очки отличают эту реплику от первой.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/77eb7f8088d8-express-chat-3.webp",
+            "alt": "Я вас слушаю",
+            "altEn": "I’m listening"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A fix",
+          "text": "A wrench replaces the ticket. I added a small heart beside it to soften a message about correcting a mistake."
+        },
+        "title": "Исправление",
+        "text": "Вместо билета в руке появился ключ. Рядом с ним я поставил маленькое сердце, чтобы фраза об исправлении ошибки звучала дружелюбно.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/78543db9bb10-express-chat-4.webp",
+            "alt": "Исправляем ситуацию!",
+            "altEn": "We’re fixing it!"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Done",
+          "text": "A burst of sparks replaces the ticket and draws the eye upwards. It leaves space for a single word of confirmation."
+        },
+        "title": "Результат",
+        "text": "Руку с билетом заменяет салют. Движение идёт вверх и оставляет место одному короткому слову.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/db19a95dae44-express-chat-5.webp",
+            "alt": "Готово!",
+            "altEn": "Done!"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "An alert",
+          "text": "I placed an orange exclamation mark above the character. It calls attention to the message before the viewer reads the longer caption."
+        },
+        "title": "Предупреждение",
+        "text": "Восклицательный знак я поднял над головой. Оранжевый акцент заметен ещё до того, как прочитана длинная подпись.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/12fb9a166889-express-chat-6.webp",
+            "alt": "Внимание, важная информация",
+            "altEn": "Attention, important information"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Reassurance",
+          "text": "I changed the silhouette itself. Closed eyes and folded hands distinguish this pose even without the caption."
+        },
+        "title": "Спокойствие",
+        "text": "Здесь я изменил сам силуэт. Герой закрыл глаза и сложил руки. Эту позу можно отличить от остальных даже без подписи.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/513ad7443055-express-chat-7.webp",
+            "alt": "Всё под контролем",
+            "altEn": "Everything is under control"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A shared win",
+          "text": "I put a trophy on the right and a handshake beside the caption. One signals a win and the other credits the team."
+        },
+        "title": "Общая победа",
+        "text": "Кубок вынесен вправо, а рукопожатие стоит рядом с текстом. Один знак говорит о победе, второй — о команде.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/0c436cf58917-express-chat-8.webp",
+            "alt": "Мы лучшая команда!",
+            "altEn": "We make a great team!"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "From chat to paper",
+          "text": "I kept six reactions for print. The spark and trophy gave way to a ticket message and a headset for support. The red line in the artwork shows the cut path."
+        },
+        "title": "Из чата на бумагу",
+        "text": "В печатном наборе я сохранил шесть реакций. Вместо салюта и кубка появились две реплики про билет и связь с поддержкой. Красная линия в макете показывает, где проходит рез.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/81f904d18946-express-sheet.webp",
+            "alt": "Лист с восемью наклейками, визуализация",
+            "altEn": "Visualisation of the eight-sticker sheet"
+          },
+          {
+            "src": "/media/de8222223b20-express-print.webp",
+            "alt": "Лист с красными контурами реза",
+            "altEn": "Sticker sheet with red cut lines"
+          },
+          {
+            "src": "/media/6a2fd4b44318-express-sample.webp",
+            "alt": "Четыре варианта с надписями по контуру",
+            "altEn": "Four studies with lettering around the outline"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "What holds the sticker together",
+          "text": "The headset has a thin band and the ticket has sharp corners. For print, a white border joins the headphones, hands and lettering into one closed shape."
+        },
+        "title": "Что держит наклейку вместе",
+        "text": "У наушников тонкая дужка, а у билета острые углы. На листе я объединил наушники, руки и подпись белым полем. У наклейки получился один замкнутый контур.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/b374e067c557-express-peel.webp",
+            "alt": "Край наклейки с гарнитурой поднимается над листом",
+            "altEn": "The edge of the headset sticker lifts off the backing",
+            "video": "/media/ad433708d790-express-peel.mp4"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "On the calendar cover",
+          "text": "The cover needs no speech. I kept the raised hands, switched the orange stripe to red and set the character alongside the brand pattern. On the monthly pages, the dates have the space to themselves."
+        },
+        "title": "Герой на обложке календаря",
+        "text": "Здесь не нужна реплика. Я оставил жест с поднятыми руками, сменил оранжевую полосу на красную и поместил героя рядом с фирменным узором. На страницах месяцев всё место занимает сетка дат.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/41d985f8fc1c-express-calendar-1.webp",
+            "alt": "Макет настольного календаря «Экспресс НП» на 2026 год",
+            "altEn": "Visualisation of the 2026 Express NP desk calendar"
+          },
+          {
+            "src": "/media/0583af5e0dd6-express-calendar-2.webp",
+            "alt": "Январская сетка календаря",
+            "altEn": "January calendar grid"
+          }
+        ]
+      }
+    ],
+    "coverWidth": 1800,
+    "coverHeight": 1098,
+    "coverVariants": [
+      {
+        "url": "/media/8d7ee28f026c-express-jacket-w480.webp",
+        "width": 480,
+        "height": 293
+      },
+      {
+        "url": "/media/8d7ee28f026c-express-jacket-w960.webp",
+        "width": 960,
+        "height": 586
+      },
+      {
+        "url": "/media/8d7ee28f026c-express-jacket-w1600.webp",
+        "width": 1600,
+        "height": 976
+      }
+    ],
+    "ogImage": "/media/8d7ee28f026c-express-jacket-og.webp",
+    "imageMetadata": {
+      "/media/8d7ee28f026c-express-jacket.webp": {
+        "width": 1800,
+        "height": 1098,
+        "variants": [
+          {
+            "url": "/media/8d7ee28f026c-express-jacket-w480.webp",
+            "width": 480,
+            "height": 293
+          },
+          {
+            "url": "/media/8d7ee28f026c-express-jacket-w960.webp",
+            "width": 960,
+            "height": 586
+          },
+          {
+            "url": "/media/8d7ee28f026c-express-jacket-w1600.webp",
+            "width": 1600,
+            "height": 976
+          }
+        ]
+      },
+      "/media/1a38229f4d52-express-chat-1.webp": {
+        "width": 945,
+        "height": 945,
+        "variants": [
+          {
+            "url": "/media/1a38229f4d52-express-chat-1-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/82f84bb5a780-express-chat-2.webp": {
+        "width": 945,
+        "height": 945,
+        "variants": [
+          {
+            "url": "/media/82f84bb5a780-express-chat-2-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/77eb7f8088d8-express-chat-3.webp": {
+        "width": 945,
+        "height": 945,
+        "variants": [
+          {
+            "url": "/media/77eb7f8088d8-express-chat-3-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/78543db9bb10-express-chat-4.webp": {
+        "width": 945,
+        "height": 945,
+        "variants": [
+          {
+            "url": "/media/78543db9bb10-express-chat-4-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/db19a95dae44-express-chat-5.webp": {
+        "width": 945,
+        "height": 945,
+        "variants": [
+          {
+            "url": "/media/db19a95dae44-express-chat-5-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/12fb9a166889-express-chat-6.webp": {
+        "width": 945,
+        "height": 945,
+        "variants": [
+          {
+            "url": "/media/12fb9a166889-express-chat-6-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/513ad7443055-express-chat-7.webp": {
+        "width": 945,
+        "height": 945,
+        "variants": [
+          {
+            "url": "/media/513ad7443055-express-chat-7-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/0c436cf58917-express-chat-8.webp": {
+        "width": 945,
+        "height": 945,
+        "variants": [
+          {
+            "url": "/media/0c436cf58917-express-chat-8-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/81f904d18946-express-sheet.webp": {
+        "width": 1632,
+        "height": 1122,
+        "variants": [
+          {
+            "url": "/media/81f904d18946-express-sheet-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/81f904d18946-express-sheet-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/de8222223b20-express-print.webp": {
+        "width": 2200,
+        "height": 1551,
+        "variants": [
+          {
+            "url": "/media/de8222223b20-express-print-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/de8222223b20-express-print-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/de8222223b20-express-print-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/6a2fd4b44318-express-sample.webp": {
+        "width": 966,
+        "height": 1370,
+        "variants": [
+          {
+            "url": "/media/6a2fd4b44318-express-sample-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/b374e067c557-express-peel.webp": {
+        "width": 1176,
+        "height": 882,
+        "variants": [
+          {
+            "url": "/media/b374e067c557-express-peel-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/b374e067c557-express-peel-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/41d985f8fc1c-express-calendar-1.webp": {
+        "width": 1600,
+        "height": 1040,
+        "variants": [
+          {
+            "url": "/media/41d985f8fc1c-express-calendar-1-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/41d985f8fc1c-express-calendar-1-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/0583af5e0dd6-express-calendar-2.webp": {
+        "width": 1600,
+        "height": 1040,
+        "variants": [
+          {
+            "url": "/media/0583af5e0dd6-express-calendar-2-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/0583af5e0dd6-express-calendar-2-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/8d7ee28f026c-express-jacket-w480.webp": {
+        "width": 480,
+        "height": 293
+      },
+      "/media/8d7ee28f026c-express-jacket-w960.webp": {
+        "width": 960,
+        "height": 586
+      },
+      "/media/8d7ee28f026c-express-jacket-w1600.webp": {
+        "width": 1600,
+        "height": 976
+      },
+      "/media/8d7ee28f026c-express-jacket-og.webp": {
+        "width": 1200,
+        "height": 630
+      }
+    }
+  },
+  {
     "id": "railway-dictionary",
     "title": "Железнодорожный словарь",
     "category": "motion",
