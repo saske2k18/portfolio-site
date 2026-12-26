@@ -12502,15 +12502,15 @@
         "summary": "Thirty short videos for VNIIZHT’s social feed. Four ways to recognise an occasion with the sound off.",
         "context": "VNIIZHT Railway Research Institute",
         "task": "Professional holidays can look interchangeable in a feed. I chose a distinct object or gesture for each one so the subject comes through before the viewer reads the greeting.",
-        "role": "I developed the visual metaphors, composed the frames and animated the graphics.",
-        "result": "I created 30 short films for VNIIZHT. A consistent place for the title allows the action to unfold in the rest of the frame."
+        "role": "I developed the metaphors and animated the graphics. For Stories I recomposed each shot around a vertical frame.",
+        "result": "I created a series of greetings for VNIIZHT. The collection brings together 30 short films and five side-by-side comparisons across formats."
       },
       "title": "По случаю",
       "summary": "Тридцать коротких роликов для ленты ВНИИЖТ. Четыре способа узнать праздник без звука.",
       "context": "АО «ВНИИЖТ»",
       "task": "В ленте поздравления с профессиональными праздниками легко спутать. Для каждого повода я выбрал свой предмет или жест, который можно узнать ещё до того, как прочтёшь текст.",
-      "role": "Я придумал визуальные метафоры, выстроил композицию, сделал графику и анимацию.",
-      "result": "Для ВНИИЖТ я подготовил 30 коротких роликов. В каждой работе название праздника остаётся на месте, пока в остальной части кадра разворачивается действие.",
+      "role": "Я придумал метафоры, сделал графику и анимацию. Для сторис заново расставил объекты и заголовки в вертикальном кадре.",
+      "result": "Для ВНИИЖТ я подготовил серию поздравлений. Здесь собраны 30 коротких роликов и пять сравнений композиций для разных экранов.",
       "demo": "/media/abfb87594868-motion-selected-30s.mp4"
     },
     "blocks": [
@@ -12635,6 +12635,97 @@
             "src": "/media/ff6e402423c0-social-3-3.webp",
             "alt": "Волна",
             "altEn": "Wave"
+          }
+        ]
+      },
+      {
+        "type": "layouts",
+        "title": "Что останется в сторис",
+        "text": "Слева — исходная композиция, справа — вертикальная версия того же ролика. Включите рамку 9:16. Она показывает, что попало бы в сторис при обрезке по центру.",
+        "en": {
+          "title": "What fits in a Story",
+          "text": "The original composition is on the left and the vertical version on the right. Turn on the 9:16 frame to see what a centre crop would keep."
+        },
+        "assets": [
+          {
+            "src": "/media/c639ac992230-motion-duet-young.webp",
+            "alt": "День молодёжи. Два формата рядом",
+            "altEn": "Youth Day. Two formats side by side",
+            "video": "/media/57e22c41280e-motion-duet-young.mp4",
+            "short": "День молодёжи",
+            "note": "В посте две группы людей стоят по диагонали. В сторис я поставил одну над другой, а фразу «Будущее начинается сегодня» оставил между ними. Стикеры по краям пришлось сдвинуть к центру.",
+            "wide": 912,
+            "portrait": 414,
+            "start": 102,
+            "count": 450,
+            "en": {
+              "short": "Youth Day",
+              "note": "The two groups run diagonally across the post. For Stories I stacked them and placed “The future starts today” between them. The stickers moved in from the edges."
+            }
+          },
+          {
+            "src": "/media/54dc904cfa20-motion-duet-power.webp",
+            "alt": "День энергетика. Два формата рядом",
+            "altEn": "Power Engineers’ Day. Two formats side by side",
+            "video": "/media/c6a0a817e5f9-motion-duet-power.mp4",
+            "short": "День энергетика",
+            "note": "Лампа ложится почти поперёк широкого кадра. Для сторис я развернул её цоколем вниз. Так в кадре остаётся вся спираль, а заголовок читается на свободном фоне.",
+            "wide": 912,
+            "portrait": 414,
+            "start": 205,
+            "count": 450,
+            "en": {
+              "short": "Power Engineers’ Day",
+              "note": "The lamp lies almost horizontally in the wider version. Turning the base down in the Story keeps the whole spiral in view and leaves clear space for the headline."
+            }
+          },
+          {
+            "src": "/media/21c126495245-motion-duet-school.webp",
+            "alt": "День знаний. Два формата рядом",
+            "altEn": "First Day of School. Two formats side by side",
+            "video": "/media/95f419bf7561-motion-duet-school.mp4",
+            "short": "День знаний",
+            "note": "Если обрезать пост по центру, от единицы останется половина. В сторис я опустил цифру и поднял звонок над рюкзаком. Их связывает белая дуга.",
+            "wide": 912,
+            "portrait": 414,
+            "start": 111,
+            "count": 300,
+            "en": {
+              "short": "First Day of School",
+              "note": "A central crop cuts the numeral in half. In the Story I lowered the number and raised the bell above the schoolbag. The white arc connects all three."
+            }
+          },
+          {
+            "src": "/media/79cf1fa096b4-motion-duet-platform.webp",
+            "alt": "Вокзал на экране. Два формата рядом",
+            "altEn": "Station on screen. Two formats side by side",
+            "video": "/media/83d82e945153-motion-duet-platform.mp4",
+            "short": "Вокзал на экране",
+            "note": "На широком экране я освободил левую часть для движения красных шаров. В сторис вокзал поднялся под заголовок, а поезд занял почти всю нижнюю треть.",
+            "wide": 1024,
+            "portrait": 324,
+            "start": 168,
+            "count": 300,
+            "en": {
+              "short": "Station on screen",
+              "note": "On a wide display I left room on the left for the moving red spheres. In the Story the station sits under the headline and the train fills most of the lower third."
+            }
+          },
+          {
+            "src": "/media/b7c1dff72046-motion-duet-square.webp",
+            "alt": "Вокзал в ленте. Два формата рядом",
+            "altEn": "Station in the feed. Two formats side by side",
+            "video": "/media/2fdb744f94dc-motion-duet-square.mp4",
+            "short": "Вокзал в ленте",
+            "note": "В квадрате портик стоит слева, и поезд входит справа. Сравните с предыдущим вариантом. В сторис я сохранил направление движения и сократил расстояние между объектами.",
+            "wide": 736,
+            "portrait": 414,
+            "start": 168,
+            "count": 300,
+            "en": {
+              "short": "Station in the feed",
+              "note": "The square puts the portico on the left and brings the train in from the right. Compare it with the wide-screen version. The train moves the same way in the Story, with less space between the objects."
+            }
           }
         ]
       },
@@ -13231,6 +13322,76 @@
         "width": 500,
         "height": 404,
         "variants": []
+      },
+      "/media/c639ac992230-motion-duet-young.webp": {
+        "width": 1350,
+        "height": 736,
+        "variants": [
+          {
+            "url": "/media/c639ac992230-motion-duet-young-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/c639ac992230-motion-duet-young-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/54dc904cfa20-motion-duet-power.webp": {
+        "width": 1350,
+        "height": 736,
+        "variants": [
+          {
+            "url": "/media/54dc904cfa20-motion-duet-power-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/54dc904cfa20-motion-duet-power-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/21c126495245-motion-duet-school.webp": {
+        "width": 1350,
+        "height": 736,
+        "variants": [
+          {
+            "url": "/media/21c126495245-motion-duet-school-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/21c126495245-motion-duet-school-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/79cf1fa096b4-motion-duet-platform.webp": {
+        "width": 1372,
+        "height": 576,
+        "variants": [
+          {
+            "url": "/media/79cf1fa096b4-motion-duet-platform-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/79cf1fa096b4-motion-duet-platform-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/b7c1dff72046-motion-duet-square.webp": {
+        "width": 1174,
+        "height": 736,
+        "variants": [
+          {
+            "url": "/media/b7c1dff72046-motion-duet-square-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/b7c1dff72046-motion-duet-square-w960.webp",
+            "width": 960
+          }
+        ]
       },
       "/media/5520170f8634-wagon-2026.webp": {
         "width": 1368,

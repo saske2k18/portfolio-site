@@ -6,7 +6,7 @@
 .orbit-key {padding-top:22px;border-top:1px solid var(--line);margin-top:28px;color:var(--muted);font-size:15px;text-wrap:pretty}
 .orbit-ruler {padding-top:14px}
 .orbit-rail {position:relative;background:#03030c}
-.orbit-rail img {display:block;width:100%;height:clamp(72px,7vw,128px)}
+.orbit-rail img {display:block;width:100%;height:auto}
 .orbit-rail i {position:absolute;inset:-3px auto -3px var(--pos);width:2px;transform:translateX(-1px);background:white;box-shadow:0 0 7px #000b}
 .orbit-rail i::before {content:'';position:absolute;top:-3px;left:-4px;width:10px;height:7px;background:white}
 .orbit-rail input {opacity:0;cursor:ew-resize;position:absolute;inset:0;width:100%;height:100%;margin:0;touch-action:pan-y}

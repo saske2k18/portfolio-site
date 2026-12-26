@@ -4,6 +4,25 @@ export function bindMotion(section,on,en) {
   const more=section.querySelector('.motion-more');
   const count=section.querySelector('.motion-count');
   const reel=section.querySelector('.motion-reel');
+  const guide=section.querySelector('.motion-crop');
+  on(guide,'click',()=>{
+    const active=guide.getAttribute('aria-pressed')!=='true';
+    guide.setAttribute('aria-pressed',String(active));
+    guide.closest('.motion-formats').classList.toggle('is-cropped',active);
+  });
+  const panels=section.querySelector('.motion-pairs');
+  let active=panels.querySelector('.study-panel:not([hidden])');
+  on(panels,'selection',event=>{
+    const current=panels.querySelector('.study-panel:not([hidden])');
+    if(current===active)return;
+    // The two station compositions share the exact same 300-frame vertical cut.
+    if(Number(active.dataset.choicePanel)>=3&&event.detail.index>=3){
+      const next=current.querySelector('input');
+      next.value=active.querySelector('input').value;
+      next.dispatchEvent(new Event('input'));
+    }
+    active=current;
+  });
   let group='all',limit=6;
   function show(append=false){
     const matches=list.filter(card=>group==='all'||group===card.dataset.group);

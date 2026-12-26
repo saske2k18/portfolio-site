@@ -14,7 +14,10 @@ test('homepage presents every project and has no serious accessibility violation
   await page.goto('/');
   await expect(page.getByRole('heading', {level:1})).toHaveAccessibleName('Интерфейсы, 3D и анимация.');
   const featured=projects.filter(p=>p.featured);
-  expect(featured).toHaveLength(6);
+  expect(featured.map(p=>p.id)).toEqual([
+    'smart-home-interactive-system','gothic-architecture-interactive-app',
+    'vniizht-services-catalog','hrenovium','otr-rebrand','vniizht-website','stone'
+  ]);
   await expect(page.locator('[data-slide]')).toHaveCount(featured.length);
   await expect(page.locator('.work-tile')).toHaveCount(projects.length-featured.length);
   for(const p of projects) {

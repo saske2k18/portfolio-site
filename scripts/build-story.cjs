@@ -41,7 +41,7 @@ module.exports=function buildCase(lang,p,index) {
     const dim=p.imageMetadata[a.src];
     if(a.video) {
       const tracks=a.track?[lang,other].map(code=>`<track kind="captions" src="/captions/${esc(a.track)}-${code}.vtt" srclang="${code}" label="${code==='ru'?'Русский':'English'}"${en&&code==='en'?' default':''}>`).join(''):'';
-      return `<video src="${esc(a.video)}" controls preload="none" playsinline poster="${esc(a.src)}" aria-label="${alt}" width="${a.width||dim.width}" height="${a.height||dim.height}">${tracks}</video>`;
+      return `<video src="${esc(a.video)}" controls preload="none" loading="${eager?'eager':'lazy'}" playsinline poster="${esc(a.src)}" aria-label="${alt}" width="${a.width||dim.width}" height="${a.height||dim.height}">${tracks}</video>`;
     }
     return `<button type="button" class="artwork" data-zoom="${esc(a.src)}" ${a.source?'data-source="'+esc(a.source)+'"':''} aria-label="${t('Увеличить','Enlarge')} · ${alt}">${image(a,eager)}<span aria-hidden="true">⤢</span></button>`;
   }
