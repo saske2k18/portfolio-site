@@ -1,3 +1,4 @@
+import {bindPausedSeek} from './paused-seek.js';
 import {bindGravity} from './gravity.js';
 import {bindExhibition} from './exhibition.js';
 
@@ -266,7 +267,9 @@ export function bindControls(root,on) {
       if(reader){
         const video=reader.querySelector('video');
         const input=reader.querySelector('input');
-        frame=video.currentTime>0&&!video.seeking
+        // The previous panel pauses just before this event. Read its final
+        // clock even if timeupdate has not yet caught up to the pause.
+        frame=video.currentTime>0&&!video.ended&&!video.seeking
           ? Math.min(Number(input.max),1+Math.floor(video.currentTime*Number(reader.dataset.fps)+1e-4))
           : input.valueAsNumber;
       }
@@ -340,8 +343,9 @@ export function bindControls(root,on) {
       movie.play().catch(()=>{ /* Native controls remain available for retry. */ });
     });
     on(movie,'play',reveal);
-    // Inspecting a still should leave the play button available, without native controls hiding it.
-    if(!screen.closest('[data-frames]'))on(movie,'loadedmetadata',reveal);
+    // WebKit can load metadata without a gesture. Keep the poster button
+    // until the viewer actually presses play or selects an editorial cue.
+    if(!screen.closest('[data-frames]'))on(movie,'seeking',reveal);
     on(movie,'error',reveal);
   }
   for(const entry of root.querySelectorAll('.district [data-section], .stone-jump, .gifts [data-section]'))on(entry,'click',()=>{
@@ -405,17 +409,13 @@ export function bindControls(root,on) {
   });
   for(const player of root.querySelectorAll('[data-cue-player]')){
     const cuts=[...player.querySelectorAll('video')];
-    let movie=cuts[0],target=null;
+    let movie=cuts[0];
     const markers=[...player.querySelectorAll('[data-cue]')];
     const set=selected=>markers.forEach(btn=>btn.setAttribute('aria-pressed',String(btn===selected)));
     const scrub=player.querySelector('[data-cue-track]');
     const fps=scrub?Number(scrub.closest('[data-fps]').dataset.fps):0;
     const toTime=value=>(Number(value)-.5)/fps;
-    function seek(){
-      if(target===null||movie.readyState<1)return;
-      movie.currentTime=Math.max(0,Math.min(target,movie.duration-.01));
-      target=null;
-    }
+    const positions=new Map(cuts.map(cut=>[cut,bindPausedSeek(cut,on,fps)]));
     const display=time=>{
       set(markers.findLast(btn=>Number(btn.dataset.cue)<=time+.003));
       if(scrub) {
@@ -424,17 +424,12 @@ export function bindControls(root,on) {
       }
     };
     function moveTo(time) {
-      movie.pause();
-      target=time;
       display(time);
-      if(movie.readyState<1){
-        if(movie.networkState!==HTMLMediaElement.NETWORK_LOADING)movie.load();
-      }else seek();
+      positions.get(movie).move(time);
     }
     for(const cut of cuts){
-      on(cut,'loadedmetadata',()=>{if(movie===cut)seek();});
       for(const type of ['seeked','timeupdate'])on(cut,type,()=>{
-        if(movie===cut&&target===null&&(cut.paused||!scrub||!cut.requestVideoFrameCallback))display(cut.currentTime);
+        if(movie===cut&&positions.get(cut).active&&positions.get(cut).target===null&&(cut.paused||!scrub||!cut.requestVideoFrameCallback))display(cut.currentTime);
       });
     }
     if(scrub) for(const cut of cuts){
@@ -443,7 +438,7 @@ export function bindControls(root,on) {
       const paint=(_now,{mediaTime})=>{
         frame=null;
         if(!cut.isConnected||movie!==cut||cut.paused)return;
-        if(target===null)display(mediaTime+.001);
+        if(positions.get(cut).target===null)display(mediaTime+.001);
         frame=cut.requestVideoFrameCallback(paint);
       };
       on(cut,'playing',()=>{
@@ -452,7 +447,7 @@ export function bindControls(root,on) {
       on(cut,'pause',()=>{
         if(frame!==null)cut.cancelVideoFrameCallback(frame);
         frame=null;
-        if(movie===cut&&target===null)display(cut.currentTime);
+        if(movie===cut&&positions.get(cut).active&&positions.get(cut).target===null)display(cut.currentTime);
       });
     }
     for(const button of markers)on(button,'click',()=>moveTo(Number(button.dataset.cue)));
@@ -463,7 +458,10 @@ export function bindControls(root,on) {
       for(const button of selectors)on(button,'click',()=>{
         const next=cuts[Number(button.dataset.cueCut)];
         if(next===movie)return;
-        const time=target??(movie.readyState?movie.currentTime:toTime(scrub.value));
+        // Metadata can arrive while the poster still shows a frame halfway
+        // through a film. Carry that frame over on the first switch.
+        const time=positions.get(movie).target??(movie.paused?toTime(scrub.value):movie.currentTime);
+        positions.get(movie).cancel();
         movie.pause();
         for(const choice of selectors)choice.setAttribute('aria-pressed',String(button===choice));
         cuts[0].closest('.motion-original').hidden=next!==cuts[0];
@@ -520,16 +518,15 @@ function bindFrameReaders(root,on) {
     const count=Number(slider.max);
     const needle=viewer.querySelector('[data-needle]');
     const path=needle?viewer.querySelector('polyline').points:null;
-    let queued=null;
+    const position=bindPausedSeek(movie,on,fps);
     // Some video decoders keep the previous picture when seeking close to
     // zero. Use the actual frame exported from this cut for editorial stops.
     // Only the requested still is fetched, and playback stays on the video.
     const stills=viewer.dataset.stills?JSON.parse(viewer.dataset.stills):null;
     const enlarge=viewer.querySelector('.frame-open');
     const label=viewer.querySelector('[data-frame-name]');
-    let still,retry;
+    let still;
     const hold=url=>{
-      clearTimeout(retry);
       still?.remove();
       still=null;
       label.hidden=false;
@@ -568,44 +565,18 @@ function bindFrameReaders(root,on) {
         needle.style.setProperty('--level',(point.y/box.height*100)+'%');
       }
     };
-    // A busy native decoder may land after the selected frame. Let it settle
-    // before realigning the resume point. Dragging or playing cancels the retry.
-    let corrections=0;
-    const seek=()=>{
-      if(movie.readyState<1||queued===null)return;
-      const frame=queued;
-      queued=null;
-      movie.currentTime=Math.max(0,Math.min(movie.duration-0.005,(frame-(still ? 0.90 : 0.75))/fps));
-    };
     const select=index=>{
-      movie.pause();
       show(index);
-      queued=Number(slider.value);
-      if(stills){
-        hold(stills[slider.value]);
-        corrections=still?2:0;
-      }
-      if(movie.readyState>=1)seek();
-      else if(movie.networkState!==movie.NETWORK_LOADING)movie.load();
+      if(stills)hold(stills[slider.value]);
+      position.move((slider.valueAsNumber-.5)/fps);
     };
     on(slider,'input',()=>select(Number(slider.value)));
     for(const cue of viewer.querySelectorAll('[data-frame-to]'))on(cue,'click',()=>select(Number(cue.dataset.frameTo)));
     for(const step of viewer.querySelectorAll('[data-jump]'))on(step,'click',()=>select(Number(slider.value)+Number(step.dataset.jump)));
-    on(movie,'loadedmetadata',seek);
     if(viewer.dataset.degrees||viewer.hasAttribute('data-strip'))show(slider.value);
-    const sync=()=>{if(queued===null&&!still&&!movie.seeking)show(1+Math.floor(movie.currentTime*fps+1e-4))};
+    const sync=()=>{if(position.active&&position.target===null&&!still&&!movie.seeking)show(1+Math.floor(movie.currentTime*fps+1e-4))};
     on(movie,'timeupdate',sync);
-    on(movie,'seeked',()=>{
-      if(!still||!movie.paused||queued!==null||corrections===0)return sync();
-      if(1+Math.floor(movie.currentTime*fps)===Number(slider.value))return;
-      clearTimeout(retry);
-      retry=setTimeout(()=>{
-        if(!movie.isConnected||!movie.paused||movie.seeking||!still)return;
-        corrections--;
-        queued=Number(slider.value);
-        seek();
-      },corrections===2?120:360);
-    });
+    on(movie,'seeked',sync);
     on(movie,'ended',sync);
   }
 }

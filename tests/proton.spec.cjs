@@ -15,7 +15,7 @@ for(const [width,path] of [[1440,'/projects/proton/'],[390,'/en/projects/proton/
   for(const beat of await beats.all()){
     await beat.click();
     await expect.poll(()=>player.evaluate(el=>el.paused&&!el.seeking&&el.readyState>=2)).toBe(true);
-    expect(await player.evaluate(el=>el.currentTime)).toBeCloseTo(Number(await beat.getAttribute('data-cue')),1);
+    await expect.poll(()=>player.evaluate(el=>el.currentTime)).toBeCloseTo(Number(await beat.getAttribute('data-cue')),1);
   }
   const slider=root.getByRole('slider');
   const layer=root.locator('.plant-glass.front');

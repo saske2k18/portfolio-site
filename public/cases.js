@@ -1,3 +1,4 @@
+import {setDefaultCaptions} from '../src/default-captions.js';
 import {bindControls} from './case-controls.js';
 import {bindOffer} from './offers.js';
 import {bindMotion} from './social-motion.js';
@@ -31,6 +32,7 @@ export function mountCase(root) {
     zoom.showModal();
   });
   on(root,'play',e=>root.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()}),{capture:true});
+  setDefaultCaptions(root);
   bindControls(root,on);
   if(root.querySelector('[data-offer]'))bindOffer(root.querySelector('[data-offer]'),on,en);
   if(root.querySelector('.motion-page'))bindMotion(root,on,en);

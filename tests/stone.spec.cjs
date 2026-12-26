@@ -31,7 +31,7 @@ for(const [width,path] of [[1440,'/projects/stone/'],[320,'/projects/stone/'],[3
     await cue.click();
     const player=film.locator('video:visible');
     await expect.poll(()=>player.evaluate(el=>el.paused&&!el.seeking&&el.readyState>=2)).toBe(true);
-    expect(await player.evaluate(el=>el.currentTime)).toBeCloseTo(Number(await cue.getAttribute('data-cue')),1);
+    await expect.poll(()=>player.evaluate(el=>el.currentTime)).toBeCloseTo(Number(await cue.getAttribute('data-cue')),1);
   }
   const profile=page.locator('.stone-profile:visible');
   await profile.locator('[data-choice]').last().click();

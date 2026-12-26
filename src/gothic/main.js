@@ -1,4 +1,6 @@
 import screens from './screens.json';
+import {setDefaultCaptions} from '../default-captions.js';
+setDefaultCaptions(document);
 const en=document.documentElement.lang==='en';
 const t=(ru,eng)=>en?eng:ru;
 const labels=en?['From building to detail','Anatomy','01 / Flying buttress','02 / Pinnacle','03 / Pointed window']:['От целого к элементу','Анатомия собора','01 / Аркбутан','02 / Пинакль','03 / Стрельчатое окно'];
@@ -57,13 +59,13 @@ function updateApplication(y){
  $('#screen-count').textContent=String(active+1).padStart(2,'0')+' / 07';$('.app-track span').style.transform=`scaleX(${(p+1)/screens.length})`;
 }
 const dialog=$('#lightbox'),zoom=$('#zoom-toggle'),lightImage=dialog.querySelector('img'),lightContent=$('.lightbox-content');
-all('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{lightImage.src=b.dataset.zoom;const title=b.querySelector('img')?.alt||b.closest('article')?.querySelector('h3')?.textContent||t('Изображение','Image');lightImage.alt=title;$('#lightbox-caption').textContent=title;lightContent.classList.remove('native');zoom.setAttribute('aria-pressed','false');zoom.textContent=t('Масштаб 1:1','Actual size');dialog.showModal();}));
+all('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{lightImage.src=b.dataset.zoom;const title=b.querySelector('img')?.alt||b.closest('article')?.querySelector('h3')?.textContent||t('Изображение','Image');lightImage.alt=title;$('#lightbox-caption').textContent=title;lightContent.classList.remove('native');zoom.setAttribute('aria-pressed','false');zoom.textContent=t('Масштаб 1:1','Actual size');b.focus({preventScroll:true});dialog.showModal();}));
 $('#lightbox-close').onclick=()=>dialog.close();zoom.onclick=()=>{const native=lightContent.classList.toggle('native');zoom.setAttribute('aria-pressed',String(native));zoom.textContent=native?t('Вписать в экран','Fit image'):t('Масштаб 1:1','Actual size')};dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 const lesson=$('.sequence video');
 let lessonVisible=false,manualPause=false;
 function syncLesson(){
-  if(!lessonVisible||paused||reduced.matches)lesson.pause();
-  else if(!manualPause)lesson.play().catch(()=>{});
+  if(!lessonVisible)lesson.pause();
+  else if(!paused&&!reduced.matches&&!manualPause)lesson.play().catch(()=>{});
 }
 lesson.addEventListener('pause',()=>{
   if(lessonVisible&&!paused&&!document.hidden)manualPause=true;
@@ -73,8 +75,33 @@ new IntersectionObserver(([entry])=>{
   lessonVisible=entry.isIntersecting&&entry.intersectionRatio>=.25;
   syncLesson();
 },{threshold:[0,.25]}).observe(lesson);
-pause.addEventListener('click',syncLesson);
-reduced.addEventListener('change',syncLesson);
+function updateMotion(){
+  if(paused||reduced.matches)lesson.pause();
+  else syncLesson();
+}
+pause.addEventListener('click',updateMotion);
+reduced.addEventListener('change',updateMotion);
+// Some native players handle Space on keyup, others scroll the page.
+// Prevent scrolling and let a native play/pause action take precedence.
+all('video').forEach(video=>{
+  let intent=null;
+  video.addEventListener('keydown',event=>{
+    if(event.key!==' '||event.altKey||event.metaKey||event.ctrlKey||event.shiftKey)return;
+    event.preventDefault();
+    if(!event.repeat)intent=video.paused?'play':'pause';
+  });
+  video.addEventListener('blur',()=>{intent=null});
+  video.addEventListener('keyup',event=>{
+    if(event.key!==' '||!intent)return;
+    const action=intent;
+    intent=null;
+    requestAnimationFrame(()=>{
+      if(document.activeElement!==video)return;
+      if(action==='play'&&video.paused)video.play().catch(()=>{});
+      if(action==='pause'&&!video.paused)video.pause();
+    });
+  });
+});
 
 // Load the WebGL library only as the reader approaches the interactive model.
 const shell=$('#viewer-shell'),launch=$('#load-viewer');

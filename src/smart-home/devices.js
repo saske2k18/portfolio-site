@@ -66,8 +66,7 @@ export async function mount(kind,host,canvas,context){
   setPaused(!paused);
  };
  const label=document.querySelector(kind==='phone'?'#hero-label':'#watch-label');
- const status=document.createElement('div');status.className='screen-status';label.before(status);status.append(label);
- const track=document.createElement('span');track.className='screen-progress';track.setAttribute('aria-hidden','true');const fill=document.createElement('span');track.append(fill);status.append(track);
+ const fill=label.parentElement.querySelector('.screen-progress>span');
  const boundsBox=new T.Box3(),corner=new T.Vector3();
  let last=performance.now(),elapsed=0,index=-1,textIndex=-1;const fixed=new URLSearchParams(location.search).has('still'),qa=new T.Quaternion(),qb=new T.Quaternion();const info={triangles:0,model:kind+'-model.glb',screens:frames.length,blend:0,elapsed:0};window.__deviceScenes=window.__deviceScenes||{};window.__deviceScenes[kind]=info;
  info.measureBounds=()=>{let maxX=0,maxY=0;const vertex=new T.Vector3();pivot.updateMatrixWorld(true);pivot.traverse(o=>{if(!o.isMesh)return;const positions=o.geometry.attributes.position;for(let i=0;i<positions.count;i++){vertex.fromBufferAttribute(positions,i).applyMatrix4(o.matrixWorld).project(camera);maxX=Math.max(maxX,Math.abs(vertex.x));maxY=Math.max(maxY,Math.abs(vertex.y));}});return{maxX,maxY};};

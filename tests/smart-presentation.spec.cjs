@@ -78,3 +78,37 @@ test('Smart Home mode previews have one keyboard stop while scrollable',async({p
     await expect(strip).not.toHaveAttribute('tabindex','0');
   }
 });
+
+for(const width of [390,1366])test('Smart Home reserves the screen layout before slow images load at '+width,async({page})=>{
+  await page.setViewportSize({width,height:800});
+  let release;
+  const gate=new Promise(resolve=>{release=resolve});
+  await page.route(/\/media\/[a-f0-9]+-demo-.*\.webp$/,async request=>{
+    await gate;
+    await request.continue();
+  });
+  const scene=page.locator('#scenario');
+  const metrics=()=>page.evaluate(()=>['.two-screens figure','#scenario>figure','#scenario summary','#test'].map(sel=>{
+    const rect=document.querySelector(sel).getBoundingClientRect();
+    return [rect.top+scrollY,rect.width,rect.height];
+  }));
+  let before;
+  try{
+    await page.goto(route,{waitUntil:'domcontentloaded'});
+    await scene.scrollIntoViewIfNeeded();
+    await page.evaluate(()=>Promise.all([...document.fonts].filter(font=>font.status==='loading').map(font=>font.loaded)));
+    await scene.evaluate(el=>el.querySelector('img').loading='eager');
+    expect(await scene.locator('figure img').evaluate(img=>img.naturalWidth)).toBe(0);
+    before=await metrics();
+  }finally{release()}
+  await page.locator('.two-screens img,#scenario>figure img').evaluateAll(imgs=>Promise.all(imgs.map(img=>{
+    img.loading='eager';
+    return img.decode();
+  })));
+  const after=await metrics();
+  for(let i=0;i<before.length;i++){
+    for(let j=0;j<3;j++)expect(Math.abs(after[i][j]-before[i][j])).toBeLessThan(1.5);
+  }
+  await scene.locator('summary').click();
+  await expect(scene.locator('details p')).toBeVisible();
+});

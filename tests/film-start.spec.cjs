@@ -19,7 +19,7 @@ for(const [id,length] of [['signal-home','00:12'],['vdnkh-night','00:48']]){
       await cue.click();
       await expect(play).toHaveCount(0);
       await expect.poll(()=>movie.evaluate(v=>v.controls&&v.paused&&!v.seeking&&v.readyState>=2)).toBe(true);
-      expect(await movie.evaluate(v=>v.currentTime)).toBeCloseTo(Number(await cue.getAttribute('data-cue')),1);
+      await expect.poll(()=>movie.evaluate(v=>v.currentTime)).toBeCloseTo(Number(await cue.getAttribute('data-cue')),1);
     }
     expect(issues).toEqual([]);
   });

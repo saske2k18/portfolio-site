@@ -13,8 +13,12 @@
 .deck-fan>div {position:absolute;left:34%;top:5%;width:32%;transform-origin:50% 130%;transform:rotate(calc(var(--splay) * var(--arc,13deg)));transition:transform .32s ease}
 .deck-fan img,.deck-row img {border-radius:5%;box-shadow:0 12px 26px #07040380}
 .deck-fan img {outline:.75px solid #c2966170}
-.deck-fan>div:has(:focus-visible) {z-index:1}
-@media (prefers-reduced-motion:no-preference) {
+/* A touch dialog can retain :focus-visible after dismissal. Raising that
+   card would leave the next one covered on a compact screen. */
+@media (pointer:fine) and (min-width:761px) {
+ .deck-fan>div:has(:focus-visible) {z-index:1}
+}
+@media (pointer:fine) and (min-width:761px) and (prefers-reduced-motion:no-preference) {
  .deck-fan>div:has(:focus-visible) {transform:rotate(calc(var(--splay) * var(--lift,15deg))) translateY(-11%)}
 }
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {

@@ -18,7 +18,7 @@ for(const [width,path] of [[1440,'/projects/eco-motion/'],[390,'/en/projects/eco
     }
     await cues.last().click();
     await expect.poll(()=>movie.evaluate(v=>v.paused&&!v.seeking&&v.readyState>=2)).toBe(true);
-    expect(await movie.evaluate(v=>v.currentTime)).toBeCloseTo(30,1);
+    await expect.poll(()=>movie.evaluate(v=>v.currentTime)).toBeCloseTo(30,1);
     await expect(root.locator('.eco-start')).toHaveCount(0);
     expect(await movie.evaluate(v=>v.controls)).toBe(true);
     expect(await movie.evaluate(v=>v.textTracks.length)).toBe(2);

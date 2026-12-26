@@ -1,3 +1,6 @@
+import {setDefaultCaptions} from '../default-captions.js';
+setDefaultCaptions(document);
+
 // Browsers without WebGL keep the screen artwork without downloading Three.js.
 const options={alpha:true,antialias:true,powerPreference:'high-performance'};
 const viewer=document.querySelector('script[data-device-viewer]').dataset.deviceViewer;

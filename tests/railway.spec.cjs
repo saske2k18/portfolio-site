@@ -22,13 +22,13 @@ for(const [width,path] of [[1440,'/projects/railway-scenes/'],[390,'/en/projects
     for(const cue of await scope.locator('[data-cue]').all()){
       await cue.click();
       await expect.poll(()=>film.evaluate(v=>v.paused&&!v.seeking&&v.readyState>=2)).toBe(true);
-      expect(await film.evaluate(v=>v.currentTime)).toBeCloseTo(Number(await cue.getAttribute('data-cue')),1);
+      await expect.poll(()=>film.evaluate(v=>v.currentTime)).toBeCloseTo(Number(await cue.getAttribute('data-cue')),1);
       await expect(cue).toHaveAttribute('aria-pressed','true');
     }
     await expect(film).toHaveCSS('object-fit','contain');
     await scope.locator('[data-rail-view="0"]').click();
     expect((await film.boundingBox()).height).toBeLessThan(h);
-    expect(await film.evaluate(v=>v.currentTime)).toBeCloseTo(9.6,1);
+    await expect.poll(()=>film.evaluate(v=>v.currentTime)).toBeCloseTo(9.6,1);
     await scope.locator('[data-cue]').first().click();
     await film.evaluate(v=>{v.muted=true;return v.play()});
     await expect.poll(()=>film.evaluate(v=>v.currentTime)).toBeGreaterThan(.6);

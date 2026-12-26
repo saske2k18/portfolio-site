@@ -24,7 +24,7 @@ for(const [width,route] of [[1440,'/projects/otr-rebrand/'],[390,'/en/projects/o
     await expect.poll(()=>player.evaluate(el=>el.currentTime),{timeout:10000}).toBeGreaterThan(.04);
     await cue.click();
     await expect.poll(()=>player.evaluate(el=>el.paused&&el.controls&&!el.seeking)).toBe(true);
-    expect(await player.evaluate(el=>el.currentTime)).toBeCloseTo(Number(await cue.getAttribute('data-cue')),1);
+    await expect.poll(()=>player.evaluate(el=>el.currentTime)).toBeCloseTo(Number(await cue.getAttribute('data-cue')),1);
     await expect(room.locator('video:visible')).toHaveCount(1);
   }
   await room.locator('video:visible').evaluate(el=>el.play());

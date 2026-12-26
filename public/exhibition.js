@@ -1,3 +1,5 @@
+import {bindPausedSeek} from './paused-seek.js';
+
 // The same viewpoint is kept when the visitor compares the two stand layouts.
 export function bindExhibition(root,on){
   const space=root.querySelector('.expo-model');
@@ -25,10 +27,11 @@ function bindBelt(player,on){
   const stops=[...player.querySelectorAll('[data-still]')];
   const output=player.querySelector('[data-current-year]');
   const views=[...player.querySelectorAll('[data-expo-view]')];
-  let pending=null,active=null;
+  const position=bindPausedSeek(movie,on);
+  let active=null;
   const caption=seconds=>[Math.floor(seconds/60),Math.floor(seconds%60)].map(n=>String(n).padStart(2,'0')).join(':');
   function display(){
-    const t=pending??movie.currentTime;
+    const t=position.active?(position.target??movie.currentTime):0;
     const label=caption(t);
     timeline.value=t;
     timeline.setAttribute('aria-valuetext',label);
@@ -41,18 +44,9 @@ function bindBelt(player,on){
       active=now;
     }
   }
-  const go=()=>{
-    if(pending===null||movie.readyState<1)return;
-    movie.currentTime=Math.max(0,Math.min(pending,movie.duration-.04));
-    pending=null;
-  };
   function jump(t){
-    movie.pause();
-    pending=t;
+    position.move(Math.min(t,Number(timeline.max)-.04));
     display();
-    if(movie.readyState<1){
-      if(movie.networkState!==movie.NETWORK_LOADING)movie.load();
-    }else go();
   }
   const syncPlay=()=>{
     const playing=!movie.paused&&!movie.ended;
@@ -69,7 +63,6 @@ function bindBelt(player,on){
     if(movie.ended||movie.duration-movie.currentTime<.08)movie.currentTime=0;
     movie.play().catch(e=>{if(e.name!=='AbortError')showNative()});
   };
-  on(movie,'loadedmetadata',go);
   on(movie,'error',showNative);
   for(const evt of ['timeupdate','seeked','ended'])on(movie,evt,display);
   for(const evt of ['play','pause','ended'])on(movie,evt,syncPlay);

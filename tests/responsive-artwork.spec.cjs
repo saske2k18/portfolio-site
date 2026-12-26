@@ -48,7 +48,7 @@ test.describe('Responsive artwork',()=>{
     expect(viewer).toEqual([]);
   });
 
-  test('Façade comparison opens the original after a responsive preview',async({page})=>{
+  test('Façade comparison opens the original after a responsive preview',async({page,browserName})=>{
     await page.goto('/projects/shcherbinka-facade/');
     const panel=page.locator('.wall-survey .study-compare:visible');
     const previews=await panel.locator('.compare-stack img').evaluateAll(async images=>{
@@ -65,8 +65,19 @@ test.describe('Responsive artwork',()=>{
       await expect(layers.last()).toHaveCSS('clip-path',new RegExp((100-x)+'%'));
       for(const img of await layers.locator('img').all())await expect(img).toHaveCSS('clip-path','none');
     }
+    // An AVIF candidate must exist even on platforms which need the WebP fallback.
+    const candidates=layers.locator('source[type="image/avif"]');
+    await expect(candidates).toHaveCount(2);
+    const srcset=await candidates.first().getAttribute('srcset');
+    expect(srcset).toMatch(/-w\d+\.avif/);
+    const avif=await page.evaluate(async url=>{
+      const img=new Image();
+      img.src=url;
+      try{await img.decode();return true}catch{return false}
+    },srcset.trim().split(/\s+/)[0]);
+    if(browserName!=='webkit'||process.platform!=='win32')expect(avif).toBe(true);
     for(const [small,full] of previews){
-      expect(small).toMatch(/-w\d+\.avif$/);
+      expect(small).toMatch(avif?/-w\d+\.avif$/ : /-w\d+\.webp$/);
       expect(full).toMatch(/\.webp$/);
       expect(small).not.toBe(full);
     }

@@ -159,18 +159,21 @@ export function bindCatalog(container) {
     original.dataset.mock=scene?.full||'';
     setZoom(false);
   };
-  const open=(next,scene=null)=>{
+  const open=(trigger,next,scene=null)=>{
+    // In WebKit a pointer press can open the reader without focusing the
+    // spread. Remember the correct keyboard return target before showModal.
+    trigger.focus({preventScroll:true});
     showDialogSlide(next,scene);
     dialog.showModal();
     find('[data-dialog-close]').focus();
   };
   on(find('[data-prev]'),'click',()=>select(index-1));
   on(find('[data-next]'),'click',()=>select(index+1));
-  on(find('[data-reader-open]'),'click',()=>{ if (!turning) open(index); });
+  on(find('[data-reader-open]'),'click',event=>{ if (!turning) open(event.currentTarget,index); });
   all('[data-select]').forEach(button=>on(button,'click',()=>select(Number(button.dataset.select))));
-  all('[data-open]').forEach(button=>on(button,'click',()=>open(Number(button.dataset.open))));
+  all('[data-open]').forEach(button=>on(button,'click',()=>open(button,Number(button.dataset.open))));
   all('[data-scene]').forEach(button=>on(button,'click',()=>{
-    open(Number(button.dataset.reference),button.dataset);
+    open(button,Number(button.dataset.reference),button.dataset);
   }));
   all('[data-mode]').filter(button=>button.tagName==='BUTTON').forEach(button=>on(button,'click',()=>{
     finishTurn();

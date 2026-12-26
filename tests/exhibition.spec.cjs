@@ -15,6 +15,9 @@ for(const [width,path] of [[1440,'/projects/exhibition-design/'],[320,'/projects
       await model.locator('[data-choice]').nth(n).click();
       const shot=model.locator('[data-stand-angle]:visible');
       await expect(shot).toHaveAttribute('data-stand-angle',String(i));
+      // After a tab switch, Firefox registers a lazy image on the next layout.
+      await shot.scrollIntoViewIfNeeded();
+      await expect.poll(()=>shot.locator('img').evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
       await shot.locator('img').evaluate(img=>img.decode());
       shots.add(await shot.locator('img').getAttribute('src'));
     }
