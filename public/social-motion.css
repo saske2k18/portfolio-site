@@ -132,6 +132,8 @@
 .board-pair {grid-template-areas:"source movie" "note movie";align-items:start;row-gap:clamp(12px,1.25vw,24px)}
 .board-note {grid-area:note;align-self:start}
 .board-note h3 {font-size:clamp(24px,2.15vw,42px);line-height:1.08;letter-spacing:-.038em}
+.board-note .board-related {display:inline-block;min-height:44px;font-size:16px;line-height:1.45;color:var(--spot);text-decoration:underline;text-underline-offset:.2em;text-wrap:pretty;padding:10px 0;margin-top:8px}
+.board-note .board-related:hover {color:var(--type)}
 .board-note p {max-width:51ch;margin-top:12px;color:var(--muted);font-size:clamp(16px,1.26vw,22px);line-height:1.44;text-wrap:pretty}
 .board-source {grid-area:source}
 .board-source figcaption {display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;line-height:1.25;margin-top:12px;color:var(--muted)}
@@ -148,7 +150,9 @@
 @media (max-width:900px){
  .motion-boards>.study-heading {grid-template-columns:minmax(0,1fr);gap:16px}
  .board-pair {grid-template-areas:"note note" "source movie";row-gap:22px}
- .board-note p {max-width:68ch}
+ .board-note .board-related {display:inline-block;min-height:44px;font-size:16px;line-height:1.45;color:var(--spot);text-decoration:underline;text-underline-offset:.2em;text-wrap:pretty;padding:10px 0;margin-top:8px}
+.board-note .board-related:hover {color:var(--type)}
+.board-note p {max-width:68ch}
  .board-marks {gap:6px}
 }
 @media (max-width:670px){
@@ -156,7 +160,12 @@
  .board-set .study-panels {margin-top:22px}
  .board-source figcaption {margin-top:8px}
  .board-marks {margin-top:12px}
- .board-set .study-choices {justify-content:space-between;gap:0 10px}
+ .board-set .study-choices {justify-content:space-between;gap:0 9px}
+}
+@media (max-width:482px){
+ .board-set .study-choices {display:grid;grid-template-columns:repeat(6,1fr);gap:0 6px}
+ .board-set .study-choices button {grid-column:span 2;text-align:center;min-width:0}
+ .board-set .study-choices button:nth-child(n+4) {grid-column:span 3}
 }
 @media (max-width:360px) {
  .board-marks button {font-size:14px}

@@ -3,20 +3,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Графика для соцсетей — Даниил Щербинин</title>
-<meta name="description" content="Новостные карточки, превью и шапки портала. Пять примеров того, как я менял композицию под ширину экрана.">
+<meta name="description" content="Восемь сюжетов для ленты и портала. На каждом можно сравнить три макета и проверить, что исчезнет при обрезке.">
 <link rel="canonical" href="https://shcherbinin.vercel.app/projects/social-graphics/">
 <link rel="alternate" hreflang="ru" href="https://shcherbinin.vercel.app/projects/social-graphics/">
 <link rel="alternate" hreflang="en" href="https://shcherbinin.vercel.app/en/projects/social-graphics/">
 <link rel="alternate" hreflang="x-default" href="https://shcherbinin.vercel.app/projects/social-graphics/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Графика для соцсетей — Даниил Щербинин">
-<meta property="og:description" content="Новостные карточки, превью и шапки портала. Пять примеров того, как я менял композицию под ширину экрана.">
+<meta property="og:description" content="Восемь сюжетов для ленты и портала. На каждом можно сравнить три макета и проверить, что исчезнет при обрезке.">
 <meta property="og:url" content="https://shcherbinin.vercel.app/projects/social-graphics/">
 <meta property="og:image" content="https://shcherbinin.vercel.app/media/a9706a9111c4-feed-rule-3-og.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Графика для соцсетей","description":"Новостные карточки, превью и шапки портала. Пять примеров того, как я менял композицию под ширину экрана.","url":"https://shcherbinin.vercel.app/projects/social-graphics/","image":"https://shcherbinin.vercel.app/media/a9706a9111c4-feed-rule-3-og.webp","inLanguage":"ru","creator":{"@type":"Person","@id":"https://shcherbinin.vercel.app/#person","name":"Даниил Щербинин","url":"https://shcherbinin.vercel.app/","sameAs":["https://t.me/Saske_2k18"],"jobTitle":"Мультимедийный дизайнер и арт-директор"},"genre":"Графика"}</script>
-<link rel="stylesheet" href="/assets/case-route.css?v=78af0e18dcf7">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Графика для соцсетей","description":"Восемь сюжетов для ленты и портала. На каждом можно сравнить три макета и проверить, что исчезнет при обрезке.","url":"https://shcherbinin.vercel.app/projects/social-graphics/","image":"https://shcherbinin.vercel.app/media/a9706a9111c4-feed-rule-3-og.webp","inLanguage":"ru","creator":{"@type":"Person","@id":"https://shcherbinin.vercel.app/#person","name":"Даниил Щербинин","url":"https://shcherbinin.vercel.app/","sameAs":["https://t.me/Saske_2k18"],"jobTitle":"Мультимедийный дизайнер и арт-директор"},"genre":"Графика"}</script>
+<link rel="stylesheet" href="/assets/case-route.css?v=f45723e3b85d">
 </head>
 <body class="folio-page">
 <div class="case-root" data-project="social-graphics">
@@ -33,92 +33,155 @@
     </header>
     <div class="feed-lead folio-brief"><p>Одна новость выходит в ленте, в списке на портале и на странице статьи. Ширина макетов отличается больше чем вдвое. Как сохранить заголовок и главный объект в каждом формате?</p><p>В Figma я менял расположение иллюстраций, их масштаб и переносы строк. Для анимации разделял транспорт и фон на отдельные слои.</p></div>
     <section class="feed-composition">
-      <header class="study-heading"><h2>Если обрезать по центру</h2><p>Включите обрезку. Рамка на превью показывает, что попало бы в ленту. Выключите её, чтобы увидеть мою вёрстку в том же размере.</p></header>
-      <label class="feed-switch"><input type="checkbox" role="switch" data-feed-trim><span>Обрезать превью по центру</span></label>
+      <header class="study-heading"><h2>Если обрезать по центру</h2><p>Включите обрезку и посмотрите, что попадёт в ленту из широкого превью. Размеры всех трёх макетов указаны при высоте 552 пикселя.</p></header>
+      <div class="feed-modes">
+        <label class="feed-switch"><input type="checkbox" role="switch" data-feed-trim><span>Обрезка по центру</span></label>
+        <label class="feed-switch"><input type="checkbox" role="switch" data-rocket-trace><span>Контур состава</span></label>
+      </div>
       <div class="study-choice feed-sizes" data-options>
-      <div class="study-choices" role="group" aria-label="Событие"><button type="button" data-choice="0" aria-pressed="false">Транспорт</button><button type="button" data-choice="1" aria-pressed="true">День науки</button><button type="button" data-choice="2" aria-pressed="false">1 мая</button><button type="button" data-choice="3" aria-pressed="false">Механика</button><button type="button" data-choice="4" aria-pressed="false">Москва</button></div>
+      <div class="study-choices" role="group" aria-label="Событие"><button type="button" data-choice="0" aria-pressed="false"><span id="format-transport">Транспорт</span></button><button type="button" data-choice="1" aria-pressed="false"><span id="format-science">День науки</span></button><button type="button" data-choice="2" aria-pressed="false"><span id="format-may">1 мая</span></button><button type="button" data-choice="3" aria-pressed="false"><span id="format-mechanics">Механика</span></button><button type="button" data-choice="4" aria-pressed="false"><span id="format-city">Москва</span></button><button type="button" data-choice="5" aria-pressed="true"><span id="format-space">Космос</span></button><button type="button" data-choice="6" aria-pressed="false"><span id="format-opzt">ОПЖТ</span></button><button type="button" data-choice="7" aria-pressed="false"><span id="format-quality">Качество</span></button></div>
 
       <div class="study-panels" aria-live="polite">
         <div class="study-panel" data-choice-panel="0" hidden><div class="feed-matrix">
-      <figure class="feed-compact">
-        <figcaption><span><span class="feed-card-name">Карточка</span><span class="feed-crop-name">Центр превью</span></span><span>684 × 552</span></figcaption>
-        <div class="feed-card"><button class="study-image" data-zoom="/media/332f10d439dd-feed-transport-0.webp" type="button" aria-label="Рассмотреть · Карточка · Транспорт"><img src="/media/332f10d439dd-feed-transport-0.webp" srcset="/media/332f10d439dd-feed-transport-0-w480.webp 480w, /media/332f10d439dd-feed-transport-0-w960.webp 960w, /media/332f10d439dd-feed-transport-0.webp 1368w" sizes="(max-width:680px) 84vw, 39vw" alt="Карточка · Транспорт" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-        <div class="feed-crop"><img src="/media/2f8eca9c00c6-feed-transport-1.webp" srcset="/media/2f8eca9c00c6-feed-transport-1-w480.webp 480w, /media/2f8eca9c00c6-feed-transport-1-w960.webp 960w, /media/2f8eca9c00c6-feed-transport-1-w1600.webp 1600w, /media/2f8eca9c00c6-feed-transport-1.webp 2400w" sizes="(max-width:680px) 166vw, 78vw" alt="Центральный фрагмент превью" width="2400" height="936" decoding="async" loading="lazy"></div>
-      </figure>
-      <figure class="feed-preview">
-        <figcaption><span>Превью</span><span>1416 × 552</span></figcaption>
-        <div><button class="study-image" data-zoom="/media/2f8eca9c00c6-feed-transport-1.webp" type="button" aria-label="Рассмотреть · Превью · Транспорт"><img src="/media/2f8eca9c00c6-feed-transport-1.webp" srcset="/media/2f8eca9c00c6-feed-transport-1-w480.webp 480w, /media/2f8eca9c00c6-feed-transport-1-w960.webp 960w, /media/2f8eca9c00c6-feed-transport-1-w1600.webp 1600w, /media/2f8eca9c00c6-feed-transport-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Превью · Транспорт" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-      </figure>
-      <figure class="feed-header">
-        <figcaption><span>Шапка</span><span>1665 × 552</span></figcaption>
-        <button class="study-image" data-zoom="/media/9c1409711574-feed-transport-2.webp" type="button" aria-label="Рассмотреть · Шапка · Транспорт"><img src="/media/9c1409711574-feed-transport-2.webp" srcset="/media/9c1409711574-feed-transport-2-w480.webp 480w, /media/9c1409711574-feed-transport-2-w960.webp 960w, /media/9c1409711574-feed-transport-2-w1600.webp 1600w, /media/9c1409711574-feed-transport-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Шапка · Транспорт" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
-      </figure>
-      <p>После обрезки красная черта исчезает, а заголовок оказывается у левого края. В карточке я разбил подпись на три строки и сдвинул поезд вниз. В шапке весь транспорт собрал справа, оставив слева место под текст.</p>
-    </div></div>
-<div class="study-panel" data-choice-panel="1"><div class="feed-matrix">
-      <figure class="feed-compact">
-        <figcaption><span><span class="feed-card-name">Карточка</span><span class="feed-crop-name">Центр превью</span></span><span>684 × 552</span></figcaption>
-        <div class="feed-card"><button class="study-image" data-zoom="/media/0d7de7de92f1-feed-science-0.webp" type="button" aria-label="Рассмотреть · Карточка · День науки"><img src="/media/0d7de7de92f1-feed-science-0.webp" srcset="/media/0d7de7de92f1-feed-science-0-w480.webp 480w, /media/0d7de7de92f1-feed-science-0-w960.webp 960w, /media/0d7de7de92f1-feed-science-0.webp 1368w" sizes="(max-width:680px) 84vw, 39vw" alt="Карточка · День науки" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-        <div class="feed-crop"><img src="/media/13976a7c4763-feed-science-1.webp" srcset="/media/13976a7c4763-feed-science-1-w480.webp 480w, /media/13976a7c4763-feed-science-1-w960.webp 960w, /media/13976a7c4763-feed-science-1-w1600.webp 1600w, /media/13976a7c4763-feed-science-1.webp 2400w" sizes="(max-width:680px) 166vw, 78vw" alt="Центральный фрагмент превью" width="2400" height="936" decoding="async" loading="lazy"></div>
-      </figure>
-      <figure class="feed-preview">
-        <figcaption><span>Превью</span><span>1416 × 552</span></figcaption>
-        <div><button class="study-image" data-zoom="/media/13976a7c4763-feed-science-1.webp" type="button" aria-label="Рассмотреть · Превью · День науки"><img src="/media/13976a7c4763-feed-science-1.webp" srcset="/media/13976a7c4763-feed-science-1-w480.webp 480w, /media/13976a7c4763-feed-science-1-w960.webp 960w, /media/13976a7c4763-feed-science-1-w1600.webp 1600w, /media/13976a7c4763-feed-science-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Превью · День науки" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-      </figure>
-      <figure class="feed-header">
-        <figcaption><span>Шапка</span><span>1665 × 552</span></figcaption>
-        <button class="study-image" data-zoom="/media/5ac166b8f857-feed-science-2.webp" type="button" aria-label="Рассмотреть · Шапка · День науки"><img src="/media/5ac166b8f857-feed-science-2.webp" srcset="/media/5ac166b8f857-feed-science-2-w480.webp 480w, /media/5ac166b8f857-feed-science-2-w960.webp 960w, /media/5ac166b8f857-feed-science-2-w1600.webp 1600w, /media/5ac166b8f857-feed-science-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Шапка · День науки" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
-      </figure>
-      <p>Вместо электронов вокруг ядра идут поезда. При обрезке спирали ДНК почти пропадают. Я приблизил их к центру карточки и оставил над ядром две строки текста.</p>
-    </div></div>
+        <figure class="feed-compact">
+          <figcaption><span><span class="feed-card-name">Карточка</span><span class="feed-crop-name">Центр превью</span></span><span>684 × 552</span></figcaption>
+          <div class="feed-card"><button class="study-image" data-zoom="/media/332f10d439dd-feed-transport-0.webp" type="button" aria-label="Рассмотреть · Карточка · Транспорт"><img src="/media/332f10d439dd-feed-transport-0.webp" srcset="/media/332f10d439dd-feed-transport-0-w480.webp 480w, /media/332f10d439dd-feed-transport-0-w960.webp 960w, /media/332f10d439dd-feed-transport-0.webp 1368w" sizes="(max-width:680px) 90vw, 39vw" alt="Карточка · Транспорт" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+          <div class="feed-crop"><img src="/media/2f8eca9c00c6-feed-transport-1.webp" srcset="/media/2f8eca9c00c6-feed-transport-1-w480.webp 480w, /media/2f8eca9c00c6-feed-transport-1-w960.webp 960w, /media/2f8eca9c00c6-feed-transport-1-w1600.webp 1600w, /media/2f8eca9c00c6-feed-transport-1.webp 2400w" sizes="(max-width:680px) 186vw, 78vw" alt="Центральный фрагмент превью" width="2400" height="936" decoding="async" loading="lazy"></div>
+        </figure>
+        <figure class="feed-preview">
+          <figcaption><span>Превью</span><span>1416 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/2f8eca9c00c6-feed-transport-1.webp" type="button" aria-label="Рассмотреть · Превью · Транспорт"><img src="/media/2f8eca9c00c6-feed-transport-1.webp" srcset="/media/2f8eca9c00c6-feed-transport-1-w480.webp 480w, /media/2f8eca9c00c6-feed-transport-1-w960.webp 960w, /media/2f8eca9c00c6-feed-transport-1-w1600.webp 1600w, /media/2f8eca9c00c6-feed-transport-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Превью · Транспорт" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <figure class="feed-header">
+          <figcaption><span>Шапка</span><span>1665 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/9c1409711574-feed-transport-2.webp" type="button" aria-label="Рассмотреть · Шапка · Транспорт"><img src="/media/9c1409711574-feed-transport-2.webp" srcset="/media/9c1409711574-feed-transport-2-w480.webp 480w, /media/9c1409711574-feed-transport-2-w960.webp 960w, /media/9c1409711574-feed-transport-2-w1600.webp 1600w, /media/9c1409711574-feed-transport-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Шапка · Транспорт" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <div class="feed-reading"><p>После обрезки красная черта исчезает, а заголовок оказывается у левого края. В карточке я разбил подпись на три строки и сдвинул поезд вниз. В шапке весь транспорт собрал справа, оставив слева место под текст.</p></div>
+      </div></div>
+<div class="study-panel" data-choice-panel="1" hidden><div class="feed-matrix">
+        <figure class="feed-compact">
+          <figcaption><span><span class="feed-card-name">Карточка</span><span class="feed-crop-name">Центр превью</span></span><span>684 × 552</span></figcaption>
+          <div class="feed-card"><button class="study-image" data-zoom="/media/0d7de7de92f1-feed-science-0.webp" type="button" aria-label="Рассмотреть · Карточка · День науки"><img src="/media/0d7de7de92f1-feed-science-0.webp" srcset="/media/0d7de7de92f1-feed-science-0-w480.webp 480w, /media/0d7de7de92f1-feed-science-0-w960.webp 960w, /media/0d7de7de92f1-feed-science-0.webp 1368w" sizes="(max-width:680px) 90vw, 39vw" alt="Карточка · День науки" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+          <div class="feed-crop"><img src="/media/13976a7c4763-feed-science-1.webp" srcset="/media/13976a7c4763-feed-science-1-w480.webp 480w, /media/13976a7c4763-feed-science-1-w960.webp 960w, /media/13976a7c4763-feed-science-1-w1600.webp 1600w, /media/13976a7c4763-feed-science-1.webp 2400w" sizes="(max-width:680px) 186vw, 78vw" alt="Центральный фрагмент превью" width="2400" height="936" decoding="async" loading="lazy"></div>
+        </figure>
+        <figure class="feed-preview">
+          <figcaption><span>Превью</span><span>1416 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/13976a7c4763-feed-science-1.webp" type="button" aria-label="Рассмотреть · Превью · День науки"><img src="/media/13976a7c4763-feed-science-1.webp" srcset="/media/13976a7c4763-feed-science-1-w480.webp 480w, /media/13976a7c4763-feed-science-1-w960.webp 960w, /media/13976a7c4763-feed-science-1-w1600.webp 1600w, /media/13976a7c4763-feed-science-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Превью · День науки" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <figure class="feed-header">
+          <figcaption><span>Шапка</span><span>1665 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/5ac166b8f857-feed-science-2.webp" type="button" aria-label="Рассмотреть · Шапка · День науки"><img src="/media/5ac166b8f857-feed-science-2.webp" srcset="/media/5ac166b8f857-feed-science-2-w480.webp 480w, /media/5ac166b8f857-feed-science-2-w960.webp 960w, /media/5ac166b8f857-feed-science-2-w1600.webp 1600w, /media/5ac166b8f857-feed-science-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Шапка · День науки" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <div class="feed-reading"><p>Вместо электронов вокруг ядра идут поезда. При обрезке спирали ДНК почти пропадают. Я приблизил их к центру карточки и оставил над ядром две строки текста.</p></div>
+      </div></div>
 <div class="study-panel" data-choice-panel="2" hidden><div class="feed-matrix">
-      <figure class="feed-compact">
-        <figcaption><span><span class="feed-card-name">Карточка</span><span class="feed-crop-name">Центр превью</span></span><span>684 × 552</span></figcaption>
-        <div class="feed-card"><button class="study-image" data-zoom="/media/3ab1143cb8b8-feed-first-0.webp" type="button" aria-label="Рассмотреть · Карточка · 1 мая"><img src="/media/3ab1143cb8b8-feed-first-0.webp" srcset="/media/3ab1143cb8b8-feed-first-0-w480.webp 480w, /media/3ab1143cb8b8-feed-first-0-w960.webp 960w, /media/3ab1143cb8b8-feed-first-0-w1600.webp 1600w, /media/3ab1143cb8b8-feed-first-0.webp 2052w" sizes="(max-width:680px) 84vw, 39vw" alt="Карточка · 1 мая" width="2052" height="1656" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-        <div class="feed-crop"><img src="/media/ce84d55fda6b-feed-first-1.webp" srcset="/media/ce84d55fda6b-feed-first-1-w480.webp 480w, /media/ce84d55fda6b-feed-first-1-w960.webp 960w, /media/ce84d55fda6b-feed-first-1-w1600.webp 1600w, /media/ce84d55fda6b-feed-first-1.webp 2400w" sizes="(max-width:680px) 166vw, 78vw" alt="Центральный фрагмент превью" width="2400" height="936" decoding="async" loading="lazy"></div>
-      </figure>
-      <figure class="feed-preview">
-        <figcaption><span>Превью</span><span>1416 × 552</span></figcaption>
-        <div><button class="study-image" data-zoom="/media/ce84d55fda6b-feed-first-1.webp" type="button" aria-label="Рассмотреть · Превью · 1 мая"><img src="/media/ce84d55fda6b-feed-first-1.webp" srcset="/media/ce84d55fda6b-feed-first-1-w480.webp 480w, /media/ce84d55fda6b-feed-first-1-w960.webp 960w, /media/ce84d55fda6b-feed-first-1-w1600.webp 1600w, /media/ce84d55fda6b-feed-first-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Превью · 1 мая" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-      </figure>
-      <figure class="feed-header">
-        <figcaption><span>Шапка</span><span>1665 × 552</span></figcaption>
-        <button class="study-image" data-zoom="/media/43cd6b8e9282-feed-first-2.webp" type="button" aria-label="Рассмотреть · Шапка · 1 мая"><img src="/media/43cd6b8e9282-feed-first-2.webp" srcset="/media/43cd6b8e9282-feed-first-2-w480.webp 480w, /media/43cd6b8e9282-feed-first-2-w960.webp 960w, /media/43cd6b8e9282-feed-first-2-w1600.webp 1600w, /media/43cd6b8e9282-feed-first-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Шапка · 1 мая" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
-      </figure>
-      <p>Красная единица держит левый край коллажа. Я перенёс её вместе с подписью и фигурой со знаменем как единый блок. В шапке этот блок целиком уходит вправо.</p>
-    </div></div>
+        <figure class="feed-compact">
+          <figcaption><span><span class="feed-card-name">Карточка</span><span class="feed-crop-name">Центр превью</span></span><span>684 × 552</span></figcaption>
+          <div class="feed-card"><button class="study-image" data-zoom="/media/3ab1143cb8b8-feed-first-0.webp" type="button" aria-label="Рассмотреть · Карточка · 1 мая"><img src="/media/3ab1143cb8b8-feed-first-0.webp" srcset="/media/3ab1143cb8b8-feed-first-0-w480.webp 480w, /media/3ab1143cb8b8-feed-first-0-w960.webp 960w, /media/3ab1143cb8b8-feed-first-0-w1600.webp 1600w, /media/3ab1143cb8b8-feed-first-0.webp 2052w" sizes="(max-width:680px) 90vw, 39vw" alt="Карточка · 1 мая" width="2052" height="1656" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+          <div class="feed-crop"><img src="/media/ce84d55fda6b-feed-first-1.webp" srcset="/media/ce84d55fda6b-feed-first-1-w480.webp 480w, /media/ce84d55fda6b-feed-first-1-w960.webp 960w, /media/ce84d55fda6b-feed-first-1-w1600.webp 1600w, /media/ce84d55fda6b-feed-first-1.webp 2400w" sizes="(max-width:680px) 186vw, 78vw" alt="Центральный фрагмент превью" width="2400" height="936" decoding="async" loading="lazy"></div>
+        </figure>
+        <figure class="feed-preview">
+          <figcaption><span>Превью</span><span>1416 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/ce84d55fda6b-feed-first-1.webp" type="button" aria-label="Рассмотреть · Превью · 1 мая"><img src="/media/ce84d55fda6b-feed-first-1.webp" srcset="/media/ce84d55fda6b-feed-first-1-w480.webp 480w, /media/ce84d55fda6b-feed-first-1-w960.webp 960w, /media/ce84d55fda6b-feed-first-1-w1600.webp 1600w, /media/ce84d55fda6b-feed-first-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Превью · 1 мая" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <figure class="feed-header">
+          <figcaption><span>Шапка</span><span>1665 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/43cd6b8e9282-feed-first-2.webp" type="button" aria-label="Рассмотреть · Шапка · 1 мая"><img src="/media/43cd6b8e9282-feed-first-2.webp" srcset="/media/43cd6b8e9282-feed-first-2-w480.webp 480w, /media/43cd6b8e9282-feed-first-2-w960.webp 960w, /media/43cd6b8e9282-feed-first-2-w1600.webp 1600w, /media/43cd6b8e9282-feed-first-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Шапка · 1 мая" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <div class="feed-reading"><p>Обрезка по центру задевает начало слова «МАЯ». Я сдвинул единицу и подпись вправо, а скульптуру оставил над толпой. Так края плаката остаются видны даже в узкой карточке.</p><a class="feed-other" href="/projects/social-motion-collection/#may-in-motion">Как собирается коллаж <span aria-hidden="true">↗</span></a></div>
+      </div></div>
 <div class="study-panel" data-choice-panel="3" hidden><div class="feed-matrix">
-      <figure class="feed-compact">
-        <figcaption><span><span class="feed-card-name">Карточка</span><span class="feed-crop-name">Центр превью</span></span><span>684 × 552</span></figcaption>
-        <div class="feed-card"><button class="study-image" data-zoom="/media/156a1fa945b5-feed-tools-0.webp" type="button" aria-label="Рассмотреть · Карточка · Механика"><img src="/media/156a1fa945b5-feed-tools-0.webp" srcset="/media/156a1fa945b5-feed-tools-0-w480.webp 480w, /media/156a1fa945b5-feed-tools-0-w960.webp 960w, /media/156a1fa945b5-feed-tools-0.webp 1368w" sizes="(max-width:680px) 84vw, 39vw" alt="Карточка · Механика" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-        <div class="feed-crop"><img src="/media/fb05a66ae7e0-feed-tools-1.webp" srcset="/media/fb05a66ae7e0-feed-tools-1-w480.webp 480w, /media/fb05a66ae7e0-feed-tools-1-w960.webp 960w, /media/fb05a66ae7e0-feed-tools-1-w1600.webp 1600w, /media/fb05a66ae7e0-feed-tools-1.webp 2400w" sizes="(max-width:680px) 166vw, 78vw" alt="Центральный фрагмент превью" width="2400" height="936" decoding="async" loading="lazy"></div>
-      </figure>
-      <figure class="feed-preview">
-        <figcaption><span>Превью</span><span>1416 × 552</span></figcaption>
-        <div><button class="study-image" data-zoom="/media/fb05a66ae7e0-feed-tools-1.webp" type="button" aria-label="Рассмотреть · Превью · Механика"><img src="/media/fb05a66ae7e0-feed-tools-1.webp" srcset="/media/fb05a66ae7e0-feed-tools-1-w480.webp 480w, /media/fb05a66ae7e0-feed-tools-1-w960.webp 960w, /media/fb05a66ae7e0-feed-tools-1-w1600.webp 1600w, /media/fb05a66ae7e0-feed-tools-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Превью · Механика" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-      </figure>
-      <figure class="feed-header">
-        <figcaption><span>Шапка</span><span>1665 × 552</span></figcaption>
-        <button class="study-image" data-zoom="/media/7a05e9e2f58f-feed-tools-2.webp" type="button" aria-label="Рассмотреть · Шапка · Механика"><img src="/media/7a05e9e2f58f-feed-tools-2.webp" srcset="/media/7a05e9e2f58f-feed-tools-2-w480.webp 480w, /media/7a05e9e2f58f-feed-tools-2-w960.webp 960w, /media/7a05e9e2f58f-feed-tools-2-w1600.webp 1600w, /media/7a05e9e2f58f-feed-tools-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Шапка · Механика" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
-      </figure>
-      <p>Красный круг связывает инструменты. В карточке я увеличил его почти до ширины заголовка, а мелкие шестерёнки вывел за край. Так у инструментов остаётся крупный силуэт даже в небольшой карточке.</p>
-    </div></div>
+        <figure class="feed-compact">
+          <figcaption><span><span class="feed-card-name">Карточка</span><span class="feed-crop-name">Центр превью</span></span><span>684 × 552</span></figcaption>
+          <div class="feed-card"><button class="study-image" data-zoom="/media/156a1fa945b5-feed-tools-0.webp" type="button" aria-label="Рассмотреть · Карточка · Механика"><img src="/media/156a1fa945b5-feed-tools-0.webp" srcset="/media/156a1fa945b5-feed-tools-0-w480.webp 480w, /media/156a1fa945b5-feed-tools-0-w960.webp 960w, /media/156a1fa945b5-feed-tools-0.webp 1368w" sizes="(max-width:680px) 90vw, 39vw" alt="Карточка · Механика" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+          <div class="feed-crop"><img src="/media/fb05a66ae7e0-feed-tools-1.webp" srcset="/media/fb05a66ae7e0-feed-tools-1-w480.webp 480w, /media/fb05a66ae7e0-feed-tools-1-w960.webp 960w, /media/fb05a66ae7e0-feed-tools-1-w1600.webp 1600w, /media/fb05a66ae7e0-feed-tools-1.webp 2400w" sizes="(max-width:680px) 186vw, 78vw" alt="Центральный фрагмент превью" width="2400" height="936" decoding="async" loading="lazy"></div>
+        </figure>
+        <figure class="feed-preview">
+          <figcaption><span>Превью</span><span>1416 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/fb05a66ae7e0-feed-tools-1.webp" type="button" aria-label="Рассмотреть · Превью · Механика"><img src="/media/fb05a66ae7e0-feed-tools-1.webp" srcset="/media/fb05a66ae7e0-feed-tools-1-w480.webp 480w, /media/fb05a66ae7e0-feed-tools-1-w960.webp 960w, /media/fb05a66ae7e0-feed-tools-1-w1600.webp 1600w, /media/fb05a66ae7e0-feed-tools-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Превью · Механика" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <figure class="feed-header">
+          <figcaption><span>Шапка</span><span>1665 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/7a05e9e2f58f-feed-tools-2.webp" type="button" aria-label="Рассмотреть · Шапка · Механика"><img src="/media/7a05e9e2f58f-feed-tools-2.webp" srcset="/media/7a05e9e2f58f-feed-tools-2-w480.webp 480w, /media/7a05e9e2f58f-feed-tools-2-w960.webp 960w, /media/7a05e9e2f58f-feed-tools-2-w1600.webp 1600w, /media/7a05e9e2f58f-feed-tools-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Шапка · Механика" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <div class="feed-reading"><p>Красный круг связывает инструменты. В карточке я увеличил его почти до ширины заголовка, а мелкие шестерёнки вывел за край. Так у инструментов остаётся крупный силуэт даже в небольшой карточке.</p></div>
+      </div></div>
 <div class="study-panel" data-choice-panel="4" hidden><div class="feed-matrix">
-      <figure class="feed-compact">
-        <figcaption><span><span class="feed-card-name">Карточка</span><span class="feed-crop-name">Центр превью</span></span><span>684 × 552</span></figcaption>
-        <div class="feed-card"><button class="study-image" data-zoom="/media/479663405fe0-feed-city-0.webp" type="button" aria-label="Рассмотреть · Карточка · Москва"><img src="/media/479663405fe0-feed-city-0.webp" srcset="/media/479663405fe0-feed-city-0-w480.webp 480w, /media/479663405fe0-feed-city-0-w960.webp 960w, /media/479663405fe0-feed-city-0.webp 1368w" sizes="(max-width:680px) 84vw, 39vw" alt="Карточка · Москва" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-        <div class="feed-crop"><img src="/media/6bb2150b82c7-feed-city-1.webp" srcset="/media/6bb2150b82c7-feed-city-1-w480.webp 480w, /media/6bb2150b82c7-feed-city-1-w960.webp 960w, /media/6bb2150b82c7-feed-city-1-w1600.webp 1600w, /media/6bb2150b82c7-feed-city-1.webp 2400w" sizes="(max-width:680px) 166vw, 78vw" alt="Центральный фрагмент превью" width="2400" height="936" decoding="async" loading="lazy"></div>
-      </figure>
-      <figure class="feed-preview">
-        <figcaption><span>Превью</span><span>1416 × 552</span></figcaption>
-        <div><button class="study-image" data-zoom="/media/6bb2150b82c7-feed-city-1.webp" type="button" aria-label="Рассмотреть · Превью · Москва"><img src="/media/6bb2150b82c7-feed-city-1.webp" srcset="/media/6bb2150b82c7-feed-city-1-w480.webp 480w, /media/6bb2150b82c7-feed-city-1-w960.webp 960w, /media/6bb2150b82c7-feed-city-1-w1600.webp 1600w, /media/6bb2150b82c7-feed-city-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Превью · Москва" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-      </figure>
-      <figure class="feed-header">
-        <figcaption><span>Шапка</span><span>1665 × 552</span></figcaption>
-        <button class="study-image" data-zoom="/media/fd2297dfcbef-feed-city-2.webp" type="button" aria-label="Рассмотреть · Шапка · Москва"><img src="/media/fd2297dfcbef-feed-city-2.webp" srcset="/media/fd2297dfcbef-feed-city-2-w480.webp 480w, /media/fd2297dfcbef-feed-city-2-w960.webp 960w, /media/fd2297dfcbef-feed-city-2-w1600.webp 1600w, /media/fd2297dfcbef-feed-city-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Шапка · Москва" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
-      </figure>
-      <p>Я вынес «Москва!» на вторую строку, чтобы справа осталось место для шпиля. Башню и купола подготовил с помощью ИИ, а в Figma менял их масштаб и положение в каждом формате.</p>
-    </div></div>
+        <figure class="feed-compact">
+          <figcaption><span><span class="feed-card-name">Карточка</span><span class="feed-crop-name">Центр превью</span></span><span>684 × 552</span></figcaption>
+          <div class="feed-card"><button class="study-image" data-zoom="/media/479663405fe0-feed-city-0.webp" type="button" aria-label="Рассмотреть · Карточка · Москва"><img src="/media/479663405fe0-feed-city-0.webp" srcset="/media/479663405fe0-feed-city-0-w480.webp 480w, /media/479663405fe0-feed-city-0-w960.webp 960w, /media/479663405fe0-feed-city-0.webp 1368w" sizes="(max-width:680px) 90vw, 39vw" alt="Карточка · Москва" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+          <div class="feed-crop"><img src="/media/6bb2150b82c7-feed-city-1.webp" srcset="/media/6bb2150b82c7-feed-city-1-w480.webp 480w, /media/6bb2150b82c7-feed-city-1-w960.webp 960w, /media/6bb2150b82c7-feed-city-1-w1600.webp 1600w, /media/6bb2150b82c7-feed-city-1.webp 2400w" sizes="(max-width:680px) 186vw, 78vw" alt="Центральный фрагмент превью" width="2400" height="936" decoding="async" loading="lazy"></div>
+        </figure>
+        <figure class="feed-preview">
+          <figcaption><span>Превью</span><span>1416 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/6bb2150b82c7-feed-city-1.webp" type="button" aria-label="Рассмотреть · Превью · Москва"><img src="/media/6bb2150b82c7-feed-city-1.webp" srcset="/media/6bb2150b82c7-feed-city-1-w480.webp 480w, /media/6bb2150b82c7-feed-city-1-w960.webp 960w, /media/6bb2150b82c7-feed-city-1-w1600.webp 1600w, /media/6bb2150b82c7-feed-city-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Превью · Москва" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <figure class="feed-header">
+          <figcaption><span>Шапка</span><span>1665 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/fd2297dfcbef-feed-city-2.webp" type="button" aria-label="Рассмотреть · Шапка · Москва"><img src="/media/fd2297dfcbef-feed-city-2.webp" srcset="/media/fd2297dfcbef-feed-city-2-w480.webp 480w, /media/fd2297dfcbef-feed-city-2-w960.webp 960w, /media/fd2297dfcbef-feed-city-2-w1600.webp 1600w, /media/fd2297dfcbef-feed-city-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Шапка · Москва" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <div class="feed-reading"><p>Я вынес «Москва!» на вторую строку, чтобы справа осталось место для шпиля. Башню и купола подготовил с помощью ИИ, а в Figma менял их масштаб и положение в каждом формате.</p></div>
+      </div></div>
+<div class="study-panel" data-choice-panel="5"><div class="feed-matrix">
+        <figure class="feed-compact">
+          <figcaption><span><span class="feed-card-name">Карточка</span><span class="feed-crop-name">Центр превью</span></span><span>684 × 552</span></figcaption>
+          <div class="feed-card"><button class="study-image" data-zoom="/media/44ea5455fad8-feed-rocket-0.webp" type="button" aria-label="Рассмотреть · День космонавтики. Локомотив везёт ракету к стартовой площадке"><img src="/media/44ea5455fad8-feed-rocket-0.webp" srcset="/media/44ea5455fad8-feed-rocket-0-w480.webp 480w, /media/44ea5455fad8-feed-rocket-0-w960.webp 960w, /media/44ea5455fad8-feed-rocket-0.webp 1368w" sizes="(max-width:680px) 90vw, 39vw" alt="День космонавтики. Локомотив везёт ракету к стартовой площадке" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><span class="feed-outline" style="--train-left:8.6959%;--train-top:63.8062%;--train-width:86.2703%">
+        <span class="feed-ruler">86 % ширины</span>
+        <img src="/media/683449a6809b-feed-rocket-line.webp" srcset="/media/683449a6809b-feed-rocket-line-w480.webp 480w, /media/683449a6809b-feed-rocket-line-w960.webp 960w, /media/683449a6809b-feed-rocket-line.webp 1177w" sizes="(max-width:680px) 90vw, 36vw" alt="" width="1177" height="256" decoding="async" loading="lazy">
+      </span></div>
+          <div class="feed-crop"><img src="/media/7471ddda49fc-feed-rocket-1.webp" srcset="/media/7471ddda49fc-feed-rocket-1-w480.webp 480w, /media/7471ddda49fc-feed-rocket-1-w960.webp 960w, /media/7471ddda49fc-feed-rocket-1-w1600.webp 1600w, /media/7471ddda49fc-feed-rocket-1.webp 2400w" sizes="(max-width:680px) 186vw, 78vw" alt="Центральный фрагмент превью" width="2400" height="936" decoding="async" loading="lazy"><span class="feed-outline" style="--train-left:3.4137%;--train-top:67.9275%;--train-width:94.8999%">
+        <span class="feed-ruler">95 % ширины</span>
+        <img src="/media/683449a6809b-feed-rocket-line.webp" srcset="/media/683449a6809b-feed-rocket-line-w480.webp 480w, /media/683449a6809b-feed-rocket-line-w960.webp 960w, /media/683449a6809b-feed-rocket-line.webp 1177w" sizes="(max-width:680px) 90vw, 36vw" alt="" width="1177" height="256" decoding="async" loading="lazy">
+      </span></div>
+        </figure>
+        <figure class="feed-preview">
+          <figcaption><span>Превью</span><span>1416 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/7471ddda49fc-feed-rocket-1.webp" type="button" aria-label="Рассмотреть · Превью · Космос"><img src="/media/7471ddda49fc-feed-rocket-1.webp" srcset="/media/7471ddda49fc-feed-rocket-1-w480.webp 480w, /media/7471ddda49fc-feed-rocket-1-w960.webp 960w, /media/7471ddda49fc-feed-rocket-1-w1600.webp 1600w, /media/7471ddda49fc-feed-rocket-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Превью · Космос" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><span class="feed-outline" style="--train-left:27.4965%;--train-top:67.9275%;--train-width:45.8415%">
+        <span class="feed-ruler">46 % ширины</span>
+        <img src="/media/683449a6809b-feed-rocket-line.webp" srcset="/media/683449a6809b-feed-rocket-line-w480.webp 480w, /media/683449a6809b-feed-rocket-line-w960.webp 960w, /media/683449a6809b-feed-rocket-line.webp 1177w" sizes="(max-width:680px) 90vw, 36vw" alt="" width="1177" height="256" decoding="async" loading="lazy">
+      </span></div>
+        </figure>
+        <figure class="feed-header">
+          <figcaption><span>Шапка</span><span>1665 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/4cdbead392c1-feed-rocket-2.webp" type="button" aria-label="Рассмотреть · Шапка · Космос"><img src="/media/4cdbead392c1-feed-rocket-2.webp" srcset="/media/4cdbead392c1-feed-rocket-2-w480.webp 480w, /media/4cdbead392c1-feed-rocket-2-w960.webp 960w, /media/4cdbead392c1-feed-rocket-2-w1600.webp 1600w, /media/4cdbead392c1-feed-rocket-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Шапка · Космос" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><span class="feed-outline" style="--train-left:50.3928%;--train-top:58.3777%;--train-width:49.7450%">
+        <span class="feed-ruler">50 % ширины</span>
+        <img src="/media/683449a6809b-feed-rocket-line.webp" srcset="/media/683449a6809b-feed-rocket-line-w480.webp 480w, /media/683449a6809b-feed-rocket-line-w960.webp 960w, /media/683449a6809b-feed-rocket-line.webp 1177w" sizes="(max-width:680px) 90vw, 36vw" alt="" width="1177" height="256" decoding="async" loading="lazy">
+      </span></div>
+        </figure>
+        <div class="feed-reading"><p>Ко Дню космонавтики я показал путь ракеты к месту старта по рельсам. В ленте состав тянется почти от края до края. В шапке я увеличил рисунок и сместил его вправо. Для заголовка осталась вся левая половина.</p><a class="feed-other" href="/projects/social-motion-collection/#space-in-motion">Космонавт и Земля в юбилейном ролике <span aria-hidden="true">↗</span></a></div>
+      </div></div>
+<div class="study-panel" data-choice-panel="6" hidden><div class="feed-matrix">
+        <figure class="feed-compact">
+          <figcaption><span><span class="feed-card-name">Карточка</span><span class="feed-crop-name">Центр превью</span></span><span>684 × 552</span></figcaption>
+          <div class="feed-card"><button class="study-image" data-zoom="/media/80d41f7334ba-feed-industry-0.webp" type="button" aria-label="Рассмотреть · Поздравление ОПЖТ с 19-летием. Поезд и силуэт города"><img src="/media/80d41f7334ba-feed-industry-0.webp" srcset="/media/80d41f7334ba-feed-industry-0-w480.webp 480w, /media/80d41f7334ba-feed-industry-0-w960.webp 960w, /media/80d41f7334ba-feed-industry-0.webp 1368w" sizes="(max-width:680px) 90vw, 39vw" alt="Поздравление ОПЖТ с 19-летием. Поезд и силуэт города" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+          <div class="feed-crop"><img src="/media/c1ef9f49847f-feed-industry-1.webp" srcset="/media/c1ef9f49847f-feed-industry-1-w480.webp 480w, /media/c1ef9f49847f-feed-industry-1-w960.webp 960w, /media/c1ef9f49847f-feed-industry-1-w1600.webp 1600w, /media/c1ef9f49847f-feed-industry-1.webp 2400w" sizes="(max-width:680px) 186vw, 78vw" alt="Центральный фрагмент превью" width="2400" height="936" decoding="async" loading="lazy"></div>
+        </figure>
+        <figure class="feed-preview">
+          <figcaption><span>Превью</span><span>1416 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/c1ef9f49847f-feed-industry-1.webp" type="button" aria-label="Рассмотреть · Превью · ОПЖТ"><img src="/media/c1ef9f49847f-feed-industry-1.webp" srcset="/media/c1ef9f49847f-feed-industry-1-w480.webp 480w, /media/c1ef9f49847f-feed-industry-1-w960.webp 960w, /media/c1ef9f49847f-feed-industry-1-w1600.webp 1600w, /media/c1ef9f49847f-feed-industry-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Превью · ОПЖТ" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <figure class="feed-header">
+          <figcaption><span>Шапка</span><span>1665 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/3829e238696b-feed-industry-2.webp" type="button" aria-label="Рассмотреть · Шапка · ОПЖТ"><img src="/media/3829e238696b-feed-industry-2.webp" srcset="/media/3829e238696b-feed-industry-2-w480.webp 480w, /media/3829e238696b-feed-industry-2-w960.webp 960w, /media/3829e238696b-feed-industry-2-w1600.webp 1600w, /media/3829e238696b-feed-industry-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Шапка · ОПЖТ" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <div class="feed-reading"><p>В тесном кадре длинное название организации конкурирует с датой. Я поставил логотип над числом 19 и направил к нему рельсы. В широкой шапке сохранил эту пару, сдвинув её вправо вместе с поездом.</p><a class="feed-other" href="/projects/social-motion-collection/#opzt-in-motion">Как придать поезду скорость <span aria-hidden="true">↗</span></a></div>
+      </div></div>
+<div class="study-panel" data-choice-panel="7" hidden><div class="feed-matrix">
+        <figure class="feed-compact">
+          <figcaption><span><span class="feed-card-name">Карточка</span><span class="feed-crop-name">Центр превью</span></span><span>684 × 552</span></figcaption>
+          <div class="feed-card"><button class="study-image" data-zoom="/media/aa32f94cc3ac-feed-world-0.webp" type="button" aria-label="Рассмотреть · Карточка · Качество"><img src="/media/aa32f94cc3ac-feed-world-0.webp" srcset="/media/aa32f94cc3ac-feed-world-0-w480.webp 480w, /media/aa32f94cc3ac-feed-world-0-w960.webp 960w, /media/aa32f94cc3ac-feed-world-0.webp 1368w" sizes="(max-width:680px) 90vw, 39vw" alt="Карточка · Качество" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+          <div class="feed-crop"><img src="/media/b702e2c826bb-feed-world-1.webp" srcset="/media/b702e2c826bb-feed-world-1-w480.webp 480w, /media/b702e2c826bb-feed-world-1-w960.webp 960w, /media/b702e2c826bb-feed-world-1-w1600.webp 1600w, /media/b702e2c826bb-feed-world-1.webp 2400w" sizes="(max-width:680px) 186vw, 78vw" alt="Центральный фрагмент превью" width="2400" height="936" decoding="async" loading="lazy"></div>
+        </figure>
+        <figure class="feed-preview">
+          <figcaption><span>Превью</span><span>1416 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/b702e2c826bb-feed-world-1.webp" type="button" aria-label="Рассмотреть · Превью · Качество"><img src="/media/b702e2c826bb-feed-world-1.webp" srcset="/media/b702e2c826bb-feed-world-1-w480.webp 480w, /media/b702e2c826bb-feed-world-1-w960.webp 960w, /media/b702e2c826bb-feed-world-1-w1600.webp 1600w, /media/b702e2c826bb-feed-world-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Превью · Качество" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <figure class="feed-header">
+          <figcaption><span>Шапка</span><span>1665 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/3cf36af8a257-feed-world-2.webp" type="button" aria-label="Рассмотреть · Шапка · Качество"><img src="/media/3cf36af8a257-feed-world-2.webp" srcset="/media/3cf36af8a257-feed-world-2-w480.webp 480w, /media/3cf36af8a257-feed-world-2-w960.webp 960w, /media/3cf36af8a257-feed-world-2-w1600.webp 1600w, /media/3cf36af8a257-feed-world-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Шапка · Качество" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <div class="feed-reading"><p>В превью две волны проходят через противоположные углы. При обрезке они исчезают. В карточке я вернул одну волну в правый нижний угол, чтобы отделить её от заголовка и сохранить кольцо из шести значков.</p><a class="feed-other" href="/projects/social-graphics/#quality-in-motion">В каком порядке появляются значки <span aria-hidden="true">↗</span></a></div>
+      </div></div>
       </div>
     </div>
     </section>
@@ -259,7 +322,7 @@
       </div>
     </div>
   </section>
-    <section class="feed-quality" data-feed-cues>
+    <section class="feed-quality" data-feed-cues id="quality-in-motion">
       <div>
         <header class="study-heading"><h2>Шесть знаков вокруг Земли</h2><p>В ролике ко Дню качества я оставил заголовок неподвижным. Пока зритель читает две строки, вокруг Земли по очереди появляются пиктограммы. Нажмите на пару, чтобы остановить ролик в этот момент.</p></header>
         <div class="feed-parts-art" role="group" aria-label="Пиктограммы в ролике">
@@ -290,7 +353,7 @@
     </section>
     <a class="feed-films" href="/projects/social-motion-collection/">«По случаю» · 30 роликов для ленты ↗</a>
   </article>
- <footer class="case-ending"><p>Для пяти событий я подготовил по три макета. В ленте заголовок входит в композицию, а в шапке статьи его можно менять отдельно. Для Дня московского транспорта сделал ещё два ролика под разные форматы.</p>
+ <footer class="case-ending"><p>Я подготовил 24 макета для восьми событий. В карточках заголовок стал частью рисунка, в шапках его можно менять отдельно. Для Дня московского транспорта собрал два ролика под разные форматы.</p>
   <nav aria-label="Другие проекты">
    <a rel="prev" href="/projects/particles-and-orbits/">← Частицы и орбиты</a>
    <a rel="next" href="/projects/social-motion-collection/">По случаю →</a>
@@ -303,5 +366,5 @@
  <p></p>
 </dialog>
 </div>
-<script type="module" src="/assets/story.js?v=8dbe756aef14"></script>
+<script type="module" src="/assets/story.js?v=6e7758a406b3"></script>
 </body></html>

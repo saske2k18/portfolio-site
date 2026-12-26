@@ -3,20 +3,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Social graphics — Daniil Shcherbinin</title>
-<meta name="description" content="News cards, previews and article headers. Five examples of how I adjusted the composition to fit each width.">
+<meta name="description" content="Eight stories for social media and the web. Compare three layouts for each and test a centre crop.">
 <link rel="canonical" href="https://shcherbinin.vercel.app/en/projects/social-graphics/">
 <link rel="alternate" hreflang="ru" href="https://shcherbinin.vercel.app/projects/social-graphics/">
 <link rel="alternate" hreflang="en" href="https://shcherbinin.vercel.app/en/projects/social-graphics/">
 <link rel="alternate" hreflang="x-default" href="https://shcherbinin.vercel.app/projects/social-graphics/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Social graphics — Daniil Shcherbinin">
-<meta property="og:description" content="News cards, previews and article headers. Five examples of how I adjusted the composition to fit each width.">
+<meta property="og:description" content="Eight stories for social media and the web. Compare three layouts for each and test a centre crop.">
 <meta property="og:url" content="https://shcherbinin.vercel.app/en/projects/social-graphics/">
 <meta property="og:image" content="https://shcherbinin.vercel.app/media/a9706a9111c4-feed-rule-3-og.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Social graphics","description":"News cards, previews and article headers. Five examples of how I adjusted the composition to fit each width.","url":"https://shcherbinin.vercel.app/en/projects/social-graphics/","image":"https://shcherbinin.vercel.app/media/a9706a9111c4-feed-rule-3-og.webp","inLanguage":"en","creator":{"@type":"Person","@id":"https://shcherbinin.vercel.app/#person","name":"Daniil Shcherbinin","url":"https://shcherbinin.vercel.app/en/","sameAs":["https://t.me/Saske_2k18"],"jobTitle":"Multimedia designer and art director"},"genre":"Graphic design"}</script>
-<link rel="stylesheet" href="/assets/case-route.css?v=78af0e18dcf7">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Social graphics","description":"Eight stories for social media and the web. Compare three layouts for each and test a centre crop.","url":"https://shcherbinin.vercel.app/en/projects/social-graphics/","image":"https://shcherbinin.vercel.app/media/a9706a9111c4-feed-rule-3-og.webp","inLanguage":"en","creator":{"@type":"Person","@id":"https://shcherbinin.vercel.app/#person","name":"Daniil Shcherbinin","url":"https://shcherbinin.vercel.app/en/","sameAs":["https://t.me/Saske_2k18"],"jobTitle":"Multimedia designer and art director"},"genre":"Graphic design"}</script>
+<link rel="stylesheet" href="/assets/case-route.css?v=f45723e3b85d">
 </head>
 <body class="folio-page">
 <div class="case-root" data-project="social-graphics">
@@ -33,92 +33,155 @@
     </header>
     <div class="feed-lead folio-brief"><p>A story appears in the feed, in a news list and on its own page. The widest layout is more than twice as wide as the narrowest. How do you keep both the headline and the subject in view?</p><p>I composed the artwork in Figma, adjusted the scale of the illustrations and reworked the line breaks. For animation, I separated the vehicles and background into layers.</p></div>
     <section class="feed-composition">
-      <header class="study-heading"><h2>What a centre crop loses</h2><p>Turn on the crop to see which part of the preview would land in the feed. Turn it off to compare my layout at the same size.</p></header>
-      <label class="feed-switch"><input type="checkbox" role="switch" data-feed-trim><span>Crop the preview to the centre</span></label>
+      <header class="study-heading"><h2>What a centre crop loses</h2><p>Turn on the centre crop to see what the feed would show. The three sizes use a common height of 552 pixels.</p></header>
+      <div class="feed-modes">
+        <label class="feed-switch"><input type="checkbox" role="switch" data-feed-trim><span>Centre crop</span></label>
+        <label class="feed-switch"><input type="checkbox" role="switch" data-rocket-trace><span>Train outline</span></label>
+      </div>
       <div class="study-choice feed-sizes" data-options>
-      <div class="study-choices" role="group" aria-label="Event"><button type="button" data-choice="0" aria-pressed="false">Transport</button><button type="button" data-choice="1" aria-pressed="true">Science Day</button><button type="button" data-choice="2" aria-pressed="false">May Day</button><button type="button" data-choice="3" aria-pressed="false">Mechanics</button><button type="button" data-choice="4" aria-pressed="false">Moscow</button></div>
+      <div class="study-choices" role="group" aria-label="Event"><button type="button" data-choice="0" aria-pressed="false"><span id="format-transport">Transport</span></button><button type="button" data-choice="1" aria-pressed="false"><span id="format-science">Science Day</span></button><button type="button" data-choice="2" aria-pressed="false"><span id="format-may">May Day</span></button><button type="button" data-choice="3" aria-pressed="false"><span id="format-mechanics">Mechanics</span></button><button type="button" data-choice="4" aria-pressed="false"><span id="format-city">Moscow</span></button><button type="button" data-choice="5" aria-pressed="true"><span id="format-space">Space</span></button><button type="button" data-choice="6" aria-pressed="false"><span id="format-opzt">OPZhT</span></button><button type="button" data-choice="7" aria-pressed="false"><span id="format-quality">Quality</span></button></div>
 
       <div class="study-panels" aria-live="polite">
         <div class="study-panel" data-choice-panel="0" hidden><div class="feed-matrix">
-      <figure class="feed-compact">
-        <figcaption><span><span class="feed-card-name">Feed card</span><span class="feed-crop-name">Centre crop</span></span><span>684 × 552</span></figcaption>
-        <div class="feed-card"><button class="study-image" data-zoom="/media/332f10d439dd-feed-transport-0.webp" type="button" aria-label="Enlarge · Feed card · Transport"><img src="/media/332f10d439dd-feed-transport-0.webp" srcset="/media/332f10d439dd-feed-transport-0-w480.webp 480w, /media/332f10d439dd-feed-transport-0-w960.webp 960w, /media/332f10d439dd-feed-transport-0.webp 1368w" sizes="(max-width:680px) 84vw, 39vw" alt="Feed card · Transport" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-        <div class="feed-crop"><img src="/media/2f8eca9c00c6-feed-transport-1.webp" srcset="/media/2f8eca9c00c6-feed-transport-1-w480.webp 480w, /media/2f8eca9c00c6-feed-transport-1-w960.webp 960w, /media/2f8eca9c00c6-feed-transport-1-w1600.webp 1600w, /media/2f8eca9c00c6-feed-transport-1.webp 2400w" sizes="(max-width:680px) 166vw, 78vw" alt="Centre of the wide preview" width="2400" height="936" decoding="async" loading="lazy"></div>
-      </figure>
-      <figure class="feed-preview">
-        <figcaption><span>Preview</span><span>1416 × 552</span></figcaption>
-        <div><button class="study-image" data-zoom="/media/2f8eca9c00c6-feed-transport-1.webp" type="button" aria-label="Enlarge · Preview · Transport"><img src="/media/2f8eca9c00c6-feed-transport-1.webp" srcset="/media/2f8eca9c00c6-feed-transport-1-w480.webp 480w, /media/2f8eca9c00c6-feed-transport-1-w960.webp 960w, /media/2f8eca9c00c6-feed-transport-1-w1600.webp 1600w, /media/2f8eca9c00c6-feed-transport-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Preview · Transport" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-      </figure>
-      <figure class="feed-header">
-        <figcaption><span>Article header</span><span>1665 × 552</span></figcaption>
-        <button class="study-image" data-zoom="/media/9c1409711574-feed-transport-2.webp" type="button" aria-label="Enlarge · Header · Transport"><img src="/media/9c1409711574-feed-transport-2.webp" srcset="/media/9c1409711574-feed-transport-2-w480.webp 480w, /media/9c1409711574-feed-transport-2-w960.webp 960w, /media/9c1409711574-feed-transport-2-w1600.webp 1600w, /media/9c1409711574-feed-transport-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Header · Transport" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
-      </figure>
-      <p>A centre crop loses the red rule and leaves the headline against the edge. On the card I split the headline over three lines and moved the train down. In the header the vehicles sit on the right, leaving room for copy on the left.</p>
-    </div></div>
-<div class="study-panel" data-choice-panel="1"><div class="feed-matrix">
-      <figure class="feed-compact">
-        <figcaption><span><span class="feed-card-name">Feed card</span><span class="feed-crop-name">Centre crop</span></span><span>684 × 552</span></figcaption>
-        <div class="feed-card"><button class="study-image" data-zoom="/media/0d7de7de92f1-feed-science-0.webp" type="button" aria-label="Enlarge · Feed card · Science Day"><img src="/media/0d7de7de92f1-feed-science-0.webp" srcset="/media/0d7de7de92f1-feed-science-0-w480.webp 480w, /media/0d7de7de92f1-feed-science-0-w960.webp 960w, /media/0d7de7de92f1-feed-science-0.webp 1368w" sizes="(max-width:680px) 84vw, 39vw" alt="Feed card · Science Day" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-        <div class="feed-crop"><img src="/media/13976a7c4763-feed-science-1.webp" srcset="/media/13976a7c4763-feed-science-1-w480.webp 480w, /media/13976a7c4763-feed-science-1-w960.webp 960w, /media/13976a7c4763-feed-science-1-w1600.webp 1600w, /media/13976a7c4763-feed-science-1.webp 2400w" sizes="(max-width:680px) 166vw, 78vw" alt="Centre of the wide preview" width="2400" height="936" decoding="async" loading="lazy"></div>
-      </figure>
-      <figure class="feed-preview">
-        <figcaption><span>Preview</span><span>1416 × 552</span></figcaption>
-        <div><button class="study-image" data-zoom="/media/13976a7c4763-feed-science-1.webp" type="button" aria-label="Enlarge · Preview · Science Day"><img src="/media/13976a7c4763-feed-science-1.webp" srcset="/media/13976a7c4763-feed-science-1-w480.webp 480w, /media/13976a7c4763-feed-science-1-w960.webp 960w, /media/13976a7c4763-feed-science-1-w1600.webp 1600w, /media/13976a7c4763-feed-science-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Preview · Science Day" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-      </figure>
-      <figure class="feed-header">
-        <figcaption><span>Article header</span><span>1665 × 552</span></figcaption>
-        <button class="study-image" data-zoom="/media/5ac166b8f857-feed-science-2.webp" type="button" aria-label="Enlarge · Header · Science Day"><img src="/media/5ac166b8f857-feed-science-2.webp" srcset="/media/5ac166b8f857-feed-science-2-w480.webp 480w, /media/5ac166b8f857-feed-science-2-w960.webp 960w, /media/5ac166b8f857-feed-science-2-w1600.webp 1600w, /media/5ac166b8f857-feed-science-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Header · Science Day" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
-      </figure>
-      <p>Trains orbit a nucleus. A centre crop loses most of the DNA strands, so I brought them in towards the middle of the card and left room for two lines above the nucleus.</p>
-    </div></div>
+        <figure class="feed-compact">
+          <figcaption><span><span class="feed-card-name">Feed card</span><span class="feed-crop-name">Centre crop</span></span><span>684 × 552</span></figcaption>
+          <div class="feed-card"><button class="study-image" data-zoom="/media/332f10d439dd-feed-transport-0.webp" type="button" aria-label="Enlarge · Feed card · Transport"><img src="/media/332f10d439dd-feed-transport-0.webp" srcset="/media/332f10d439dd-feed-transport-0-w480.webp 480w, /media/332f10d439dd-feed-transport-0-w960.webp 960w, /media/332f10d439dd-feed-transport-0.webp 1368w" sizes="(max-width:680px) 90vw, 39vw" alt="Feed card · Transport" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+          <div class="feed-crop"><img src="/media/2f8eca9c00c6-feed-transport-1.webp" srcset="/media/2f8eca9c00c6-feed-transport-1-w480.webp 480w, /media/2f8eca9c00c6-feed-transport-1-w960.webp 960w, /media/2f8eca9c00c6-feed-transport-1-w1600.webp 1600w, /media/2f8eca9c00c6-feed-transport-1.webp 2400w" sizes="(max-width:680px) 186vw, 78vw" alt="Centre of the wide preview" width="2400" height="936" decoding="async" loading="lazy"></div>
+        </figure>
+        <figure class="feed-preview">
+          <figcaption><span>Preview</span><span>1416 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/2f8eca9c00c6-feed-transport-1.webp" type="button" aria-label="Enlarge · Preview · Transport"><img src="/media/2f8eca9c00c6-feed-transport-1.webp" srcset="/media/2f8eca9c00c6-feed-transport-1-w480.webp 480w, /media/2f8eca9c00c6-feed-transport-1-w960.webp 960w, /media/2f8eca9c00c6-feed-transport-1-w1600.webp 1600w, /media/2f8eca9c00c6-feed-transport-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Preview · Transport" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <figure class="feed-header">
+          <figcaption><span>Article header</span><span>1665 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/9c1409711574-feed-transport-2.webp" type="button" aria-label="Enlarge · Header · Transport"><img src="/media/9c1409711574-feed-transport-2.webp" srcset="/media/9c1409711574-feed-transport-2-w480.webp 480w, /media/9c1409711574-feed-transport-2-w960.webp 960w, /media/9c1409711574-feed-transport-2-w1600.webp 1600w, /media/9c1409711574-feed-transport-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Header · Transport" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <div class="feed-reading"><p>A centre crop loses the red rule and leaves the headline against the edge. On the card I split the headline over three lines and moved the train down. In the header the vehicles sit on the right, leaving room for copy on the left.</p></div>
+      </div></div>
+<div class="study-panel" data-choice-panel="1" hidden><div class="feed-matrix">
+        <figure class="feed-compact">
+          <figcaption><span><span class="feed-card-name">Feed card</span><span class="feed-crop-name">Centre crop</span></span><span>684 × 552</span></figcaption>
+          <div class="feed-card"><button class="study-image" data-zoom="/media/0d7de7de92f1-feed-science-0.webp" type="button" aria-label="Enlarge · Feed card · Science Day"><img src="/media/0d7de7de92f1-feed-science-0.webp" srcset="/media/0d7de7de92f1-feed-science-0-w480.webp 480w, /media/0d7de7de92f1-feed-science-0-w960.webp 960w, /media/0d7de7de92f1-feed-science-0.webp 1368w" sizes="(max-width:680px) 90vw, 39vw" alt="Feed card · Science Day" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+          <div class="feed-crop"><img src="/media/13976a7c4763-feed-science-1.webp" srcset="/media/13976a7c4763-feed-science-1-w480.webp 480w, /media/13976a7c4763-feed-science-1-w960.webp 960w, /media/13976a7c4763-feed-science-1-w1600.webp 1600w, /media/13976a7c4763-feed-science-1.webp 2400w" sizes="(max-width:680px) 186vw, 78vw" alt="Centre of the wide preview" width="2400" height="936" decoding="async" loading="lazy"></div>
+        </figure>
+        <figure class="feed-preview">
+          <figcaption><span>Preview</span><span>1416 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/13976a7c4763-feed-science-1.webp" type="button" aria-label="Enlarge · Preview · Science Day"><img src="/media/13976a7c4763-feed-science-1.webp" srcset="/media/13976a7c4763-feed-science-1-w480.webp 480w, /media/13976a7c4763-feed-science-1-w960.webp 960w, /media/13976a7c4763-feed-science-1-w1600.webp 1600w, /media/13976a7c4763-feed-science-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Preview · Science Day" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <figure class="feed-header">
+          <figcaption><span>Article header</span><span>1665 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/5ac166b8f857-feed-science-2.webp" type="button" aria-label="Enlarge · Header · Science Day"><img src="/media/5ac166b8f857-feed-science-2.webp" srcset="/media/5ac166b8f857-feed-science-2-w480.webp 480w, /media/5ac166b8f857-feed-science-2-w960.webp 960w, /media/5ac166b8f857-feed-science-2-w1600.webp 1600w, /media/5ac166b8f857-feed-science-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Header · Science Day" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <div class="feed-reading"><p>Trains orbit a nucleus. A centre crop loses most of the DNA strands, so I brought them in towards the middle of the card and left room for two lines above the nucleus.</p></div>
+      </div></div>
 <div class="study-panel" data-choice-panel="2" hidden><div class="feed-matrix">
-      <figure class="feed-compact">
-        <figcaption><span><span class="feed-card-name">Feed card</span><span class="feed-crop-name">Centre crop</span></span><span>684 × 552</span></figcaption>
-        <div class="feed-card"><button class="study-image" data-zoom="/media/3ab1143cb8b8-feed-first-0.webp" type="button" aria-label="Enlarge · Feed card · May Day"><img src="/media/3ab1143cb8b8-feed-first-0.webp" srcset="/media/3ab1143cb8b8-feed-first-0-w480.webp 480w, /media/3ab1143cb8b8-feed-first-0-w960.webp 960w, /media/3ab1143cb8b8-feed-first-0-w1600.webp 1600w, /media/3ab1143cb8b8-feed-first-0.webp 2052w" sizes="(max-width:680px) 84vw, 39vw" alt="Feed card · May Day" width="2052" height="1656" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-        <div class="feed-crop"><img src="/media/ce84d55fda6b-feed-first-1.webp" srcset="/media/ce84d55fda6b-feed-first-1-w480.webp 480w, /media/ce84d55fda6b-feed-first-1-w960.webp 960w, /media/ce84d55fda6b-feed-first-1-w1600.webp 1600w, /media/ce84d55fda6b-feed-first-1.webp 2400w" sizes="(max-width:680px) 166vw, 78vw" alt="Centre of the wide preview" width="2400" height="936" decoding="async" loading="lazy"></div>
-      </figure>
-      <figure class="feed-preview">
-        <figcaption><span>Preview</span><span>1416 × 552</span></figcaption>
-        <div><button class="study-image" data-zoom="/media/ce84d55fda6b-feed-first-1.webp" type="button" aria-label="Enlarge · Preview · May Day"><img src="/media/ce84d55fda6b-feed-first-1.webp" srcset="/media/ce84d55fda6b-feed-first-1-w480.webp 480w, /media/ce84d55fda6b-feed-first-1-w960.webp 960w, /media/ce84d55fda6b-feed-first-1-w1600.webp 1600w, /media/ce84d55fda6b-feed-first-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Preview · May Day" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-      </figure>
-      <figure class="feed-header">
-        <figcaption><span>Article header</span><span>1665 × 552</span></figcaption>
-        <button class="study-image" data-zoom="/media/43cd6b8e9282-feed-first-2.webp" type="button" aria-label="Enlarge · Header · May Day"><img src="/media/43cd6b8e9282-feed-first-2.webp" srcset="/media/43cd6b8e9282-feed-first-2-w480.webp 480w, /media/43cd6b8e9282-feed-first-2-w960.webp 960w, /media/43cd6b8e9282-feed-first-2-w1600.webp 1600w, /media/43cd6b8e9282-feed-first-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Header · May Day" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
-      </figure>
-      <p>The red numeral anchors the left edge of the collage. I kept it together with the lettering and the flag bearer as I moved the group to the right side of the header.</p>
-    </div></div>
+        <figure class="feed-compact">
+          <figcaption><span><span class="feed-card-name">Feed card</span><span class="feed-crop-name">Centre crop</span></span><span>684 × 552</span></figcaption>
+          <div class="feed-card"><button class="study-image" data-zoom="/media/3ab1143cb8b8-feed-first-0.webp" type="button" aria-label="Enlarge · Feed card · May Day"><img src="/media/3ab1143cb8b8-feed-first-0.webp" srcset="/media/3ab1143cb8b8-feed-first-0-w480.webp 480w, /media/3ab1143cb8b8-feed-first-0-w960.webp 960w, /media/3ab1143cb8b8-feed-first-0-w1600.webp 1600w, /media/3ab1143cb8b8-feed-first-0.webp 2052w" sizes="(max-width:680px) 90vw, 39vw" alt="Feed card · May Day" width="2052" height="1656" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+          <div class="feed-crop"><img src="/media/ce84d55fda6b-feed-first-1.webp" srcset="/media/ce84d55fda6b-feed-first-1-w480.webp 480w, /media/ce84d55fda6b-feed-first-1-w960.webp 960w, /media/ce84d55fda6b-feed-first-1-w1600.webp 1600w, /media/ce84d55fda6b-feed-first-1.webp 2400w" sizes="(max-width:680px) 186vw, 78vw" alt="Centre of the wide preview" width="2400" height="936" decoding="async" loading="lazy"></div>
+        </figure>
+        <figure class="feed-preview">
+          <figcaption><span>Preview</span><span>1416 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/ce84d55fda6b-feed-first-1.webp" type="button" aria-label="Enlarge · Preview · May Day"><img src="/media/ce84d55fda6b-feed-first-1.webp" srcset="/media/ce84d55fda6b-feed-first-1-w480.webp 480w, /media/ce84d55fda6b-feed-first-1-w960.webp 960w, /media/ce84d55fda6b-feed-first-1-w1600.webp 1600w, /media/ce84d55fda6b-feed-first-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Preview · May Day" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <figure class="feed-header">
+          <figcaption><span>Article header</span><span>1665 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/43cd6b8e9282-feed-first-2.webp" type="button" aria-label="Enlarge · Header · May Day"><img src="/media/43cd6b8e9282-feed-first-2.webp" srcset="/media/43cd6b8e9282-feed-first-2-w480.webp 480w, /media/43cd6b8e9282-feed-first-2-w960.webp 960w, /media/43cd6b8e9282-feed-first-2-w1600.webp 1600w, /media/43cd6b8e9282-feed-first-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Header · May Day" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <div class="feed-reading"><p>A centre crop cuts into the first letter of May. I shifted the 1 and its caption to the right, keeping the statue above the crowd so the full design fits the narrow card.</p><a class="feed-other" href="/en/projects/social-motion-collection/#may-in-motion">How the collage comes together <span aria-hidden="true">↗</span></a></div>
+      </div></div>
 <div class="study-panel" data-choice-panel="3" hidden><div class="feed-matrix">
-      <figure class="feed-compact">
-        <figcaption><span><span class="feed-card-name">Feed card</span><span class="feed-crop-name">Centre crop</span></span><span>684 × 552</span></figcaption>
-        <div class="feed-card"><button class="study-image" data-zoom="/media/156a1fa945b5-feed-tools-0.webp" type="button" aria-label="Enlarge · Feed card · Mechanics"><img src="/media/156a1fa945b5-feed-tools-0.webp" srcset="/media/156a1fa945b5-feed-tools-0-w480.webp 480w, /media/156a1fa945b5-feed-tools-0-w960.webp 960w, /media/156a1fa945b5-feed-tools-0.webp 1368w" sizes="(max-width:680px) 84vw, 39vw" alt="Feed card · Mechanics" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-        <div class="feed-crop"><img src="/media/fb05a66ae7e0-feed-tools-1.webp" srcset="/media/fb05a66ae7e0-feed-tools-1-w480.webp 480w, /media/fb05a66ae7e0-feed-tools-1-w960.webp 960w, /media/fb05a66ae7e0-feed-tools-1-w1600.webp 1600w, /media/fb05a66ae7e0-feed-tools-1.webp 2400w" sizes="(max-width:680px) 166vw, 78vw" alt="Centre of the wide preview" width="2400" height="936" decoding="async" loading="lazy"></div>
-      </figure>
-      <figure class="feed-preview">
-        <figcaption><span>Preview</span><span>1416 × 552</span></figcaption>
-        <div><button class="study-image" data-zoom="/media/fb05a66ae7e0-feed-tools-1.webp" type="button" aria-label="Enlarge · Preview · Mechanics"><img src="/media/fb05a66ae7e0-feed-tools-1.webp" srcset="/media/fb05a66ae7e0-feed-tools-1-w480.webp 480w, /media/fb05a66ae7e0-feed-tools-1-w960.webp 960w, /media/fb05a66ae7e0-feed-tools-1-w1600.webp 1600w, /media/fb05a66ae7e0-feed-tools-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Preview · Mechanics" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-      </figure>
-      <figure class="feed-header">
-        <figcaption><span>Article header</span><span>1665 × 552</span></figcaption>
-        <button class="study-image" data-zoom="/media/7a05e9e2f58f-feed-tools-2.webp" type="button" aria-label="Enlarge · Header · Mechanics"><img src="/media/7a05e9e2f58f-feed-tools-2.webp" srcset="/media/7a05e9e2f58f-feed-tools-2-w480.webp 480w, /media/7a05e9e2f58f-feed-tools-2-w960.webp 960w, /media/7a05e9e2f58f-feed-tools-2-w1600.webp 1600w, /media/7a05e9e2f58f-feed-tools-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Header · Mechanics" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
-      </figure>
-      <p>The red circle ties the tools together. I enlarged it to almost the width of the headline and let the small gears run off the edge. That keeps the tools recognisable in a small feed image.</p>
-    </div></div>
+        <figure class="feed-compact">
+          <figcaption><span><span class="feed-card-name">Feed card</span><span class="feed-crop-name">Centre crop</span></span><span>684 × 552</span></figcaption>
+          <div class="feed-card"><button class="study-image" data-zoom="/media/156a1fa945b5-feed-tools-0.webp" type="button" aria-label="Enlarge · Feed card · Mechanics"><img src="/media/156a1fa945b5-feed-tools-0.webp" srcset="/media/156a1fa945b5-feed-tools-0-w480.webp 480w, /media/156a1fa945b5-feed-tools-0-w960.webp 960w, /media/156a1fa945b5-feed-tools-0.webp 1368w" sizes="(max-width:680px) 90vw, 39vw" alt="Feed card · Mechanics" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+          <div class="feed-crop"><img src="/media/fb05a66ae7e0-feed-tools-1.webp" srcset="/media/fb05a66ae7e0-feed-tools-1-w480.webp 480w, /media/fb05a66ae7e0-feed-tools-1-w960.webp 960w, /media/fb05a66ae7e0-feed-tools-1-w1600.webp 1600w, /media/fb05a66ae7e0-feed-tools-1.webp 2400w" sizes="(max-width:680px) 186vw, 78vw" alt="Centre of the wide preview" width="2400" height="936" decoding="async" loading="lazy"></div>
+        </figure>
+        <figure class="feed-preview">
+          <figcaption><span>Preview</span><span>1416 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/fb05a66ae7e0-feed-tools-1.webp" type="button" aria-label="Enlarge · Preview · Mechanics"><img src="/media/fb05a66ae7e0-feed-tools-1.webp" srcset="/media/fb05a66ae7e0-feed-tools-1-w480.webp 480w, /media/fb05a66ae7e0-feed-tools-1-w960.webp 960w, /media/fb05a66ae7e0-feed-tools-1-w1600.webp 1600w, /media/fb05a66ae7e0-feed-tools-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Preview · Mechanics" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <figure class="feed-header">
+          <figcaption><span>Article header</span><span>1665 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/7a05e9e2f58f-feed-tools-2.webp" type="button" aria-label="Enlarge · Header · Mechanics"><img src="/media/7a05e9e2f58f-feed-tools-2.webp" srcset="/media/7a05e9e2f58f-feed-tools-2-w480.webp 480w, /media/7a05e9e2f58f-feed-tools-2-w960.webp 960w, /media/7a05e9e2f58f-feed-tools-2-w1600.webp 1600w, /media/7a05e9e2f58f-feed-tools-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Header · Mechanics" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <div class="feed-reading"><p>The red circle ties the tools together. I enlarged it to almost the width of the headline and let the small gears run off the edge. That keeps the tools recognisable in a small feed image.</p></div>
+      </div></div>
 <div class="study-panel" data-choice-panel="4" hidden><div class="feed-matrix">
-      <figure class="feed-compact">
-        <figcaption><span><span class="feed-card-name">Feed card</span><span class="feed-crop-name">Centre crop</span></span><span>684 × 552</span></figcaption>
-        <div class="feed-card"><button class="study-image" data-zoom="/media/479663405fe0-feed-city-0.webp" type="button" aria-label="Enlarge · Feed card · Moscow"><img src="/media/479663405fe0-feed-city-0.webp" srcset="/media/479663405fe0-feed-city-0-w480.webp 480w, /media/479663405fe0-feed-city-0-w960.webp 960w, /media/479663405fe0-feed-city-0.webp 1368w" sizes="(max-width:680px) 84vw, 39vw" alt="Feed card · Moscow" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-        <div class="feed-crop"><img src="/media/6bb2150b82c7-feed-city-1.webp" srcset="/media/6bb2150b82c7-feed-city-1-w480.webp 480w, /media/6bb2150b82c7-feed-city-1-w960.webp 960w, /media/6bb2150b82c7-feed-city-1-w1600.webp 1600w, /media/6bb2150b82c7-feed-city-1.webp 2400w" sizes="(max-width:680px) 166vw, 78vw" alt="Centre of the wide preview" width="2400" height="936" decoding="async" loading="lazy"></div>
-      </figure>
-      <figure class="feed-preview">
-        <figcaption><span>Preview</span><span>1416 × 552</span></figcaption>
-        <div><button class="study-image" data-zoom="/media/6bb2150b82c7-feed-city-1.webp" type="button" aria-label="Enlarge · Preview · Moscow"><img src="/media/6bb2150b82c7-feed-city-1.webp" srcset="/media/6bb2150b82c7-feed-city-1-w480.webp 480w, /media/6bb2150b82c7-feed-city-1-w960.webp 960w, /media/6bb2150b82c7-feed-city-1-w1600.webp 1600w, /media/6bb2150b82c7-feed-city-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Preview · Moscow" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-      </figure>
-      <figure class="feed-header">
-        <figcaption><span>Article header</span><span>1665 × 552</span></figcaption>
-        <button class="study-image" data-zoom="/media/fd2297dfcbef-feed-city-2.webp" type="button" aria-label="Enlarge · Header · Moscow"><img src="/media/fd2297dfcbef-feed-city-2.webp" srcset="/media/fd2297dfcbef-feed-city-2-w480.webp 480w, /media/fd2297dfcbef-feed-city-2-w960.webp 960w, /media/fd2297dfcbef-feed-city-2-w1600.webp 1600w, /media/fd2297dfcbef-feed-city-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Header · Moscow" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
-      </figure>
-      <p>I put “Moscow!” on the second line to leave room for the spire on the right. I used AI to help prepare the tower and domes, then resized and positioned them in Figma for each format.</p>
-    </div></div>
+        <figure class="feed-compact">
+          <figcaption><span><span class="feed-card-name">Feed card</span><span class="feed-crop-name">Centre crop</span></span><span>684 × 552</span></figcaption>
+          <div class="feed-card"><button class="study-image" data-zoom="/media/479663405fe0-feed-city-0.webp" type="button" aria-label="Enlarge · Feed card · Moscow"><img src="/media/479663405fe0-feed-city-0.webp" srcset="/media/479663405fe0-feed-city-0-w480.webp 480w, /media/479663405fe0-feed-city-0-w960.webp 960w, /media/479663405fe0-feed-city-0.webp 1368w" sizes="(max-width:680px) 90vw, 39vw" alt="Feed card · Moscow" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+          <div class="feed-crop"><img src="/media/6bb2150b82c7-feed-city-1.webp" srcset="/media/6bb2150b82c7-feed-city-1-w480.webp 480w, /media/6bb2150b82c7-feed-city-1-w960.webp 960w, /media/6bb2150b82c7-feed-city-1-w1600.webp 1600w, /media/6bb2150b82c7-feed-city-1.webp 2400w" sizes="(max-width:680px) 186vw, 78vw" alt="Centre of the wide preview" width="2400" height="936" decoding="async" loading="lazy"></div>
+        </figure>
+        <figure class="feed-preview">
+          <figcaption><span>Preview</span><span>1416 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/6bb2150b82c7-feed-city-1.webp" type="button" aria-label="Enlarge · Preview · Moscow"><img src="/media/6bb2150b82c7-feed-city-1.webp" srcset="/media/6bb2150b82c7-feed-city-1-w480.webp 480w, /media/6bb2150b82c7-feed-city-1-w960.webp 960w, /media/6bb2150b82c7-feed-city-1-w1600.webp 1600w, /media/6bb2150b82c7-feed-city-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Preview · Moscow" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <figure class="feed-header">
+          <figcaption><span>Article header</span><span>1665 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/fd2297dfcbef-feed-city-2.webp" type="button" aria-label="Enlarge · Header · Moscow"><img src="/media/fd2297dfcbef-feed-city-2.webp" srcset="/media/fd2297dfcbef-feed-city-2-w480.webp 480w, /media/fd2297dfcbef-feed-city-2-w960.webp 960w, /media/fd2297dfcbef-feed-city-2-w1600.webp 1600w, /media/fd2297dfcbef-feed-city-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Header · Moscow" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <div class="feed-reading"><p>I put “Moscow!” on the second line to leave room for the spire on the right. I used AI to help prepare the tower and domes, then resized and positioned them in Figma for each format.</p></div>
+      </div></div>
+<div class="study-panel" data-choice-panel="5"><div class="feed-matrix">
+        <figure class="feed-compact">
+          <figcaption><span><span class="feed-card-name">Feed card</span><span class="feed-crop-name">Centre crop</span></span><span>684 × 552</span></figcaption>
+          <div class="feed-card"><button class="study-image" data-zoom="/media/44ea5455fad8-feed-rocket-0.webp" type="button" aria-label="Enlarge · Cosmonautics Day. A locomotive pulling a rocket to the launch pad"><img src="/media/44ea5455fad8-feed-rocket-0.webp" srcset="/media/44ea5455fad8-feed-rocket-0-w480.webp 480w, /media/44ea5455fad8-feed-rocket-0-w960.webp 960w, /media/44ea5455fad8-feed-rocket-0.webp 1368w" sizes="(max-width:680px) 90vw, 39vw" alt="Cosmonautics Day. A locomotive pulling a rocket to the launch pad" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><span class="feed-outline" style="--train-left:8.6959%;--train-top:63.8062%;--train-width:86.2703%">
+        <span class="feed-ruler">86% of width</span>
+        <img src="/media/683449a6809b-feed-rocket-line.webp" srcset="/media/683449a6809b-feed-rocket-line-w480.webp 480w, /media/683449a6809b-feed-rocket-line-w960.webp 960w, /media/683449a6809b-feed-rocket-line.webp 1177w" sizes="(max-width:680px) 90vw, 36vw" alt="" width="1177" height="256" decoding="async" loading="lazy">
+      </span></div>
+          <div class="feed-crop"><img src="/media/7471ddda49fc-feed-rocket-1.webp" srcset="/media/7471ddda49fc-feed-rocket-1-w480.webp 480w, /media/7471ddda49fc-feed-rocket-1-w960.webp 960w, /media/7471ddda49fc-feed-rocket-1-w1600.webp 1600w, /media/7471ddda49fc-feed-rocket-1.webp 2400w" sizes="(max-width:680px) 186vw, 78vw" alt="Centre of the wide preview" width="2400" height="936" decoding="async" loading="lazy"><span class="feed-outline" style="--train-left:3.4137%;--train-top:67.9275%;--train-width:94.8999%">
+        <span class="feed-ruler">95% of width</span>
+        <img src="/media/683449a6809b-feed-rocket-line.webp" srcset="/media/683449a6809b-feed-rocket-line-w480.webp 480w, /media/683449a6809b-feed-rocket-line-w960.webp 960w, /media/683449a6809b-feed-rocket-line.webp 1177w" sizes="(max-width:680px) 90vw, 36vw" alt="" width="1177" height="256" decoding="async" loading="lazy">
+      </span></div>
+        </figure>
+        <figure class="feed-preview">
+          <figcaption><span>Preview</span><span>1416 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/7471ddda49fc-feed-rocket-1.webp" type="button" aria-label="Enlarge · Preview · Space"><img src="/media/7471ddda49fc-feed-rocket-1.webp" srcset="/media/7471ddda49fc-feed-rocket-1-w480.webp 480w, /media/7471ddda49fc-feed-rocket-1-w960.webp 960w, /media/7471ddda49fc-feed-rocket-1-w1600.webp 1600w, /media/7471ddda49fc-feed-rocket-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Preview · Space" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><span class="feed-outline" style="--train-left:27.4965%;--train-top:67.9275%;--train-width:45.8415%">
+        <span class="feed-ruler">46% of width</span>
+        <img src="/media/683449a6809b-feed-rocket-line.webp" srcset="/media/683449a6809b-feed-rocket-line-w480.webp 480w, /media/683449a6809b-feed-rocket-line-w960.webp 960w, /media/683449a6809b-feed-rocket-line.webp 1177w" sizes="(max-width:680px) 90vw, 36vw" alt="" width="1177" height="256" decoding="async" loading="lazy">
+      </span></div>
+        </figure>
+        <figure class="feed-header">
+          <figcaption><span>Article header</span><span>1665 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/4cdbead392c1-feed-rocket-2.webp" type="button" aria-label="Enlarge · Article header · Space"><img src="/media/4cdbead392c1-feed-rocket-2.webp" srcset="/media/4cdbead392c1-feed-rocket-2-w480.webp 480w, /media/4cdbead392c1-feed-rocket-2-w960.webp 960w, /media/4cdbead392c1-feed-rocket-2-w1600.webp 1600w, /media/4cdbead392c1-feed-rocket-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Article header · Space" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><span class="feed-outline" style="--train-left:50.3928%;--train-top:58.3777%;--train-width:49.7450%">
+        <span class="feed-ruler">50% of width</span>
+        <img src="/media/683449a6809b-feed-rocket-line.webp" srcset="/media/683449a6809b-feed-rocket-line-w480.webp 480w, /media/683449a6809b-feed-rocket-line-w960.webp 960w, /media/683449a6809b-feed-rocket-line.webp 1177w" sizes="(max-width:680px) 90vw, 36vw" alt="" width="1177" height="256" decoding="async" loading="lazy">
+      </span></div>
+        </figure>
+        <div class="feed-reading"><p>I chose the trip to the launch pad for Cosmonautics Day. The train carrying the rocket stretches almost across the feed card. In the header I enlarged the drawing and moved it right, leaving the left half for a headline.</p><a class="feed-other" href="/en/projects/social-motion-collection/#space-in-motion">The astronaut and Earth in the anniversary film <span aria-hidden="true">↗</span></a></div>
+      </div></div>
+<div class="study-panel" data-choice-panel="6" hidden><div class="feed-matrix">
+        <figure class="feed-compact">
+          <figcaption><span><span class="feed-card-name">Feed card</span><span class="feed-crop-name">Centre crop</span></span><span>684 × 552</span></figcaption>
+          <div class="feed-card"><button class="study-image" data-zoom="/media/80d41f7334ba-feed-industry-0.webp" type="button" aria-label="Enlarge · OPZhT’s 19th anniversary. Train with a city skyline"><img src="/media/80d41f7334ba-feed-industry-0.webp" srcset="/media/80d41f7334ba-feed-industry-0-w480.webp 480w, /media/80d41f7334ba-feed-industry-0-w960.webp 960w, /media/80d41f7334ba-feed-industry-0.webp 1368w" sizes="(max-width:680px) 90vw, 39vw" alt="OPZhT’s 19th anniversary. Train with a city skyline" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+          <div class="feed-crop"><img src="/media/c1ef9f49847f-feed-industry-1.webp" srcset="/media/c1ef9f49847f-feed-industry-1-w480.webp 480w, /media/c1ef9f49847f-feed-industry-1-w960.webp 960w, /media/c1ef9f49847f-feed-industry-1-w1600.webp 1600w, /media/c1ef9f49847f-feed-industry-1.webp 2400w" sizes="(max-width:680px) 186vw, 78vw" alt="Centre of the wide preview" width="2400" height="936" decoding="async" loading="lazy"></div>
+        </figure>
+        <figure class="feed-preview">
+          <figcaption><span>Preview</span><span>1416 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/c1ef9f49847f-feed-industry-1.webp" type="button" aria-label="Enlarge · Preview · OPZhT"><img src="/media/c1ef9f49847f-feed-industry-1.webp" srcset="/media/c1ef9f49847f-feed-industry-1-w480.webp 480w, /media/c1ef9f49847f-feed-industry-1-w960.webp 960w, /media/c1ef9f49847f-feed-industry-1-w1600.webp 1600w, /media/c1ef9f49847f-feed-industry-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Preview · OPZhT" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <figure class="feed-header">
+          <figcaption><span>Article header</span><span>1665 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/3829e238696b-feed-industry-2.webp" type="button" aria-label="Enlarge · Article header · OPZhT"><img src="/media/3829e238696b-feed-industry-2.webp" srcset="/media/3829e238696b-feed-industry-2-w480.webp 480w, /media/3829e238696b-feed-industry-2-w960.webp 960w, /media/3829e238696b-feed-industry-2-w1600.webp 1600w, /media/3829e238696b-feed-industry-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Article header · OPZhT" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <div class="feed-reading"><p>The organisation’s full name competes with the anniversary number on a small card. I placed the logo above the 19 and led the tracks towards it. In the article header I moved the pair and the train to the right together.</p><a class="feed-other" href="/en/projects/social-motion-collection/#opzt-in-motion">How the train gains speed <span aria-hidden="true">↗</span></a></div>
+      </div></div>
+<div class="study-panel" data-choice-panel="7" hidden><div class="feed-matrix">
+        <figure class="feed-compact">
+          <figcaption><span><span class="feed-card-name">Feed card</span><span class="feed-crop-name">Centre crop</span></span><span>684 × 552</span></figcaption>
+          <div class="feed-card"><button class="study-image" data-zoom="/media/aa32f94cc3ac-feed-world-0.webp" type="button" aria-label="Enlarge · Feed card · Quality"><img src="/media/aa32f94cc3ac-feed-world-0.webp" srcset="/media/aa32f94cc3ac-feed-world-0-w480.webp 480w, /media/aa32f94cc3ac-feed-world-0-w960.webp 960w, /media/aa32f94cc3ac-feed-world-0.webp 1368w" sizes="(max-width:680px) 90vw, 39vw" alt="Feed card · Quality" width="1368" height="1104" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+          <div class="feed-crop"><img src="/media/b702e2c826bb-feed-world-1.webp" srcset="/media/b702e2c826bb-feed-world-1-w480.webp 480w, /media/b702e2c826bb-feed-world-1-w960.webp 960w, /media/b702e2c826bb-feed-world-1-w1600.webp 1600w, /media/b702e2c826bb-feed-world-1.webp 2400w" sizes="(max-width:680px) 186vw, 78vw" alt="Centre of the wide preview" width="2400" height="936" decoding="async" loading="lazy"></div>
+        </figure>
+        <figure class="feed-preview">
+          <figcaption><span>Preview</span><span>1416 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/b702e2c826bb-feed-world-1.webp" type="button" aria-label="Enlarge · Preview · Quality"><img src="/media/b702e2c826bb-feed-world-1.webp" srcset="/media/b702e2c826bb-feed-world-1-w480.webp 480w, /media/b702e2c826bb-feed-world-1-w960.webp 960w, /media/b702e2c826bb-feed-world-1-w1600.webp 1600w, /media/b702e2c826bb-feed-world-1.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Preview · Quality" width="2400" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <figure class="feed-header">
+          <figcaption><span>Article header</span><span>1665 × 552</span></figcaption>
+          <div><button class="study-image" data-zoom="/media/3cf36af8a257-feed-world-2.webp" type="button" aria-label="Enlarge · Article header · Quality"><img src="/media/3cf36af8a257-feed-world-2.webp" srcset="/media/3cf36af8a257-feed-world-2-w480.webp 480w, /media/3cf36af8a257-feed-world-2-w960.webp 960w, /media/3cf36af8a257-feed-world-2-w1600.webp 1600w, /media/3cf36af8a257-feed-world-2.webp 2400w" sizes="(max-width:680px) 92vw, 48vw" alt="Article header · Quality" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
+        </figure>
+        <div class="feed-reading"><p>I arranged six icons around the globe. A centre crop cuts off the coloured waves in the corners of the preview. For the feed card I kept a single wave at the bottom right, away from the title.</p><a class="feed-other" href="/en/projects/social-graphics/#quality-in-motion">How the icons appear in sequence <span aria-hidden="true">↗</span></a></div>
+      </div></div>
       </div>
     </div>
     </section>
@@ -259,7 +322,7 @@
       </div>
     </div>
   </section>
-    <section class="feed-quality" data-feed-cues>
+    <section class="feed-quality" data-feed-cues id="quality-in-motion">
       <div>
         <header class="study-heading"><h2>Six symbols around the globe</h2><p>I held the headline still in the World Quality Day film. As the viewer reads the two lines, the icons appear around the globe in sequence. Select a pair to pause at that moment.</p></header>
         <div class="feed-parts-art" role="group" aria-label="Icons in the film">
@@ -290,7 +353,7 @@
     </section>
     <a class="feed-films" href="/en/projects/social-motion-collection/">Mark the Occasion · 30 social films ↗</a>
   </article>
- <footer class="case-ending"><p>I made three layouts for each of five events. Feed cards include the headline, while article headers leave it editable. I also made separate feed and Story films for Moscow Transport Day.</p>
+ <footer class="case-ending"><p>I made 24 layouts for eight events. The title is part of each feed card, while the article header leaves it editable. I also made separate feed and Story films for Moscow Transport Day.</p>
   <nav aria-label="Other projects">
    <a rel="prev" href="/en/projects/particles-and-orbits/">← Particles and Orbits</a>
    <a rel="next" href="/en/projects/social-motion-collection/">Mark the Occasion →</a>
@@ -303,5 +366,5 @@
  <p></p>
 </dialog>
 </div>
-<script type="module" src="/assets/story.js?v=8dbe756aef14"></script>
+<script type="module" src="/assets/story.js?v=6e7758a406b3"></script>
 </body></html>

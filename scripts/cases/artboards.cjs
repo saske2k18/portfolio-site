@@ -1,9 +1,10 @@
-const {local,esc}=require('../layout.cjs');
+const {local,esc,urlFor}=require('../layout.cjs');
 const frames=require('./frames.cjs');
 
 module.exports=function artboards(ctx,set,films){
   const {lang,t}=ctx;
   const {heading,tabs,enlarge}=require('./controls.cjs')(ctx);
+  const formats={'space-in-motion':'format-space','may-in-motion':'format-may','opzt-in-motion':'format-opzt'};
   const items=set.assets.map(asset=>{
     const board=local(asset,lang);
     const tab=board.anchor?`<span id="${esc(board.anchor)}">${esc(board.short)}</span>`:null;
@@ -12,6 +13,7 @@ module.exports=function artboards(ctx,set,films){
   return `<section class="motion-boards" id="figma-frames">
     ${heading(set)}
     ${tabs(items,({board,movie})=>{
+      const {width,height}=ctx.p.imageMetadata[board.src];
       const clip={src:movie.poster,alt:movie.title,altEn:movie.title,video:movie.url,width:movie.width,height:movie.height};
       const film=frames(ctx,clip,{
         fps:30000/1001,count:450,start:board.start,
@@ -20,11 +22,12 @@ module.exports=function artboards(ctx,set,films){
       return `<div class="board-pair">
         <div class="board-note">
           <h3>${esc(board.caption)}</h3>
-          <p>${esc(board.note)}</p>
+          <p>${esc(board.note)}</p>${formats[board.anchor]?`
+          <a class="board-related" href="${urlFor(lang,{id:'social-graphics'})}#${formats[board.anchor]}">${board.anchor==='space-in-motion'?t('Другой сюжет с ракетой на платформе','A different card with a rocket travelling by rail'):t('Сравнить три формата','Compare three layouts')} <span aria-hidden="true">↗</span></a>`:''}
         </div>
         <figure class="board-source">
           ${enlarge(board,false,'(max-width:670px) 90vw, 43vw')}
-          <figcaption><span>${t('Макет из Figma','Figma artwork')}</span><span>1368 × 1104</span></figcaption>
+          <figcaption><span>${t('Макет из Figma','Figma artwork')}</span><span>${width} × ${height}</span></figcaption>
         </figure>
         <div class="board-film" data-feed-cues>
           ${film}

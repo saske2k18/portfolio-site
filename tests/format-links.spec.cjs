@@ -1,0 +1,70 @@
+const {test,expect}=require('@playwright/test');
+
+for(const [width,locale] of [[320,''],[390,'/en'],[768,''],[1440,'/en']]){
+  test('Rocket registration, feed crops and related clips at '+width,async({page})=>{
+    test.setTimeout(45000);
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('response',r=>{if(r.status()>=400)errors.push([r.status(),r.url()])});
+    await page.setViewportSize({width,height:width>600?950:844});
+    const base='/projects/social-graphics/';
+    const url=locale+base;
+    const compare=page.locator('.feed-composition');
+    const matrix=compare.locator('.feed-matrix:visible');
+    const outline=matrix.locator('.feed-outline:visible');
+    const toggle=compare.locator('[data-rocket-trace]');
+    await page.goto(url+'#format-space');
+    await expect(matrix.locator('.feed-card img').first()).toHaveAttribute('src',/feed-rocket-0/);
+    await expect(outline).toHaveCount(0);
+    await toggle.press('Space');
+    await expect(outline).toHaveCount(3);
+    const confirm=async(positions)=>{
+      for(const [i,[left,top,size]] of positions.entries()){
+        const drawing=outline.nth(i).locator('img');
+        await drawing.scrollIntoViewIfNeeded();
+        await drawing.evaluate(i=>i.decode());
+        const a=await outline.nth(i).boundingBox(),b=await drawing.boundingBox();
+        expect((b.x-a.x)/a.width).toBeCloseTo(left,2);
+        expect((b.y-a.y)/a.height).toBeCloseTo(top,2);
+        expect(b.width/a.width).toBeCloseTo(size,2);
+        expect(Math.abs(b.height-b.width*256/1177)).toBeLessThan(1);
+      }
+    };
+    const banners=[[.275,.679,.458],[.504,.584,.497]];
+    await confirm([[.087,.638,.863],...banners]);
+    await compare.locator('[data-feed-trim]').check();
+    await confirm([[.034,.679,.949],...banners]);
+    await toggle.uncheck();
+    await expect(outline).toHaveCount(0);
+    const cards=[['space',/post-cosmonaut/],['may',/feed-first-0/],['opzt',/feed-industry-0/]];
+    for(const [id,picture] of cards){
+      if(id!=='space')await page.goto(url+'#format-'+id);
+      await expect(compare.locator('#format-'+id).locator('..')).toHaveAttribute('aria-pressed','true');
+      await matrix.locator('.feed-other').click();
+      await expect(page).toHaveURL(new RegExp('/social-motion-collection/#'+id+'-in-motion$'));
+      await expect(page.locator('.board-source:visible img')).toHaveAttribute('src',picture);
+      await page.locator('.board-related:visible').click();
+      await expect(page).toHaveURL(new RegExp(url+'#format-'+id+'$'));
+      await expect(compare.locator('#format-'+id).locator('..')).toHaveAttribute('aria-pressed','true');
+    }
+    const lang=page.locator('.folio-bar a[lang]');
+    const other=locale?'':'/en';
+    await expect(lang).toHaveJSProperty('href',new URL(other+base+'#format-opzt',page.url()).href);
+    await lang.click();
+    await expect(compare.locator('#format-opzt').locator('..')).toHaveAttribute('aria-pressed','true');
+    await compare.locator('#format-science').click();
+    await lang.click();
+    await expect(compare.locator('#format-science').locator('..')).toHaveAttribute('aria-pressed','true');
+    await compare.locator('#format-quality').click();
+    await matrix.locator('.feed-other').click();
+    await expect(page).toHaveURL(/#quality-in-motion$/);
+    await expect(page.locator('.feed-quality')).toBeInViewport();
+    await expect(lang).toHaveJSProperty('href',new URL(other+base+'#quality-in-motion',page.url()).href);
+    await page.goto(locale+'/projects/social-motion-collection/#may-in-motion');
+    await expect(page.locator('.board-source:visible img')).toHaveAttribute('src',/feed-first-0/);
+    await lang.click();
+    await expect(page.locator('.board-source:visible img')).toHaveAttribute('src',/feed-first-0/);
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBe(0);
+    expect(errors).toEqual([]);
+  });
+}

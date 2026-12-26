@@ -4,6 +4,24 @@ import {bindExhibition} from './exhibition.js';
 // Scoped to a single mounted article. Keyboard navigation is local to each group.
 export function bindControls(root,on) {
   bindFrameReaders(root,on);
+  // Linked artwork should stay selected when the reader changes language.
+  const language=root.querySelector('.folio-bar a[lang]');
+  const gallery=root.querySelector('.feed-composition, .motion-boards');
+  const restore=()=>{
+    if(!root.isConnected)return;
+    const target=location.hash?document.getElementById(location.hash.slice(1)):null;
+    if(language)language.hash=target&&root.contains(target)?target.id:'';
+    if(!target||!gallery?.contains(target))return;
+    const choice=target.closest('[data-choice]');
+    if(!choice)return;
+    choice.click();
+    gallery.scrollIntoView({block:'start'});
+  };
+  if(location.hash)requestAnimationFrame(restore);
+  on(window,'hashchange',restore);
+  if(gallery&&language)on(gallery,'selection',()=>{
+    language.hash=gallery.querySelector('[data-choice][aria-pressed=true] [id]')?.id||'';
+  });
   for(const study of root.querySelectorAll('.transit-study')){
     const input=study.querySelector('input');
     const stack=study.querySelector('.transit-stack');

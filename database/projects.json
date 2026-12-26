@@ -5840,7 +5840,7 @@
     "category": "print",
     "date": "2025–2026",
     "client": "ВНИИЖТ · Соцсети и портал",
-    "description": "Новостные карточки, превью и шапки портала. Пять примеров того, как я менял композицию под ширину экрана.",
+    "description": "Восемь сюжетов для ленты и портала. На каждом можно сравнить три макета и проверить, что исчезнет при обрезке.",
     "coverImage": "/uploads/portfolio-2026/feed-rule-3.jpg",
     "secondary": [],
     "featured": false,
@@ -5848,26 +5848,26 @@
       "en": {
         "title": "Social graphics",
         "context": "VNIIZhT · Social media and web",
-        "summary": "News cards, previews and article headers. Five examples of how I adjusted the composition to fit each width.",
+        "summary": "Eight stories for social media and the web. Compare three layouts for each and test a centre crop.",
         "task": "A story appears in the feed, in a news list and on its own page. The widest layout is more than twice as wide as the narrowest. How do you keep both the headline and the subject in view?",
         "role": "I composed the artwork in Figma, adjusted the scale of the illustrations and reworked the line breaks. For animation, I separated the vehicles and background into layers.",
-        "result": "I made three layouts for each of five events. Feed cards include the headline, while article headers leave it editable. I also made separate feed and Story films for Moscow Transport Day."
+        "result": "I made 24 layouts for eight events. The title is part of each feed card, while the article header leaves it editable. I also made separate feed and Story films for Moscow Transport Day."
       },
       "title": "Графика для соцсетей",
       "context": "ВНИИЖТ · Соцсети и портал",
-      "summary": "Новостные карточки, превью и шапки портала. Пять примеров того, как я менял композицию под ширину экрана.",
+      "summary": "Восемь сюжетов для ленты и портала. На каждом можно сравнить три макета и проверить, что исчезнет при обрезке.",
       "task": "Одна новость выходит в ленте, в списке на портале и на странице статьи. Ширина макетов отличается больше чем вдвое. Как сохранить заголовок и главный объект в каждом формате?",
       "role": "В Figma я менял расположение иллюстраций, их масштаб и переносы строк. Для анимации разделял транспорт и фон на отдельные слои.",
-      "result": "Для пяти событий я подготовил по три макета. В ленте заголовок входит в композицию, а в шапке статьи его можно менять отдельно. Для Дня московского транспорта сделал ещё два ролика под разные форматы."
+      "result": "Я подготовил 24 макета для восьми событий. В карточках заголовок стал частью рисунка, в шапках его можно менять отдельно. Для Дня московского транспорта собрал два ролика под разные форматы."
     },
     "blocks": [
       {
         "en": {
           "title": "What a centre crop loses",
-          "text": "Turn on the crop to see which part of the preview would land in the feed. Turn it off to compare my layout at the same size."
+          "text": "Turn on the centre crop to see what the feed would show. The three sizes use a common height of 552 pixels."
         },
         "title": "Если обрезать по центру",
-        "text": "Включите обрезку. Рамка на превью показывает, что попало бы в ленту. Выключите её, чтобы увидеть мою вёрстку в том же размере.",
+        "text": "Включите обрезку и посмотрите, что попадёт в ленту из широкого превью. Размеры всех трёх макетов указаны при высоте 552 пикселя.",
         "type": "crops",
         "assets": []
       },
@@ -5895,7 +5895,8 @@
             "alt": "Шапка · Транспорт",
             "altEn": "Header · Transport"
           }
-        ]
+        ],
+        "anchor": "format-transport"
       },
       {
         "en": {
@@ -5921,15 +5922,17 @@
             "alt": "Шапка · День науки",
             "altEn": "Header · Science Day"
           }
-        ]
+        ],
+        "anchor": "format-science"
       },
       {
         "en": {
           "title": "May Day",
-          "text": "The red numeral anchors the left edge of the collage. I kept it together with the lettering and the flag bearer as I moved the group to the right side of the header."
+          "text": "A centre crop cuts into the first letter of May. I shifted the 1 and its caption to the right, keeping the statue above the crowd so the full design fits the narrow card.",
+          "compare": "How the collage comes together"
         },
         "title": "1 мая",
-        "text": "Красная единица держит левый край коллажа. Я перенёс её вместе с подписью и фигурой со знаменем как единый блок. В шапке этот блок целиком уходит вправо.",
+        "text": "Обрезка по центру задевает начало слова «МАЯ». Я сдвинул единицу и подпись вправо, а скульптуру оставил над толпой. Так края плаката остаются видны даже в узкой карточке.",
         "type": "series",
         "assets": [
           {
@@ -5947,7 +5950,10 @@
             "alt": "Шапка · 1 мая",
             "altEn": "Header · May Day"
           }
-        ]
+        ],
+        "anchor": "format-may",
+        "to": "may-in-motion",
+        "compare": "Как собирается коллаж"
       },
       {
         "en": {
@@ -5973,7 +5979,8 @@
             "alt": "Шапка · Механика",
             "altEn": "Header · Mechanics"
           }
-        ]
+        ],
+        "anchor": "format-mechanics"
       },
       {
         "en": {
@@ -5999,7 +6006,103 @@
             "alt": "Шапка · Москва",
             "altEn": "Header · Moscow"
           }
-        ]
+        ],
+        "anchor": "format-city"
+      },
+      {
+        "type": "series",
+        "title": "Космос",
+        "text": "Ко Дню космонавтики я показал путь ракеты к месту старта по рельсам. В ленте состав тянется почти от края до края. В шапке я увеличил рисунок и сместил его вправо. Для заголовка осталась вся левая половина.",
+        "en": {
+          "title": "Space",
+          "text": "I chose the trip to the launch pad for Cosmonautics Day. The train carrying the rocket stretches almost across the feed card. In the header I enlarged the drawing and moved it right, leaving the left half for a headline.",
+          "compare": "The astronaut and Earth in the anniversary film"
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/feed-rocket-0.png",
+            "alt": "День космонавтики. Локомотив везёт ракету к стартовой площадке",
+            "altEn": "Cosmonautics Day. A locomotive pulling a rocket to the launch pad"
+          },
+          {
+            "src": "/uploads/portfolio-2026/feed-rocket-1.png",
+            "alt": "Превью · Космос",
+            "altEn": "Preview · Space"
+          },
+          {
+            "src": "/uploads/portfolio-2026/feed-rocket-2.png",
+            "alt": "Шапка · Космос",
+            "altEn": "Article header · Space"
+          },
+          {
+            "src": "/uploads/portfolio-2026/feed-rocket-line.png",
+            "alt": "Локомотив и платформа с ракетой. Контурный рисунок",
+            "altEn": "Line drawing of the locomotive and the rocket transporter"
+          }
+        ],
+        "anchor": "format-space",
+        "compare": "Космонавт и Земля в юбилейном ролике",
+        "to": "space-in-motion"
+      },
+      {
+        "type": "series",
+        "title": "ОПЖТ",
+        "text": "В тесном кадре длинное название организации конкурирует с датой. Я поставил логотип над числом 19 и направил к нему рельсы. В широкой шапке сохранил эту пару, сдвинув её вправо вместе с поездом.",
+        "en": {
+          "title": "OPZhT",
+          "text": "The organisation’s full name competes with the anniversary number on a small card. I placed the logo above the 19 and led the tracks towards it. In the article header I moved the pair and the train to the right together.",
+          "compare": "How the train gains speed"
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/feed-industry-0.png",
+            "alt": "Поздравление ОПЖТ с 19-летием. Поезд и силуэт города",
+            "altEn": "OPZhT’s 19th anniversary. Train with a city skyline"
+          },
+          {
+            "src": "/uploads/portfolio-2026/feed-industry-1.png",
+            "alt": "Превью · ОПЖТ",
+            "altEn": "Preview · OPZhT"
+          },
+          {
+            "src": "/uploads/portfolio-2026/feed-industry-2.png",
+            "alt": "Шапка · ОПЖТ",
+            "altEn": "Article header · OPZhT"
+          }
+        ],
+        "anchor": "format-opzt",
+        "compare": "Как придать поезду скорость",
+        "to": "opzt-in-motion"
+      },
+      {
+        "type": "series",
+        "title": "Качество",
+        "text": "В превью две волны проходят через противоположные углы. При обрезке они исчезают. В карточке я вернул одну волну в правый нижний угол, чтобы отделить её от заголовка и сохранить кольцо из шести значков.",
+        "en": {
+          "title": "Quality",
+          "text": "I arranged six icons around the globe. A centre crop cuts off the coloured waves in the corners of the preview. For the feed card I kept a single wave at the bottom right, away from the title.",
+          "compare": "How the icons appear in sequence"
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/feed-world-0.png",
+            "alt": "Карточка · Качество",
+            "altEn": "Feed card · Quality"
+          },
+          {
+            "src": "/uploads/portfolio-2026/feed-world-1.png",
+            "alt": "Превью · Качество",
+            "altEn": "Preview · Quality"
+          },
+          {
+            "src": "/uploads/portfolio-2026/feed-world-2.png",
+            "alt": "Шапка · Качество",
+            "altEn": "Article header · Quality"
+          }
+        ],
+        "anchor": "format-quality",
+        "compare": "В каком порядке появляются значки",
+        "to": "quality-in-motion"
       },
       {
         "en": {
@@ -7404,10 +7507,10 @@
       {
         "type": "artboards",
         "title": "Из открытки в ролик",
-        "text": "В Figma я собрал три открытки. Для каждой в After Effects выбрал, что будет двигаться, а что останется на месте. Под роликом можно остановиться на нужном кадре.",
+        "text": "На этих пяти открытках из Figma всё видно сразу. Для роликов я выбрал, что показать первым и что оставить на месте, пока зритель читает текст. Под каждым роликом отметил три кадра для сравнения.",
         "en": {
           "title": "From card to film",
-          "text": "I laid out these cards in Figma. In After Effects I chose what should move and what should stay still. Pick a moment below each film to see the change frame by frame."
+          "text": "I laid out the cards in Figma. In After Effects I chose which parts to hold still while the viewer reads the text. Three frames below each film show how the motion unfolds."
         },
         "assets": [
           {
@@ -7541,6 +7644,94 @@
             },
             "start": 294,
             "anchor": "family-in-motion"
+          },
+          {
+            "src": "/uploads/portfolio-2026/feed-first-0.png",
+            "alt": "Карточка · 1 мая",
+            "altEn": "Feed card · May Day",
+            "short": "1 мая",
+            "film": 18,
+            "caption": "Что прочитать первым",
+            "note": "В ленте важно сразу узнать дату. Поэтому я начал с красной единицы и подписи «Мая». Строки справа появляются по буквам, пока снизу проступает фотография. Последней за скульптурой раскрывается красная звезда.",
+            "start": 293,
+            "anchor": "may-in-motion",
+            "marks": [
+              [
+                20,
+                "Дата"
+              ],
+              [
+                57,
+                "Фотография"
+              ],
+              [
+                106,
+                "Звезда"
+              ]
+            ],
+            "en": {
+              "short": "May Day",
+              "caption": "What to read first",
+              "note": "The date needs to register at a glance. I opened with the red 1 and the word May. The lines on the right appear letter by letter as the photograph fills in below. The red star opens out behind the statue last.",
+              "marks": [
+                [
+                  20,
+                  "Date"
+                ],
+                [
+                  57,
+                  "Photograph"
+                ],
+                [
+                  106,
+                  "Star"
+                ]
+              ]
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/feed-industry-0.png",
+            "alt": "Карточка · ОПЖТ",
+            "altEn": "Feed card · OPZT",
+            "short": "ОПЖТ",
+            "film": 9,
+            "caption": "Почему поезд кажется движущимся",
+            "note": "Если сдвинуть поезд вправо, кабина закроет часть числа 19. Я оставил поезд на месте и пустил перед ним опоры контактной сети. Их движение мимо окон создаёт ощущение скорости.",
+            "start": 293,
+            "anchor": "opzt-in-motion",
+            "marks": [
+              [
+                20,
+                "Общий вид"
+              ],
+              [
+                57,
+                "Кабина"
+              ],
+              [
+                117,
+                "Вагоны"
+              ]
+            ],
+            "en": {
+              "short": "OPZhT",
+              "caption": "Why the train seems to move",
+              "note": "Moving the train right would hide part of the 19. I held the cab beside the number and moved the overhead line masts past it. Their passage across the windows gives the train a sense of speed.",
+              "marks": [
+                [
+                  20,
+                  "Full view"
+                ],
+                [
+                  57,
+                  "Cab"
+                ],
+                [
+                  117,
+                  "Carriages"
+                ]
+              ]
+            }
           }
         ]
       },

@@ -10,12 +10,12 @@ function monitor(page){
   page.on('response',resp=>{if(resp.status()>=400)issues.push(resp.status()+' '+resp.url())});
   return issues;
 }
-async function zoom(page,button){
+async function zoom(page,button,dimensions=[1368,1104]){
   await button.click();
   const enlarged=page.locator('.folio-lightbox:visible img');
   await expect(enlarged).toHaveAttribute('src',await button.getAttribute('data-zoom'));
   await enlarged.evaluate(el=>el.decode());
-  expect(await enlarged.evaluate(el=>[el.naturalWidth,el.naturalHeight])).toEqual([1368,1104]);
+  expect(await enlarged.evaluate(el=>[el.naturalWidth,el.naturalHeight])).toEqual(dimensions);
   await page.keyboard.press('Escape');
   await expect(button).toBeFocused();
 }
@@ -60,15 +60,15 @@ for(const [width,prefix] of routes){
     await page.goto(href(prefix,'social-motion-collection','figma-frames'));
     const root=page.locator('.motion-boards:visible');
     const choices=root.locator('[data-choice]');
-    await expect(choices).toHaveCount(3);
+    await expect(choices).toHaveCount(5);
     await choices.first().scrollIntoViewIfNeeded();
     if(width===1440){
       const nav=page.locator('.folio-bar');
       expect((await choices.first().boundingBox()).y).toBeGreaterThanOrEqual((await nav.boundingBox()).height);
     }
     const panel=root.locator('.board-pair:visible');
-    const expected=[[45,137,293],[20,73,293],[20,45,73]];
-    for(let i=0;i<3;i++){
+    const expected=[[45,137,293],[20,73,293],[20,45,73],[20,57,106],[20,57,117]];
+    for(let i=0;i<expected.length;i++){
       if(i)await choices.nth(i-1).press('ArrowRight');
       await expect(choices.nth(i)).toHaveAttribute('aria-pressed','true');
       await expect(panel).toBeVisible();
@@ -78,7 +78,9 @@ for(const [width,prefix] of routes){
       const start=await panel.locator('.film-start').boundingBox();
       expect(start.width).toBe(44);
       expect(start.height).toBe(44);
-      await zoom(page,panel.locator('[data-zoom]'));
+      const dimensions=i===3?[2052,1656]:[1368,1104];
+      await expect(panel.locator('.board-source figcaption span').last()).toHaveText(dimensions.join(' × '));
+      await zoom(page,panel.locator('[data-zoom]'),dimensions);
       const original=await panel.locator('.board-source img').boundingBox();
       const video=await movie.boundingBox();
       expect(Math.abs(original.width-video.width)).toBeLessThan(1);
@@ -103,7 +105,7 @@ for(const [width,prefix] of routes){
     await expect.poll(()=>root.locator('video').evaluateAll(vs=>vs.every(v=>v.paused))).toBe(true);
     await expect(page.locator('.motion-entry')).toHaveCount(30);
     if(!prefix.includes('#')){
-      for(const [id,picture] of [['family-in-motion',/post-daisies/],['space-in-motion',/post-cosmonaut/]]){
+      for(const [id,picture] of [['family-in-motion',/post-daisies/],['space-in-motion',/post-cosmonaut/],['may-in-motion',/feed-first-0/],['opzt-in-motion',/feed-industry-0/]]){
         await page.goto(href(prefix,'social-motion-collection',id));
         await expect(panel.locator('.board-source img')).toHaveAttribute('src',picture);
         await expect.poll(()=>root.evaluate(el=>Math.abs(el.getBoundingClientRect().top-84))).toBeLessThan(3);

@@ -14,7 +14,7 @@ for(const [width,path] of [[1440,'/projects/'+slug+'/'],[390,'/en/projects/'+slu
     const toggle=root.locator('[data-feed-trim]');
     const frame=group.locator('.feed-matrix:visible');
     const seen=new Set();
-    await expect(choices).toHaveCount(5);
+    await expect(choices).toHaveCount(8);
     for(const choice of await choices.all()){
       await choice.click();
       await expect(choice).toHaveAttribute('aria-pressed','true');
@@ -28,14 +28,14 @@ for(const [width,path] of [[1440,'/projects/'+slug+'/'],[390,'/en/projects/'+slu
       await toggle.check();
       await expect(frame.locator('.feed-crop')).toBeVisible();
       await expect(frame.locator('.feed-card')).toBeHidden();
-      const img=frame.locator('.feed-crop img');
+      const img=frame.locator('.feed-crop>img');
       await expect(img).toHaveAttribute('src',urls[1]);
       await expect(img).toHaveCSS('object-fit','cover');
       const crop=await img.evaluate(el=>el.clientWidth/el.clientHeight);
       expect(Math.abs(crop-684/552)).toBeLessThan(.012);
       await toggle.uncheck();
     }
-    expect(seen.size).toBe(15);
+    expect(seen.size).toBe(24);
     await choices.last().press('ArrowRight');
     await expect(choices.first()).toHaveAttribute('aria-pressed','true');
     const name=root.locator('.feed-demo>span');

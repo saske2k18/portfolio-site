@@ -10,26 +10,7 @@ module.exports=function feed(ctx){
   const routes=blocks.find(b=>b.type==='routes');
   const toggle=(key,caption,checked=false)=>`<label class="feed-switch"><input type="checkbox" role="switch" data-${key}${checked?' checked':''}><span>${caption}</span></label>`;
   const original=(a,text)=>`<button class="feed-open" type="button" data-zoom="${a.src}" data-alt="${esc(label(a))}">${esc(text)} ↗</button>`;
-  const tag=(type,w)=>`<figcaption><span>${type}</span><span>${w} × 552</span></figcaption>`;
-  const formats=tabs(groups.map(b=>({name:b.title,b})),({b})=>{
-    const [post,preview,header]=b.assets;
-    return `<div class="feed-matrix">
-      <figure class="feed-compact">
-        ${tag(`<span class="feed-card-name">${t('Карточка','Feed card')}</span><span class="feed-crop-name">${t('Центр превью','Centre crop')}</span>`,684)}
-        <div class="feed-card">${enlarge(post,false,'(max-width:680px) 84vw, 39vw')}</div>
-        <div class="feed-crop">${image(preview,false,'(max-width:680px) 166vw, 78vw',t('Центральный фрагмент превью','Centre of the wide preview'))}</div>
-      </figure>
-      <figure class="feed-preview">
-        ${tag(t('Превью','Preview'),1416)}
-        <div>${enlarge(preview,false,'(max-width:680px) 92vw, 48vw')}</div>
-      </figure>
-      <figure class="feed-header">
-        ${tag(t('Шапка','Article header'),1665)}
-        ${enlarge(header,false,'(max-width:680px) 92vw, 48vw')}
-      </figure>
-      <p>${esc(b.text)}</p>
-    </div>`;
-  },{kind:'feed-sizes',name:t('Событие','Event'),index:1});
+  const formats=require('./formats.cjs')(ctx,groups);
   const proof=groups[0].assets[2];
   const bright=transport.assets[0];
   const objects=[
@@ -49,7 +30,10 @@ module.exports=function feed(ctx){
     <div class="feed-lead folio-brief"><p>${esc(e.task)}</p><p>${esc(e.role)}</p></div>
     <section class="feed-composition">
       ${heading(cut)}
-      ${toggle('feed-trim',t('Обрезать превью по центру','Crop the preview to the centre'))}
+      <div class="feed-modes">
+        ${toggle('feed-trim',t('Обрезка по центру','Centre crop'))}
+        ${toggle('rocket-trace',t('Контур состава','Train outline'))}
+      </div>
       ${formats}
     </section>
     <section class="feed-portal">
@@ -100,7 +84,7 @@ module.exports=function feed(ctx){
       </figure>
     </section>
     ${require('./transit.cjs')(ctx,transit)}
-    <section class="feed-quality" data-feed-cues>
+    <section class="feed-quality" data-feed-cues id="quality-in-motion">
       <div>
         ${heading(quality)}
         <div class="feed-parts-art" role="group" aria-label="${t('Пиктограммы в ролике','Icons in the film')}">
