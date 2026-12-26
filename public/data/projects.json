@@ -3178,6 +3178,552 @@
     }
   },
   {
+    "id": "presentation-design",
+    "title": "Дизайн презентаций",
+    "category": "print",
+    "date": "2025–2026",
+    "client": "ВНИИЖТ",
+    "description": "Как показать испытания поезда, сравнить два стенда и провести зрителя по цехам. Слайды из шести презентаций ВНИИЖТ.",
+    "coverImage": "/media/71378c685dcd-deck-auditorium.webp",
+    "secondary": [],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Presentation design",
+        "context": "VNIIZhT",
+        "summary": "Train tests, two test rigs and a tour of the workshops. Selected slides from six VNIIZhT presentations.",
+        "task": "VNIIZhT needed slides for a series of talks. One speaker had to compare two test rigs. Another needed to show what happens to a train in a climate chamber.",
+        "role": "I designed the slides in PowerPoint, built diagrams, drew icons and sequenced the slides for each talk.",
+        "result": "I delivered the presentations in PowerPoint. These 16 slides come from six VNIIZhT talks and include two before-and-after comparisons."
+      },
+      "title": "Дизайн презентаций",
+      "context": "ВНИИЖТ",
+      "summary": "Как показать испытания поезда, сравнить два стенда и провести зрителя по цехам. Слайды из шести презентаций ВНИИЖТ.",
+      "task": "ВНИИЖТ требовались слайды для выступлений. В одном докладе нужно было сравнить два стенда, в другом — показать, что происходит с поездом в климатической камере.",
+      "role": "Я спроектировал слайды в PowerPoint. Собрал схемы, нарисовал пиктограммы и выстроил последовательность кадров для каждого выступления.",
+      "result": "Для ВНИИЖТ я подготовил презентации в PowerPoint. Здесь собрал 16 слайдов из шести докладов, включая два примера до и после перевёрстки."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "Slides from different talks",
+          "text": "Choose a thumbnail or open a slide at full size."
+        },
+        "title": "Слайды из разных докладов",
+        "text": "Выберите кадр или откройте слайд крупнее.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/71378c685dcd-deck-auditorium.webp",
+            "alt": "Визуализация зала для показа слайдов",
+            "altEn": "Auditorium model for the slide preview"
+          },
+          {
+            "src": "/media/1ab65345bb48-deck-auditorium-tall.webp",
+            "alt": "Экран и первые ряды зала",
+            "altEn": "The screen and front rows of the auditorium"
+          },
+          {
+            "src": "/media/fae1d31f727b-deck-stopping.webp",
+            "alt": "Тормозной стенд. Разгон и экстренная остановка",
+            "altEn": "Brake test rig. Acceleration and emergency stop"
+          },
+          {
+            "src": "/media/0ddb10d4c741-deck-research.webp",
+            "alt": "Скоростная магистраль. Цели научного сопровождения",
+            "altEn": "High-speed rail. Research objectives"
+          },
+          {
+            "src": "/media/408e54b4dc8f-deck-forum.webp",
+            "alt": "Титульный слайд к выступлению на форуме",
+            "altEn": "Opening slide for a forum presentation"
+          },
+          {
+            "src": "/media/92e96b2cdc74-deck-chapter.webp",
+            "alt": "Переход от обзора института к примерам проектов",
+            "altEn": "Section divider between the institute overview and project examples"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Two test rigs on one screen",
+          "text": "The first layout put the title between the two rigs. To compare them, you had to look for labels above and below that strip. I aligned the names and put each set of features and photos underneath. The trolley is on the left, the fixed workbench on the right."
+        },
+        "title": "Два стенда на одном экране",
+        "text": "В первом варианте заголовок делил слайд пополам. Чтобы сравнить стенды, приходилось искать подписи по разные стороны полосы. Я поставил названия на одну линию, под каждым собрал характеристики и фотографии. Слева видно, как устроена тележка, справа — рабочий стол.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/6b4aca678e9c-deck-bench-original.webp",
+            "alt": "Первый вариант. Заголовок между двумя группами фотографий",
+            "altEn": "Initial layout. The heading separates the two sets of photos"
+          },
+          {
+            "src": "/media/05ce40f6252c-deck-bench-revised.webp",
+            "alt": "Новая вёрстка. Мобильный и стационарный стенды рядом",
+            "altEn": "Revised layout. Mobile and fixed test rigs side by side"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Who works with whom",
+          "text": "A cluster of logos said little about the institute’s role. I drew connections between the organisations and moved the list of activities to the right. The audience can trace a single connection as the speaker gives an example."
+        },
+        "title": "Кто с кем работает",
+        "text": "По соседству логотипов трудно понять роль института. Я соединил участников линиями, а список совместных работ вынес вправо. Теперь по схеме можно проследить одну связь, пока докладчик приводит пример.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/7d4d7b7b0483-deck-network-original.webp",
+            "alt": "Первый вариант. Логотипы, значки и стрелки",
+            "altEn": "Initial layout. Logos, icons and arrows"
+          },
+          {
+            "src": "/media/7689725aea95-deck-network-revised.webp",
+            "alt": "Новая вёрстка. Схема сотрудничества и перечень работ",
+            "altEn": "Revised layout. A diagram of partners beside a list of activities"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Seven fields, fifteen areas of expertise",
+          "text": "These two slides are consecutive. I used two columns for long names and three for shorter labels. The title stays in place. I moved the edge of the dark field up to fit three rows of icons below it."
+        },
+        "title": "Семь направлений, пятнадцать компетенций",
+        "text": "Эти слайды идут подряд. Длинные названия направлений я разложил в две колонки. Для коротких подписей добавил третью. Заголовок остался на месте, а границу тёмного поля я поднял выше. Внизу теперь помещается три ряда значков.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/fe2a57ab1bad-deck-directions.webp",
+            "alt": "Две колонки. В нижнем правом углу остаётся место для поезда",
+            "altEn": "Two columns leave room for a train at the bottom right"
+          },
+          {
+            "src": "/media/e98aa2b2abae-deck-expertise.webp",
+            "alt": "Три колонки по пять пиктограмм с подписями",
+            "altEn": "Three columns of five icons with labels"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "From temperature to airflow",
+          "text": "I grouped the photos by test temperature. Seeing the cars from the same angle helps the audience compare each pair. When the talk turns to cooling, a single large photo and coloured paths show how air moves around the car."
+        },
+        "title": "Сначала условия, затем поток воздуха",
+        "text": "На первом слайде я сгруппировал фото по температуре испытаний. У вагонов один и тот же ракурс, чтобы зритель мог сравнить снимки попарно. Дальше докладчик говорит об охлаждении. Я оставил один крупный снимок и поверх него показал цветом, как воздух огибает вагон.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/4a8e89bc2dba-deck-temperature.webp",
+            "alt": "Низкие температуры слева, высокие справа",
+            "altEn": "Low temperatures on the left, high temperatures on the right"
+          },
+          {
+            "src": "/media/b48bcbc22e22-deck-airflow.webp",
+            "alt": "Проверка охлаждения. Подсветка показывает путь воздуха",
+            "altEn": "Cooling test. Coloured lines trace the airflow"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Four stops on the tour",
+          "text": "I put each stop number next to the name of the facility so visitors can follow the route. One wide photo gives a sense of the locomotive hall. A sequence of closer views works better for different parts of a test facility."
+        },
+        "title": "Четыре точки маршрута",
+        "text": "Для экскурсии я привязал каждый объект к номеру на маршруте. Номер стоит рядом с названием цеха. Остальную площадь отдал фотографиям. Для общего вида корпуса хватает одного широкого кадра, а разные участки установки удобнее показать серией.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/3692af372d63-deck-rail.webp",
+            "alt": "02 · Рельсо-испытательная станция",
+            "altEn": "02 · Rail testing station"
+          },
+          {
+            "src": "/media/ab6d49b9c5a5-deck-hydrogen.webp",
+            "alt": "03 · Водородный кластер",
+            "altEn": "03 · Hydrogen cluster"
+          },
+          {
+            "src": "/media/7e3436be07e6-deck-locomotive.webp",
+            "alt": "04 · Локомотивный корпус",
+            "altEn": "04 · Locomotive hall"
+          },
+          {
+            "src": "/media/6c9b023eb671-deck-carriages.webp",
+            "alt": "06 · Вагонный корпус",
+            "altEn": "06 · Carriage hall"
+          }
+        ]
+      }
+    ],
+    "coverWidth": 2216,
+    "coverHeight": 1220,
+    "coverVariants": [
+      {
+        "url": "/media/71378c685dcd-deck-auditorium-w480.webp",
+        "width": 480,
+        "height": 264
+      },
+      {
+        "url": "/media/71378c685dcd-deck-auditorium-w960.webp",
+        "width": 960,
+        "height": 529
+      },
+      {
+        "url": "/media/71378c685dcd-deck-auditorium-w1600.webp",
+        "width": 1600,
+        "height": 881
+      }
+    ],
+    "ogImage": "/media/71378c685dcd-deck-auditorium-og.webp",
+    "imageMetadata": {
+      "/media/71378c685dcd-deck-auditorium.webp": {
+        "width": 2216,
+        "height": 1220,
+        "variants": [
+          {
+            "url": "/media/71378c685dcd-deck-auditorium-w480.webp",
+            "width": 480,
+            "height": 264
+          },
+          {
+            "url": "/media/71378c685dcd-deck-auditorium-w960.webp",
+            "width": 960,
+            "height": 529
+          },
+          {
+            "url": "/media/71378c685dcd-deck-auditorium-w1600.webp",
+            "width": 1600,
+            "height": 881
+          }
+        ]
+      },
+      "/media/1ab65345bb48-deck-auditorium-tall.webp": {
+        "width": 1360,
+        "height": 1120,
+        "variants": [
+          {
+            "url": "/media/1ab65345bb48-deck-auditorium-tall-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/1ab65345bb48-deck-auditorium-tall-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/fae1d31f727b-deck-stopping.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/fae1d31f727b-deck-stopping-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/fae1d31f727b-deck-stopping-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/fae1d31f727b-deck-stopping-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/0ddb10d4c741-deck-research.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/0ddb10d4c741-deck-research-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/0ddb10d4c741-deck-research-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/0ddb10d4c741-deck-research-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/408e54b4dc8f-deck-forum.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/408e54b4dc8f-deck-forum-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/408e54b4dc8f-deck-forum-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/408e54b4dc8f-deck-forum-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/92e96b2cdc74-deck-chapter.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/92e96b2cdc74-deck-chapter-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/92e96b2cdc74-deck-chapter-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/92e96b2cdc74-deck-chapter-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/6b4aca678e9c-deck-bench-original.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/6b4aca678e9c-deck-bench-original-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/6b4aca678e9c-deck-bench-original-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/6b4aca678e9c-deck-bench-original-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/05ce40f6252c-deck-bench-revised.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/05ce40f6252c-deck-bench-revised-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/05ce40f6252c-deck-bench-revised-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/05ce40f6252c-deck-bench-revised-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/7d4d7b7b0483-deck-network-original.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/7d4d7b7b0483-deck-network-original-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/7d4d7b7b0483-deck-network-original-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/7d4d7b7b0483-deck-network-original-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/7689725aea95-deck-network-revised.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/7689725aea95-deck-network-revised-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/7689725aea95-deck-network-revised-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/7689725aea95-deck-network-revised-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/fe2a57ab1bad-deck-directions.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/fe2a57ab1bad-deck-directions-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/fe2a57ab1bad-deck-directions-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/fe2a57ab1bad-deck-directions-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/e98aa2b2abae-deck-expertise.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/e98aa2b2abae-deck-expertise-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/e98aa2b2abae-deck-expertise-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/e98aa2b2abae-deck-expertise-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/4a8e89bc2dba-deck-temperature.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/4a8e89bc2dba-deck-temperature-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/4a8e89bc2dba-deck-temperature-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/4a8e89bc2dba-deck-temperature-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/b48bcbc22e22-deck-airflow.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/b48bcbc22e22-deck-airflow-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/b48bcbc22e22-deck-airflow-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/b48bcbc22e22-deck-airflow-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/3692af372d63-deck-rail.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/3692af372d63-deck-rail-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/3692af372d63-deck-rail-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/3692af372d63-deck-rail-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/ab6d49b9c5a5-deck-hydrogen.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/ab6d49b9c5a5-deck-hydrogen-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/ab6d49b9c5a5-deck-hydrogen-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/ab6d49b9c5a5-deck-hydrogen-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/7e3436be07e6-deck-locomotive.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/7e3436be07e6-deck-locomotive-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/7e3436be07e6-deck-locomotive-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/7e3436be07e6-deck-locomotive-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/6c9b023eb671-deck-carriages.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/6c9b023eb671-deck-carriages-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/6c9b023eb671-deck-carriages-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/6c9b023eb671-deck-carriages-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/71378c685dcd-deck-auditorium-w480.webp": {
+        "width": 480,
+        "height": 264
+      },
+      "/media/71378c685dcd-deck-auditorium-w960.webp": {
+        "width": 960,
+        "height": 529
+      },
+      "/media/71378c685dcd-deck-auditorium-w1600.webp": {
+        "width": 1600,
+        "height": 881
+      },
+      "/media/71378c685dcd-deck-auditorium-og.webp": {
+        "width": 1200,
+        "height": 630
+      }
+    }
+  },
+  {
     "id": "vniizht-merchandise",
     "title": "Сувенирная продукция",
     "category": "print",

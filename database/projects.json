@@ -1465,6 +1465,191 @@
     ]
   },
   {
+    "id": "presentation-design",
+    "title": "Дизайн презентаций",
+    "category": "print",
+    "date": "2025–2026",
+    "client": "ВНИИЖТ",
+    "description": "Как показать испытания поезда, сравнить два стенда и провести зрителя по цехам. Слайды из шести презентаций ВНИИЖТ.",
+    "coverImage": "/uploads/portfolio-2026/deck-auditorium.png",
+    "secondary": [],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Presentation design",
+        "context": "VNIIZhT",
+        "summary": "Train tests, two test rigs and a tour of the workshops. Selected slides from six VNIIZhT presentations.",
+        "task": "VNIIZhT needed slides for a series of talks. One speaker had to compare two test rigs. Another needed to show what happens to a train in a climate chamber.",
+        "role": "I designed the slides in PowerPoint, built diagrams, drew icons and sequenced the slides for each talk.",
+        "result": "I delivered the presentations in PowerPoint. These 16 slides come from six VNIIZhT talks and include two before-and-after comparisons."
+      },
+      "title": "Дизайн презентаций",
+      "context": "ВНИИЖТ",
+      "summary": "Как показать испытания поезда, сравнить два стенда и провести зрителя по цехам. Слайды из шести презентаций ВНИИЖТ.",
+      "task": "ВНИИЖТ требовались слайды для выступлений. В одном докладе нужно было сравнить два стенда, в другом — показать, что происходит с поездом в климатической камере.",
+      "role": "Я спроектировал слайды в PowerPoint. Собрал схемы, нарисовал пиктограммы и выстроил последовательность кадров для каждого выступления.",
+      "result": "Для ВНИИЖТ я подготовил презентации в PowerPoint. Здесь собрал 16 слайдов из шести докладов, включая два примера до и после перевёрстки."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "Slides from different talks",
+          "text": "Choose a thumbnail or open a slide at full size."
+        },
+        "title": "Слайды из разных докладов",
+        "text": "Выберите кадр или откройте слайд крупнее.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/deck-auditorium.png",
+            "alt": "Визуализация зала для показа слайдов",
+            "altEn": "Auditorium model for the slide preview"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-auditorium-tall.png",
+            "alt": "Экран и первые ряды зала",
+            "altEn": "The screen and front rows of the auditorium"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-stopping.png",
+            "alt": "Тормозной стенд. Разгон и экстренная остановка",
+            "altEn": "Brake test rig. Acceleration and emergency stop"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-research.png",
+            "alt": "Скоростная магистраль. Цели научного сопровождения",
+            "altEn": "High-speed rail. Research objectives"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-forum.png",
+            "alt": "Титульный слайд к выступлению на форуме",
+            "altEn": "Opening slide for a forum presentation"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-chapter.png",
+            "alt": "Переход от обзора института к примерам проектов",
+            "altEn": "Section divider between the institute overview and project examples"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Two test rigs on one screen",
+          "text": "The first layout put the title between the two rigs. To compare them, you had to look for labels above and below that strip. I aligned the names and put each set of features and photos underneath. The trolley is on the left, the fixed workbench on the right."
+        },
+        "title": "Два стенда на одном экране",
+        "text": "В первом варианте заголовок делил слайд пополам. Чтобы сравнить стенды, приходилось искать подписи по разные стороны полосы. Я поставил названия на одну линию, под каждым собрал характеристики и фотографии. Слева видно, как устроена тележка, справа — рабочий стол.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/deck-bench-original.png",
+            "alt": "Первый вариант. Заголовок между двумя группами фотографий",
+            "altEn": "Initial layout. The heading separates the two sets of photos"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-bench-revised.png",
+            "alt": "Новая вёрстка. Мобильный и стационарный стенды рядом",
+            "altEn": "Revised layout. Mobile and fixed test rigs side by side"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Who works with whom",
+          "text": "A cluster of logos said little about the institute’s role. I drew connections between the organisations and moved the list of activities to the right. The audience can trace a single connection as the speaker gives an example."
+        },
+        "title": "Кто с кем работает",
+        "text": "По соседству логотипов трудно понять роль института. Я соединил участников линиями, а список совместных работ вынес вправо. Теперь по схеме можно проследить одну связь, пока докладчик приводит пример.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/deck-network-original.png",
+            "alt": "Первый вариант. Логотипы, значки и стрелки",
+            "altEn": "Initial layout. Logos, icons and arrows"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-network-revised.png",
+            "alt": "Новая вёрстка. Схема сотрудничества и перечень работ",
+            "altEn": "Revised layout. A diagram of partners beside a list of activities"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Seven fields, fifteen areas of expertise",
+          "text": "These two slides are consecutive. I used two columns for long names and three for shorter labels. The title stays in place. I moved the edge of the dark field up to fit three rows of icons below it."
+        },
+        "title": "Семь направлений, пятнадцать компетенций",
+        "text": "Эти слайды идут подряд. Длинные названия направлений я разложил в две колонки. Для коротких подписей добавил третью. Заголовок остался на месте, а границу тёмного поля я поднял выше. Внизу теперь помещается три ряда значков.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/deck-directions.png",
+            "alt": "Две колонки. В нижнем правом углу остаётся место для поезда",
+            "altEn": "Two columns leave room for a train at the bottom right"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-expertise.png",
+            "alt": "Три колонки по пять пиктограмм с подписями",
+            "altEn": "Three columns of five icons with labels"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "From temperature to airflow",
+          "text": "I grouped the photos by test temperature. Seeing the cars from the same angle helps the audience compare each pair. When the talk turns to cooling, a single large photo and coloured paths show how air moves around the car."
+        },
+        "title": "Сначала условия, затем поток воздуха",
+        "text": "На первом слайде я сгруппировал фото по температуре испытаний. У вагонов один и тот же ракурс, чтобы зритель мог сравнить снимки попарно. Дальше докладчик говорит об охлаждении. Я оставил один крупный снимок и поверх него показал цветом, как воздух огибает вагон.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/deck-temperature.png",
+            "alt": "Низкие температуры слева, высокие справа",
+            "altEn": "Low temperatures on the left, high temperatures on the right"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-airflow.png",
+            "alt": "Проверка охлаждения. Подсветка показывает путь воздуха",
+            "altEn": "Cooling test. Coloured lines trace the airflow"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Four stops on the tour",
+          "text": "I put each stop number next to the name of the facility so visitors can follow the route. One wide photo gives a sense of the locomotive hall. A sequence of closer views works better for different parts of a test facility."
+        },
+        "title": "Четыре точки маршрута",
+        "text": "Для экскурсии я привязал каждый объект к номеру на маршруте. Номер стоит рядом с названием цеха. Остальную площадь отдал фотографиям. Для общего вида корпуса хватает одного широкого кадра, а разные участки установки удобнее показать серией.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/deck-rail.png",
+            "alt": "02 · Рельсо-испытательная станция",
+            "altEn": "02 · Rail testing station"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-hydrogen.png",
+            "alt": "03 · Водородный кластер",
+            "altEn": "03 · Hydrogen cluster"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-locomotive.png",
+            "alt": "04 · Локомотивный корпус",
+            "altEn": "04 · Locomotive hall"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-carriages.png",
+            "alt": "06 · Вагонный корпус",
+            "altEn": "06 · Carriage hall"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "vniizht-merchandise",
     "title": "Сувенирная продукция",
     "category": "print",
