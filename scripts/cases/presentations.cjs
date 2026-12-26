@@ -3,7 +3,7 @@ const {esc}=require('../layout.cjs');
 module.exports=function presentations(ctx) {
   const {brief,blocks,t,label,image}=ctx;
   const {enlarge,tabs,picture,heading}=require('./controls.cjs')(ctx);
-  const [stage,bench,network,grid,climate,tour,covers,session]=blocks;
+  const [stage,bench,network,grid,climate,tour,covers,session,entry]=blocks;
   const [wide,tall,...slides]=stage.assets;
   const figure=(a,sizes='(max-width:860px) 90vw, 50vw')=>`<figure>${enlarge(a,false,sizes)}<figcaption>${esc(label(a))}</figcaption></figure>`;
   const projector=tabs(slides.map(a=>({a,tab:image(a,false,'(max-width:650px) 21vw, 118px')})),
@@ -33,6 +33,32 @@ module.exports=function presentations(ctx) {
     </div>`,{name:grid.title,kind:'deck-columns'});
   const route=options(tour,tour.assets.map(a=>label(a).slice(0,2)));
   const stops=tabs(route,({a})=>figure(a,'(max-width: 860px) 90vw, 58vw'),{name:tour.title,kind:'deck-stops',index:2,loop:true});
+
+  // Match the visible part of the 2400 × 1080 panorama to the slide.
+  // PowerPoint places the crop at y = −50 and the white field at y = 710.
+  const steps=[
+    [t('Панорама','Panorama'),'2400 × 1080',
+      t('Поезд идёт по диагонали к главному корпусу. Рамка показывает часть панорамы, которая осталась на титуле.','The diagonal of the train leads to the main building. The outline shows what made it onto the slide.')],
+    [t('Кадр','Crop'),'1920 × 710',
+      t('Сдвиньте ползунок влево. Без подъёма на 50 пикселей лобовое стекло поезда почти скроется за белым полем.','Move the slider left. Without the 50-pixel lift, the white field hides most of the train’s windscreen.')],
+    [t('Титул','Title'),'1920 × 1080',
+      t('Красные точки связывают поезд, башню и машину. В нижнем поле этот цвет повторяется в двух логотипах.','Red dots mark the train, tower and truck. The two logos repeat that red in the white space below.')]
+  ];
+  const offset=`<div class="deck-band">
+    <span aria-hidden="true"><i></i>370 px</span>
+    <label class="deck-adjust">
+      <span aria-hidden="true">${t('Сдвиг','Shift')}</span>
+      <input type="range" min="0" max="50" value="50" step="1" aria-label="${t('Сдвиг фона вверх в пикселях','Move the background up in pixels')}">
+      <span data-deck-rise aria-hidden="true">50 px</span>
+    </label>
+  </div>`;
+  const opening=tabs(steps.map(([name,size,note],i)=>({a:entry.assets[i],name,size,note})),({a,size,note},i)=>`<figure>
+    <div class="deck-shot">
+      ${enlarge(a,false,'(max-width:900px) 94vw, 56vw')}
+      ${!i?'<div class="deck-boundary" aria-hidden="true"><i></i></div>':i===1?offset:''}
+    </div>
+    <figcaption><span>${size}</span>${esc(note)}</figcaption>
+  </figure>`,{kind:'deck-proof',name:entry.title});
 
   const topics=covers.assets.filter((a,i)=>i%2===0).map((a,i)=>{
     const pair=covers.assets.slice(2*i,2*i+2);
@@ -73,15 +99,20 @@ module.exports=function presentations(ctx) {
       ${heading(tour,t('05 / Маршрут экскурсии','05 / The tour route'))}
       ${stops}
     </section>
+    <section class="deck-layout" id="moscow-title">
+      ${heading(entry,t('06 / Из Figma в PowerPoint','06 / From Figma to PowerPoint'))}
+      ${opening}
+      <a class="deck-related" href="${t('','/en')}/projects/moscow-3-architectural-visualization/">${t('Визуализация территории «Москва-3»','Moscow-3 architectural visualisation')} <span aria-hidden="true">↗</span></a>
+    </section>
     <section class="deck-translation">
-      ${heading(covers,t('06 / Титульная серия','06 / Opening slides'))}
+      ${heading(covers,t('07 / Титульная серия','07 / Opening slides'))}
       <div class="deck-locales" role="group" aria-label="${t('Язык слайда','Slide language')}">
         ${['Русский','English'].map((name,i)=>`<button type="button" lang="${i?'en':'ru'}" aria-pressed="${i===Number(ctx.en)}" data-deck-ver="${i}">${name}</button>`).join('')}
       </div>
       ${translations}
     </section>
     <section class="deck-space">
-      ${heading(session,t('07 / Стратегическая сессия','07 / Strategy session'))}
+      ${heading(session,t('08 / Стратегическая сессия','08 / Strategy session'))}
       <div>${session.assets.map((a,i)=>figure(a,`(max-width:700px) 90vw, ${i?'32vw':'64vw'}`)).join('')}</div>
     </section>
   </article>`;

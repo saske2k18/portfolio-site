@@ -56,6 +56,7 @@ module.exports=function district(ctx) {
     <section class="district-garden" data-place-target="2" tabindex="-1">
       ${heading(garden,'03 / '+points[2].name)}
       ${gallery(garden)}
+      <a class="district-talk" href="${t('','/en')}/projects/presentation-design/#moscow-title">${t('Как я собрал титульный слайд для показа «Москвы-3»','How I put together the opening slide for the Moscow-3 presentation')} <span aria-hidden="true">↗</span></a>
     </section>
   </article>`;
 };

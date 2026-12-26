@@ -85,3 +85,6 @@
  .district-plan [data-choice] {font-size:12px}
 }
 
+
+.district-talk {display:inline-block;margin-top:clamp(20px,3vw,42px);padding-block:10px;min-height:44px;font-size:clamp(16px,1.3vw,22px);color:var(--spot);text-decoration:underline;text-underline-offset:.2em;line-height:1.55}
+.district-talk:hover {color:var(--type)}

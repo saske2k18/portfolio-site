@@ -137,3 +137,62 @@
  .deck-space>div {grid-template-columns:100%}
 }
 
+
+/* The visible strip of the slide is 1920 × 710. Its position on the wider
+   panorama follows the two matching exports, including the 50px offset. */
+.deck-layout {
+  --type:#f4f7fa;--muted:#c0cfde;--spot:#9edbff;--line:#fff5;--sheet:#162e45;
+  display:grid;grid-template-columns:minmax(0,63fr) minmax(0,37fr);
+  grid-template-areas:'frame intro' 'frame link';grid-template-rows:auto auto;
+  gap:20px var(--edge);margin-inline:var(--out);padding:var(--gap) var(--margin);
+  background:var(--sheet);color:var(--type);scroll-margin-top:68px
+}
+.deck-layout .study-heading {grid-area:intro;align-self:end}
+.deck-layout .deck-related {grid-area:link;align-self:start;justify-self:start;display:inline-block;min-height:44px;padding-block:10px;font-size:16px;line-height:1.55;color:var(--spot);text-decoration:underline;text-underline-offset:.2em}
+.deck-layout .deck-related:hover {color:var(--type)}
+.deck-proof {grid-area:frame;align-self:center}
+.deck-proof .study-choices {gap:clamp(16px,2.4vw,36px);border-bottom:1px solid var(--line)}
+.deck-proof .study-choices [data-choice] {margin-bottom:-1px}
+.deck-proof .study-panels {margin-top:20px;touch-action:pan-y pinch-zoom}
+.deck-proof figcaption {display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(16px,2vw,40px);min-height:4.4em}
+.deck-proof figcaption span {font:14px/1.5 var(--font-mono);color:var(--type);white-space:nowrap}
+.deck-proof .study-image {touch-action:pan-y pinch-zoom}
+.deck-shot {position:relative;display:grid;align-items:center;aspect-ratio:16/9}
+.deck-shot>.study-image {grid-area:1/1}
+.deck-shot .study-image:focus-visible {outline:3px solid var(--spot);outline-offset:5px}
+.deck-shot:has(.deck-boundary) {background:#0f2235}
+.deck-boundary {position:absolute;width:100%;aspect-ratio:20/9;inset:auto 0;overflow:hidden;pointer-events:none}
+.deck-boundary i {position:absolute;left:12.01335%;top:13.27315%;width:78.57003%;height:64.56565%;box-shadow:0 0 0 1.5px #af1b23,0 0 0 100vw #142e425f}
+.deck-boundary i:before,.deck-boundary i:after {
+  content:'';position:absolute;inset:-3px;
+  background:linear-gradient(#af1b23,#af1b23) left top/20px 4px no-repeat,linear-gradient(#af1b23,#af1b23) left top/4px 20px no-repeat,
+             linear-gradient(#af1b23,#af1b23) right top/20px 4px no-repeat,linear-gradient(#af1b23,#af1b23) right top/4px 20px no-repeat
+}
+.deck-boundary i:after {transform:scaleY(-1)}
+.deck-shot:has(.deck-band) {isolation:isolate;background:white}
+.deck-shot:has(.deck-band) .study-image {overflow:hidden}
+.deck-shot:has(.deck-band) img {transform:translateY(var(--rise,-4.62963%))}
+.deck-band {
+  position:absolute;inset:auto 0 0;height:34.25926%;display:flex;align-items:center;gap:12px;
+  justify-content:space-between;padding-inline:5.2%;color:#93272e;background:#fff;border-top:1.5px solid #af1b23;
+  font:clamp(13px,1.05vw,19px)/1.2 var(--font-mono)
+}
+.deck-band>span {height:100%;display:flex;align-items:center;gap:clamp(7px,1vw,18px);white-space:nowrap}
+.deck-adjust {display:flex;align-items:center;justify-content:flex-end;gap:clamp(6px,1vw,16px);min-width:0;width:58%;color:#142e42;cursor:pointer}
+.deck-adjust input {min-width:48px;height:44px;margin:0;flex:1 1 98px;accent-color:#ad2028;cursor:ew-resize}
+.deck-adjust [data-deck-rise] {display:inline-block;text-align:right;min-width:5ch;white-space:nowrap}
+.deck-adjust input:focus-visible {outline:2px solid #142e42;outline-offset:0}
+.deck-band i {width:13px;height:76%;border-block:1.5px solid currentColor;background:linear-gradient(currentColor,currentColor) center/1.5px 100% no-repeat}
+.deck-shot .study-image>span {top:13px;bottom:auto}
+@media (max-width:900px){
+ .deck-layout {grid-template-columns:100%;grid-template-areas:'intro' 'frame' 'link';grid-template-rows:auto;gap:16px}
+ .deck-layout .study-heading p {margin-top:16px}
+ .deck-layout .deck-proof .study-panels {margin-top:16px}
+}
+@media (max-width:550px){
+ .deck-proof .study-choices {justify-content:space-between}
+ .deck-proof figcaption {grid-template-columns:1fr;gap:5px;align-content:start;margin-top:12px;min-height:6.25em}
+ .deck-layout .deck-related {font-size:15px}
+ .deck-adjust {flex:1}
+ .deck-band {padding-inline:4%}
+}

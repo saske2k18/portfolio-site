@@ -4851,14 +4851,14 @@
         "summary": "Slides for talks, a site tour and a strategy session. Seven opening slides in two languages.",
         "task": "VNIIZhT needed slides for a series of talks. One speaker had to compare two test rigs. Another needed to show what happens to a train in a climate chamber.",
         "role": "I built the decks in PowerPoint. I drew diagrams and icons, selected photographs and adapted the layouts to Russian and English titles.",
-        "result": "These 33 PowerPoint slides include seven pairs of bilingual covers and two examples of how I revised a layout."
+        "result": "I selected 34 slides from my PowerPoint decks, including seven pairs of Russian and English covers and two examples of how I revised a layout."
       },
       "title": "Дизайн презентаций",
       "context": "ВНИИЖТ",
       "summary": "Слайды для докладов, экскурсий и стратегической сессии. Семь титульных слайдов на двух языках.",
       "task": "ВНИИЖТ требовались слайды для выступлений. В одном докладе нужно было сравнить два стенда, в другом — показать, что происходит с поездом в климатической камере.",
       "role": "Я собирал доклады в PowerPoint. Рисовал схемы и пиктограммы, подбирал фотографии и адаптировал вёрстку к русским и английским заголовкам.",
-      "result": "В подборке 33 слайда из моих презентаций в PowerPoint. Среди них семь пар титульных слайдов на двух языках и два примера до и после перевёрстки."
+      "result": "Я отобрал 34 слайда из своих презентаций в PowerPoint. В подборке семь пар титульных слайдов на двух языках и два примера до и после перевёрстки."
     },
     "blocks": [
       {
@@ -5149,6 +5149,32 @@
             "src": "/media/11522700a823-deck-crew.webp",
             "alt": "Переход к работе в фокус-группах",
             "altEn": "Introducing the focus group task"
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "title": "Где обрезать панораму",
+        "text": "На титуле «Москвы-3» название доклада занимает две строки. Поверх путей и зданий буквы терялись бы. Я сдвинул панораму вверх и отвёл нижнюю треть слайда под текст и логотипы.",
+        "en": {
+          "title": "Framing the opening slide",
+          "text": "The Moscow-3 title runs to two lines. Rails and buildings would compete with the lettering, so I moved the view up and reserved the bottom third of the slide for the title and logos."
+        },
+        "assets": [
+          {
+            "src": "/media/d3501f2c22fe-deck-spring-panorama.webp",
+            "alt": "Панорама из Figma. Белые здания, поезд и круглая площадь",
+            "altEn": "The Figma panorama with white buildings, a train and a circular plaza"
+          },
+          {
+            "src": "/media/4c73ac2b9381-deck-spring-crop.webp",
+            "alt": "Фон для титульного слайда до размещения надписи",
+            "altEn": "The slide background before the title was added"
+          },
+          {
+            "src": "/media/74d8928e16ab-deck-spring-slide.webp",
+            "alt": "Титульный слайд «Архитектурная визуализация Москва-3»",
+            "altEn": "Opening slide for the Moscow-3 architectural visualisation"
           }
         ]
       }
@@ -5799,6 +5825,60 @@
           },
           {
             "url": "/media/11522700a823-deck-crew-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/d3501f2c22fe-deck-spring-panorama.webp": {
+        "width": 2400,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/d3501f2c22fe-deck-spring-panorama-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/d3501f2c22fe-deck-spring-panorama-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/d3501f2c22fe-deck-spring-panorama-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/4c73ac2b9381-deck-spring-crop.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/4c73ac2b9381-deck-spring-crop-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/4c73ac2b9381-deck-spring-crop-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/4c73ac2b9381-deck-spring-crop-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/74d8928e16ab-deck-spring-slide.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/74d8928e16ab-deck-spring-slide-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/74d8928e16ab-deck-spring-slide-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/74d8928e16ab-deck-spring-slide-w1600.webp",
             "width": 1600
           }
         ]

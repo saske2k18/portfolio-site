@@ -41,6 +41,16 @@ export function bindControls(root,on) {
     if(language)language.hash=id;
     if(location.hash!==prefix+id)history.replaceState(history.state,'',prefix+id);
   });
+  for(const control of root.querySelectorAll('.deck-adjust input')){
+    const shot=control.closest('.deck-shot');
+    const readout=shot.querySelector('[data-deck-rise]');
+    const move=()=>{
+      shot.style.setProperty('--rise',(-control.valueAsNumber/1080*100)+'%');
+      readout.textContent=control.value+' px';
+    };
+    on(control,'input',move);
+    move();
+  }
   for(const study of root.querySelectorAll('.transit-study')){
     const input=study.querySelector('input');
     const stack=study.querySelector('.transit-stack');
