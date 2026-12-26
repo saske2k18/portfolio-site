@@ -2297,6 +2297,238 @@
     ]
   },
   {
+    "id": "exhibition-design",
+    "title": "Выставочный стенд",
+    "category": "3d",
+    "date": "2024–2025",
+    "client": "ВНИИЖТ · Пространство и моушн",
+    "description": "Две планировки стенда 15 × 4 м, панорамная анимация и приглашение на выставку.",
+    "coverImage": "/uploads/portfolio-2026/expo-model-1.jpg",
+    "secondary": [
+      "motion"
+    ],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Exhibition stand",
+        "context": "VNIIZHT · Space and motion",
+        "summary": "Two layouts for a 15 × 4 m stand, panoramic motion graphics and an exhibition invitation.",
+        "task": "VNIIZHT needed space to welcome visitors, demonstrate its work and hold meetings. On a stand just four metres deep, a queue at reception could block the displays.",
+        "role": "I designed two layouts and visualised them in 3D. The following year I created screen graphics and an exhibition announcement for the institute.",
+        "result": "In 2024 I produced plans and 3D views of two stand concepts. The exhibition films followed in 2025. The stand shown here is a design proposal."
+      },
+      "title": "Выставочный стенд",
+      "context": "ВНИИЖТ · Пространство и моушн",
+      "summary": "Две планировки стенда 15 × 4 м, панорамная анимация и приглашение на выставку.",
+      "task": "На стенде ВНИИЖТ нужно было встречать гостей, показывать разработки и вести переговоры. При глубине всего четыре метра очередь у стойки могла перекрыть обзор.",
+      "role": "Я спроектировал две компоновки и показал их в 3D. В следующем году сделал для института экранную графику и анонс выставки.",
+      "result": "В 2024 году я подготовил два варианта стенда с планами и 3D-видами. В 2025-м сделал серию роликов. Стенд показан на стадии концепции."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "A 15-metre frontage",
+          "text": "I placed reception and the meeting room at opposite ends so visitors could approach the screens straight from the aisle. The red roof makes the meeting room easy to spot from either end."
+        },
+        "title": "15 метров вдоль прохода",
+        "text": "Я вынес стойку и переговорную на разные концы стенда. Так у гостей остаётся открытый подход к экранам из прохода. По красной крыше переговорную можно найти с любой стороны.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/expo-model-1.jpg",
+            "alt": "Вид от стойки в сторону красной переговорной",
+            "altEn": "From reception towards the red meeting room"
+          },
+          {
+            "src": "/uploads/portfolio-2026/expo-model-2.jpg",
+            "alt": "Два экрана, витрины и открытое пространство перед ними",
+            "altEn": "Two screens, display cases and an open approach"
+          },
+          {
+            "src": "/uploads/portfolio-2026/expo-model-3.jpg",
+            "alt": "Вид со стороны переговорной на витрины и стойку",
+            "altEn": "A view past the meeting room towards the display cases and reception"
+          },
+          {
+            "src": "/uploads/portfolio-2026/expo-drawing.png",
+            "alt": "План с витринами, VR-платформой и стойкой слева",
+            "altEn": "Plan with display cases, a VR platform and reception on the left"
+          },
+          {
+            "src": "/uploads/portfolio-2026/expo-counter-3.png",
+            "alt": "Вид вдоль стенда от переговорной",
+            "altEn": "Looking along the stand from the meeting room"
+          },
+          {
+            "src": "/uploads/portfolio-2026/expo-counter-2.png",
+            "alt": "Фронтальный вид на три кресла и экраны",
+            "altEn": "Three seats and screens, viewed from the aisle"
+          },
+          {
+            "src": "/uploads/portfolio-2026/expo-counter-1.png",
+            "alt": "Вид от стойки на открытую переговорную",
+            "altEn": "Looking across from reception into the meeting room"
+          },
+          {
+            "src": "/uploads/portfolio-2026/expo-other.png",
+            "alt": "План с тремя креслами и стойкой справа",
+            "altEn": "Plan with three seats and reception on the right"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Inside the meeting room",
+          "text": "For the layout with three viewing seats, I removed the roof and two walls in the model. The oval table seats ten. The plan shows the route to the furthest seat, and the angled view shows who would need to turn to see the screen."
+        },
+        "title": "Внутри переговорной",
+        "text": "В варианте с тремя креслами я снял крышу и две стены, чтобы показать рассадку. За овальным столом десять мест. На виде сверху можно проследить путь от входа к дальнему креслу, на косом ракурсе видно, кому придётся повернуться к экрану.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/expo-counter-4.png",
+            "alt": "Разрез переговорной с экраном в торце",
+            "altEn": "Cutaway of the meeting room with a screen on the end wall"
+          },
+          {
+            "src": "/uploads/portfolio-2026/expo-counter-5.png",
+            "alt": "Вид сверху на овальный стол и десять кресел",
+            "altEn": "An overhead view of the oval table and ten seats"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Nine dates on one screen",
+          "text": "Visitors can arrive halfway through the film. I kept the timeline in place and enlarged the current year. The headline and archive image change above it, while the mark moves independently on the left."
+        },
+        "title": "Девять дат на одном экране",
+        "text": "Посетитель может подойти в середине ролика. Поэтому я оставил шкалу лет на месте. Активная дата становится крупнее, над ней меняются заголовок и архивный кадр. Слева идёт своя анимация знака.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/expo-years.png",
+            "alt": "Лента истории ВНИИЖТ с 1918 по 2025 год",
+            "altEn": "A panoramic history of VNIIZHT from 1918 to 2025",
+            "video": "/uploads/portfolio-2026/expo-years.mp4"
+          }
+        ],
+        "cues": [
+          [
+            1918,
+            4,
+            "Образование института",
+            "The institute is founded"
+          ],
+          [
+            1932,
+            16,
+            "Экспериментальное кольцо",
+            "The experimental test track"
+          ],
+          [
+            1937,
+            24,
+            "Локомотивная сигнализация",
+            "Cab signalling"
+          ],
+          [
+            1966,
+            33,
+            "Орден Трудового Красного Знамени",
+            "Order of the Red Banner of Labour"
+          ],
+          [
+            1968,
+            42,
+            "Скоростной полигон",
+            "High-speed test facility"
+          ],
+          [
+            1972,
+            54,
+            "Система «Экспресс»",
+            "The Express reservation system"
+          ],
+          [
+            1993,
+            62,
+            "Испытания тепловоза ТЭП80",
+            "Testing the TEP80 diesel locomotive"
+          ],
+          [
+            2018,
+            70,
+            "Почётный диплом Минтранса",
+            "Ministry of Transport award"
+          ],
+          [
+            2025,
+            77,
+            "Испытания для ВСМ Москва — Санкт-Петербург",
+            "Testing for the Moscow–St Petersburg high-speed line"
+          ]
+        ],
+        "starts": [
+          0,
+          12.08,
+          20.08,
+          28.08,
+          40.08,
+          51.08,
+          57.08,
+          67.08,
+          73.08
+        ]
+      },
+      {
+        "en": {
+          "title": "Building the mark",
+          "text": "I gave the atom, train and gear their own panels. In one ident they assemble around the name. In the other, the outline emerges from reflections. Both end with a hold so the name can be read."
+        },
+        "title": "Как собирается знак",
+        "text": "Я разнёс рисунки атома, поезда и шестерни по отдельным модулям. В одной заставке они выстраиваются вокруг названия. В другой контур проступает из бликов. Пауза в конце оставляет время прочитать «ВНИИЖТ».",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/expo-emblem.png",
+            "alt": "Модули экранного знака ВНИИЖТ",
+            "altEn": "The modules in the VNIIZHT screen graphic"
+          },
+          {
+            "src": "/uploads/portfolio-2026/expo-sign.png",
+            "alt": "Заставка с поворотом плоскостей",
+            "altEn": "Ident with rotating panels",
+            "video": "/uploads/portfolio-2026/expo-sign.mp4"
+          },
+          {
+            "src": "/uploads/portfolio-2026/expo-light.png",
+            "alt": "Световая версия заставки",
+            "altEn": "Ident with moving reflections",
+            "video": "/uploads/portfolio-2026/expo-light.mp4"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Finding the stand",
+          "text": "I kept A08 in the top right of the vertical invitation as the miniature stand assembles below. Pause halfway and the stand number, exhibition name and exhibitor are all still visible."
+        },
+        "title": "Как найти стенд",
+        "text": "В вертикальном анонсе я закрепил номер A08 вверху справа. Внизу стенд собирается по частям. Даже если остановить ролик посередине, рядом с номером останутся название выставки и участник.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/expo-invite.png",
+            "alt": "Анонс «PRO//Движение.Экспо» с номером стенда A08",
+            "altEn": "PRO//Motion.Expo invitation with stand number A08",
+            "video": "/uploads/portfolio-2026/expo-invite.mp4"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "meeting-room",
     "title": "Переговорная",
     "category": "3d",

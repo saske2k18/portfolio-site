@@ -1,6 +1,9 @@
+import {bindExhibition} from './exhibition.js';
+
 // Scoped to a single mounted article. Keyboard navigation is local to each group.
 export function bindControls(root,on) {
   bindFrameReaders(root,on);
+  bindExhibition(root,on);
   for(const set of root.querySelectorAll('.stone-reels')){
     let current=set.querySelector('[data-choice-panel]:not([hidden]) input');
     on(set,'selection',()=>{

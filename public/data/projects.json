@@ -5311,6 +5311,529 @@
     }
   },
   {
+    "id": "exhibition-design",
+    "title": "Выставочный стенд",
+    "category": "3d",
+    "date": "2024–2025",
+    "client": "ВНИИЖТ · Пространство и моушн",
+    "description": "Две планировки стенда 15 × 4 м, панорамная анимация и приглашение на выставку.",
+    "coverImage": "/media/efa8693f3674-expo-model-1.webp",
+    "secondary": [
+      "motion"
+    ],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Exhibition stand",
+        "context": "VNIIZHT · Space and motion",
+        "summary": "Two layouts for a 15 × 4 m stand, panoramic motion graphics and an exhibition invitation.",
+        "task": "VNIIZHT needed space to welcome visitors, demonstrate its work and hold meetings. On a stand just four metres deep, a queue at reception could block the displays.",
+        "role": "I designed two layouts and visualised them in 3D. The following year I created screen graphics and an exhibition announcement for the institute.",
+        "result": "In 2024 I produced plans and 3D views of two stand concepts. The exhibition films followed in 2025. The stand shown here is a design proposal."
+      },
+      "title": "Выставочный стенд",
+      "context": "ВНИИЖТ · Пространство и моушн",
+      "summary": "Две планировки стенда 15 × 4 м, панорамная анимация и приглашение на выставку.",
+      "task": "На стенде ВНИИЖТ нужно было встречать гостей, показывать разработки и вести переговоры. При глубине всего четыре метра очередь у стойки могла перекрыть обзор.",
+      "role": "Я спроектировал две компоновки и показал их в 3D. В следующем году сделал для института экранную графику и анонс выставки.",
+      "result": "В 2024 году я подготовил два варианта стенда с планами и 3D-видами. В 2025-м сделал серию роликов. Стенд показан на стадии концепции."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "A 15-metre frontage",
+          "text": "I placed reception and the meeting room at opposite ends so visitors could approach the screens straight from the aisle. The red roof makes the meeting room easy to spot from either end."
+        },
+        "title": "15 метров вдоль прохода",
+        "text": "Я вынес стойку и переговорную на разные концы стенда. Так у гостей остаётся открытый подход к экранам из прохода. По красной крыше переговорную можно найти с любой стороны.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/efa8693f3674-expo-model-1.webp",
+            "alt": "Вид от стойки в сторону красной переговорной",
+            "altEn": "From reception towards the red meeting room"
+          },
+          {
+            "src": "/media/528ace6cf82d-expo-model-2.webp",
+            "alt": "Два экрана, витрины и открытое пространство перед ними",
+            "altEn": "Two screens, display cases and an open approach"
+          },
+          {
+            "src": "/media/4112badbd160-expo-model-3.webp",
+            "alt": "Вид со стороны переговорной на витрины и стойку",
+            "altEn": "A view past the meeting room towards the display cases and reception"
+          },
+          {
+            "src": "/media/c523b3c62f03-expo-drawing.webp",
+            "alt": "План с витринами, VR-платформой и стойкой слева",
+            "altEn": "Plan with display cases, a VR platform and reception on the left"
+          },
+          {
+            "src": "/media/cbb562e4ddb3-expo-counter-3.webp",
+            "alt": "Вид вдоль стенда от переговорной",
+            "altEn": "Looking along the stand from the meeting room"
+          },
+          {
+            "src": "/media/f32f6399f8be-expo-counter-2.webp",
+            "alt": "Фронтальный вид на три кресла и экраны",
+            "altEn": "Three seats and screens, viewed from the aisle"
+          },
+          {
+            "src": "/media/43448d6f0c2c-expo-counter-1.webp",
+            "alt": "Вид от стойки на открытую переговорную",
+            "altEn": "Looking across from reception into the meeting room"
+          },
+          {
+            "src": "/media/c57891822ca1-expo-other.webp",
+            "alt": "План с тремя креслами и стойкой справа",
+            "altEn": "Plan with three seats and reception on the right"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Inside the meeting room",
+          "text": "For the layout with three viewing seats, I removed the roof and two walls in the model. The oval table seats ten. The plan shows the route to the furthest seat, and the angled view shows who would need to turn to see the screen."
+        },
+        "title": "Внутри переговорной",
+        "text": "В варианте с тремя креслами я снял крышу и две стены, чтобы показать рассадку. За овальным столом десять мест. На виде сверху можно проследить путь от входа к дальнему креслу, на косом ракурсе видно, кому придётся повернуться к экрану.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/d602237cce1f-expo-counter-4.webp",
+            "alt": "Разрез переговорной с экраном в торце",
+            "altEn": "Cutaway of the meeting room with a screen on the end wall"
+          },
+          {
+            "src": "/media/52b7cfe4b984-expo-counter-5.webp",
+            "alt": "Вид сверху на овальный стол и десять кресел",
+            "altEn": "An overhead view of the oval table and ten seats"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Nine dates on one screen",
+          "text": "Visitors can arrive halfway through the film. I kept the timeline in place and enlarged the current year. The headline and archive image change above it, while the mark moves independently on the left."
+        },
+        "title": "Девять дат на одном экране",
+        "text": "Посетитель может подойти в середине ролика. Поэтому я оставил шкалу лет на месте. Активная дата становится крупнее, над ней меняются заголовок и архивный кадр. Слева идёт своя анимация знака.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/038b46ec87c1-expo-years.webp",
+            "alt": "Лента истории ВНИИЖТ с 1918 по 2025 год",
+            "altEn": "A panoramic history of VNIIZHT from 1918 to 2025",
+            "video": "/media/8ac5704cd96d-expo-years.mp4"
+          }
+        ],
+        "cues": [
+          [
+            1918,
+            4,
+            "Образование института",
+            "The institute is founded"
+          ],
+          [
+            1932,
+            16,
+            "Экспериментальное кольцо",
+            "The experimental test track"
+          ],
+          [
+            1937,
+            24,
+            "Локомотивная сигнализация",
+            "Cab signalling"
+          ],
+          [
+            1966,
+            33,
+            "Орден Трудового Красного Знамени",
+            "Order of the Red Banner of Labour"
+          ],
+          [
+            1968,
+            42,
+            "Скоростной полигон",
+            "High-speed test facility"
+          ],
+          [
+            1972,
+            54,
+            "Система «Экспресс»",
+            "The Express reservation system"
+          ],
+          [
+            1993,
+            62,
+            "Испытания тепловоза ТЭП80",
+            "Testing the TEP80 diesel locomotive"
+          ],
+          [
+            2018,
+            70,
+            "Почётный диплом Минтранса",
+            "Ministry of Transport award"
+          ],
+          [
+            2025,
+            77,
+            "Испытания для ВСМ Москва — Санкт-Петербург",
+            "Testing for the Moscow–St Petersburg high-speed line"
+          ]
+        ],
+        "starts": [
+          0,
+          12.08,
+          20.08,
+          28.08,
+          40.08,
+          51.08,
+          57.08,
+          67.08,
+          73.08
+        ]
+      },
+      {
+        "en": {
+          "title": "Building the mark",
+          "text": "I gave the atom, train and gear their own panels. In one ident they assemble around the name. In the other, the outline emerges from reflections. Both end with a hold so the name can be read."
+        },
+        "title": "Как собирается знак",
+        "text": "Я разнёс рисунки атома, поезда и шестерни по отдельным модулям. В одной заставке они выстраиваются вокруг названия. В другой контур проступает из бликов. Пауза в конце оставляет время прочитать «ВНИИЖТ».",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/5348c59c60ce-expo-emblem.webp",
+            "alt": "Модули экранного знака ВНИИЖТ",
+            "altEn": "The modules in the VNIIZHT screen graphic"
+          },
+          {
+            "src": "/media/96bf7891108b-expo-sign.webp",
+            "alt": "Заставка с поворотом плоскостей",
+            "altEn": "Ident with rotating panels",
+            "video": "/media/dfa77545475f-expo-sign.mp4"
+          },
+          {
+            "src": "/media/c6826b46c450-expo-light.webp",
+            "alt": "Световая версия заставки",
+            "altEn": "Ident with moving reflections",
+            "video": "/media/2ab218dfc6ec-expo-light.mp4"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Finding the stand",
+          "text": "I kept A08 in the top right of the vertical invitation as the miniature stand assembles below. Pause halfway and the stand number, exhibition name and exhibitor are all still visible."
+        },
+        "title": "Как найти стенд",
+        "text": "В вертикальном анонсе я закрепил номер A08 вверху справа. Внизу стенд собирается по частям. Даже если остановить ролик посередине, рядом с номером останутся название выставки и участник.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/de2ebee6b061-expo-invite.webp",
+            "alt": "Анонс «PRO//Движение.Экспо» с номером стенда A08",
+            "altEn": "PRO//Motion.Expo invitation with stand number A08",
+            "video": "/media/18bdeb31be5f-expo-invite.mp4"
+          }
+        ]
+      }
+    ],
+    "coverWidth": 1920,
+    "coverHeight": 1080,
+    "coverVariants": [
+      {
+        "url": "/media/efa8693f3674-expo-model-1-w480.webp",
+        "width": 480,
+        "height": 270
+      },
+      {
+        "url": "/media/efa8693f3674-expo-model-1-w960.webp",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "/media/efa8693f3674-expo-model-1-w1600.webp",
+        "width": 1600,
+        "height": 900
+      }
+    ],
+    "ogImage": "/media/efa8693f3674-expo-model-1-og.webp",
+    "imageMetadata": {
+      "/media/efa8693f3674-expo-model-1.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/efa8693f3674-expo-model-1-w480.webp",
+            "width": 480,
+            "height": 270
+          },
+          {
+            "url": "/media/efa8693f3674-expo-model-1-w960.webp",
+            "width": 960,
+            "height": 540
+          },
+          {
+            "url": "/media/efa8693f3674-expo-model-1-w1600.webp",
+            "width": 1600,
+            "height": 900
+          }
+        ]
+      },
+      "/media/528ace6cf82d-expo-model-2.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/528ace6cf82d-expo-model-2-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/528ace6cf82d-expo-model-2-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/528ace6cf82d-expo-model-2-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/4112badbd160-expo-model-3.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/4112badbd160-expo-model-3-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/4112badbd160-expo-model-3-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/4112badbd160-expo-model-3-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/c523b3c62f03-expo-drawing.webp": {
+        "width": 2400,
+        "height": 820,
+        "variants": [
+          {
+            "url": "/media/c523b3c62f03-expo-drawing-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/c523b3c62f03-expo-drawing-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/c523b3c62f03-expo-drawing-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/cbb562e4ddb3-expo-counter-3.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/cbb562e4ddb3-expo-counter-3-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/cbb562e4ddb3-expo-counter-3-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/cbb562e4ddb3-expo-counter-3-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/f32f6399f8be-expo-counter-2.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/f32f6399f8be-expo-counter-2-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/f32f6399f8be-expo-counter-2-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/f32f6399f8be-expo-counter-2-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/43448d6f0c2c-expo-counter-1.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/43448d6f0c2c-expo-counter-1-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/43448d6f0c2c-expo-counter-1-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/43448d6f0c2c-expo-counter-1-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/c57891822ca1-expo-other.webp": {
+        "width": 2400,
+        "height": 932,
+        "variants": [
+          {
+            "url": "/media/c57891822ca1-expo-other-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/c57891822ca1-expo-other-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/c57891822ca1-expo-other-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/d602237cce1f-expo-counter-4.webp": {
+        "width": 1187,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/d602237cce1f-expo-counter-4-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/d602237cce1f-expo-counter-4-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/52b7cfe4b984-expo-counter-5.webp": {
+        "width": 1406,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/52b7cfe4b984-expo-counter-5-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/52b7cfe4b984-expo-counter-5-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/038b46ec87c1-expo-years.webp": {
+        "width": 2376,
+        "height": 432,
+        "variants": [
+          {
+            "url": "/media/038b46ec87c1-expo-years-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/038b46ec87c1-expo-years-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/038b46ec87c1-expo-years-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/5348c59c60ce-expo-emblem.webp": {
+        "width": 1697,
+        "height": 1101,
+        "variants": [
+          {
+            "url": "/media/5348c59c60ce-expo-emblem-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/5348c59c60ce-expo-emblem-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/96bf7891108b-expo-sign.webp": {
+        "width": 1944,
+        "height": 380,
+        "variants": [
+          {
+            "url": "/media/96bf7891108b-expo-sign-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/96bf7891108b-expo-sign-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/96bf7891108b-expo-sign-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/c6826b46c450-expo-light.webp": {
+        "width": 1936,
+        "height": 352,
+        "variants": [
+          {
+            "url": "/media/c6826b46c450-expo-light-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/c6826b46c450-expo-light-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/c6826b46c450-expo-light-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/de2ebee6b061-expo-invite.webp": {
+        "width": 864,
+        "height": 1536,
+        "variants": [
+          {
+            "url": "/media/de2ebee6b061-expo-invite-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/efa8693f3674-expo-model-1-w480.webp": {
+        "width": 480,
+        "height": 270
+      },
+      "/media/efa8693f3674-expo-model-1-w960.webp": {
+        "width": 960,
+        "height": 540
+      },
+      "/media/efa8693f3674-expo-model-1-w1600.webp": {
+        "width": 1600,
+        "height": 900
+      },
+      "/media/efa8693f3674-expo-model-1-og.webp": {
+        "width": 1200,
+        "height": 630
+      }
+    }
+  },
+  {
     "id": "meeting-room",
     "title": "Переговорная",
     "category": "3d",
