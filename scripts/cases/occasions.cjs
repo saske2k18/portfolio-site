@@ -10,15 +10,39 @@ module.exports=function occasions(ctx) {
   const groups=['all',...new Set(films.map(m=>m.group))];
   const unit=t('с','s');
   const name=t('Выберите момент','Choose a moment');
+  function passes(b,movie) {
+    const {plot,plotTitle,sample}=b;
+    const values=plot.filter(v=>v!==null);
+    const lo=Math.min(...values),hi=Math.max(...values);
+    const points=plot.map((value,i)=>value===null?'':i+','+(54-48*(value-lo)/(hi-lo)).toFixed(2)).join(' ');
+    const labels=[t('Монтаж','Final edit'),t('3D-слой','3D pass')];
+    return `<div class="motion-layers" data-fps="${30000/1001}" data-curve="${esc(JSON.stringify(plot))}">
+      <div class="motion-versions" role="group" aria-label="${t('Стадия работы','Production stage')}">
+        ${labels.map((v,i)=>`<button type="button" data-cue-cut="${i}" aria-pressed="${i===0}">${v}</button>`).join('')}
+      </div>
+      <div class="motion-original film-launch" data-duration="0:15">${ctx.asset(movie)}</div>
+      <div class="motion-source film-launch" data-duration="0:15" hidden>${ctx.asset(b.assets[0])}</div>
+      <div class="motion-trace">
+        <div class="motion-readout"><span>${esc(plotTitle)}</span><span><b data-angle>${Math.round(plot[sample-1])}°</b> · <span data-pos>${sample}</span> / ${plot.length}</span></div>
+        <div class="motion-curve" style="--cursor:${100*(sample-1)/(plot.length-1)}%">
+          <svg viewBox="0 0 ${plot.length-1} 60" aria-hidden="true" preserveAspectRatio="none">
+            <polyline fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" points="${points}"/>
+          </svg>
+          <input type="range" min="1" max="${plot.length}" value="${sample}" data-cue-track aria-label="${esc(plotTitle)} · ${t('Кадр','Frame')}">
+        </div>
+      </div>
+    </div>`;
+  }
   function feature(b,i){
     const m=films[b.film];
-    const a={src:m.poster,video:m.url,width:m.width,height:m.height,alt:m.title,altEn:m.title};
+    const a={src:b.plot?b.assets[1].src:m.poster,video:m.url,width:m.width,height:m.height,alt:m.title,altEn:m.title};
     return `<section class="motion-feature">
       <div>
         <span class="motion-num">${num(i+1)} / ${num(picks.length)}</span>
         ${heading(b,m.title)}
+        ${b.plot?`<p class="motion-method">${esc(b.plotNote)} ${t('Переключите слой, чтобы сравнить один и тот же кадр.','Switch layers to compare the same frame.')}</p>`:''}
       </div>
-      ${sequence(ctx,a,b.cues,{name})}
+      ${sequence(ctx,a,b.cues,{name,content:b.plot?passes(b,a):undefined})}
     </section>`;
   }
   function formats() {

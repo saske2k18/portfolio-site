@@ -4,6 +4,24 @@ export function bindMotion(section,on,en) {
   const more=section.querySelector('.motion-more');
   const count=section.querySelector('.motion-count');
   const reel=section.querySelector('.motion-reel');
+  for(const pair of section.querySelectorAll('.motion-layers')){
+    const plot=JSON.parse(pair.dataset.curve);
+    const track=pair.querySelector('[data-cue-track]');
+    const curve=pair.querySelector('.motion-curve');
+    const angle=pair.querySelector('[data-angle]');
+    const position=pair.querySelector('[data-pos]');
+    const refresh=()=>{
+      const index=Number(track.value)-1;
+      const amount=plot[index];
+      const text=amount===null?'—':Math.round(amount)+'°';
+      curve.style.setProperty('--cursor',100*index/(plot.length-1)+'%');
+      position.textContent=String(index+1).padStart(3,'0');
+      angle.textContent=text;
+      track.setAttribute('aria-valuetext',`${en?'Frame':'Кадр'} ${index+1} / ${plot.length} · ${text}`);
+    };
+    on(track,'framechange',refresh);
+    refresh();
+  }
   const guide=section.querySelector('.motion-crop');
   on(guide,'click',()=>{
     const active=guide.getAttribute('aria-pressed')!=='true';

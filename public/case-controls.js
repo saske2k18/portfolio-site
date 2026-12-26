@@ -258,24 +258,74 @@ export function bindControls(root,on) {
     }else choose(node,event.key==='ArrowRight'?1:-1,true);
   });
   for(const player of root.querySelectorAll('[data-cue-player]')){
-    const movie=player.querySelector('video');
+    const cuts=[...player.querySelectorAll('video')];
+    let movie=cuts[0],target=null;
     const markers=[...player.querySelectorAll('[data-cue]')];
     const set=selected=>markers.forEach(btn=>btn.setAttribute('aria-pressed',String(btn===selected)));
-    let target=null;
-    const seek=()=>{
+    const scrub=player.querySelector('[data-cue-track]');
+    const fps=scrub?Number(scrub.closest('[data-fps]').dataset.fps):0;
+    const toTime=value=>(Number(value)-.5)/fps;
+    function seek(){
       if(target===null||movie.readyState<1)return;
-      movie.currentTime=Math.max(0,Math.min(target,movie.duration-.05));
+      movie.currentTime=Math.max(0,Math.min(target,movie.duration-.01));
       target=null;
+    }
+    const display=time=>{
+      set(markers.findLast(btn=>Number(btn.dataset.cue)<=time+.003));
+      if(scrub) {
+        scrub.value=Math.floor(time*fps)+1;
+        scrub.dispatchEvent(new Event('framechange'));
+      }
     };
-    on(movie,'loadedmetadata',seek);
-    for(const button of markers)on(button,'click',()=>{
+    function moveTo(time) {
       movie.pause();
-      target=Number(button.dataset.cue);
-      set(button);
-      if(movie.readyState<1)movie.load();
-      else seek();
-    });
-    on(movie,'timeupdate',()=>{if(target===null)set(markers.findLast(btn=>Number(btn.dataset.cue)<=movie.currentTime+.03))});
+      target=time;
+      display(time);
+      if(movie.readyState<1){
+        if(movie.networkState!==HTMLMediaElement.NETWORK_LOADING)movie.load();
+      }else seek();
+    }
+    for(const cut of cuts){
+      on(cut,'loadedmetadata',()=>{if(movie===cut)seek();});
+      for(const type of ['seeked','timeupdate'])on(cut,type,()=>{
+        if(movie===cut&&target===null&&(cut.paused||!scrub||!cut.requestVideoFrameCallback))display(cut.currentTime);
+      });
+    }
+    if(scrub) for(const cut of cuts){
+      if(!cut.requestVideoFrameCallback)continue;
+      let frame=null;
+      const paint=(_now,{mediaTime})=>{
+        frame=null;
+        if(!cut.isConnected||movie!==cut||cut.paused)return;
+        if(target===null)display(mediaTime+.001);
+        frame=cut.requestVideoFrameCallback(paint);
+      };
+      on(cut,'playing',()=>{
+        if(frame===null)frame=cut.requestVideoFrameCallback(paint);
+      });
+      on(cut,'pause',()=>{
+        if(frame!==null)cut.cancelVideoFrameCallback(frame);
+        frame=null;
+        if(movie===cut&&target===null)display(cut.currentTime);
+      });
+    }
+    for(const button of markers)on(button,'click',()=>moveTo(Number(button.dataset.cue)));
+    if(scrub) {
+      on(scrub,'input',()=>moveTo(toTime(scrub.value)));
+      const selectors=[...player.querySelectorAll('[data-cue-cut]')];
+      const alternate=player.querySelector('.motion-source');
+      for(const button of selectors)on(button,'click',()=>{
+        const next=cuts[Number(button.dataset.cueCut)];
+        if(next===movie)return;
+        const time=target??(movie.readyState?movie.currentTime:toTime(scrub.value));
+        movie.pause();
+        for(const choice of selectors)choice.setAttribute('aria-pressed',String(button===choice));
+        cuts[0].closest('.motion-original').hidden=next!==cuts[0];
+        alternate.hidden=next===cuts[0];
+        movie=next;
+        moveTo(time);
+      });
+    }
   }
   for(const slider of root.querySelectorAll('.compare-stack input')){
     const box=slider.closest('.study-compare');
