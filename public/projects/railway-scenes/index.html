@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Железная дорога в миниатюре","description":"Макет города для широкого экрана, три баннера и вид на поезд с перрона.","url":"https://shcherbinin.vercel.app/projects/railway-scenes/","image":"https://shcherbinin.vercel.app/media/83c5e8863976-rail-winter-og.webp","inLanguage":"ru","creator":{"@type":"Person","@id":"https://shcherbinin.vercel.app/#person","name":"Даниил Щербинин","url":"https://shcherbinin.vercel.app/","sameAs":["https://t.me/Saske_2k18"],"jobTitle":"Мультимедийный дизайнер и арт-директор"},"genre":"3D"}</script>
-<link rel="stylesheet" href="/assets/case-route.css?v=6991de097a1f">
+<link rel="stylesheet" href="/assets/case-route.css?v=ce94256a01ca">
 </head>
 <body class="folio-page">
 <div class="case-root" data-project="railway-scenes">
@@ -29,7 +29,7 @@
  <article class="railway">
     <header class="folio-intro">
   <div><p class="story-label">АО «ВНИИЖТ»</p><h1>Железная дорога в миниатюре</h1></div>
-  <div class="folio-brief"><p>Для ВНИИЖТ я готовил заставку на широкий экран и поздравления для соцсетей. В панораме зритель видит весь город. В квадратном ролике он встречает поезд на перроне.</p><p>Я собрал сцены в Blender, настроил свет и анимировал поезда. Для каждого формата заново выбрал точку съёмки и место для текста.</p></div>
+  <div class="folio-brief"><p>Для ВНИИЖТ я готовил заставку на широкий экран и поздравления для соцсетей. В панораме зритель видит весь город. В квадратном ролике он встречает поезд на перроне.</p><p>Я собрал сцены в Blender, настроил свет и анимировал поезда. Для поста и портала выбрал два ракурса вокзала и сверстал открытки в Figma.</p><a class="rail-chapter" href="/projects/railway-scenes/#platform-layout">Сравнить рендеры и открытки ↓</a></div>
  </header>
     <section class="rail-town">
       <div class="study-choice rail-seasons" data-options>
@@ -85,9 +85,73 @@
       </div>
     </div>
     </section>
+    <section class="rail-posts" id="platform-layout">
+    <header class="study-heading"><span class="study-index">05 / Из Blender в Figma</span><h2>Два ракурса одной станции</h2><p>Для поста я взял вид с соседнего перрона. Для портала направил камеру вдоль путей. Так поезд уходит в глубину, а слева освобождается место для текста.</p></header>
+    <div class="platform-toggle" role="radiogroup" aria-label="Слои открыток">
+      <label>
+        <input type="radio" name="platform-view" value="render">
+        <span>Только 3D</span>
+      </label><label>
+        <input type="radio" name="platform-view" value="art" checked>
+        <span>Открытки</span>
+      </label><label>
+        <input type="radio" name="platform-view" value="grid">
+        <span>Разметка</span>
+      </label>
+    </div>
+    <div class="platform-sheets"><figure>
+      <figcaption>
+        <strong>Пост</strong><span>684 × 648</span>
+      </figcaption>
+      <div class="platform-frame" style="aspect-ratio:684/648">
+        <button type="button" class="platform-raw study-image" data-zoom="/media/a2bfd79fb5ec-rail-platform.webp" data-alt="Вид с соседней платформы после настройки света" aria-label="Рассмотреть 3D-рендер · Пост">
+          <i style="left:0.00000%;top:-2.00617%;width:112.71930%;height:118.98148%"><img src="/media/a2bfd79fb5ec-rail-platform.webp" srcset="/media/a2bfd79fb5ec-rail-platform-w480.webp 480w, /media/a2bfd79fb5ec-rail-platform-w960.webp 960w, /media/a2bfd79fb5ec-rail-platform-w1600.webp 1600w, /media/a2bfd79fb5ec-rail-platform.webp 2400w" sizes="(max-width:820px) 90vw, 41vw" alt="" width="2400" height="1774" decoding="async" loading="lazy"></i>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <button class="study-image" data-zoom="/media/e818398f2ee9-rail-platform-layout.webp" type="button" aria-label="Рассмотреть · Пост"><img src="/media/e818398f2ee9-rail-platform-layout.webp" srcset="/media/e818398f2ee9-rail-platform-layout-w480.webp 480w, /media/e818398f2ee9-rail-platform-layout-w960.webp 960w, /media/e818398f2ee9-rail-platform-layout.webp 1368w" sizes="(max-width:820px) 90vw, 41vw" alt="Пост" width="1368" height="1296" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
+        <div class="platform-guides" aria-hidden="true"><span class="platform-type" style="left:7.89474%;top:7.71605%;width:84.35673%;height:16.97531%"></span></div>
+      </div>
+      <div class="platform-foot">
+        <p class="platform-caption">Мост делит кадр по горизонтали. Под ним видны пути и вагоны, над ним я оставил небо для двух строк.</p>
+        <p class="platform-measure">Отступ 54 px · Кегль 46 px</p>
+      </div>
+    </figure><figure>
+      <figcaption>
+        <strong>Превью новости</strong><span>1416 × 552</span>
+      </figcaption>
+      <div class="platform-frame" style="aspect-ratio:1416/552">
+        <button type="button" class="platform-raw study-image" data-zoom="/media/340f25d322cc-rail-salmon.webp" data-alt="Исходный рендер в цвете" aria-label="Рассмотреть 3D-рендер · Превью новости">
+          <i style="left:47.52825%;top:-30.01019%;width:60.16949%;height:154.34783%"><img src="/media/340f25d322cc-rail-salmon.webp" srcset="/media/340f25d322cc-rail-salmon-w480.webp 480w, /media/340f25d322cc-rail-salmon-w960.webp 960w, /media/340f25d322cc-rail-salmon-w1600.webp 1600w, /media/340f25d322cc-rail-salmon.webp 2400w" sizes="(max-width:820px) 90vw, 48vw" alt="" width="2400" height="1774" decoding="async" loading="lazy"></i>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <button class="study-image" data-zoom="/media/783dd54c354a-rail-platform-preview.webp" type="button" aria-label="Рассмотреть · Превью новости"><img src="/media/783dd54c354a-rail-platform-preview.webp" srcset="/media/783dd54c354a-rail-platform-preview-w480.webp 480w, /media/783dd54c354a-rail-platform-preview-w960.webp 960w, /media/783dd54c354a-rail-platform-preview-w1600.webp 1600w, /media/783dd54c354a-rail-platform-preview.webp 2124w" sizes="(max-width:820px) 90vw, 48vw" alt="Превью новости" width="2124" height="828" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
+        <div class="platform-guides" aria-hidden="true"><span class="platform-type" style="left:22.66949%;top:9.12024%;width:49.29379%;height:24.27536%"></span></div>
+      </div>
+      <div class="platform-foot">
+        <p class="platform-caption">С этого ракурса поезд занимает меньше места по ширине. Я сдвинул поздравление вправо и увеличил кегль с 46 до 56 пикселей.</p>
+        <p class="platform-measure">Отступ 321 px · Кегль 56 px</p>
+      </div>
+    </figure><figure>
+      <figcaption>
+        <strong>Шапка статьи</strong><span>1665 × 552</span>
+      </figcaption>
+      <div class="platform-frame" style="aspect-ratio:1665/552">
+        <button type="button" class="platform-raw study-image" data-zoom="/media/340f25d322cc-rail-salmon.webp" data-alt="Исходный рендер в цвете" aria-label="Рассмотреть 3D-рендер · Шапка статьи">
+          <i style="left:44.50450%;top:-46.91989%;width:55.49550%;height:167.39130%"><img src="/media/340f25d322cc-rail-salmon.webp" srcset="/media/340f25d322cc-rail-salmon-w480.webp 480w, /media/340f25d322cc-rail-salmon-w960.webp 960w, /media/340f25d322cc-rail-salmon-w1600.webp 1600w, /media/340f25d322cc-rail-salmon.webp 2400w" sizes="(max-width:820px) 90vw, 48vw" alt="" width="2400" height="1774" decoding="async" loading="lazy"></i>
+          <span aria-hidden="true">↗</span>
+        </button>
+        <button class="study-image" data-zoom="/media/6eb330465076-rail-platform-banner.webp" type="button" aria-label="Рассмотреть · Шапка статьи"><img src="/media/6eb330465076-rail-platform-banner.webp" srcset="/media/6eb330465076-rail-platform-banner-w480.webp 480w, /media/6eb330465076-rail-platform-banner-w960.webp 960w, /media/6eb330465076-rail-platform-banner-w1600.webp 1600w, /media/6eb330465076-rail-platform-banner.webp 2400w" sizes="(max-width:820px) 90vw, 48vw" alt="Шапка статьи" width="2400" height="796" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
+        <div class="platform-guides" aria-hidden="true"><span class="platform-clear" style="width:44.50450%"></span></div>
+      </div>
+      <div class="platform-foot">
+        <p class="platform-caption">В шапке заголовок задаётся на странице. Я поднял вокзал и отвёл левую часть кадра под текст.</p>
+        <p class="platform-measure">Левый край слоя с поездом · 741 px</p>
+      </div>
+    </figure></div>
+  </section>
     <section class="rail-last" id="moscow-railway">
       <div>
-        <header class="study-heading"><span class="study-index">05 / День московского транспорта · 2025</span><h2>Как уместить оба поезда</h2><p>В ленте подиумы стоят рядом. Если обрезать кадр по центру для сторис, синий поезд исчезнет. Я поднял красный поезд и поставил синий чуть ниже. Теперь оба видны на повороте, а над знаком помещаются три строки поздравления.</p></header>
+        <header class="study-heading"><span class="study-index">06 / День московского транспорта · 2025</span><h2>Как уместить оба поезда</h2><p>В ленте подиумы стоят рядом. Если обрезать кадр по центру для сторис, синий поезд исчезнет. Я поднял красный поезд и поставил синий чуть ниже. Теперь оба видны на повороте, а над знаком помещаются три строки поздравления.</p></header>
         <p class="rail-note">Я заново вывел обе сцены из Blender без текстур. Выберите кадр и переключитесь с монтажа на серые модели.</p>
         <a class="rail-related" href="/projects/social-graphics/#moscow-transport">Москва в линиях · 2026 <span aria-hidden="true">↗</span></a>
       </div>
@@ -120,7 +184,7 @@
     </div>
     </section>
   </article>
- <footer class="case-ending"><p>Я подготовил три баннера, панорамную заставку и три ролика для соцсетей. Для Дня московского транспорта сделал отдельные версии для ленты и сторис.</p>
+ <footer class="case-ending"><p>Я собрал три панорамы города, заставку для широкого экрана и три ролика для соцсетей. Сцену с вокзалом использовал ещё в трёх макетах ко Дню железнодорожника.</p>
   <nav aria-label="Другие проекты">
    <a rel="prev" href="/projects/proton/">← Завод «Протон»</a>
    <a rel="next" href="/projects/discount-finder/">Поиск промокодов →</a>

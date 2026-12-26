@@ -365,12 +365,12 @@
 
 /* The sheet and the post share a fixed artboard. Keep the controls outside it. */
 .feed-assembly {display:grid;grid-template-columns:1.08fr .94fr;gap:0 var(--gap);align-items:end;border-top:1px solid var(--line);padding-block:calc(var(--zone)*.65) var(--zone);scroll-margin-top:76px}
-.feed-layout {--position:1;--finish:0;grid-column:1;grid-row:1/3;align-self:center;position:relative;overflow:hidden;isolation:isolate;aspect-ratio:684/552;width:100%;background:#002772}
+.feed-layout {--position:1;--finish:0;grid-column:1;grid-row:1/3;align-self:center;position:relative;overflow:clip;isolation:isolate;aspect-ratio:684/552;width:100%;background:#002772}
 .feed-layout>img,.feed-part,.feed-part>span,.feed-layout::before,.feed-part::after {display:block;position:absolute;pointer-events:none}
 .feed-layout img {width:100%;height:100%;max-width:none;object-fit:fill;display:block}
 .feed-layout>img {inset:0;opacity:var(--finish)}
 .feed-layout::before {content:'';inset:19.02174% 0;border-block:1px solid #bee0ff6b;opacity:calc(1 - var(--position))}
-.feed-part {overflow:hidden}
+.feed-part {overflow:clip}
 .feed-part::after {content:"";inset:0;border:1px solid #a2dcff80;opacity:calc(var(--position) - var(--finish))}
 .feed-assembly>.study-heading {grid-area:1/2}
 .feed-assembly .study-heading h2 {max-width:18ch}

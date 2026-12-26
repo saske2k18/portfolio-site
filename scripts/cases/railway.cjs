@@ -2,9 +2,9 @@ const {esc,urlFor}=require('../layout.cjs');
 const frames=require('./frames.cjs');
 
 module.exports=function railway(ctx) {
-  const {blocks,t,asset,label,brief,lang}=ctx;
+  const {blocks,t,asset,label,intro,lang,p}=ctx;
   const {tabs,heading,enlarge,compare}=require('./controls.cjs')(ctx);
-  const [town,wide,station,card,transport]=blocks;
+  const [town,wide,station,card,transport,platform]=blocks;
   const [film,trio,city]=wide.assets;
   const [grey,colour,setup,side]=station.assets;
   const [landscape,portrait,layouts,train,final,study]=transport.assets;
@@ -27,7 +27,7 @@ module.exports=function railway(ctx) {
     {name:t('Модели','Models'),art:enlarge(train,false,'(max-width:850px) 96vw, 61vw')}
   ];
   return `<article class="railway">
-    ${brief}
+    ${intro(`<a class="rail-chapter" href="${urlFor(lang,p)}#platform-layout">${t('Сравнить рендеры и открытки','Compare the renders and the artwork')} ↓</a>`)}
     <section class="rail-town">
       ${townTabs}
       ${heading(town,t('01 / Баннеры','01 / Banners'))}
@@ -59,9 +59,10 @@ module.exports=function railway(ctx) {
       ${heading(card,t('04 / День железнодорожника · 10 с','04 / Railway Workers’ Day · 10 s'))}
       ${choice}
     </section>
+    ${require('./platform.cjs')(ctx,platform,colour,side)}
     <section class="rail-last" id="moscow-railway">
       <div>
-        ${heading(transport,t('05 / День московского транспорта · 2025','05 / Moscow Transport Day · 2025'))}
+        ${heading(transport,t('06 / День московского транспорта · 2025','06 / Moscow Transport Day · 2025'))}
         <p class="rail-note">${t('Я заново вывел обе сцены из Blender без текстур. Выберите кадр и переключитесь с монтажа на серые модели.','I re-rendered both scenes in Blender. Pick a frame and select “Clay renders” to see the models before compositing.')}</p>
         <a class="rail-related" href="${urlFor(lang,{id:'social-graphics'})}#moscow-transport">${t('Москва в линиях · 2026','The Moscow skyline · 2026')} <span aria-hidden="true">↗</span></a>
       </div>
