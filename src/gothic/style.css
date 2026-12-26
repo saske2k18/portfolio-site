@@ -186,3 +186,16 @@ footer a {display:inline-flex;align-items:center;min-height:44px;font-size:14px}
   .film video {max-height:78svh;object-fit:contain}
 }
 
+
+/* A tall gallery must enter the viewport before the first item is clipped. */
+@media (max-width:900px) and (prefers-reduced-motion:no-preference) {
+  .motion-enabled .reveal-media:is(.interface-parts,.material-grid,.dev-grid,.drawing-gallery) {
+    clip-path:none;
+    will-change:auto;
+    transition:transform .45s ease,opacity .45s ease;
+  }
+  .motion-enabled .reveal-media:is(.interface-parts,.material-grid,.dev-grid,.drawing-gallery):not(.in) {
+    opacity:.8;
+    transform:translateY(12px);
+  }
+}

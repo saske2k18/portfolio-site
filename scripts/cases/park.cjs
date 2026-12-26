@@ -12,7 +12,7 @@ module.exports=function park(ctx){
       <div><p class="story-label">${esc(e.context)} · ${p.date}</p><h1>${title}</h1></div>
       <div class="folio-brief"><p>${esc(e.task)}</p><p>${esc(e.role)}</p></div>
     </header>
-    <div class="park-cut">${sequence(ctx,cut.assets[0],cut.cues,{name:t('Остановить фильм на эффекте','Pause on an effect')})}</div>
+    <div class="park-cut">${sequence(ctx,cut.assets[0],cut.cues,{name:t('Остановить фильм на эффекте','Pause on an effect'),duration:'00:48'})}</div>
     <section class="park-wipe">
       <h2 class="study-title">${t('Что было в кадре','What the camera saw')}</h2>
       <p>${t('Выберите сцену и сдвиньте границу, чтобы увидеть исходную съёмку.','Choose a scene and move the divider to reveal the original footage.')}</p>

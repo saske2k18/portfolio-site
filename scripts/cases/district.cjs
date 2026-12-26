@@ -10,7 +10,7 @@ module.exports=function district(ctx) {
   ];
   const pin=(point,i,pin=true)=>`<button type="button" class="${pin?'district-marker':'district-key'}" data-section="${i}" style="--dx:${point.x}%;--dy:${point.y}%" aria-label="${point.name}"><span>${num(i+1)}</span>${pin?'':point.name+' ↓'}</button>`;
   const gallery=(b,withMap=false)=>tabs(b.assets.map((a,i)=>({
-    tab:`${image(a,false,'(max-width:760px) 25vw,12vw')}<span>${esc(label(a))}</span>`,a
+    tab:`${image(a,false,'(max-width:760px) 25vw,12vw','')}<span>${esc(label(a))}</span>`,a
   })),({a},index)=>`<figure>
     <div class="district-frame">${enlarge(a,withMap&&!index,'(max-width:930px) 92vw,74vw')}
       ${withMap&&!index?points.map((v,i)=>pin(v,i)).join(''):''}</div>

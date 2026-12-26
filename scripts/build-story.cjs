@@ -28,7 +28,7 @@ module.exports=function buildCase(lang,p,index) {
   const prev=projects[(index-1+projects.length)%projects.length],next=projects[(index+1)%projects.length];
   const other=en?'ru':'en';
   const label=a=>en?a.altEn:a.alt;
-  const image=(a,eager=false,sizes='(max-width: 760px) 90vw, 56vw')=>img(p,a.src,label(a),sizes,eager);
+  const image=(a,eager=false,sizes='(max-width: 760px) 90vw, 56vw',alt=label(a))=>img(p,a.src,alt,sizes,eager);
   function asset(a,eager=false) {
     const alt=esc(label(a));
     const dim=p.imageMetadata[a.src];

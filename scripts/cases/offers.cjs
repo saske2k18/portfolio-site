@@ -5,7 +5,7 @@ module.exports=function offers(ctx) {
   const [basket,forms,directory,avatar,series,copy]=blocks;
   const mark=avatar.assets[0];
   const real=directory.assets,filter=forms.assets;
-  const samples=series.assets.map(a=>({a,tab:`${image(a,false,'154px')}<span>${esc(label(a))}</span>`}));
+  const samples=series.assets.map(a=>({a,tab:`${image(a,false,'154px','')}<span>${esc(label(a))}</span>`}));
   const form=`<div class="offer-demo" data-offer>
     <div class="offer-coupon">
       <span>${t('Демонстрационный купон','Sample coupon')}</span>

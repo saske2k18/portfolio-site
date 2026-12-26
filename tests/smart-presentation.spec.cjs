@@ -52,3 +52,29 @@ test('Both device sequences animate and pause their progress',async({page})=>{
  }
  await expect(page.locator('.screen-progress')).toHaveCount(2);
 });
+
+test('Smart Home mode previews have one keyboard stop while scrollable',async({page})=>{
+  for(const [width,base] of [[390,''],[768,'/en']]){
+    await page.setViewportSize({width,height:844});
+    await page.goto(base+route,{waitUntil:'domcontentloaded'});
+    const strip=page.locator('.phone-line');
+    await expect(strip).toHaveAttribute('tabindex','0');
+    await strip.focus();
+    await strip.press('Home');
+    const offset=()=>strip.evaluate(el=>Math.round(el.scrollLeft));
+    await expect.poll(offset).toBe(0);
+    const max=await strip.evaluate(el=>el.scrollWidth-el.clientWidth);
+    await strip.press('ArrowRight');
+    await expect.poll(offset).toBeGreaterThan(0);
+    const mid=await offset();
+    expect(mid).toBeLessThan(max-2);
+    await strip.press('ArrowRight');
+    await expect.poll(offset).toBeGreaterThan(max-2);
+    await strip.press('ArrowLeft');
+    await expect.poll(offset).toBe(mid);
+    await strip.press('End');
+    await expect.poll(offset).toBeGreaterThan(max-2);
+    await page.setViewportSize({width:1280,height:900});
+    await expect(strip).not.toHaveAttribute('tabindex','0');
+  }
+});

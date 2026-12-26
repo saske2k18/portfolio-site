@@ -20,7 +20,7 @@ module.exports=function signal(ctx) {
       <div><p class="story-label">${esc(e.context)} · ${p.date}</p><h1>${title}</h1></div>
       <div class="folio-brief"><p>${esc(e.task)}</p><p>${esc(e.role)}</p></div>
     </header>
-    <div class="signal-screen">${sequence(ctx,cut.assets[0],cut.cues,{name:time})}</div>
+    <div class="signal-screen">${sequence(ctx,cut.assets[0],cut.cues,{name:time,duration:'00:12'})}</div>
     <section class="signal-studies">
       <h2 class="study-title">${t('Что я задал до генерации','What I set up before generation')}</h2>
       <p>${t('Выберите план и сдвиньте границу на кадре.','Select a shot and drag the divider across the frame.')}</p>

@@ -137,6 +137,7 @@ footer>div a:last-child {text-align:right}
   .modes p {margin-top:18px}
   .phone-line {grid-template-columns:repeat(3, min(72vw,300px));margin-inline:calc(-1 * var(--gutter));overflow-x:auto;scroll-snap-type:x mandatory;padding:10px var(--gutter) 30px}
   .phone-line figure {scroll-snap-align:center}
+  .phone-line:focus-visible {outline:3px solid currentColor;outline-offset:-4px}
   .device-detail {grid-row:1}
   .device-whole .phone {width:min(82%,310px)}
   .device-whole {display:none}

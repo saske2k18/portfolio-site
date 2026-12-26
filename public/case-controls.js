@@ -33,12 +33,16 @@ export function bindControls(root,on) {
     }
     turn();
   }
-  for(const screen of root.querySelectorAll('.otr-programme, .eco-premiere')){
+  for(const screen of root.querySelectorAll('.otr-programme, .eco-premiere, .film-launch')){
     const movie=screen.querySelector('video');
     const play=document.createElement('button');
     play.type='button';
-    play.className=screen.matches('.eco-premiere')?'eco-start':'otr-start';
-    play.setAttribute('aria-label',(document.documentElement.lang==='en'?'Play · ':'Смотреть · ')+movie.getAttribute('aria-label'));
+    const action=document.documentElement.lang==='en'?'Play':'Смотреть';
+    if(screen.dataset.duration){
+      play.className='film-start';
+      play.textContent=action+' · '+screen.dataset.duration;
+    }else play.className=screen.matches('.eco-premiere')?'eco-start':'otr-start';
+    play.setAttribute('aria-label',(play.textContent||action)+' · '+movie.getAttribute('aria-label'));
     screen.append(play);
     movie.controls=false;
     const reveal=()=>{

@@ -8,7 +8,7 @@ module.exports=function catalogue({p,e,lang,t,en,title,blocks}) {
   const cover=mockups.find(m=>m.id==='cover');
   const mock=m=>entries.find(s=>s.id===m.slideId);
   const scene=(m,hero=false)=>`<button type="button" class="vcat-scene" data-scene="${m.id}" data-full="${esc(m.src)}" data-flat="${esc(mock(m).src)}" data-pages="${esc(mock(m).pages)}" data-title="${esc(mock(m).title)}" data-reference="${spreads.indexOf(mock(m))}" aria-label="${t('Рассмотреть макет','View mockup')} · ${esc(mock(m).title)}">
-    ${img(p,m.src,mock(m).title,hero?'(min-width: 861px) 48vw, 90vw':'(max-width: 760px) 85vw, 39vw',hero)}
+    ${img(p,m.src,hero?mock(m).title:'',hero?'(min-width: 861px) 48vw, 90vw':'(max-width: 760px) 85vw, 39vw',hero)}
     ${hero?'':`<span>${esc(mock(m).title)} <span aria-hidden="true">↗</span></span>`}
    </button>`;
   const arrow=(direction,dialog=false)=>`<button class="vcat-arrow" type="button" data-${dialog?'dialog-':''}${direction} aria-label="${direction==='prev'?t('Предыдущий разворот','Previous spread'):t('Следующий разворот','Next spread')}">${direction==='prev'?'←':'→'}</button>`;

@@ -3,7 +3,7 @@ const time=v=>Math.floor(v/60).toString().padStart(2,'0')+':'+(v%60).toFixed(1).
 module.exports=function sequence({t,image,label,asset},movie,cues,options={}) {
   const {name=t('Выберите кадр','Pick a frame'),className='',content=asset(movie)}=options;
   return `<div class="cue-player ${className}" data-cue-player>
-    ${content}
+    ${options.duration?`<div class="film-launch" data-duration="${esc(options.duration)}">${content}</div>`:content}
     <div class="cue-rack">
       <span class="cue-prompt">${esc(name)}</span>
       <div class="cue-list" role="group" style="--clips:${cues.length}" aria-label="${esc(name)}">
