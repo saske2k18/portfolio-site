@@ -16,7 +16,8 @@
 .motion-feature .study-heading p {max-width:45ch}
 .motion-num {display:block;font:15px/1.2 var(--font-mono);padding-bottom:clamp(26px,4vw,60px);color:var(--spot)}
 .motion-feature .cue-player {max-width:760px}
-.motion-feature .cue-player video {aspect-ratio:auto;background:transparent;max-height:65svh;object-fit:contain}
+/* Reserve the final frame even while an offscreen poster is deferred. */
+.motion-feature .cue-player video {aspect-ratio:var(--film-ratio);background:transparent;max-height:65svh;object-fit:contain}
 .motion-feature .cue-rack {padding-top:18px}
 .motion-feature .cue-list {gap:12px}
 .motion-feature .cue-mark img {aspect-ratio:1.57;object-fit:cover;object-position:center}

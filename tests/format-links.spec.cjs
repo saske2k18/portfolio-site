@@ -68,3 +68,56 @@ for(const [width,locale] of [[320,''],[390,'/en'],[768,''],[1440,'/en']]){
     expect(errors).toEqual([]);
   });
 }
+
+// The copied address should show the same card after reload or in a new tab.
+// One history entry belongs to the project, even after several arrow presses.
+for(const [width,locale,modal] of [[390,'',true],[1440,'/en',true],[320,'/en',false],[768,'',false]]){
+  test('Share individual artwork and return to the collection at '+width,async({page})=>{
+    test.setTimeout(45000);
+    await page.setViewportSize({width,height:width>600?950:844});
+    const errors=[];
+    page.on('pageerror',err=>errors.push(err.message));
+    const home=locale+'/#archive';
+    for(const [id,card,next] of [
+      ['social-graphics','format-may','format-mechanics'],
+      ['social-motion-collection','may-in-motion','opzt-in-motion']
+    ]){
+      const stem=modal?locale+'/#project/'+id+'/':locale+'/projects/'+id+'/#';
+      await page.goto(home);
+      const trigger=page.locator('a[data-dialog-link][data-open="'+id+'"]');
+      if(modal)await trigger.click();
+      else await page.goto(locale+'/projects/'+id+'/');
+      const selected=key=>page.locator('#'+key).locator('..');
+      await expect(selected(card)).toBeAttached();
+      const depth=await page.evaluate(()=>history.length);
+      await selected(card).click();
+      await expect(page).toHaveURL(new URL(stem+card,page.url()).href);
+      await selected(card).press('ArrowRight');
+      await expect(page).toHaveURL(new URL(stem+next,page.url()).href);
+      await expect(selected(next)).toHaveAttribute('aria-pressed','true');
+      expect(await page.evaluate(()=>history.length)).toBe(depth);
+      await page.reload();
+      await expect(selected(next)).toHaveAttribute('aria-pressed','true');
+      const alternate=(locale?'':'/en')+'/projects/'+id+'/#'+next;
+      await expect(page.locator('.folio-bar a[lang]')).toHaveJSProperty('href',new URL(alternate,page.url()).href);
+      await expect(selected(next)).toBeInViewport();
+      if(id==='social-motion-collection'){
+        // A deferred poster must not push the target down as it loads.
+        const ratios=await page.locator('.motion-feature .cue-player>video').evaluateAll(videos=>videos.map(v=>{
+          const [w,h]=getComputedStyle(v).aspectRatio.split('/').map(Number);
+          return Math.abs(w/h-v.width/v.height);
+        }));
+        expect(ratios).toHaveLength(3);
+        for(const error of ratios)expect(error).toBeLessThan(.001);
+      }
+      if(modal)await page.keyboard.press('Escape');
+      else await page.goBack();
+      await expect(page).toHaveURL(new URL(home,page.url()).href);
+      await expect(page.locator('#project-modal')).toBeHidden();
+      await page.goForward();
+      await expect(selected(next)).toHaveAttribute('aria-pressed','true');
+      if(modal)await expect(page.locator('#project-modal')).toBeVisible();
+    }
+    expect(errors).toEqual([]);
+  });
+}

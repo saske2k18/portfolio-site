@@ -36,7 +36,7 @@ module.exports=function occasions(ctx) {
   function feature(b,i){
     const m=films[b.film];
     const a={src:b.plot?b.assets[1].src:m.poster,video:m.url,width:m.width,height:m.height,alt:m.title,altEn:m.title};
-    return `<section class="motion-feature">
+    return `<section class="motion-feature" style="--film-ratio:${m.width}/${m.height}">
       <div>
         <span class="motion-num">${num(i+1)} / ${num(picks.length)}</span>
         ${heading(b,m.title)}

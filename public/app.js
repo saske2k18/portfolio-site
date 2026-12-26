@@ -102,7 +102,7 @@ async function open(anchor, push) {
 }
 function hashChanged(){
   let id;
-  try{id=decodeURIComponent(location.hash.match(/^#project\/(.+)$/)?.[1]||'')}catch{return}
+  try{id=decodeURIComponent(location.hash.match(/^#project\/([^/]+)(?:\/[\w-]+)?$/)?.[1]||'')}catch{return}
   const link=[...q('#portfolio-grid').querySelectorAll('[data-open]')].find(a=>a.dataset.open===id&&a.getClientRects().length)||
     [...q('#portfolio-grid').querySelectorAll('[data-open]')].find(a=>a.dataset.open===id);
   if(!link){if(project.open)hide(project);pending?.abort();return}
