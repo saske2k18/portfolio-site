@@ -5456,6 +5456,152 @@
     "template": "moscow"
   },
   {
+    "id": "particles-and-orbits",
+    "title": "Частицы и орбиты",
+    "category": "motion",
+    "date": "2026",
+    "client": "Учебная серия в After Effects",
+    "description": "Четыре этюда о глубине в кадре. Как различить масштаб планеты, склон горы и переплетение нитей из точек.",
+    "coverImage": "/uploads/portfolio-2026/gravity-cover.png",
+    "secondary": [
+      "3d"
+    ],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Particles and Orbits",
+        "context": "After Effects studies",
+        "summary": "Four studies of depth, from the scale of a planet to a mountainside and a knot of light.",
+        "task": "How can a shot convey depth without familiar landmarks? I used changes in scale, colour and speed to give the viewer a sense of distance.",
+        "role": "I built the scenes in After Effects and set up the lighting, camera moves and particle behaviour.",
+        "result": "The series includes three 15-second studies and a 22-second flyby. I rendered all four in Full HD."
+      },
+      "title": "Частицы и орбиты",
+      "context": "Учебная серия в After Effects",
+      "summary": "Четыре этюда о глубине в кадре. Как различить масштаб планеты, склон горы и переплетение нитей из точек.",
+      "task": "Как показать объём, когда в кадре нет привычных ориентиров? В четырёх коротких роликах я работал с разницей в масштабе, цвете и скорости движения.",
+      "role": "Я собрал сцены в After Effects, настроил свет, движение камеры и поведение частиц.",
+      "result": "В серии три этюда по 15 секунд и один 22-секундный пролёт у планеты. Все четыре ролика собраны в Full HD."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "Beyond the edge of the frame",
+          "text": "At first the disc fits in the frame. I brought the camera close enough to push the rim out of view, shifting attention to the currents on the surface. The pullback reveals the full disc and a tiny moon together."
+        },
+        "title": "Где кончается планета",
+        "text": "Пока в кадре виден весь диск, легко оценить его размер. Я приблизил камеру так, чтобы край планеты ушёл за границу экрана. Теперь глаз следит за потоками на поверхности. На отлёте снова видны и диск, и крошечный спутник.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/gravity-orb.png",
+            "alt": "Пролёт мимо планеты с малиновыми и синими потоками",
+            "altEn": "A flyby of a planet covered in blue and crimson currents",
+            "video": "/uploads/portfolio-2026/gravity-orb.mp4"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gravity-time.png",
+            "alt": "Вертикальные срезы по центру всех 550 кадров в порядке съёмки",
+            "altEn": "Vertical slices through the centre of all 550 frames in sequence"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Mountains from greyscale",
+          "text": "I used a map of mountain ridges to set the height of the columns. Light areas become peaks and dark areas become valleys. The oblique view exposes the sides of each column, showing how much higher it stands than its neighbours."
+        },
+        "title": "Высота из оттенков серого",
+        "text": "Для ландшафта я взял карту горных хребтов. Светлым участкам соответствуют высокие столбики, тёмным — впадины. Наклонный ракурс открывает боковые грани. По ним видно, как далеко одна вершина выдаётся над соседними.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/gravity-ridge.png",
+            "alt": "Волна света проходит по разноцветному рельефу из столбиков",
+            "altEn": "A wave of colour moves through a landscape of columns",
+            "video": "/uploads/portfolio-2026/gravity-ridge.mp4"
+          }
+        ],
+        "profile": [
+          "??BFJNKEBIMHEHFKKOME?GHFHAJIGB@?ADCDJPZVNIF@??CDGDDHNUOFD?ACEAB?ADDEAEFHOMOQVNJHILLJJC",
+          "EGA??CMTYXRPXVL`cHHOOY`c]RJE?HLKSUOXabNJKKC@CCSIJN[oZEBDMHKMPJMQMJINLFQ\\Z\\bWXPPMCCEIG?",
+          "GRGAIHAHX]ka]RPibXOaxmTIC?LQG_agbkdorpZRJG@BGXO[OKsTKRPTSZZNWVVTUVSORSNYcqj[VMOMLG?A??",
+          "JMMANRXEQRblnqxfPbr~^RNUTVfcptltsqrjVFFIAAIGXY[pUB]qZ_Talk_de_^^[aafV[_g}soi]TNOFBD?C@",
+          "HQ\\JHCViQVa_k}gstdvdOTS{vovs}n_OIOJC@ADOHAEJWb~jTFNjmt|tdZT[[ddgipp_jyqaZ\\XUWVRJF@?AID",
+          "EQYmcfc[Y]KYfzxx~t~oi~ru~qe_RH`jcdlc`WOH?M^OVk|v\\goxvhQTQJHABGJL[^TSRZm_]YOL@ACB@DEKJO",
+          "DABO\\jirg{]TWmw~~~~~}~~m__n[^`OISWJOMHD?JYeKRl~nyxwjh]JFX]\\ETPEALRNCMXWZZWSNQJA@DOJMTG",
+          "FGIFLNRIZertyx}~n{mqq{oXSUJDCAAIFGE?LJP[bjau\\m~~mmjYH[]bmchiWTNGB@FEHHGEDEHHE?FDJZ]VWJ",
+          "DNZ\\c^^[PPV^np~}toX[[cm}tsmc[ZTJ?DMQTRU]QWWkj~pgqcrivyuwnrbX\\]TLNG@?@BAHLDDDECNUM]`XNE",
+          "AKHWedrrlhisx}}{|wpZCG^^`]POHGLF?GDJIQYO[mbhr~~w}{{oqq_N^PXWMWLJ?ELKBPLSWJEMQPL[ekXOKC",
+          "??GFLOh^j}~~~mdWV[VZ[LK[VKWKEC??HCFNZckotv~mkevd]kqg[Rb^VNCMNMF@MRXWMV_^SPQUUicki]SNUF",
+          "AMKWKQSNQXe}ne[UHPQBALDJQJD@?DITV^NIKMSTj}r^]^WQZ]miVJFMFDJ@JD?DION]e]jWVVdkzhaa_^]ULH",
+          "EHQ]k]]h]ixxrv\\Qjkf[_RGCDGC?ALMWMN[gZhqu~n^fSNIOcZacinWQNMC?E@JQTU^jlzfl\\jni[WOFIAADAA",
+          "JXf`ajvt}~~laVm}jXVbZXYSE??GGKWbalnpmrkncm_SNGEOOWY_X]PWPQLD?HJNOLNWifpxtswhpSd\\RAERJ?",
+          "GR`W^kebfo{mwvqpghpgcbdZNH@ANWQFNSGM[XZ]naZXSFEGS[WWKOMPICD?EHKKCMOPIPU`l}zoaufLIX_OEG",
+          "EPIORF\\rjr}pl^dZJPS`OVIPTODDHB?LYRUU[hrd`e[OIL?EMNEIAEFDB?CDJQV[SCFMWc`hhp}}rbXcflQQZE",
+          "?@HGZ]X]Vfmx~lup_QPEBDD@?HH?DLT[Ydjhp^U[XV\\SQF?CHB?@???CLPUSLHRRbUQNKNPZbpiv}e}pzYZ^[Y",
+          "IBAJJCRb]a^^dl~vycY_if_MDBACLDCOWR]X\\_TJITRLNG?HEA@EMURUYgagh[PQfeZKZ\\SXVSat~}~}vz}g^X",
+          "IMGA?FKRIHFX_an|~~sa]c_dUQA@?EIGSTJXVMSJ@MJBA?B?@B@AGMSSNSPP]hmYeqWSWde\\jicehm||{e_P[M",
+          "DILNF?HAGRJ[_qlhtgeuwaVNLDDC?C@JEPSVMHI?B?AGD@CEIFOYYOFUcjhkicl~xvtddfmsl{~~~~~~~k]ZdL",
+          "FA@DICACKRT]]\\m\\\\XaYVmoidUQKB?@@JLKJI@?BFIJLHOOMTZ[^bnqoo|qmsxsvhct}w{~~~q`fj~qq~z~hYd",
+          "NNKCCI?ILS[XNUVaiZHORa[W[WPMOI@?AIFHF?DDDCEHSPZ_]fioc\\Lg^\\Vdr_Pcn`hm|lbihgRi{k`ier}wxh",
+          "MNQOC@???GJNKGGXX\\aWANPPHONJHLHAAEBA?A?AADFJLPNTVUXSQT]SFU[WSD]joheic^UVOdnai\\Oaltyf[n",
+          "NZ^UW[RVNF??H?OMSTRXSK?EIGMCGEAA?A?@DHMLMB??@BHNQPKJHACNXGLTYP^g]RVTOERY`V[QWFVZgj`aWX",
+          "HUS_noomcYUK?BEPLKKLEFA?CEEAB???@DGJJRPW]UQAKD??A@?CHHCH@JMINOYRNRIMVS]OOQJWJGUYd^\\XLR",
+          "BMXRR_qrh\\ZOJ?BGCEFBB????????FJLOLSFDGORabaVOWMCK@C?C@@?C@DIEMLLHALKMMKEKCLCBJS[WOPCIF",
+          "FGQRPXmsmdebVLABAB??BCHIFCEC@@?BCAFLRUZRX]U]dVH\\PGRMGGPNH@B??A@@???AB?D@??CHLOOLNGELPJ",
+          "OVbolxjoRY^SWMC???AGJRUTVQLWQPOIHDEDHMUR^qmtjm]bjXWIQT\\]QLK@DJHBCJJJEDEAB?BCFD@DFIHFFF",
+          "[gt_[dXRWHJTQHGA?@GEFFKWY_gjhgU\\NEM]]PUGKSM\\[fw|ri^\\kXo_ddVNBABGQKIQPWLQJDAFCCB@????@?",
+          "R][`PRYRFITKGHC@?DCIMIKKPSIUaj{mdVOWcaTbhQZPKT^x~skx|nXLZJ@HLL@J@DMV[TXZOOIIFNIJMKGBAC",
+          "MOPUIESGHMIHAB@?EB@HJNOURT^`fpzywpuiktfkgrptyihdu~~nndNHPGM_UDNYLBGJS_je`YLNOKLHDEAGKG",
+          "DISLDKLCGGC?????ACEHJQUXTLdd]b^Wdkezrsp~~~}y~}~uy~pchTioWFWhYYdWSNCFFFR`i`^ZRHEFBJILON",
+          "DKPJCACC@?BHHENGEF@?@CIBKKJUQMNP_kwlYUahr[i\\pelou~{|s^uiMgWoyfVOCMRLKWUO\\c[QOLKGDHMGLO",
+          "DHGEF??DIIJMVORWQFSDHC?B?BAKMVa^Y[aZPJah_YX]OX[dvv~~~|v_ehvl`VCY_]TCHUdYZi^RTLGDOPOIGI",
+          "?BBA@??CKGA@FNZ\\kcVMWQLD?DHKQKSUMNRGMNJFEHDTSXa]`anhntxfqvydLjPa_WMJ\\VabjeWJIECDS\\ZXTJ",
+          "??@ADGEBBIWOSKTaap_ahWL@A??BCEF@KJGEBMZae`e\\_chhVPQZo{~~|wsscVSylPKVZndnbZYW[LPGROR^\\K",
+          "@EGJHTPTCPF^mcLcotsq_OVVI@EJH@??BHGNPPRIVgkmcgiwpVQXgkul~~|zbnk~cIS_dszrxsnhbaTEVa]]_P",
+          "GRW]^cgT]GZgouhRi~uaq\\HCELAORKEILE??BCHV]NGFMW`o}unjxanqp~}zoyyq^llu~uj\\`aODIEFQ^ceTNJ",
+          "EPJNISccwi^NP[vj^wweg\\X^RTKEXY[OUZNOG?CA@NPX[defTdfmx}~~~}}~~}ntdx~lYYROFA@KRZK`kYTIG?",
+          "AGSYc[X^f}ot^v~~~|yvtkuaeYMYVlfe__dVONI?IFGHHDFNTVSYdq~zjjluv~~|~~raWGfiUCMZlbgzb\\S]QG",
+          "DIEMCMTXhmq~t}}dfcj\\fyu|se]botknYMQMJ@?AADKIBLWRMNY_jzutejuqlvzs}x}yvwg\\TNYn{w}zwm]_[M",
+          "@?GMGKXLWdsu|nnvmQGKcWbap}~regQTXK?B@EORYTXVTNSfgbn~}}cqbmu^kqwa]nhy~slh_Xhm{l_Xb_\\_ZM",
+          "GQ[_gk[jkw|ockdu`[VBMLXlnaSXVEJDF@@FFGGKS[kh_XXfp{tpclYQnkZ`rm`ZNbyz{~xsaj||tuflXQLDBF",
+          "DOWY_jr}sd\\]TM`ah]OHI[k\\SSFQK@??BCDOPW[VOQ^ntqru~k\\`SS[n^[K[_ZRUZ\\Tckq}~sy~yihl_XTVMH?",
+          "@H`jab{lqr[MEQZV\\YH?Q[OUB@??HGDQWcXb^cWdji{ectrgkiYQPa^ULJKDDNP^gwen|q|trxv}f]_XXUSTN?",
+          "F[]^uyve[]ZXSATMXLB?JGF?CPXZ^\\ZVYknsttissaZUlg`V`[SG\\LF@CR^qntrd_Ybogmn`ikeoyhlh\\PJJJE",
+          "N\\cqoVZjXHFDOICRLFE?C??@GQTPSbo|t`^Yitkk_TObsdPKYOAJH@NR]hWacXWPPYkbXnjTWY_t~}ror^g^^T",
+          "`mhhleVRd_SEFCEKGA??AJTVZNS\\gsg[_NQde[RUDJ_^``WJ@A@EF@TVQULWRBHWec_ZVb[WSThkiegk~zlbVL",
+          "UZV\\`b`HKRUWHB?FE?DGHBJFTR_^aZSREY_aXPM@OJU`\\RURSPIC@HPIFED?EKU^VHXa_ZNQ_id`_]W\\mqshe\\",
+          "OBSUULMJKAKJJKF?@?BGLNROPLPMMICCNULMMJEDKSGRVNGHNBD?FI@@ELKPVXPFOO]UTMFQKT_aVRadW[a`__",
+          "E@GJHEEDCABBA@A??AAAGDCECCAACFGFEFDDA@FGCDJFEDBAA????AB@ACFFDBAIIEBFCBBFNRRMHELTKDOINP"
+        ]
+      },
+      {
+        "en": {
+          "title": "A trail and a knot",
+          "text": "In the first film a dense core leaves scattered sparks behind it. The trail lets you trace where the core came from. In the second I placed points on the surface of a knot. As it rotates, each loop passes in front of the next, revealing how they interlock."
+        },
+        "title": "След и узел",
+        "text": "В первом ролике плотное ядро оставляет за собой редкие искры. Их шлейф подсказывает, откуда оно прилетело. Во втором я распределил точки по поверхности узла. При повороте одна петля закрывает другую, и становится видно, как они переплетены.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/gravity-wake.png",
+            "alt": "Вспышка, светящийся след и кольцо частиц",
+            "altEn": "A burst, a luminous trail and a ring of particles",
+            "video": "/uploads/portfolio-2026/gravity-wake.mp4"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gravity-knot.png",
+            "alt": "Волна, облако и трёхлистный узел из точек",
+            "altEn": "A wave, a cloud and a trefoil knot made of dots",
+            "video": "/uploads/portfolio-2026/gravity-knot.mp4"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "social-motion-collection",
     "title": "По случаю",
     "category": "motion",

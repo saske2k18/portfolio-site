@@ -1,5 +1,6 @@
 const {projects,esc,num,versioned,urlFor,local,category,author,head,img}=require('./layout.cjs');
 const templates={
+  'particles-and-orbits':require('./cases/gravity.cjs'),
   'winter-identity':require('./cases/winter.cjs'),
   'exhibition-design':require('./cases/exhibition.cjs'),
   'expressik':require('./cases/express.cjs'),

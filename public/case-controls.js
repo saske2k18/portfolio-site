@@ -1,8 +1,10 @@
+import {bindGravity} from './gravity.js';
 import {bindExhibition} from './exhibition.js';
 
 // Scoped to a single mounted article. Keyboard navigation is local to each group.
 export function bindControls(root,on) {
   bindFrameReaders(root,on);
+  bindGravity(root,on);
   for(const winter of root.querySelectorAll('.frost')){
     const map=winter.querySelector('.frost-panorama');
     let split=map.querySelector('[data-choice-panel]:not([hidden]) input');
@@ -282,6 +284,7 @@ function bindFrameReaders(root,on) {
         display.textContent=(Number(slider.value)-1)*Number(viewer.dataset.degrees)+'°';
         slider.setAttribute('aria-valuetext',display.textContent);
       }else display.textContent=slider.value.padStart(3,'0');
+      if(viewer.hasAttribute('data-strip'))viewer.style.setProperty('--pos',((Number(slider.value)-1)/(count-1)*100)+'%');
       if(needle){
         const point=path.getItem(Number(slider.value)-1);
         const box=viewer.querySelector('svg').viewBox.baseVal;
@@ -305,7 +308,7 @@ function bindFrameReaders(root,on) {
     for(const cue of viewer.querySelectorAll('[data-frame-to]'))on(cue,'click',()=>select(Number(cue.dataset.frameTo)));
     for(const step of viewer.querySelectorAll('[data-jump]'))on(step,'click',()=>select(Number(slider.value)+Number(step.dataset.jump)));
     on(movie,'loadedmetadata',seek);
-    if(viewer.dataset.degrees)show(slider.value);
+    if(viewer.dataset.degrees||viewer.hasAttribute('data-strip'))show(slider.value);
     const sync=()=>{if(queued===null&&!movie.seeking)show(1+Math.floor(movie.currentTime*fps+1e-4))};
     on(movie,'timeupdate',sync);
     on(movie,'seeked',sync);
