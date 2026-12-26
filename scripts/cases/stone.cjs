@@ -4,7 +4,7 @@ const frames=require('./frames.cjs');
 
 module.exports=function stone(ctx) {
   const {p,e,title,t,blocks,image,label}=ctx;
-  const {heading,enlarge,tabs,compare}=require('./controls.cjs')(ctx);
+  const {heading,enlarge,tabs,compare,picture}=require('./controls.cjs')(ctx);
   const [cut,edge,grey,spin,path]=blocks;
   const versions=[
     {name:t('С графикой · 28 с','With graphics · 28 s'),a:cut.assets[0],cues:cut.cues},
@@ -17,9 +17,7 @@ module.exports=function stone(ctx) {
     wide:path.assets[1+i*2],tall:path.assets[2+i*2]
   }));
   function landscape({wide,tall},i){
-    const {variants=[],width,height}=p.imageMetadata[tall.src];
-    const sources=[...variants.filter(v=>v.width<width),{width,url:tall.src}];
-    return `<picture><source media="(max-width:700px)" sizes="100vw" width="${width}" height="${height}" srcset="${sources.map(v=>esc(v.url)+' '+v.width+'w').join(', ')}">${image(wide,i===0,'100vw')}</picture>`;
+    return picture(wide,tall,i===0);
   }
   return `<article class="stone">
     <header class="stone-brief">

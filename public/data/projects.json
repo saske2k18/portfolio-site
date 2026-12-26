@@ -3178,6 +3178,345 @@
     }
   },
   {
+    "id": "word-for-word",
+    "title": "Слово за слово",
+    "category": "print",
+    "date": "2026",
+    "client": "Настольная игра · ВНИИЖТ",
+    "description": "Как перенести железнодорожную графику с коробки на поле из 225 клеток и сохранить читаемость бонусов.",
+    "coverImage": "/media/4d857e6cae23-word-table-0.webp",
+    "secondary": [],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Word for Word",
+        "context": "Board game · VNIIZhT",
+        "summary": "How railway imagery moved from the box onto a 225-square board without obscuring the bonuses.",
+        "task": "The VNIIZhT gift game needed a railway theme without making the board hard to read. I put bold train imagery on the box and reserved colour for scoring cues on the board.",
+        "role": "I designed the packaging, board and rules leaflet.",
+        "result": "The artwork set includes the ivory box, a double-sided board and a rules leaflet. The navy packaging is an alternative colour study."
+      },
+      "title": "Слово за слово",
+      "context": "Настольная игра · ВНИИЖТ",
+      "summary": "Как перенести железнодорожную графику с коробки на поле из 225 клеток и сохранить читаемость бонусов.",
+      "task": "ВНИИЖТ нужна была подарочная игра на железнодорожную тему. На коробке я сделал акцент на поездах и путях, а на поле оставил цвет для подсказок к счёту.",
+      "role": "Я оформил коробку, игровое поле и буклет с правилами.",
+      "result": "В комплект макетов вошли светлая коробка, двустороннее поле и буклет. Тёмно-синий вариант упаковки я оставил для сравнения."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "Two box colours",
+          "text": "The layouts and camera position are the same in both views."
+        },
+        "title": "Два цвета коробки",
+        "text": "Расположение фишек и камера одинаковые. Сравнить можно сам фон.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/4d857e6cae23-word-table-0.webp",
+            "alt": "Светлая коробка с названием из фишек на красном столе",
+            "altEn": "Ivory box with a letter-tile title on a red table"
+          },
+          {
+            "src": "/media/22a3a8ed1915-word-table-tall-0.webp",
+            "alt": "Светлая коробка с названием из фишек на красном столе",
+            "altEn": "Ivory box with a letter-tile title on a red table"
+          },
+          {
+            "src": "/media/b9eb7af1ffea-word-table-1.webp",
+            "alt": "Тёмно-синяя коробка на фоне игрового поля",
+            "altEn": "Navy box beside the playing board"
+          },
+          {
+            "src": "/media/7f1845d89633-word-table-tall-1.webp",
+            "alt": "Тёмно-синяя коробка на фоне игрового поля",
+            "altEn": "Navy box beside the playing board"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Finding the game on a shelf",
+          "text": "I stacked the name in three lines on the lid, leaving the train, wheel and photograph of the tracks at the edges. On the narrow spine the letters form a single line. The same two red tiles hold the centre in both layouts."
+        },
+        "title": "Как узнать игру на полке",
+        "text": "На крышке я сложил название в три строки. Поезд, колесо и снимок путей оставил у краёв, чтобы они не мешали читать. На узкой боковине буквы выстроил в один ряд. Две красные фишки в середине связывают оба вида.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/5d43a91cb274-word-id.webp",
+            "alt": "Крышка с коллажем по краям и названием в три строки",
+            "altEn": "Three lines of tiles framed by a collage on the lid"
+          },
+          {
+            "src": "/media/23c0e9038d5d-word-edge.webp",
+            "alt": "Длинный торец с названием в одну строку",
+            "altEn": "One line of letter tiles along the spine"
+          },
+          {
+            "src": "/media/d19d6c1160d1-word-end.webp",
+            "alt": "Короткий торец коробки с пиктограммой рельсов",
+            "altEn": "Short end of the box with the rail symbol"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Letter or word?",
+          "text": "Players need to see what the bonus multiplies. I gave the four types of square distinct colours and printed the bonus on each one. The wheel, rails and atom sit in thin outlines on ordinary squares so they won’t be mistaken for instructions."
+        },
+        "title": "Буква или слово?",
+        "text": "За столом нужно быстро понять, что именно умножать. Я выделил четыре типа клеток цветом и подписал каждый бонус. Колесо, рельсы и атом оставил тонким контуром на обычных клетках, чтобы их не приняли за подсказки.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/a34cb0f0187e-word-board.webp",
+            "alt": "Сетка 15 на 15 с подписями бонусов и таблицей внизу",
+            "altEn": "15 by 15 grid with bonus labels and a scoring key below"
+          },
+          {
+            "src": "/media/afa3dc5fe3e0-word-reverse.webp",
+            "alt": "Название из фишек на вертикальной стороне поля",
+            "altEn": "Letter tiles on the back of the board"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A move at a glance",
+          "text": "A pair of crossing words is easiest to explain with tiles. I marked the shared letter in red, then used numbered tiles as reference points so players can find a move again mid-game."
+        },
+        "title": "Ход на одной схеме",
+        "text": "Пересечение двух слов проще показать фишками. Я выделил общую букву красным, а в памятке пронумеровал способы хода такими же фишками. По ним легко вернуться к нужному пункту во время партии.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/dbcab4a352d8-word-diagram.webp",
+            "alt": "Красная буква «О» принадлежит сразу двум словам.",
+            "altEn": "The red О belongs to both words at the crossing."
+          },
+          {
+            "src": "/media/252515c53b3f-word-rules.webp",
+            "alt": "Пять способов добавить слово. Красный заголовок отделяет список от порядка хода.",
+            "altEn": "Five ways to add a word. The red heading separates this list from the turn sequence."
+          }
+        ]
+      }
+    ],
+    "coverWidth": 2320,
+    "coverHeight": 1240,
+    "coverVariants": [
+      {
+        "url": "/media/4d857e6cae23-word-table-0-w480.webp",
+        "width": 480,
+        "height": 257
+      },
+      {
+        "url": "/media/4d857e6cae23-word-table-0-w960.webp",
+        "width": 960,
+        "height": 513
+      },
+      {
+        "url": "/media/4d857e6cae23-word-table-0-w1600.webp",
+        "width": 1600,
+        "height": 855
+      }
+    ],
+    "ogImage": "/media/4d857e6cae23-word-table-0-og.webp",
+    "imageMetadata": {
+      "/media/4d857e6cae23-word-table-0.webp": {
+        "width": 2320,
+        "height": 1240,
+        "variants": [
+          {
+            "url": "/media/4d857e6cae23-word-table-0-w480.webp",
+            "width": 480,
+            "height": 257
+          },
+          {
+            "url": "/media/4d857e6cae23-word-table-0-w960.webp",
+            "width": 960,
+            "height": 513
+          },
+          {
+            "url": "/media/4d857e6cae23-word-table-0-w1600.webp",
+            "width": 1600,
+            "height": 855
+          }
+        ]
+      },
+      "/media/22a3a8ed1915-word-table-tall-0.webp": {
+        "width": 1536,
+        "height": 1416,
+        "variants": [
+          {
+            "url": "/media/22a3a8ed1915-word-table-tall-0-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/22a3a8ed1915-word-table-tall-0-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/b9eb7af1ffea-word-table-1.webp": {
+        "width": 2320,
+        "height": 1240,
+        "variants": [
+          {
+            "url": "/media/b9eb7af1ffea-word-table-1-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/b9eb7af1ffea-word-table-1-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/b9eb7af1ffea-word-table-1-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/7f1845d89633-word-table-tall-1.webp": {
+        "width": 1536,
+        "height": 1416,
+        "variants": [
+          {
+            "url": "/media/7f1845d89633-word-table-tall-1-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/7f1845d89633-word-table-tall-1-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/5d43a91cb274-word-id.webp": {
+        "width": 1741,
+        "height": 908,
+        "variants": [
+          {
+            "url": "/media/5d43a91cb274-word-id-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/5d43a91cb274-word-id-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/23c0e9038d5d-word-edge.webp": {
+        "width": 1851,
+        "height": 230,
+        "variants": [
+          {
+            "url": "/media/23c0e9038d5d-word-edge-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/23c0e9038d5d-word-edge-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/23c0e9038d5d-word-edge-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/d19d6c1160d1-word-end.webp": {
+        "width": 1101,
+        "height": 259,
+        "variants": [
+          {
+            "url": "/media/d19d6c1160d1-word-end-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/d19d6c1160d1-word-end-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/a34cb0f0187e-word-board.webp": {
+        "width": 2180,
+        "height": 2315,
+        "variants": [
+          {
+            "url": "/media/a34cb0f0187e-word-board-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/a34cb0f0187e-word-board-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/a34cb0f0187e-word-board-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/afa3dc5fe3e0-word-reverse.webp": {
+        "width": 1650,
+        "height": 1739,
+        "variants": [
+          {
+            "url": "/media/afa3dc5fe3e0-word-reverse-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/afa3dc5fe3e0-word-reverse-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/dbcab4a352d8-word-diagram.webp": {
+        "width": 1270,
+        "height": 1384,
+        "variants": [
+          {
+            "url": "/media/dbcab4a352d8-word-diagram-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/dbcab4a352d8-word-diagram-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/252515c53b3f-word-rules.webp": {
+        "width": 1146,
+        "height": 1598,
+        "variants": [
+          {
+            "url": "/media/252515c53b3f-word-rules-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/252515c53b3f-word-rules-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/4d857e6cae23-word-table-0-w480.webp": {
+        "width": 480,
+        "height": 257
+      },
+      "/media/4d857e6cae23-word-table-0-w960.webp": {
+        "width": 960,
+        "height": 513
+      },
+      "/media/4d857e6cae23-word-table-0-w1600.webp": {
+        "width": 1600,
+        "height": 855
+      },
+      "/media/4d857e6cae23-word-table-0-og.webp": {
+        "width": 1200,
+        "height": 630
+      }
+    }
+  },
+  {
     "id": "project-cobra-3d-pipeline",
     "title": "Project Cobra",
     "category": "3d",

@@ -1,7 +1,12 @@
 const {esc,num}=require('../layout.cjs');
 
 /** Each figure has a static caption. The selected panel owns its media. */
-function controls({asset,image,t,label}) {
+function controls({p,asset,image,t,label}) {
+  function picture(wide,tall,eager=false,sizes='100vw',breakpoint=700) {
+    const {variants=[],width,height}=p.imageMetadata[tall.src];
+    const sources=[...variants.filter(v=>v.width<width),{width,url:tall.src}];
+    return `<picture><source media="(max-width:${breakpoint}px)" sizes="${sizes}" width="${width}" height="${height}" srcset="${sources.map(v=>esc(v.url)+' '+v.width+'w').join(', ')}">${image(wide,eager,sizes)}</picture>`;
+  }
   const enlarge=(a,eager=false,sizes='(max-width: 760px) 90vw, 70vw')=>a.video?asset(a):`<button class="study-image" data-zoom="${esc(a.src)}" type="button" aria-label="${t('Рассмотреть','Enlarge')} · ${esc(label(a))}">${image(a,eager,sizes)}<span aria-hidden="true">↗</span></button>`;
   const heading=(b,kicker='')=>`<header class="study-heading">${kicker?`<span class="study-index">${esc(kicker)}</span>`:''}<h2>${esc(b.title)}</h2><p>${esc(b.text)}</p></header>`;
   const tabs=(items,render,options={})=>{
@@ -24,7 +29,7 @@ function controls({asset,image,t,label}) {
     </div>
     <div class="compare-links">${[a,b].map(item=>`<button type="button" data-zoom="${esc(item.src)}" data-alt="${esc(label(item))}">${esc(label(item))} ↗</button>`).join('')}</div>
   </div>`;
-  return {enlarge,heading,tabs,compare};
+  return {enlarge,heading,tabs,compare,picture};
 }
 module.exports=controls;
 

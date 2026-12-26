@@ -1465,6 +1465,134 @@
     ]
   },
   {
+    "id": "word-for-word",
+    "title": "Слово за слово",
+    "category": "print",
+    "date": "2026",
+    "client": "Настольная игра · ВНИИЖТ",
+    "description": "Как перенести железнодорожную графику с коробки на поле из 225 клеток и сохранить читаемость бонусов.",
+    "coverImage": "/uploads/portfolio-2026/word-table-0.png",
+    "secondary": [],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Word for Word",
+        "context": "Board game · VNIIZhT",
+        "summary": "How railway imagery moved from the box onto a 225-square board without obscuring the bonuses.",
+        "task": "The VNIIZhT gift game needed a railway theme without making the board hard to read. I put bold train imagery on the box and reserved colour for scoring cues on the board.",
+        "role": "I designed the packaging, board and rules leaflet.",
+        "result": "The artwork set includes the ivory box, a double-sided board and a rules leaflet. The navy packaging is an alternative colour study."
+      },
+      "title": "Слово за слово",
+      "context": "Настольная игра · ВНИИЖТ",
+      "summary": "Как перенести железнодорожную графику с коробки на поле из 225 клеток и сохранить читаемость бонусов.",
+      "task": "ВНИИЖТ нужна была подарочная игра на железнодорожную тему. На коробке я сделал акцент на поездах и путях, а на поле оставил цвет для подсказок к счёту.",
+      "role": "Я оформил коробку, игровое поле и буклет с правилами.",
+      "result": "В комплект макетов вошли светлая коробка, двустороннее поле и буклет. Тёмно-синий вариант упаковки я оставил для сравнения."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "Two box colours",
+          "text": "The layouts and camera position are the same in both views."
+        },
+        "title": "Два цвета коробки",
+        "text": "Расположение фишек и камера одинаковые. Сравнить можно сам фон.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/word-table-0.png",
+            "alt": "Светлая коробка с названием из фишек на красном столе",
+            "altEn": "Ivory box with a letter-tile title on a red table"
+          },
+          {
+            "src": "/uploads/portfolio-2026/word-table-tall-0.png",
+            "alt": "Светлая коробка с названием из фишек на красном столе",
+            "altEn": "Ivory box with a letter-tile title on a red table"
+          },
+          {
+            "src": "/uploads/portfolio-2026/word-table-1.png",
+            "alt": "Тёмно-синяя коробка на фоне игрового поля",
+            "altEn": "Navy box beside the playing board"
+          },
+          {
+            "src": "/uploads/portfolio-2026/word-table-tall-1.png",
+            "alt": "Тёмно-синяя коробка на фоне игрового поля",
+            "altEn": "Navy box beside the playing board"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Finding the game on a shelf",
+          "text": "I stacked the name in three lines on the lid, leaving the train, wheel and photograph of the tracks at the edges. On the narrow spine the letters form a single line. The same two red tiles hold the centre in both layouts."
+        },
+        "title": "Как узнать игру на полке",
+        "text": "На крышке я сложил название в три строки. Поезд, колесо и снимок путей оставил у краёв, чтобы они не мешали читать. На узкой боковине буквы выстроил в один ряд. Две красные фишки в середине связывают оба вида.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/word-id.png",
+            "alt": "Крышка с коллажем по краям и названием в три строки",
+            "altEn": "Three lines of tiles framed by a collage on the lid"
+          },
+          {
+            "src": "/uploads/portfolio-2026/word-edge.png",
+            "alt": "Длинный торец с названием в одну строку",
+            "altEn": "One line of letter tiles along the spine"
+          },
+          {
+            "src": "/uploads/portfolio-2026/word-end.png",
+            "alt": "Короткий торец коробки с пиктограммой рельсов",
+            "altEn": "Short end of the box with the rail symbol"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Letter or word?",
+          "text": "Players need to see what the bonus multiplies. I gave the four types of square distinct colours and printed the bonus on each one. The wheel, rails and atom sit in thin outlines on ordinary squares so they won’t be mistaken for instructions."
+        },
+        "title": "Буква или слово?",
+        "text": "За столом нужно быстро понять, что именно умножать. Я выделил четыре типа клеток цветом и подписал каждый бонус. Колесо, рельсы и атом оставил тонким контуром на обычных клетках, чтобы их не приняли за подсказки.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/word-board.png",
+            "alt": "Сетка 15 на 15 с подписями бонусов и таблицей внизу",
+            "altEn": "15 by 15 grid with bonus labels and a scoring key below"
+          },
+          {
+            "src": "/uploads/portfolio-2026/word-reverse.png",
+            "alt": "Название из фишек на вертикальной стороне поля",
+            "altEn": "Letter tiles on the back of the board"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A move at a glance",
+          "text": "A pair of crossing words is easiest to explain with tiles. I marked the shared letter in red, then used numbered tiles as reference points so players can find a move again mid-game."
+        },
+        "title": "Ход на одной схеме",
+        "text": "Пересечение двух слов проще показать фишками. Я выделил общую букву красным, а в памятке пронумеровал способы хода такими же фишками. По ним легко вернуться к нужному пункту во время партии.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/word-diagram.png",
+            "alt": "Красная буква «О» принадлежит сразу двум словам.",
+            "altEn": "The red О belongs to both words at the crossing."
+          },
+          {
+            "src": "/uploads/portfolio-2026/word-rules.png",
+            "alt": "Пять способов добавить слово. Красный заголовок отделяет список от порядка хода.",
+            "altEn": "Five ways to add a word. The red heading separates this list from the turn sequence."
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "project-cobra-3d-pipeline",
     "title": "Project Cobra",
     "category": "3d",

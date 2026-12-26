@@ -1,5 +1,6 @@
 const {projects,esc,num,versioned,urlFor,local,category,author,head,img}=require('./layout.cjs');
 const templates={
+  'word-for-word':require('./cases/words.cjs'),
   'ancient-gods':require('./cases/antiquity.cjs'),
   'discount-finder':require('./cases/offers.cjs'),
   'moscow-3-architectural-visualization':require('./cases/district.cjs'),

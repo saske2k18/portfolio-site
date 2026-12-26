@@ -1,6 +1,14 @@
 // Scoped to a single mounted article. Keyboard navigation is local to each group.
 export function bindControls(root,on) {
   bindFrameReaders(root,on);
+  for(const slider of root.querySelectorAll('[data-tilt]')){
+    const turn=()=>slider.closest('.word-turn').style.setProperty('--tilt',slider.value+'deg');
+    on(slider,'input',turn);
+    for(const angle of slider.closest('.word-turn').querySelectorAll('[data-angle]')){
+      on(angle,'click',()=>{slider.value=angle.dataset.angle;turn()});
+    }
+    turn();
+  }
   for(const screen of root.querySelectorAll('.otr-programme')){
     const movie=screen.querySelector('video');
     const play=document.createElement('button');
