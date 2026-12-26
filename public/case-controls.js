@@ -4,6 +4,29 @@ import {bindExhibition} from './exhibition.js';
 // Scoped to a single mounted article. Keyboard navigation is local to each group.
 export function bindControls(root,on) {
   bindFrameReaders(root,on);
+  for(const study of root.querySelectorAll('.wall-study')){
+    const reveal=study.querySelector('.wall-survey');
+    let marker=reveal.querySelector('[data-choice-panel]:not([hidden]) input');
+    on(reveal,'selection',()=>{
+      const next=reveal.querySelector('[data-choice-panel]:not([hidden]) input');
+      if(marker===next)return;
+      next.value=marker.value;
+      marker=next;
+      next.dispatchEvent(new Event('input'));
+    });
+    const details=study.querySelector('.wall-details');
+    const notes=[...details.querySelectorAll('[data-junction]')];
+    const focus=index=>{
+      details.dataset.detail=index;
+      for(const button of notes)button.setAttribute('aria-pressed',String(button.dataset.junction===index));
+      for(const note of details.querySelectorAll('[data-wall-note]'))note.hidden=note.dataset.wallNote!==index;
+    };
+    for(const button of notes)on(button,'click',()=>focus(button.dataset.junction));
+    const visibility=study.querySelector('[data-lettering]');
+    on(visibility,'change',()=>{
+      for(const view of study.querySelectorAll('[data-signed]'))view.hidden=Number(view.dataset.signed)!==Number(visibility.checked);
+    });
+  }
   for(const shelf of root.querySelectorAll('.dossier-tabs')){
     let visible=shelf.querySelector('.study-panel:not([hidden]) input');
     on(shelf,'selection',()=>{

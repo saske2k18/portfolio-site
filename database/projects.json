@@ -7538,6 +7538,134 @@
     }
   },
   {
+    "id": "shcherbinka-facade",
+    "title": "Фасад в Щербинке",
+    "category": "print",
+    "date": "2026",
+    "client": "ВНИИЖТ · Фотомонтаж",
+    "description": "Три фотографии здания и пять фотомонтажей с новой облицовкой.",
+    "coverImage": "/uploads/portfolio-2026/wall-approach-clear.png",
+    "secondary": [],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Shcherbinka façade",
+        "context": "VNIIZhT · Photomontage",
+        "summary": "Three site photos and five views of a proposed cladding scheme.",
+        "task": "VNIIZhT needed to assess a new façade treatment around the existing glass wall and two rows of air conditioning units.",
+        "role": "I mapped panels onto three site photographs. After feedback, I aligned a joint with a crossbeam and moved an AC screen off a window onto the wall between openings.",
+        "result": "I prepared five photomontages for design review. Three show how the cladding wraps around the building. Two more show the façade without lettering."
+      },
+      "title": "Фасад в Щербинке",
+      "context": "ВНИИЖТ · Фотомонтаж",
+      "summary": "Три фотографии здания и пять фотомонтажей с новой облицовкой.",
+      "task": "ВНИИЖТ нужно было оценить новую облицовку здания с витражом и двумя рядами кондиционеров.",
+      "role": "Я показал отделку на трёх фотографиях. После обсуждения совместил стык панелей с ригелем и перенёс корзину кондиционера с окна на простенок.",
+      "result": "Я подготовил пять фотомонтажей для обсуждения проекта. На трёх видно, как облицовка огибает здание, ещё на двух можно оценить фасад без вывески."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "Cladding over the site photo",
+          "text": "The lower storeys already have dark window frames. I carried that colour across the solid wall and used light panels above. The corner view shows how the two bands wrap around the building."
+        },
+        "title": "Облицовка поверх снимка",
+        "text": "Внизу у витража тёмные рамы. Я подобрал для глухой части стены панели в тон рамам, а верхние этажи сделал светлыми. На углу видно, как две полосы огибают здание.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/wall-approach-photo.jpg",
+            "alt": "До отделки, со стороны флагштоков",
+            "altEn": "Site photo seen from the flagpoles"
+          },
+          {
+            "src": "/uploads/portfolio-2026/wall-approach-scheme.png",
+            "alt": "Светлые панели и тёмный угол",
+            "altEn": "Light cladding with a dark return"
+          },
+          {
+            "src": "/uploads/portfolio-2026/wall-windows-photo.jpg",
+            "alt": "Кирпичная стена вдоль витража",
+            "altEn": "Brick wall above the glazing"
+          },
+          {
+            "src": "/uploads/portfolio-2026/wall-windows-scheme.png",
+            "alt": "Ряд окон и тёмные корзины",
+            "altEn": "Windows and dark equipment screens"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Where the panels meet",
+          "text": "From the street the dark AC screens look like part of the window row. The close-up shows how they fit between the frames and where the panels meet the glass."
+        },
+        "title": "Где проходит стык",
+        "text": "С расстояния тёмные корзины выглядят как часть оконного ряда. Вблизи можно проверить, как они встают между рамами и где панели встречаются со стеклом.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/wall-windows-scheme.png",
+            "alt": "Ряд окон и тёмные корзины",
+            "altEn": "Windows and dark equipment screens"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Glazing with and without lettering",
+          "text": "The red letters identify the canteen from the street. Without them the trees are reflected in the glass and the interior is visible. I showed both options from two viewpoints."
+        },
+        "title": "Витраж с вывеской и без неё",
+        "text": "Красные буквы помогают найти столовую со стороны улицы. Во втором варианте на стекле остаются отражения деревьев, а за стеклом виден интерьер. Чтобы оценить разницу, я показал оба решения с двух точек.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/wall-approach-scheme.png",
+            "alt": "Светлые панели и тёмный угол",
+            "altEn": "Light cladding with a dark return"
+          },
+          {
+            "src": "/uploads/portfolio-2026/wall-approach-clear.png",
+            "alt": "Вариант с прозрачным витражом",
+            "altEn": "Option with uninterrupted glazing"
+          },
+          {
+            "src": "/uploads/portfolio-2026/wall-windows-scheme.png",
+            "alt": "Ряд окон и тёмные корзины",
+            "altEn": "Windows and dark equipment screens"
+          },
+          {
+            "src": "/uploads/portfolio-2026/wall-windows-clear.png",
+            "alt": "Остекление со стороны газона",
+            "altEn": "Glazing seen from the lawn"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Around the corner",
+          "text": "On the end wall the two finishes continue behind the flagpoles. I placed the red sign against the light panels above the colour break, so the building can be identified from the side."
+        },
+        "title": "Поворот за угол",
+        "text": "На торце светлая и тёмная части продолжаются за флагштоками. Я разместил красный знак на белой плоскости выше границы панелей, чтобы он читался и при подходе сбоку.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/wall-end-photo.jpg",
+            "alt": "Торец здания до отделки",
+            "altEn": "End wall in the site photo"
+          },
+          {
+            "src": "/uploads/portfolio-2026/wall-end-scheme.png",
+            "alt": "Сочетание панелей на торце",
+            "altEn": "Cladding on the end wall"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "railway-portraits",
     "title": "Портреты учёных",
     "category": "motion",
