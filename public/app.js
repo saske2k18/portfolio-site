@@ -85,8 +85,11 @@ async function open(anchor, push) {
     const text=await request.text();
     if(signal.aborted)return;
     const doc=new DOMParser().parseFromString(text,'text/html');
-    const article=doc.querySelector('.case-root');
-    if(!article) throw new Error('Use full page');
+    const source=doc.querySelector('.case-root');
+    if(!source) throw new Error('Use full page');
+    // Build fresh media elements in the live document. Adopting a video from
+    // DOMParser can keep the detached document's MEDIA_ERR_SRC_NOT_SUPPORTED.
+    const article=document.importNode(source,true);
     const [module]=await Promise.all([import('./cases.js'),loadStyle(doc.querySelector('link[rel=stylesheet]').href)]);
     if(signal.aborted)return;
     if(push) history.pushState({portfolioDialog:true},'','#project/'+anchor.dataset.open);

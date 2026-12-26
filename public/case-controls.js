@@ -1,6 +1,28 @@
 // Scoped to a single mounted article. Keyboard navigation is local to each group.
 export function bindControls(root,on) {
   bindFrameReaders(root,on);
+  for(const screen of root.querySelectorAll('.otr-programme')){
+    const movie=screen.querySelector('video');
+    const play=document.createElement('button');
+    play.type='button';
+    play.className='otr-start';
+    play.setAttribute('aria-label',(document.documentElement.lang==='en'?'Play · ':'Смотреть · ')+movie.getAttribute('aria-label'));
+    screen.append(play);
+    movie.controls=false;
+    const reveal=()=>{
+      if(movie.controls)return;
+      movie.controls=true;
+      play.remove();
+    };
+    on(play,'click',()=>{
+      reveal();
+      movie.focus({preventScroll:true});
+      movie.play().catch(()=>{ /* Native controls remain available for retry. */ });
+    });
+    on(movie,'play',reveal);
+    on(movie,'loadedmetadata',reveal);
+    on(movie,'error',reveal);
+  }
   for(const entry of root.querySelectorAll('.district [data-section]'))on(entry,'click',()=>{
     const target=root.querySelector('[data-place-target="'+entry.dataset.section+'"]');
     target.focus({preventScroll:true});

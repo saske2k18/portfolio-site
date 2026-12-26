@@ -1841,15 +1841,15 @@
         "title": "OTR Channel Identity",
         "summary": "Bringing an ident, live captions and the next programme into one broadcast identity.",
         "context": "Student concept · MIET",
-        "task": "An ident has seconds to establish the station. During a match, the same graphics have to leave faces and the ball in view. I tested my new OTR mark in both situations.",
-        "role": "I drew a proposed OTR mark, designed the lower thirds and programme guide, and produced the idents in Blender and After Effects.",
+        "task": "Could a viewer recognise OTR in five seconds and still follow the ball during a match? I tried the new identity in both settings.",
+        "role": "I redrew the logo, designed the captions and schedule, and made four animated idents in Blender and After Effects.",
         "result": "My student proposal includes four animations, lower thirds, age markers and a schedule. I used stills from existing programmes to test graphic placement. The project remained a concept."
       },
       "title": "Редизайн ОТР",
       "summary": "Как связать заставку, титры поверх трансляции и анонс следующей передачи.",
       "context": "Учебная концепция · МИЭТ",
-      "task": "В заставке зритель должен узнать канал за несколько секунд. Во время матча та же графика должна оставить открытыми лица и мяч. Я проверил новый знак ОТР в обоих режимах.",
-      "role": "Я предложил новый рисунок знака ОТР, разработал титры и экран анонсов, смоделировал и анимировал заставки в Blender и After Effects.",
+      "task": "Узнать канал за пять секунд заставки и не потерять мяч под титрами во время матча. Так я проверял новую айдентику ОТР.",
+      "role": "Я перерисовал знак, собрал титры и анонсы, смоделировал и анимировал четыре заставки в Blender и After Effects.",
       "result": "Я собрал учебный пакет для ОТР из четырёх анимаций, титров, возрастных маркеров и анонса передач. Кадры эфира использовал для примерки графики. Проект остался концепцией."
     },
     "blocks": [
@@ -2114,6 +2114,7 @@
       }
     ],
     "template": "otr",
+    "studio": "/media/35ef74d84278-otr-gallery.webp",
     "coverWidth": 1920,
     "coverHeight": 1080,
     "coverVariants": [
@@ -2509,6 +2510,10 @@
             "width": 480
           }
         ]
+      },
+      "/media/35ef74d84278-otr-gallery.webp": {
+        "width": 2400,
+        "height": 1180
       },
       "/media/ede4d92d27a1-otr-end-w480.webp": {
         "width": 480,

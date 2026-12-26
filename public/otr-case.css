@@ -1,13 +1,8 @@
 .otr {--space:clamp(34px,5vw,86px);--purple:#231cb7;--pink:#e6007e}
-.otr-intro,.otr-channel,.otr-spot,.otr-schedule,.otr-section>.study-heading,.otr-palette {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space);align-items:start}
+.otr-intro,.otr-schedule,.otr-section>.study-heading,.otr-palette {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space);align-items:start}
 .otr-intro {padding-block:clamp(36px,6svh,85px);align-items:center}
 .otr-intro h1 {font-weight:600;letter-spacing:-.08em;font-size:clamp(58px,7vw,125px);max-width:9ch;color:var(--purple)}
 .otr-intro .story-label {margin-bottom:20px}
-.otr-channel {align-items:center;grid-template-columns:minmax(0,2fr) minmax(0,1fr);margin-inline:calc(-1 * var(--margin));padding:var(--space) var(--margin);background:var(--purple);--type:white;--muted:#ebeaff;--spot:#ffccec;color:white;position:relative;isolation:isolate}
-.otr-channel::before {content:"";position:absolute;inset:0;background:linear-gradient(130deg,#d402fe 0%,#e6007e 65%,#4107a7);clip-path:polygon(0 0,58% 0,25% 100%,0 100%);z-index:-1}
-.otr-channel .cue-rack {padding:16px;background:#141050}
-.otr-channel .cue-prompt {margin:0 0 12px;color:#eaebff}
-.otr-channel .cue-mark img {aspect-ratio:16/9}
 .otr .study-heading h2 {font-weight:600;letter-spacing:-.06em;line-height:1.04}
 .otr-section {padding-block:clamp(64px,6.8vw,130px);border-top:1px solid var(--line)}
 .otr-section>.study-heading {row-gap:16px}
@@ -33,28 +28,21 @@
 .otr-screens .study-choice {margin-top:calc(var(--space) * .68)}
 .otr-screens .study-choices :is(button,[aria-pressed=true]) {font-size:clamp(18px,1.5vw,26px);font-weight:500;letter-spacing:-.024em}
 .otr-screens .study-choices [aria-pressed=true] {border-color:var(--pink);color:var(--purple)}
-.otr-spot,.otr-schedule {grid-template-columns:minmax(0,1fr) minmax(0,1.74fr);align-items:center}
-.otr .otr-spot>.study-heading,.otr-schedule>.study-heading {grid-template-columns:minmax(0,1fr);gap:20px}
-.otr .otr-spot:nth-child(even) {grid-template-columns:minmax(0,1.74fr) minmax(0,1fr)}
-.otr-spot:nth-child(even) .cue-player {grid-column:1;grid-row:1}
-.otr-spot .study-heading h2,.otr-schedule .study-heading h2 {color:var(--purple)}
-.otr-spot .cue-prompt {color:#575374}
+.otr-schedule {grid-template-columns:minmax(0,1fr) minmax(0,1.74fr);align-items:center}
+.otr-schedule>.study-heading {grid-template-columns:minmax(0,1fr);gap:20px}
+.otr-schedule .study-heading h2 {color:var(--purple)}
 .otr .cue-mark b {color:var(--spot)}
 .otr .cue-mark[aria-pressed=true]>span {border-color:var(--pink)}
 @media(max-width:980px) {
- .otr-intro,.otr-channel,.otr .otr-spot,.otr .otr-spot:nth-child(even),.otr-schedule,.otr-section>.study-heading,.otr-palette {grid-template-columns:minmax(0,1fr);gap:24px}
- .otr-channel .study-heading {grid-row:1}
- .otr-channel::before {clip-path:polygon(100% 20%,100% 100%,0 100%,0 83%)}
- .otr .otr-spot:nth-child(even) .cue-player {grid-column:auto;grid-row:auto}
+ .otr-intro,.otr-schedule,.otr-section>.study-heading,.otr-palette {grid-template-columns:minmax(0,1fr);gap:24px}
  .otr-parts {gap:22px}
  .otr-intro h1 {max-width:none}
  .otr-intro .story-label {margin-bottom:14px}
- .otr-spot .study-heading h2,.otr-schedule .study-heading h2 {max-width:21ch}
+ .otr-schedule .study-heading h2 {max-width:21ch}
 }
 @media(max-width:670px) {
  .otr-section {padding-block:42px}
  .otr-intro h1 {max-width:8ch;font-size:clamp(52px,13vw,74px)}
- .otr-channel .cue-rack {padding:10px 12px 14px}
  .otr-logos figure {padding:24px 12px 16px;gap:18px}
  .otr-logos figcaption {font-size:14px}
  .otr-parts {grid-template-columns:minmax(0,1fr);gap:44px}
@@ -66,6 +54,71 @@
  .otr .otr-weights {grid-template-columns:1fr;gap:18px}
  .otr .otr-weights figure {display:grid;grid-template-columns:1.55fr 1fr;align-items:center;text-align:left;gap:18px}
  .otr-weights figcaption {font-size:14px}
- .otr-channel .cue-mark>span {overflow-wrap:anywhere}
+}
+
+
+/* The four sources and the programme feed share the coordinates of the
+   2400 × 1180 control room render. Video controls stay native. */
+.otr-room {position:relative;margin-inline:calc(-1 * var(--margin));background:#0d0e18;--type:#fff;--muted:#d0d1e4;--spot:#ff90c5;color:var(--type);isolation:isolate}
+.otr-wall {position:relative;aspect-ratio:2400/1180}
+.otr-wall img {display:block;width:100%;height:auto}
+.otr-wall::after {content:"";position:absolute;inset:0;background:#03040e;opacity:0;transition:opacity .32s}
+.otr-room:has(video:playing) .otr-wall::after {opacity:.48}
+.otr-inputs .study-panels {margin:0}
+.otr-inputs .study-choices {position:absolute;inset:0 0 auto;aspect-ratio:2400/1180;display:block}
+.otr-inputs .study-choices [data-choice] {position:absolute;left:2.58333%;top:10.42373%;width:17%;border:0;display:block;padding:0;line-height:1;text-align:center;outline-offset:6px;color:#e3e1f1;font-size:clamp(14px,1.15vw,19px)}
+.otr-inputs .study-choices [data-choice="1"],.otr-inputs .study-choices [data-choice="3"] {top:44.32203%}
+.otr-inputs .study-choices [data-choice="2"],.otr-inputs .study-choices [data-choice="3"] {left:80.41667%}
+.otr-inputs [data-choice] img {display:block;width:100%;aspect-ratio:16/9;height:auto;object-fit:cover;opacity:.7;transition:opacity .22s}
+.otr-inputs [data-choice] span {display:flex;align-items:center;justify-content:center;gap:8px;position:absolute;top:106%;width:100%;height:22%}
+.otr-inputs [data-choice] span::before {content:"";width:7px;height:7px;border-radius:100%;background:#888999}
+.otr-inputs [data-choice][aria-pressed=true] span::before {background:#ff376f;box-shadow:0 0 9px #ff407a}
+.otr-inputs .study-choices button[aria-pressed=true] {color:white}
+.otr-inputs [data-choice]:is(:focus-visible,:hover,[aria-pressed=true]) img {opacity:1}
+.otr-inputs [aria-pressed=true] img {outline:2px solid #ff5085}
+.otr-programme {position:absolute;left:23%;top:0;width:54%;padding-top:4.916667%;pointer-events:none}
+.otr-programme video {pointer-events:auto}
+.otr-inputs .cue-player {display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1.5fr);align-items:start;gap:var(--space);padding:clamp(36px,4vw,82px) var(--margin) var(--space)}
+.otr-inputs .cue-rack {padding:0}
+.otr-inputs .study-heading h2 {font-size:clamp(34px,3.2vw,56px)}
+.otr-inputs .cue-list img {aspect-ratio:16/9}
+@media(max-width:980px) {
+ .otr-inputs .cue-player {grid-template-columns:minmax(0,1fr);gap:24px}
+ .otr-inputs .study-heading p {max-width:65ch}
+}
+@media(max-width:860px) {
+ .otr-wall,.otr-inputs .study-choices {aspect-ratio:auto}
+ .otr-wall {aspect-ratio:16/9;overflow:hidden}
+ .otr-wall img {width:185.1852%;margin:-9.105% 0 0 -42.593%}
+ .otr-inputs .study-choices {position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(7px,1.8vw,20px);padding:22px var(--margin) 0}
+ .otr-inputs .study-choices button[data-choice] {position:static;width:auto;left:auto;top:auto;font-size:clamp(13px,3vw,16px);min-width:0}
+ .otr-inputs button[data-choice] span {position:static;height:auto;margin-top:12px;gap:5px}
+ .otr-inputs [data-choice] span::before {width:5px;height:5px}
+ .otr-programme {padding-top:0;width:100%;left:0}
+ .otr-inputs .study-heading {border-top:1px solid #38374b;padding-top:24px}
+ .otr-inputs .cue-player {padding-top:24px;padding-bottom:38px}
+ .otr-inputs .study-index {margin-bottom:13px}
+}
+@media(max-width:370px) {
+ .otr-inputs .study-choices {padding-inline:13px}
+ .otr-inputs [data-choice] span::before {display:none}
+}
+
+
+.otr-programme .otr-start {position:absolute;inset:auto 0 0;width:100%;aspect-ratio:16/9;display:grid;place-items:center;pointer-events:auto}
+.otr-programme .otr-start::before,.otr-programme .otr-start::after {content:"";grid-area:1 / 1}
+.otr-programme .otr-start::before {width:clamp(54px,5.3vw,92px);aspect-ratio:1;border:1px solid #fff9;border-radius:50%;background:#090c2c88;backdrop-filter:blur(8px)}
+.otr-programme .otr-start::after {width:clamp(16px,1.55vw,28px);aspect-ratio:.86;background:white;transform:translateX(10%);clip-path:polygon(0 0,100% 50%,0 100%)}
+.otr-programme .otr-start:hover::before {background:#24138fc9}
+.otr-room:has(video:playing) .study-choices [data-choice]:not(:hover,:focus-visible) img {opacity:.51}
+@media(max-width:860px) {
+ .otr .otr-intro {padding-block:32px;gap:20px}
+ .otr-intro .folio-brief p+p {margin-top:14px}
+ .otr-room {background:linear-gradient(95deg,#28112a 0,#0d0e18 28%,#0d0e18 70%,#131634 100%)}
+ .otr-inputs .study-choices {background:linear-gradient(90deg,#f32586,#2b2692 47%,#5084ff) top left / 100% 2px no-repeat}
+ .otr-inputs [data-choice] img {outline:3px solid #080911;box-shadow:0 0 0 4px #414052;border-radius:1px}
+ .otr-inputs [aria-pressed=true] img {outline:2px solid #ff5085}
+ .otr-inputs .study-panel {background:#0d0e18;margin-top:24px}
+ .otr-inputs .study-heading {padding-top:0;border-top:0}
 }
 

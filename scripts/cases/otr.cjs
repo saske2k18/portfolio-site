@@ -15,18 +15,29 @@ module.exports=function broadcast(ctx) {
   ];
   const palette=['#231cb7','#2c2c2f','#3aaf62','#e6007e','#3f5ae3','#d502fe'];
   const sample=[t('Подписи','Labels'),t('Второй уровень','Secondary headings'),t('Названия','Programme titles')];
-  const video=(block,n)=>`<section class="otr-section otr-spot">${heading(block,`${num(n)} / 04 · ${n===1?'00:05':'00:15'}`)}
-    ${sequence(ctx,block.assets[0],block.cues,{name:t('Остановить на кадре','Pause on a frame')})}</section>`;
+  const cuts=[id,ball,antenna,glass].map((block,i)=>{
+    const still=block.cues[[2,0,2,1][i]];
+    const name=[t('Знак','Ident'),t('Спорт','Sport'),t('Сигнал','Signal'),t('Стекло','Glass')][i];
+    return {block,tab:`${image({...still,alt:'',altEn:''},false,'(max-width: 860px) 25vw, 18vw')}<span>${name}</span>`};
+  });
+  const controlRoom=t('Выберите заставку на одном из четырёх мониторов','Choose an ident on one of the four monitors');
+  const studio=tabs(cuts,({block},index)=>{
+    const notes=heading(block,`${num(index+1)} / 04 · ${index===0?'00:05':'00:15'}`);
+    return sequence(ctx,block.assets[0],block.cues,{
+      content:`<div class="otr-programme">${ctx.asset(block.assets[0])}</div>${notes}`,
+      name:t('Остановить на кадре','Pause on a frame')
+    });
+  },{kind:'otr-inputs',name:controlRoom});
   const footage=live.assets.map((a,i)=>({name:[t('Матч','Match'),t('Прогноз погоды','Forecast')][i],a}));
   return `<article class="otr">
     <header class="otr-intro">
       <div><p class="story-label">${esc(e.context)} · ${esc(p.date)}</p><h1>${title}</h1></div>
       <div class="folio-brief"><p>${esc(e.task)}</p><p>${esc(e.role)}</p></div>
     </header>
-    <div class="otr-channel">
-      ${sequence(ctx,id.assets[0],id.cues,{name:t('Остановить заставку на кадре','Pause the ident on a frame')})}
-      ${heading(id,'01 / 04 · 00:05')}
-    </div>
+    <section class="otr-room" aria-label="${t('Эфирная аппаратная','Production control room')}">
+      <div class="otr-wall" aria-hidden="true">${image({src:p.studio,alt:'',altEn:''},true,'100vw')}</div>
+      ${studio}
+    </section>
     <section class="otr-section otr-symbol">
       ${heading(sign)}
       <div class="otr-logos">${sign.assets.map(a=>`<figure>${enlarge(a)}<figcaption>${esc(label(a))}</figcaption></figure>`).join('')}</div>
@@ -45,6 +56,5 @@ module.exports=function broadcast(ctx) {
       ${tabs(footage,({a})=>enlarge(a,false,'80vw'),{name:t('Тип передачи','Programme type')})}
     </section>
     <section class="otr-section otr-schedule">${heading(guide)}${enlarge(guide.assets[0])}</section>
-    <div class="otr-reels">${video(ball,2)}${video(antenna,3)}${video(glass,4)}</div>
   </article>`;
 };
