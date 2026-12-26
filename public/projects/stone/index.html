@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"STONE","description":"Рекламный ролик для садовых дорожек ZKING. Как показать рельеф, толщину плиты и её масштаб в саду.","url":"https://shcherbinin.vercel.app/projects/stone/","image":"https://shcherbinin.vercel.app/media/4a09d3458bf1-st-main-og.webp","inLanguage":"ru","creator":{"@type":"Person","@id":"https://shcherbinin.vercel.app/#person","name":"Даниил Щербинин","url":"https://shcherbinin.vercel.app/","sameAs":["https://t.me/Saske_2k18"],"jobTitle":"Мультимедийный дизайнер и арт-директор"},"genre":"3D"}</script>
-<link rel="stylesheet" href="/assets/case-route.css?v=9cc0e92ffeff">
+<link rel="stylesheet" href="/assets/case-route.css?v=dd5b425356f0">
 </head>
 <body class="folio-page">
 <div class="case-root" data-project="stone">
@@ -93,6 +93,18 @@
     <section class="stone-profile">
       <div><header class="study-heading"><span class="study-index">01 / Моделирование</span><h2>Почему край виден в полутьме</h2><p>Вид сверху скрыл бы толщину. Я опустил камеру к торцу, а свет направил вдоль поверхности. Светлая полоска на фаске очерчивает кромку, тени между выступами выдают рельеф.</p></header>
         <p class="stone-caption">Сдвиньте границу. Слева я заново отрендерил модель без текстур, справа оставил исходный кадр.</p>
+        <details class="stone-process">
+          <summary>Пробный проход камеры · 131 кадр</summary>
+          <figure class="frame-reader" data-frames data-fps="30">
+    <div class="film-launch" data-duration="0:04"><video src="/media/bbebf3dcc00e-stone-original-detail.mp4" controls preload="none" playsinline poster="/media/21f5a1c3a7b8-stone-original-detail.webp" aria-label="Пробный проход камеры над плитой" width="1600" height="900"></video></div>
+    <div class="frame-scrub">
+      <button type="button" data-jump="-1" aria-label="На кадр назад">←</button>
+      <input type="range" min="1" max="131" value="64" aria-label="Номер кадра">
+      <button type="button" data-jump="1" aria-label="На кадр вперёд">→</button>
+    </div>
+    <figcaption><span>Камера огибает край плиты</span><span><span data-frame>064</span> / 131</span></figcaption>
+  </figure>
+        </details>
       </div>
       <div class="study-choice " data-options>
       <div class="study-choices" role="group" aria-label="Положение камеры"><button type="button" data-choice="0" aria-pressed="true">Крупный план</button><button type="button" data-choice="1" aria-pressed="false">Плита целиком</button></div>
@@ -122,16 +134,43 @@
       <div class="stone-pair"><figure><button class="study-image" data-zoom="/media/701ff61fea3e-st-aug.webp" type="button" aria-label="Рассмотреть · Первый монтаж"><img src="/media/701ff61fea3e-st-aug.webp" srcset="/media/701ff61fea3e-st-aug-w480.webp 480w, /media/701ff61fea3e-st-aug-w960.webp 960w, /media/701ff61fea3e-st-aug.webp 1680w" sizes="(max-width: 760px) 90vw, 70vw" alt="Первый монтаж" width="1680" height="946" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><figcaption>Первый монтаж</figcaption></figure><figure><button class="study-image" data-zoom="/media/cb3696bdd970-st-sep.webp" type="button" aria-label="Рассмотреть · Версия с графикой ZKING"><img src="/media/cb3696bdd970-st-sep.webp" srcset="/media/cb3696bdd970-st-sep-w480.webp 480w, /media/cb3696bdd970-st-sep-w960.webp 960w, /media/cb3696bdd970-st-sep.webp 1680w" sizes="(max-width: 760px) 90vw, 70vw" alt="Версия с графикой ZKING" width="1680" height="946" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><figcaption>Версия с графикой ZKING</figcaption></figure></div>
     </section>
     <section class="stone-move">
-      <header class="study-heading"><span class="study-index">03 / Анимация</span><h2>Один поворот для трёх отделок</h2><p>Вращение связывает два разных плана. Сначала плиты летят под разными углами, затем разворачиваются лицом к камере и останавливаются на одной высоте. Так оттенки можно сравнить при одинаковом свете.</p></header>
-      <figure class="frame-reader" data-frames data-fps="30">
-    <video src="/media/bae0b8bb7516-st-rig.mp4" controls preload="none" playsinline poster="/media/e45f7e05d738-st-rig.webp" aria-label="Разлёт и разворот плит без текстур" width="1280" height="720"></video>
+      <div>
+        <header class="study-heading"><span class="study-index">03 / Анимация</span><h2>Один поворот для трёх отделок</h2><p>Вращение связывает два разных плана. Сначала плиты летят под разными углами, затем разворачиваются лицом к камере и останавливаются на одной высоте. Так оттенки можно сравнить при одинаковом свете.</p></header>
+        <p class="stone-caption">Выберите кадр и переключайте стадии. В раннем рендере за плитами остаётся скала. В монтаже на её месте появляются названия отделок.</p>
+      </div>
+      <div class="study-choice stone-reels" data-options>
+      <div class="study-choices" role="group" aria-label="Стадии одного движения"><button type="button" data-choice="0" aria-pressed="true">Геометрия</button><button type="button" data-choice="1" aria-pressed="false">Материалы</button><button type="button" data-choice="2" aria-pressed="false">Монтаж</button></div>
+
+      <div class="study-panels" aria-live="polite">
+        <div class="study-panel" data-choice-panel="0"><figure class="frame-reader" data-frames data-fps="30">
+    <div class="film-launch" data-duration="0:06"><video src="/media/bae0b8bb7516-st-rig.mp4" controls preload="none" playsinline poster="/media/e45f7e05d738-st-rig.webp" aria-label="Разлёт и разворот плит без текстур" width="1280" height="720"></video></div>
     <div class="frame-scrub">
       <button type="button" data-jump="-1" aria-label="На кадр назад">←</button>
       <input type="range" min="1" max="180" value="79" aria-label="Номер кадра">
       <button type="button" data-jump="1" aria-label="На кадр вперёд">→</button>
     </div>
-    <figcaption><span>Новый рендер исходной анимации · Blender</span><span><span data-frame>079</span> / 180</span></figcaption>
-  </figure>
+    <figcaption><span>Новый рендер движения без текстур</span><span><span data-frame>079</span> / 180</span></figcaption>
+  </figure></div>
+<div class="study-panel" data-choice-panel="1" hidden><figure class="frame-reader" data-frames data-fps="30">
+    <div class="film-launch" data-duration="0:06"><video src="/media/cd3b63afb0f2-stone-original-colour.mp4" controls preload="none" playsinline poster="/media/9699d9e8ae68-stone-original-colour.webp" aria-label="Пробный рендер с фактурами" width="1600" height="900"></video></div>
+    <div class="frame-scrub">
+      <button type="button" data-jump="-1" aria-label="На кадр назад">←</button>
+      <input type="range" min="1" max="180" value="79" aria-label="Номер кадра">
+      <button type="button" data-jump="1" aria-label="На кадр вперёд">→</button>
+    </div>
+    <figcaption><span>Пробный рендер на фоне скал</span><span><span data-frame>079</span> / 180</span></figcaption>
+  </figure></div>
+<div class="study-panel" data-choice-panel="2" hidden><figure class="frame-reader" data-frames data-fps="30">
+    <div class="film-launch" data-duration="0:06"><video src="/media/334ddd8da391-stone-take.mp4" controls preload="none" playsinline poster="/media/c268ecdc0526-stone-take.webp" aria-label="Тот же поворот в ролике с графикой ZKING" width="1600" height="900"></video></div>
+    <div class="frame-scrub">
+      <button type="button" data-jump="-1" aria-label="На кадр назад">←</button>
+      <input type="range" min="1" max="180" value="79" aria-label="Номер кадра">
+      <button type="button" data-jump="1" aria-label="На кадр вперёд">→</button>
+    </div>
+    <figcaption><span>Фрагмент ролика с графикой ZKING</span><span><span data-frame>079</span> / 180</span></figcaption>
+  </figure></div>
+      </div>
+    </div>
       <div class="stone-pair"><figure><button class="study-image" data-zoom="/media/a8d3bf10607a-st-clean-3.webp" type="button" aria-label="Рассмотреть · Плиты в повороте"><img src="/media/a8d3bf10607a-st-clean-3.webp" srcset="/media/a8d3bf10607a-st-clean-3-w480.webp 480w, /media/a8d3bf10607a-st-clean-3-w960.webp 960w, /media/a8d3bf10607a-st-clean-3.webp 1680w" sizes="(max-width: 760px) 90vw, 70vw" alt="Плиты в повороте" width="1680" height="946" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><figcaption>Плиты в повороте</figcaption></figure><figure><button class="study-image" data-zoom="/media/d1a78c279ef1-st-colours.webp" type="button" aria-label="Рассмотреть · Чёрный сланец, графитовый серый, светлая галька"><img src="/media/d1a78c279ef1-st-colours.webp" srcset="/media/d1a78c279ef1-st-colours-w480.webp 480w, /media/d1a78c279ef1-st-colours-w960.webp 960w, /media/d1a78c279ef1-st-colours-w1600.webp 1600w, /media/d1a78c279ef1-st-colours.webp 2080w" sizes="(max-width: 760px) 90vw, 70vw" alt="Чёрный сланец, графитовый серый, светлая галька" width="2080" height="1170" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><figcaption>Чёрный сланец, графитовый серый, светлая галька</figcaption></figure></div>
     </section>
     <section class="stone-finish">
@@ -140,7 +179,28 @@
       </div>
     </section>
     <section class="stone-garden">
-      <header class="study-heading"><span class="study-index">04 / Последний план</span><h2>Масштаб задаёт шаг</h2><p>По цифрам сложно представить расстояние между плитами. Я опустил их в траву с промежутками и провёл камеру вдоль ряда. Окно и фасад дают знакомый масштаб, а газон отделяет одну плиту от следующей.</p></header>
+      <header class="study-heading"><span class="study-index">04 / Последний план</span><h2>Как показать расстояние между плитами</h2><p>По цифрам сложно представить расстояние между плитами. Я опустил их в траву с промежутками и провёл камеру вдоль ряда. Окно и фасад дают знакомый масштаб, а газон отделяет одну плиту от следующей.</p></header>
+      <div class="stone-journey">
+        <div class="study-heading">
+          <h3>Камера меняет высоту</h3>
+          <p>В начале три плиты висят вертикально. Я поднял камеру вслед за одной из них и на миг оставил в кадре только фон. Пока камера опускается, в поле зрения входят крыша, деревья и дорожка.</p>
+          <p class="stone-caption">Проведите по графику. Для каждой из ста точек я взял высоту камеры из сцены Blender и сопоставил её с кадром монтажа.</p>
+        </div>
+        <figure class="stone-camera" data-frames data-fps="30">
+    <div class="film-launch" data-duration="0:03"><video src="/media/92ac2a721547-stone-camera.mp4" controls preload="none" playsinline poster="/media/5eb0586bd33b-stone-camera.webp" aria-label="Переход от трёх отделок к дорожке у дома" width="1600" height="900"></video></div>
+    <div class="stone-plot">
+      <figcaption>Высота камеры в Blender<span><b data-frame>072</b> / 100</span></figcaption>
+      <div class="stone-graph">
+        <svg viewBox="0 0 990 106" preserveAspectRatio="none" aria-hidden="true">
+          <polyline stroke="currentColor" fill="none" stroke-width="2.5" vector-effect="non-scaling-stroke" points="0,47.41 10,47.41 20,47.41 30,47.41 40,47.41 50,47.41 60,47.41 70,47.41 80,47.41 90,47.41 100,47.41 110,47.41 120,47.41 130,47.41 140,47.41 150,47.41 160,47.41 170,47.41 180,47.41 190,47.41 200,46.91 210,45.49 220,43.31 230,40.5 240,37.19 250,33.54 260,29.67 270,25.74 280,21.87 290,18.22 300,14.91 310,12.1 320,9.91 330,8.5 340,8 350,8.21 360,8.85 370,9.9 380,11.35 390,13.19 400,15.4 410,17.96 420,20.83 430,23.98 440,27.38 450,30.98 460,34.75 470,38.63 480,42.59 490,46.58 500,50.56 510,54.49 520,58.33 530,62.06 540,65.63 550,69.02 560,72.22 570,75.19 580,77.94 590,80.43 600,82.68 610,84.66 620,86.38 630,87.83 640,89.01 650,89.93 660,90.58 670,90.97 680,91.1 690,90.98 700,90.77 710,90.63 720,90.57 730,90.57 740,90.64 750,90.76 760,90.93 770,91.14 780,91.4 790,91.7 800,92.02 810,92.38 820,92.76 830,93.15 840,93.56 850,93.98 860,94.4 870,94.81 880,95.23 890,95.63 900,96.01 910,96.38 920,96.72 930,97.03 940,97.31 950,97.54 960,97.74 970,97.88 980,97.97 990,98"/>
+        </svg>
+        <span aria-hidden="true" data-needle style="left:71.71717171717171%;--level:85.5%"></span>
+        <input type="range" min="1" max="100" value="72" aria-label="Кадр перехода к саду">
+      </div>
+      <div class="stone-beats"><button type="button" data-frame-to="1"><span>001</span>Отделки</button><button type="button" data-frame-to="35"><span>035</span>Верхняя точка</button><button type="button" data-frame-to="60"><span>060</span>Фасад</button><button type="button" data-frame-to="95"><span>095</span>Дорожка</button></div>
+    </div>
+  </figure>
+      </div>
       <button class="study-image" data-zoom="/media/a7b275c4fe52-st-clean-5.webp" type="button" aria-label="Рассмотреть · Визуализация дорожки у дома"><img src="/media/a7b275c4fe52-st-clean-5.webp" srcset="/media/a7b275c4fe52-st-clean-5-w480.webp 480w, /media/a7b275c4fe52-st-clean-5-w960.webp 960w, /media/a7b275c4fe52-st-clean-5.webp 1680w" sizes="100vw" alt="Визуализация дорожки у дома" width="1680" height="946" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
     </section>
   </article>
@@ -157,5 +217,5 @@
  <p></p>
 </dialog>
 </div>
-<script type="module" src="/assets/story.js?v=82b4c9d477be"></script>
+<script type="module" src="/assets/story.js?v=b5d8087394e9"></script>
 </body></html>

@@ -1,6 +1,16 @@
 // Scoped to a single mounted article. Keyboard navigation is local to each group.
 export function bindControls(root,on) {
   bindFrameReaders(root,on);
+  for(const set of root.querySelectorAll('.stone-reels')){
+    let current=set.querySelector('[data-choice-panel]:not([hidden]) input');
+    on(set,'selection',()=>{
+      const next=set.querySelector('[data-choice-panel]:not([hidden]) input');
+      if(!next||current===next)return;
+      next.value=current.value;
+      current=next;
+      next.dispatchEvent(new Event('input'));
+    });
+  }
   for(const tray of root.querySelectorAll('.express-tray')){
     for(const button of tray.querySelectorAll('[data-small],[data-night]'))on(button,'click',()=>{
       const pressed=button.getAttribute('aria-pressed')!=='true';
@@ -29,6 +39,7 @@ export function bindControls(root,on) {
       card.querySelector('.lex-screen').scrollIntoView({block:'nearest',behavior:'instant'});
       if(movie.readyState)movie.currentTime=0;
       movie.focus({preventScroll:true});
+      if(movie.duration-movie.currentTime<.1)movie.currentTime=0;
       movie.play().catch(()=>{ /* The visible video has native controls. */ });
     });
     on(card.closest('[data-options]'),'selection',()=>{
@@ -122,10 +133,12 @@ export function bindControls(root,on) {
     on(play,'click',()=>{
       reveal();
       movie.focus({preventScroll:true});
+      if(movie.duration-movie.currentTime<.1)movie.currentTime=0;
       movie.play().catch(()=>{ /* Native controls remain available for retry. */ });
     });
     on(movie,'play',reveal);
-    on(movie,'loadedmetadata',reveal);
+    // Inspecting a still should leave the play button available, without native controls hiding it.
+    if(!screen.closest('[data-frames]'))on(movie,'loadedmetadata',reveal);
     on(movie,'error',reveal);
   }
   for(const entry of root.querySelectorAll('.district [data-section], .stone-jump, .gifts [data-section]'))on(entry,'click',()=>{
@@ -227,10 +240,18 @@ function bindFrameReaders(root,on) {
     const display=viewer.querySelector('[data-frame]');
     const fps=Number(viewer.dataset.fps);
     const count=Number(slider.max);
+    const needle=viewer.querySelector('[data-needle]');
+    const path=needle?viewer.querySelector('polyline').points:null;
     let queued=null;
     const show=index=>{
       slider.value=String(Math.max(1,Math.min(index,count)));
       display.textContent=slider.value.padStart(3,'0');
+      if(needle){
+        const point=path.getItem(Number(slider.value)-1);
+        const box=viewer.querySelector('svg').viewBox.baseVal;
+        needle.style.left=(point.x/box.width*100)+'%';
+        needle.style.setProperty('--level',(point.y/box.height*100)+'%');
+      }
     };
     const seek=()=>{
       if(movie.readyState<1||queued===null)return;
@@ -245,6 +266,7 @@ function bindFrameReaders(root,on) {
       else if(movie.networkState!==movie.NETWORK_LOADING)movie.load();
     };
     on(slider,'input',()=>select(Number(slider.value)));
+    for(const cue of viewer.querySelectorAll('[data-frame-to]'))on(cue,'click',()=>select(Number(cue.dataset.frameTo)));
     for(const step of viewer.querySelectorAll('[data-jump]'))on(step,'click',()=>select(Number(slider.value)+Number(step.dataset.jump)));
     on(movie,'loadedmetadata',seek);
     const sync=()=>{if(queued===null&&!movie.seeking)show(1+Math.floor(movie.currentTime*fps+1e-4))};

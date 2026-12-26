@@ -3423,6 +3423,14 @@
             "src": "/media/76b7afbea5a3-st-clean-2.webp",
             "alt": "Кадр из 3D-монтажа",
             "altEn": "Frame from the 3D edit"
+          },
+          {
+            "src": "/media/21f5a1c3a7b8-stone-original-detail.webp",
+            "alt": "Пробный проход камеры над плитой",
+            "altEn": "Early camera pass over the slab",
+            "video": "/media/bbebf3dcc00e-stone-original-detail.mp4",
+            "width": 1600,
+            "height": 900
           }
         ]
       },
@@ -3471,15 +3479,31 @@
             "alt": "Разлёт и разворот плит без текстур",
             "altEn": "The slabs separate and turn, shown without textures",
             "video": "/media/bae0b8bb7516-st-rig.mp4"
+          },
+          {
+            "src": "/media/9699d9e8ae68-stone-original-colour.webp",
+            "alt": "Пробный рендер с фактурами",
+            "altEn": "Early render with the surface finishes",
+            "video": "/media/cd3b63afb0f2-stone-original-colour.mp4",
+            "width": 1600,
+            "height": 900
+          },
+          {
+            "src": "/media/c268ecdc0526-stone-take.webp",
+            "alt": "Тот же поворот в ролике с графикой ZKING",
+            "altEn": "The same turn in the edit with ZKING graphics",
+            "video": "/media/334ddd8da391-stone-take.mp4",
+            "width": 1600,
+            "height": 900
           }
         ]
       },
       {
         "en": {
-          "title": "A path sets the scale",
+          "title": "Showing the gaps between slabs",
           "text": "Dimensions alone give little sense of spacing. I set the slabs into grass at intervals and tracked along the row. The window and façade establish scale, while strips of lawn separate one step from the next."
         },
-        "title": "Масштаб задаёт шаг",
+        "title": "Как показать расстояние между плитами",
         "text": "По цифрам сложно представить расстояние между плитами. Я опустил их в траву с промежутками и провёл камеру вдоль ряда. Окно и фасад дают знакомый масштаб, а газон отделяет одну плиту от следующей.",
         "type": "feature",
         "assets": [
@@ -3517,7 +3541,117 @@
             "src": "/media/0a5aaf1b04d9-stone-court-tall-2.webp",
             "alt": "Чёрный сланец. Дорожка из плит STONE на газоне у террасы.",
             "altEn": "Black slate. A STONE path across the lawn to the porch."
+          },
+          {
+            "src": "/media/5eb0586bd33b-stone-camera.webp",
+            "alt": "Переход от трёх отделок к дорожке у дома",
+            "altEn": "Transition from the three finishes to the garden path",
+            "video": "/media/92ac2a721547-stone-camera.mp4",
+            "width": 1600,
+            "height": 900
           }
+        ],
+        "elevation": [
+          47.41,
+          47.41,
+          47.41,
+          47.41,
+          47.41,
+          47.41,
+          47.41,
+          47.41,
+          47.41,
+          47.41,
+          47.41,
+          47.41,
+          47.41,
+          47.41,
+          47.41,
+          47.41,
+          47.41,
+          47.41,
+          47.41,
+          47.41,
+          46.91,
+          45.49,
+          43.31,
+          40.5,
+          37.19,
+          33.54,
+          29.67,
+          25.74,
+          21.87,
+          18.22,
+          14.91,
+          12.1,
+          9.91,
+          8.5,
+          8,
+          8.21,
+          8.85,
+          9.9,
+          11.35,
+          13.19,
+          15.4,
+          17.96,
+          20.83,
+          23.98,
+          27.38,
+          30.98,
+          34.75,
+          38.63,
+          42.59,
+          46.58,
+          50.56,
+          54.49,
+          58.33,
+          62.06,
+          65.63,
+          69.02,
+          72.22,
+          75.19,
+          77.94,
+          80.43,
+          82.68,
+          84.66,
+          86.38,
+          87.83,
+          89.01,
+          89.93,
+          90.58,
+          90.97,
+          91.1,
+          90.98,
+          90.77,
+          90.63,
+          90.57,
+          90.57,
+          90.64,
+          90.76,
+          90.93,
+          91.14,
+          91.4,
+          91.7,
+          92.02,
+          92.38,
+          92.76,
+          93.15,
+          93.56,
+          93.98,
+          94.4,
+          94.81,
+          95.23,
+          95.63,
+          96.01,
+          96.38,
+          96.72,
+          97.03,
+          97.31,
+          97.54,
+          97.74,
+          97.88,
+          97.97,
+          98
         ]
       }
     ],
@@ -3755,6 +3889,20 @@
           }
         ]
       },
+      "/media/21f5a1c3a7b8-stone-original-detail.webp": {
+        "width": 1600,
+        "height": 900,
+        "variants": [
+          {
+            "url": "/media/21f5a1c3a7b8-stone-original-detail-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/21f5a1c3a7b8-stone-original-detail-w960.webp",
+            "width": 960
+          }
+        ]
+      },
       "/media/701ff61fea3e-st-aug.webp": {
         "width": 1680,
         "height": 946,
@@ -3811,6 +3959,34 @@
           },
           {
             "url": "/media/e45f7e05d738-st-rig-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/9699d9e8ae68-stone-original-colour.webp": {
+        "width": 1600,
+        "height": 900,
+        "variants": [
+          {
+            "url": "/media/9699d9e8ae68-stone-original-colour-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/9699d9e8ae68-stone-original-colour-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/c268ecdc0526-stone-take.webp": {
+        "width": 1600,
+        "height": 900,
+        "variants": [
+          {
+            "url": "/media/c268ecdc0526-stone-take-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/c268ecdc0526-stone-take-w960.webp",
             "width": 960
           }
         ]
@@ -3907,6 +4083,20 @@
           },
           {
             "url": "/media/0a5aaf1b04d9-stone-court-tall-2-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/5eb0586bd33b-stone-camera.webp": {
+        "width": 1600,
+        "height": 900,
+        "variants": [
+          {
+            "url": "/media/5eb0586bd33b-stone-camera-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/5eb0586bd33b-stone-camera-w960.webp",
             "width": 960
           }
         ]
