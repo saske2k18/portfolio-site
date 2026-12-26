@@ -1465,6 +1465,232 @@
     ]
   },
   {
+    "id": "vniizht-merchandise",
+    "title": "Сувенирная продукция",
+    "category": "print",
+    "date": "2025–2026",
+    "client": "ВНИИЖТ · Упаковка и предметы",
+    "description": "Обложки с чертежами, подарочные наборы, упаковка и десять фигур для гирлянды.",
+    "coverImage": "/uploads/portfolio-2026/gift-grid.png",
+    "secondary": [],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Merchandise",
+        "context": "VNIIZhT · Packaging and objects",
+        "summary": "Engineering drawings on notebooks, gift sets, packaging and ten ornaments for a string of lights.",
+        "task": "VNIIZhT needed a recognisable family of gifts. I used three motifs from the institute’s work and surroundings — its façade, the test track and equipment drawings.",
+        "role": "I developed the graphics from scratch, adapted them to the shape of each object and prepared the production artwork.",
+        "result": "The deliverables include print and product graphics, packaging layouts and ten vector outlines for the lights. The objects shown here are visualisations."
+      },
+      "title": "Сувенирная продукция",
+      "context": "ВНИИЖТ · Упаковка и предметы",
+      "summary": "Обложки с чертежами, подарочные наборы, упаковка и десять фигур для гирлянды.",
+      "task": "ВНИИЖТ нужна была серия подарков с узнаваемым рисунком. Я перенёс на предметы три мотива из жизни института — фасад, испытательное кольцо и чертежи оборудования.",
+      "role": "Нарисовал графику с нуля, адаптировал её к форме каждого предмета и подготовил макеты для производства.",
+      "result": "Я подготовил макеты для печати и нанесения на предметы, развёртки упаковки и десять векторных контуров гирлянды. Здесь они показаны на визуализациях."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "From façade to mechanism",
+          "text": "The institute mark and headline sit in the same corner on all four covers. I drew the building and test track in light lines against dark backgrounds. For the more detailed drawings, dark ink on a light field keeps hatching and callouts legible."
+        },
+        "title": "От фасада до механизма",
+        "text": "Я оставил знак ВНИИЖТ и заголовок в одном углу на всех четырёх обложках. Для здания и кольца выбрал светлые линии на тёмном фоне. На сложных чертежах поменял контраст, чтобы на светлой бумаге можно было разглядеть штриховку и выноски.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/gift-series.png",
+            "alt": "Четыре обложки А5, ручка и значок ВНИИЖТ",
+            "altEn": "Four A5 notebook covers, a pen and an enamel pin"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-series-tall.png",
+            "alt": "Четыре обложки А5, ручка и значок ВНИИЖТ",
+            "altEn": "Four A5 notebook covers, a pen and an enamel pin"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-notes0.png",
+            "alt": "Здание института. Тонкие линии соединяют вершины колонн с фронтоном.",
+            "altEn": "Institute building. Fine lines connect the columns to the pediment."
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-notes1.png",
+            "alt": "Экспериментальное кольцо. Дуги выходят за обрез обложки.",
+            "altEn": "The experimental railway loop. Its curves run off the cover."
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-notes2.png",
+            "alt": "Испытательный стенд. Под схемой поместилось полное название установки.",
+            "altEn": "Test rig. The space below the drawing holds the full equipment name."
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-notes3.png",
+            "alt": "Вагонные весы. На разрезе сохранились номера деталей.",
+            "altEn": "Rail weighbridge. The section view retains the numbered parts."
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Nine modules on a bag",
+          "text": "The wide and medium bags carry a square grid of nine motifs. For the narrow bag I used two columns of four, dropped the black quarter circle and turned the track segments to connect neighbouring squares."
+        },
+        "title": "Девять модулей на пакете",
+        "text": "На широком и среднем пакетах я оставил квадрат три на три. Для узкого пакета собрал две колонки и четыре ряда. Убрал чёрную четверть круга, а рельсы развернул так, чтобы они связывали соседние модули.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/gift-carriers.png",
+            "alt": "Три формата рядом. Слева узкий пакет, в центре широкий, справа вертикальный.",
+            "altEn": "The narrow bag on the left, the wide bag in the middle and the upright bag on the right."
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-wide.png",
+            "alt": "Широкая сторона · 45 × 35 см",
+            "altEn": "Wide face · 45 × 35 cm"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-upright.png",
+            "alt": "Вертикальная сторона · 25 × 35 см",
+            "altEn": "Upright face · 25 × 35 cm"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-slim.png",
+            "alt": "Узкая сторона · 12 × 36 см",
+            "altEn": "Narrow face · 12 × 36 cm"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "How much fits on a small object?",
+          "text": "On the planner I arranged the squares in a strip along the edge. On the power bank I kept a single mark. The two objects still belong together when taken out of the box."
+        },
+        "title": "Что оставить на небольшом предмете",
+        "text": "На обложке ежедневника квадраты собираются в полоску у края. На аккумуляторе остаётся один знак. Оба предмета можно узнать и в наборе, и по отдельности.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/gift-kit.png",
+            "alt": "Подарочный комплект с ежедневником, ручкой и аккумулятором",
+            "altEn": "Gift set with a planner, pen and power bank"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-inlay.png",
+            "alt": "Ежедневник и ручка в открытом футляре.",
+            "altEn": "Planner and pen in the open case."
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-power.png",
+            "alt": "Красный квадрат на чёрном корпусе",
+            "altEn": "A single red square on the black casing"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A railway loop on the dial",
+          "text": "The clock face gave the track a different job. It circles the mark in the first version and runs around the outer rim in the third. The middle design shows the façade without a border."
+        },
+        "title": "Рельсы по кругу",
+        "text": "Круглый циферблат подсказал другой способ использовать рельсы. В первом варианте они обводят знак, в третьем идут вдоль края. Для сравнения я оставил фасад без обрамления.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/gift-clock65.png",
+            "alt": "Знак внутри кольца",
+            "altEn": "Mark inside the loop"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-clock66.png",
+            "alt": "Фасад без рамки",
+            "altEn": "Unframed façade"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-clock67.png",
+            "alt": "Рельсы по краю",
+            "altEn": "Track around the rim"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "From gift box to bauble",
+          "text": "The 2026 box pairs the date with a horse. The curves in its mane echo the railway tracks on the bags. On the bauble I centred the tree and building where the curved surface distorts them least."
+        },
+        "title": "Как связать коробку и ёлочный шар",
+        "text": "На крышке набора 2026 года оставил крупную дату и голову лошади. Гриву собрал из тех же дуг, что и рельсы на пакетах. На шаре перенёс фасад и ёлку в центр, где рисунок меньше всего искажается.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/gift-winter.png",
+            "alt": "Подарочная коробка 2026 года и три варианта ёлочного шара",
+            "altEn": "2026 gift box and three bauble designs"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Tracks across a fold",
+          "text": "On the sleeve for the lights, the track continues from the lid onto the edge. A second design uses smaller repeated symbols that can fit on each face without splitting the train across a fold."
+        },
+        "title": "Рельсы переходят через сгиб",
+        "text": "На упаковке для гирлянды я провёл линию пути с крышки на боковину. У второго варианта другой ритм. Небольшие знаки можно повторить на любой грани, не разрезая поезд по сгибу.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/gift-sleeve.png",
+            "alt": "Шубер с крупным изгибом пути",
+            "altEn": "Sleeve with a sweeping track"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-repeat.png",
+            "alt": "Повторяющийся рисунок и вариант с круговой схемой",
+            "altEn": "Repeating motifs and a circular variation"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-holiday.png",
+            "alt": "Варианты коробок для серии 2027 года",
+            "altEn": "Box studies for the 2027 collection"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Ten silhouettes for a string of lights",
+          "text": "I made room for a fitting at the top of each shape. Sleepers form the branches of a tree, while the chimney and wheels define the engine. With the lights on, the inner lines show up along with the outline."
+        },
+        "title": "Десять силуэтов для гирлянды",
+        "text": "У каждой фигуры я оставил выступ для крепления. У ёлки перекладины складываются в шпалы, у локомотива форму задают колёса и труба. В темноте видны и внешний край, и линии внутри.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/gift-lights-on.png",
+            "alt": "Десять светящихся контуров от атома до железнодорожного кольца",
+            "altEn": "Ten illuminated outlines, from an atom to a railway loop"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-lights-off.png",
+            "alt": "Контуры фигур без подсветки",
+            "altEn": "Ornament outlines with the lights off"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-lights-tall-on.png",
+            "alt": "Десять светящихся контуров от атома до железнодорожного кольца",
+            "altEn": "Ten illuminated outlines, from an atom to a railway loop"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-lights-tall-off.png",
+            "alt": "Контуры фигур без подсветки",
+            "altEn": "Ornament outlines with the lights off"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "word-for-word",
     "title": "Слово за слово",
     "category": "print",

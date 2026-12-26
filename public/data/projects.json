@@ -3178,6 +3178,651 @@
     }
   },
   {
+    "id": "vniizht-merchandise",
+    "title": "Сувенирная продукция",
+    "category": "print",
+    "date": "2025–2026",
+    "client": "ВНИИЖТ · Упаковка и предметы",
+    "description": "Обложки с чертежами, подарочные наборы, упаковка и десять фигур для гирлянды.",
+    "coverImage": "/media/8952baf41edc-gift-grid.webp",
+    "secondary": [],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Merchandise",
+        "context": "VNIIZhT · Packaging and objects",
+        "summary": "Engineering drawings on notebooks, gift sets, packaging and ten ornaments for a string of lights.",
+        "task": "VNIIZhT needed a recognisable family of gifts. I used three motifs from the institute’s work and surroundings — its façade, the test track and equipment drawings.",
+        "role": "I developed the graphics from scratch, adapted them to the shape of each object and prepared the production artwork.",
+        "result": "The deliverables include print and product graphics, packaging layouts and ten vector outlines for the lights. The objects shown here are visualisations."
+      },
+      "title": "Сувенирная продукция",
+      "context": "ВНИИЖТ · Упаковка и предметы",
+      "summary": "Обложки с чертежами, подарочные наборы, упаковка и десять фигур для гирлянды.",
+      "task": "ВНИИЖТ нужна была серия подарков с узнаваемым рисунком. Я перенёс на предметы три мотива из жизни института — фасад, испытательное кольцо и чертежи оборудования.",
+      "role": "Нарисовал графику с нуля, адаптировал её к форме каждого предмета и подготовил макеты для производства.",
+      "result": "Я подготовил макеты для печати и нанесения на предметы, развёртки упаковки и десять векторных контуров гирлянды. Здесь они показаны на визуализациях."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "From façade to mechanism",
+          "text": "The institute mark and headline sit in the same corner on all four covers. I drew the building and test track in light lines against dark backgrounds. For the more detailed drawings, dark ink on a light field keeps hatching and callouts legible."
+        },
+        "title": "От фасада до механизма",
+        "text": "Я оставил знак ВНИИЖТ и заголовок в одном углу на всех четырёх обложках. Для здания и кольца выбрал светлые линии на тёмном фоне. На сложных чертежах поменял контраст, чтобы на светлой бумаге можно было разглядеть штриховку и выноски.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/3dcc6ba283dd-gift-series.webp",
+            "alt": "Четыре обложки А5, ручка и значок ВНИИЖТ",
+            "altEn": "Four A5 notebook covers, a pen and an enamel pin"
+          },
+          {
+            "src": "/media/46f31288a273-gift-series-tall.webp",
+            "alt": "Четыре обложки А5, ручка и значок ВНИИЖТ",
+            "altEn": "Four A5 notebook covers, a pen and an enamel pin"
+          },
+          {
+            "src": "/media/335a27e35cff-gift-notes0.webp",
+            "alt": "Здание института. Тонкие линии соединяют вершины колонн с фронтоном.",
+            "altEn": "Institute building. Fine lines connect the columns to the pediment."
+          },
+          {
+            "src": "/media/601f9d07da23-gift-notes1.webp",
+            "alt": "Экспериментальное кольцо. Дуги выходят за обрез обложки.",
+            "altEn": "The experimental railway loop. Its curves run off the cover."
+          },
+          {
+            "src": "/media/9d4ef3636113-gift-notes2.webp",
+            "alt": "Испытательный стенд. Под схемой поместилось полное название установки.",
+            "altEn": "Test rig. The space below the drawing holds the full equipment name."
+          },
+          {
+            "src": "/media/d78aa3765fee-gift-notes3.webp",
+            "alt": "Вагонные весы. На разрезе сохранились номера деталей.",
+            "altEn": "Rail weighbridge. The section view retains the numbered parts."
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Nine modules on a bag",
+          "text": "The wide and medium bags carry a square grid of nine motifs. For the narrow bag I used two columns of four, dropped the black quarter circle and turned the track segments to connect neighbouring squares."
+        },
+        "title": "Девять модулей на пакете",
+        "text": "На широком и среднем пакетах я оставил квадрат три на три. Для узкого пакета собрал две колонки и четыре ряда. Убрал чёрную четверть круга, а рельсы развернул так, чтобы они связывали соседние модули.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/b2bac1bb7c45-gift-carriers.webp",
+            "alt": "Три формата рядом. Слева узкий пакет, в центре широкий, справа вертикальный.",
+            "altEn": "The narrow bag on the left, the wide bag in the middle and the upright bag on the right."
+          },
+          {
+            "src": "/media/f139150c4ba6-gift-wide.webp",
+            "alt": "Широкая сторона · 45 × 35 см",
+            "altEn": "Wide face · 45 × 35 cm"
+          },
+          {
+            "src": "/media/bfbfa0bc2b64-gift-upright.webp",
+            "alt": "Вертикальная сторона · 25 × 35 см",
+            "altEn": "Upright face · 25 × 35 cm"
+          },
+          {
+            "src": "/media/87767a7b3055-gift-slim.webp",
+            "alt": "Узкая сторона · 12 × 36 см",
+            "altEn": "Narrow face · 12 × 36 cm"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "How much fits on a small object?",
+          "text": "On the planner I arranged the squares in a strip along the edge. On the power bank I kept a single mark. The two objects still belong together when taken out of the box."
+        },
+        "title": "Что оставить на небольшом предмете",
+        "text": "На обложке ежедневника квадраты собираются в полоску у края. На аккумуляторе остаётся один знак. Оба предмета можно узнать и в наборе, и по отдельности.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/9b91fce7fdfb-gift-kit.webp",
+            "alt": "Подарочный комплект с ежедневником, ручкой и аккумулятором",
+            "altEn": "Gift set with a planner, pen and power bank"
+          },
+          {
+            "src": "/media/3dc58c090b8b-gift-inlay.webp",
+            "alt": "Ежедневник и ручка в открытом футляре.",
+            "altEn": "Planner and pen in the open case."
+          },
+          {
+            "src": "/media/b54a98fcfb6e-gift-power.webp",
+            "alt": "Красный квадрат на чёрном корпусе",
+            "altEn": "A single red square on the black casing"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A railway loop on the dial",
+          "text": "The clock face gave the track a different job. It circles the mark in the first version and runs around the outer rim in the third. The middle design shows the façade without a border."
+        },
+        "title": "Рельсы по кругу",
+        "text": "Круглый циферблат подсказал другой способ использовать рельсы. В первом варианте они обводят знак, в третьем идут вдоль края. Для сравнения я оставил фасад без обрамления.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/628173aa5695-gift-clock65.webp",
+            "alt": "Знак внутри кольца",
+            "altEn": "Mark inside the loop"
+          },
+          {
+            "src": "/media/a294c9fdfcab-gift-clock66.webp",
+            "alt": "Фасад без рамки",
+            "altEn": "Unframed façade"
+          },
+          {
+            "src": "/media/2c2ee9f8a72d-gift-clock67.webp",
+            "alt": "Рельсы по краю",
+            "altEn": "Track around the rim"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "From gift box to bauble",
+          "text": "The 2026 box pairs the date with a horse. The curves in its mane echo the railway tracks on the bags. On the bauble I centred the tree and building where the curved surface distorts them least."
+        },
+        "title": "Как связать коробку и ёлочный шар",
+        "text": "На крышке набора 2026 года оставил крупную дату и голову лошади. Гриву собрал из тех же дуг, что и рельсы на пакетах. На шаре перенёс фасад и ёлку в центр, где рисунок меньше всего искажается.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/c7210dccce83-gift-winter.webp",
+            "alt": "Подарочная коробка 2026 года и три варианта ёлочного шара",
+            "altEn": "2026 gift box and three bauble designs"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Tracks across a fold",
+          "text": "On the sleeve for the lights, the track continues from the lid onto the edge. A second design uses smaller repeated symbols that can fit on each face without splitting the train across a fold."
+        },
+        "title": "Рельсы переходят через сгиб",
+        "text": "На упаковке для гирлянды я провёл линию пути с крышки на боковину. У второго варианта другой ритм. Небольшие знаки можно повторить на любой грани, не разрезая поезд по сгибу.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/d0b42044faa8-gift-sleeve.webp",
+            "alt": "Шубер с крупным изгибом пути",
+            "altEn": "Sleeve with a sweeping track"
+          },
+          {
+            "src": "/media/d05273100fc7-gift-repeat.webp",
+            "alt": "Повторяющийся рисунок и вариант с круговой схемой",
+            "altEn": "Repeating motifs and a circular variation"
+          },
+          {
+            "src": "/media/4bc5cd93aac2-gift-holiday.webp",
+            "alt": "Варианты коробок для серии 2027 года",
+            "altEn": "Box studies for the 2027 collection"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Ten silhouettes for a string of lights",
+          "text": "I made room for a fitting at the top of each shape. Sleepers form the branches of a tree, while the chimney and wheels define the engine. With the lights on, the inner lines show up along with the outline."
+        },
+        "title": "Десять силуэтов для гирлянды",
+        "text": "У каждой фигуры я оставил выступ для крепления. У ёлки перекладины складываются в шпалы, у локомотива форму задают колёса и труба. В темноте видны и внешний край, и линии внутри.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/e00c7b5d06c0-gift-lights-on.webp",
+            "alt": "Десять светящихся контуров от атома до железнодорожного кольца",
+            "altEn": "Ten illuminated outlines, from an atom to a railway loop"
+          },
+          {
+            "src": "/media/80293e790a44-gift-lights-off.webp",
+            "alt": "Контуры фигур без подсветки",
+            "altEn": "Ornament outlines with the lights off"
+          },
+          {
+            "src": "/media/571aead4f1f2-gift-lights-tall-on.webp",
+            "alt": "Десять светящихся контуров от атома до железнодорожного кольца",
+            "altEn": "Ten illuminated outlines, from an atom to a railway loop"
+          },
+          {
+            "src": "/media/84fdb8e3a4a7-gift-lights-tall-off.webp",
+            "alt": "Контуры фигур без подсветки",
+            "altEn": "Ornament outlines with the lights off"
+          }
+        ]
+      }
+    ],
+    "coverWidth": 1600,
+    "coverHeight": 1000,
+    "coverVariants": [
+      {
+        "url": "/media/8952baf41edc-gift-grid-w480.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "url": "/media/8952baf41edc-gift-grid-w960.webp",
+        "width": 960,
+        "height": 600
+      },
+      {
+        "url": "/media/8952baf41edc-gift-grid-w1600.webp",
+        "width": 1600,
+        "height": 1000
+      }
+    ],
+    "ogImage": "/media/8952baf41edc-gift-grid-og.webp",
+    "imageMetadata": {
+      "/media/8952baf41edc-gift-grid.webp": {
+        "width": 1600,
+        "height": 1000,
+        "variants": [
+          {
+            "url": "/media/8952baf41edc-gift-grid-w480.webp",
+            "width": 480,
+            "height": 300
+          },
+          {
+            "url": "/media/8952baf41edc-gift-grid-w960.webp",
+            "width": 960,
+            "height": 600
+          },
+          {
+            "url": "/media/8952baf41edc-gift-grid-w1600.webp",
+            "width": 1600,
+            "height": 1000
+          }
+        ]
+      },
+      "/media/3dcc6ba283dd-gift-series.webp": {
+        "width": 2380,
+        "height": 1070,
+        "variants": [
+          {
+            "url": "/media/3dcc6ba283dd-gift-series-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/3dcc6ba283dd-gift-series-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/3dcc6ba283dd-gift-series-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/46f31288a273-gift-series-tall.webp": {
+        "width": 1320,
+        "height": 1696,
+        "variants": [
+          {
+            "url": "/media/46f31288a273-gift-series-tall-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/46f31288a273-gift-series-tall-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/335a27e35cff-gift-notes0.webp": {
+        "width": 1351,
+        "height": 1910,
+        "variants": [
+          {
+            "url": "/media/335a27e35cff-gift-notes0-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/335a27e35cff-gift-notes0-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/601f9d07da23-gift-notes1.webp": {
+        "width": 1351,
+        "height": 1910,
+        "variants": [
+          {
+            "url": "/media/601f9d07da23-gift-notes1-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/601f9d07da23-gift-notes1-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/9d4ef3636113-gift-notes2.webp": {
+        "width": 1351,
+        "height": 1910,
+        "variants": [
+          {
+            "url": "/media/9d4ef3636113-gift-notes2-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/9d4ef3636113-gift-notes2-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/d78aa3765fee-gift-notes3.webp": {
+        "width": 1351,
+        "height": 1910,
+        "variants": [
+          {
+            "url": "/media/d78aa3765fee-gift-notes3-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/d78aa3765fee-gift-notes3-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/b2bac1bb7c45-gift-carriers.webp": {
+        "width": 2120,
+        "height": 1150,
+        "variants": [
+          {
+            "url": "/media/b2bac1bb7c45-gift-carriers-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/b2bac1bb7c45-gift-carriers-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/b2bac1bb7c45-gift-carriers-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/f139150c4ba6-gift-wide.webp": {
+        "width": 1881,
+        "height": 1413,
+        "variants": [
+          {
+            "url": "/media/f139150c4ba6-gift-wide-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/f139150c4ba6-gift-wide-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/f139150c4ba6-gift-wide-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/bfbfa0bc2b64-gift-upright.webp": {
+        "width": 1261,
+        "height": 1530,
+        "variants": [
+          {
+            "url": "/media/bfbfa0bc2b64-gift-upright-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/bfbfa0bc2b64-gift-upright-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/87767a7b3055-gift-slim.webp": {
+        "width": 891,
+        "height": 2228,
+        "variants": [
+          {
+            "url": "/media/87767a7b3055-gift-slim-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/9b91fce7fdfb-gift-kit.webp": {
+        "width": 2373,
+        "height": 2400,
+        "variants": [
+          {
+            "url": "/media/9b91fce7fdfb-gift-kit-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/9b91fce7fdfb-gift-kit-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/9b91fce7fdfb-gift-kit-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/3dc58c090b8b-gift-inlay.webp": {
+        "width": 1200,
+        "height": 945,
+        "variants": [
+          {
+            "url": "/media/3dc58c090b8b-gift-inlay-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/3dc58c090b8b-gift-inlay-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/b54a98fcfb6e-gift-power.webp": {
+        "width": 1080,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/b54a98fcfb6e-gift-power-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/b54a98fcfb6e-gift-power-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/628173aa5695-gift-clock65.webp": {
+        "width": 1697,
+        "height": 2400,
+        "variants": [
+          {
+            "url": "/media/628173aa5695-gift-clock65-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/628173aa5695-gift-clock65-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/a294c9fdfcab-gift-clock66.webp": {
+        "width": 1698,
+        "height": 2400,
+        "variants": [
+          {
+            "url": "/media/a294c9fdfcab-gift-clock66-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/a294c9fdfcab-gift-clock66-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/2c2ee9f8a72d-gift-clock67.webp": {
+        "width": 1697,
+        "height": 2400,
+        "variants": [
+          {
+            "url": "/media/2c2ee9f8a72d-gift-clock67-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/2c2ee9f8a72d-gift-clock67-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/c7210dccce83-gift-winter.webp": {
+        "width": 2120,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/c7210dccce83-gift-winter-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/c7210dccce83-gift-winter-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/c7210dccce83-gift-winter-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/d0b42044faa8-gift-sleeve.webp": {
+        "width": 1774,
+        "height": 887,
+        "variants": [
+          {
+            "url": "/media/d0b42044faa8-gift-sleeve-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/d0b42044faa8-gift-sleeve-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/d05273100fc7-gift-repeat.webp": {
+        "width": 1774,
+        "height": 887,
+        "variants": [
+          {
+            "url": "/media/d05273100fc7-gift-repeat-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/d05273100fc7-gift-repeat-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/4bc5cd93aac2-gift-holiday.webp": {
+        "width": 1774,
+        "height": 887,
+        "variants": [
+          {
+            "url": "/media/4bc5cd93aac2-gift-holiday-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/4bc5cd93aac2-gift-holiday-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/e00c7b5d06c0-gift-lights-on.webp": {
+        "width": 2240,
+        "height": 1064,
+        "variants": [
+          {
+            "url": "/media/e00c7b5d06c0-gift-lights-on-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/e00c7b5d06c0-gift-lights-on-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/e00c7b5d06c0-gift-lights-on-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/80293e790a44-gift-lights-off.webp": {
+        "width": 2240,
+        "height": 1064,
+        "variants": [
+          {
+            "url": "/media/80293e790a44-gift-lights-off-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/80293e790a44-gift-lights-off-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/80293e790a44-gift-lights-off-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/571aead4f1f2-gift-lights-tall-on.webp": {
+        "width": 1240,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/571aead4f1f2-gift-lights-tall-on-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/571aead4f1f2-gift-lights-tall-on-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/84fdb8e3a4a7-gift-lights-tall-off.webp": {
+        "width": 1240,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/84fdb8e3a4a7-gift-lights-tall-off-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/84fdb8e3a4a7-gift-lights-tall-off-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/8952baf41edc-gift-grid-w480.webp": {
+        "width": 480,
+        "height": 300
+      },
+      "/media/8952baf41edc-gift-grid-w960.webp": {
+        "width": 960,
+        "height": 600
+      },
+      "/media/8952baf41edc-gift-grid-w1600.webp": {
+        "width": 1600,
+        "height": 1000
+      },
+      "/media/8952baf41edc-gift-grid-og.webp": {
+        "width": 1200,
+        "height": 630
+      }
+    }
+  },
+  {
     "id": "word-for-word",
     "title": "Слово за слово",
     "category": "print",

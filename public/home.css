@@ -67,9 +67,7 @@ a {text-decoration:none}
 .work-cover {aspect-ratio:16/10}
 .work-cover img {height:100%;object-fit:cover}
 #work-ancient-gods .work-cover {background:#080808}
-#work-ancient-gods img,#work-apple-energy img,#work-ampersands img,#work-discount-finder img {object-fit:contain}
-#work-apple-energy .work-cover {background:#f8f2e7}
-#work-ampersands .work-cover {background:#183c3c}
+#work-ancient-gods img,#work-discount-finder img {object-fit:contain}
 #work-discount-finder .work-cover {background:#103c2d}
 #work-discount-finder .work-cover img {object-fit:contain;mask-image:radial-gradient(ellipse 32% 58%,#000 68%,transparent 100%)}
 .work-label {margin-top:20px}
