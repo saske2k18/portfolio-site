@@ -85,6 +85,25 @@ for(const [width,path] of [[1440,'/projects/vniizht-website/'],[320,'/projects/v
     await photo.scrollIntoViewIfNeeded();
     await expect.poll(()=>photo.evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
   }
+  const family=campus.locator('.campus-icons');
+  const icons=new Set();
+  for(const i of [1,2,0]){
+    const size=[144,48,96][i];
+    await family.locator('[data-icon-size="'+size+'"]').click();
+    await family.locator('[data-choice]').nth(i).click();
+    for(const icon of await family.locator('.campus-set:visible img').all()){
+      await icon.scrollIntoViewIfNeeded();
+      await icon.evaluate(im=>im.decode());
+      expect((await icon.boundingBox()).width).toBeCloseTo(size,0);
+      expect(await icon.evaluate(im=>{
+        const a=im.getBoundingClientRect();
+        const b=im.closest('figure').querySelector('figcaption').getBoundingClientRect();
+        return a.bottom<=b.top || a.right<=b.left;
+      })).toBe(true);
+      icons.add(await icon.getAttribute('src'));
+    }
+  }
+  expect(icons.size).toBe(9);
   for(const zoom of await campus.locator('[data-zoom]:visible').all()){
     await zoom.press('Enter');
     await expect(page.locator('.folio-lightbox:visible .zoom-canvas img')).toHaveAttribute('src',await zoom.getAttribute('data-zoom'));

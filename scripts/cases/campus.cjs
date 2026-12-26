@@ -2,7 +2,12 @@ const {esc,num,urlFor}=require('../layout.cjs');
 module.exports=function campus(ctx) {
   const {brief,blocks,t,lang,image,label,asset}=ctx;
   const {heading,enlarge,tabs,compare}=require('./controls.cjs')(ctx);
-  const [map,entry,turn,time,world,proof]=blocks;
+  const [map,entry,turn,time,world,proof,icons]=blocks;
+  const families=tabs([t('Площадки','Facilities'),t('Институт','Institute'),t('Варианты для совета','Council concepts')].map((name,i)=>({name,i})),
+    ({i})=>`<div class="campus-set">${icons.assets.slice(i*3,i*3+3).map(a=>`<figure>
+      <div class="campus-scale">${enlarge(a,false,'144px')}</div>
+      <figcaption><strong>${esc(label(a))}</strong>${esc(t(a.note,a.noteEn))}</figcaption>
+    </figure>`).join('')}</div>`,{kind:'campus-families',name:t('Иллюстрации для сайта','Website illustrations')});
   const [town,train,front,...layers]=map.assets;
   const subject=p=>t(p.name,p.labelEn);
   const keys=map.points.map((p,i)=>`<button type="button" class="campus-pin" data-choice="${i}"
@@ -60,6 +65,13 @@ module.exports=function campus(ctx) {
           <figcaption>${i?t('Список направлений','Service directory'):t('Первый экран','Opening screen')}</figcaption></figure>`).join('')}
       </div>
       <a href="${catalogue}">${t('Как устроен печатный каталог','Inside the printed catalogue')} ↗</a>
+    </section>
+    <section class="campus-icons">
+      ${heading(icons,t('Иллюстрации для навигации · Эскизы','Navigation illustrations · Sketches'))}
+      <div class="campus-size" role="group" aria-label="${t('Ширина изображения','Image width')}">
+        ${[48,96,144].map(v=>`<button type="button" aria-pressed="${v===144}" data-icon-size="${v}">${v} px</button>`).join('')}
+      </div>
+      ${families}
     </section>
     <section class="campus-shift">
       ${heading(turn,'02 / '+t('Переход','Transition'))}

@@ -1511,6 +1511,80 @@
             "altEn": "Prototype map"
           }
         ]
+      },
+      {
+        "type": "feature",
+        "title": "Что останется в 48 пикселях",
+        "text": "Для разделов сайта я подбирал образы и собирал серию в белом, сером и красном. Часть эскизов сделал с помощью ИИ. Здесь можно уменьшить иллюстрации и сравнить, какие детали пропадают первыми.",
+        "en": {
+          "title": "What survives at 48 pixels?",
+          "text": "I chose visual cues for the site sections and built a series in white, grey and red. I used AI for some of the sketches. Shrink the illustrations to see which details disappear first."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/campus-icon-ring.png",
+            "alt": "Экспериментальное кольцо",
+            "altEn": "Test loop",
+            "note": "Кольцо видно сверху. Красная дуга повторяет путь поезда.",
+            "noteEn": "An overhead view lets the red arc follow the loop."
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-icon-speed.png",
+            "alt": "Скоростной полигон",
+            "altEn": "High-speed track",
+            "note": "Рельсы уходят по диагонали. В центре остаётся вытянутый силуэт поезда.",
+            "noteEn": "Diagonal rails draw attention to the train’s long profile."
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-icon-base.png",
+            "alt": "Инфраструктура",
+            "altEn": "Infrastructure",
+            "note": "Корпус в центре крупнее путей по краю. В маленьком размере первым остаётся здание.",
+            "noteEn": "The building fills the centre, with rails at the edges. At small sizes the building stands out."
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-icon-past.png",
+            "alt": "История",
+            "altEn": "History",
+            "note": "Часы и корешки книг остаются различимы, даже когда закладки уже едва видны.",
+            "noteEn": "The hourglass and book spines remain distinct after the bookmarks fade from view."
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-icon-press.png",
+            "alt": "Пресс-центр",
+            "altEn": "Press office",
+            "note": "Ряд клавиш и валик задают силуэт пишущей машинки. Рядом я оставил отпечатанный лист.",
+            "noteEn": "Keys and a roller define the typewriter. The printed page beside it points to publishing."
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-icon-public.png",
+            "alt": "Сведения об институте",
+            "altEn": "Corporate information",
+            "note": "Лупа поверх папок подсказывает, что в этом разделе ищут документы.",
+            "noteEn": "A magnifier over the folders suggests searching the records."
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-icon-research.png",
+            "alt": "Исследование",
+            "altEn": "Research",
+            "note": "Первый вариант для учёного совета делает акцент на науке. Микроскоп легко узнать, но он мало говорит о самом совете.",
+            "noteEn": "The microscope is recognisable. It says more about research than the people on the council."
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-icon-group.png",
+            "alt": "Состав совета",
+            "altEn": "Council members",
+            "note": "Во втором варианте появились люди. Их фигуры спорят за внимание с книгами и бумагами.",
+            "noteEn": "The next version shows the members. Books and paperwork compete with the figures."
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-icon-chair.png",
+            "alt": "Одна фигура впереди",
+            "altEn": "A clear lead figure",
+            "note": "Здесь я выделил красной линией только плечи передней фигуры. Группа читается и при уменьшении.",
+            "noteEn": "Here a red line picks out the shoulders of the figure in front. The group is still visible at a small size."
+          }
+        ]
       }
     ]
   },

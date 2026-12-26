@@ -4,6 +4,13 @@ import {bindExhibition} from './exhibition.js';
 export function bindControls(root,on) {
   bindFrameReaders(root,on);
   bindExhibition(root,on);
+  for(const section of root.querySelectorAll('.campus-icons')){
+    const sizes=section.querySelectorAll('[data-icon-size]');
+    for(const button of sizes)on(button,'click',()=>{
+      for(const size of sizes)size.setAttribute('aria-pressed',String(size===button));
+      section.style.setProperty('--icon-width',button.dataset.iconSize+'px');
+    });
+  }
   for(const set of root.querySelectorAll('.stone-reels')){
     let current=set.querySelector('[data-choice-panel]:not([hidden]) input');
     on(set,'selection',()=>{

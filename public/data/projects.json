@@ -2817,6 +2817,80 @@
             "altEn": "Prototype map"
           }
         ]
+      },
+      {
+        "type": "feature",
+        "title": "Что останется в 48 пикселях",
+        "text": "Для разделов сайта я подбирал образы и собирал серию в белом, сером и красном. Часть эскизов сделал с помощью ИИ. Здесь можно уменьшить иллюстрации и сравнить, какие детали пропадают первыми.",
+        "en": {
+          "title": "What survives at 48 pixels?",
+          "text": "I chose visual cues for the site sections and built a series in white, grey and red. I used AI for some of the sketches. Shrink the illustrations to see which details disappear first."
+        },
+        "assets": [
+          {
+            "src": "/media/32c0e2f38c36-campus-icon-ring.webp",
+            "alt": "Экспериментальное кольцо",
+            "altEn": "Test loop",
+            "note": "Кольцо видно сверху. Красная дуга повторяет путь поезда.",
+            "noteEn": "An overhead view lets the red arc follow the loop."
+          },
+          {
+            "src": "/media/ac373aef9965-campus-icon-speed.webp",
+            "alt": "Скоростной полигон",
+            "altEn": "High-speed track",
+            "note": "Рельсы уходят по диагонали. В центре остаётся вытянутый силуэт поезда.",
+            "noteEn": "Diagonal rails draw attention to the train’s long profile."
+          },
+          {
+            "src": "/media/4ed89a6a2336-campus-icon-base.webp",
+            "alt": "Инфраструктура",
+            "altEn": "Infrastructure",
+            "note": "Корпус в центре крупнее путей по краю. В маленьком размере первым остаётся здание.",
+            "noteEn": "The building fills the centre, with rails at the edges. At small sizes the building stands out."
+          },
+          {
+            "src": "/media/ab1c9baa5f15-campus-icon-past.webp",
+            "alt": "История",
+            "altEn": "History",
+            "note": "Часы и корешки книг остаются различимы, даже когда закладки уже едва видны.",
+            "noteEn": "The hourglass and book spines remain distinct after the bookmarks fade from view."
+          },
+          {
+            "src": "/media/bee2973bd437-campus-icon-press.webp",
+            "alt": "Пресс-центр",
+            "altEn": "Press office",
+            "note": "Ряд клавиш и валик задают силуэт пишущей машинки. Рядом я оставил отпечатанный лист.",
+            "noteEn": "Keys and a roller define the typewriter. The printed page beside it points to publishing."
+          },
+          {
+            "src": "/media/9a5a5f2fa583-campus-icon-public.webp",
+            "alt": "Сведения об институте",
+            "altEn": "Corporate information",
+            "note": "Лупа поверх папок подсказывает, что в этом разделе ищут документы.",
+            "noteEn": "A magnifier over the folders suggests searching the records."
+          },
+          {
+            "src": "/media/90fef4049974-campus-icon-research.webp",
+            "alt": "Исследование",
+            "altEn": "Research",
+            "note": "Первый вариант для учёного совета делает акцент на науке. Микроскоп легко узнать, но он мало говорит о самом совете.",
+            "noteEn": "The microscope is recognisable. It says more about research than the people on the council."
+          },
+          {
+            "src": "/media/f43b064f5e2d-campus-icon-group.webp",
+            "alt": "Состав совета",
+            "altEn": "Council members",
+            "note": "Во втором варианте появились люди. Их фигуры спорят за внимание с книгами и бумагами.",
+            "noteEn": "The next version shows the members. Books and paperwork compete with the figures."
+          },
+          {
+            "src": "/media/4793faebdc3d-campus-icon-chair.webp",
+            "alt": "Одна фигура впереди",
+            "altEn": "A clear lead figure",
+            "note": "Здесь я выделил красной линией только плечи передней фигуры. Группа читается и при уменьшении.",
+            "noteEn": "Here a red line picks out the shoulders of the figure in front. The group is still visible at a small size."
+          }
+        ]
       }
     ],
     "coverWidth": 2400,
@@ -3264,6 +3338,144 @@
           {
             "url": "/media/182e83452fc2-campus-model-w1600.webp",
             "width": 1600
+          }
+        ]
+      },
+      "/media/32c0e2f38c36-campus-icon-ring.webp": {
+        "width": 2048,
+        "height": 2048,
+        "variants": [
+          {
+            "url": "/media/32c0e2f38c36-campus-icon-ring-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/32c0e2f38c36-campus-icon-ring-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/32c0e2f38c36-campus-icon-ring-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/ac373aef9965-campus-icon-speed.webp": {
+        "width": 2048,
+        "height": 2048,
+        "variants": [
+          {
+            "url": "/media/ac373aef9965-campus-icon-speed-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/ac373aef9965-campus-icon-speed-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/ac373aef9965-campus-icon-speed-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/4ed89a6a2336-campus-icon-base.webp": {
+        "width": 2048,
+        "height": 2048,
+        "variants": [
+          {
+            "url": "/media/4ed89a6a2336-campus-icon-base-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/4ed89a6a2336-campus-icon-base-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/4ed89a6a2336-campus-icon-base-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/ab1c9baa5f15-campus-icon-past.webp": {
+        "width": 2400,
+        "height": 1559,
+        "variants": [
+          {
+            "url": "/media/ab1c9baa5f15-campus-icon-past-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/ab1c9baa5f15-campus-icon-past-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/ab1c9baa5f15-campus-icon-past-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/bee2973bd437-campus-icon-press.webp": {
+        "width": 2400,
+        "height": 1528,
+        "variants": [
+          {
+            "url": "/media/bee2973bd437-campus-icon-press-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/bee2973bd437-campus-icon-press-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/bee2973bd437-campus-icon-press-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/9a5a5f2fa583-campus-icon-public.webp": {
+        "width": 2400,
+        "height": 2233,
+        "variants": [
+          {
+            "url": "/media/9a5a5f2fa583-campus-icon-public-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/9a5a5f2fa583-campus-icon-public-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/9a5a5f2fa583-campus-icon-public-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/90fef4049974-campus-icon-research.webp": {
+        "width": 1024,
+        "height": 1024,
+        "variants": [
+          {
+            "url": "/media/90fef4049974-campus-icon-research-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/f43b064f5e2d-campus-icon-group.webp": {
+        "width": 1024,
+        "height": 1024,
+        "variants": [
+          {
+            "url": "/media/f43b064f5e2d-campus-icon-group-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/4793faebdc3d-campus-icon-chair.webp": {
+        "width": 1024,
+        "height": 1024,
+        "variants": [
+          {
+            "url": "/media/4793faebdc3d-campus-icon-chair-w480.webp",
+            "width": 480
           }
         ]
       },
