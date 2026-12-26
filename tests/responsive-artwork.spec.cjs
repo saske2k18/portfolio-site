@@ -1,0 +1,82 @@
+const {test, expect} = require('@playwright/test');
+const {statSync} = require('node:fs');
+const route='/projects/smart-home-interactive-system/';
+
+test.describe('Responsive artwork',()=>{
+  test.use({viewport:{width:390,height:844},deviceScaleFactor:2});
+
+  test('The phone and watch use the same size as their own fallback',async({page})=>{
+    const frames=new Set();
+    page.on('response',response=>{
+      const path=new URL(response.url()).pathname;
+      if(response.ok()&&path.startsWith(route)&&path.endsWith('.webp'))frames.add(path);
+    });
+    await page.goto('/en'+route);
+    await expect(page.locator('[data-device=phone].ready')).toBeVisible({timeout:15000});
+    const phone=[...frames].filter(path=>!/watch-/.test(path));
+    expect(phone.map(path=>path.split('/').pop()).sort()).toEqual(['control','kettle','monitor','presets','scenario','settings'].map(name=>name+'.webp'));
+    expect(phone.every(path=>path.startsWith(route+'screens/540/'))).toBe(true);
+    expect(phone.reduce((n,path)=>n+statSync('public'+path).size,0)).toBeLessThan(450000);
+    await page.locator('#watch').scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-device=watch].ready')).toBeVisible({timeout:15000});
+    const watch=[...frames].filter(path=>/watch-/.test(path));
+    expect(watch).toHaveLength(4);
+    const poster=await page.locator('[data-device=watch] img').evaluate(el=>new URL(el.currentSrc).pathname);
+    expect(watch.every(path=>path.startsWith(poster.slice(0,poster.lastIndexOf('/')+1)))).toBe(true);
+    expect(await page.locator('[data-device=phone] img').evaluate(el=>new URL(el.currentSrc).pathname)).toBe(route+'screens/540/control.webp');
+  });
+
+  test('A device without WebGL shows the authored screens in both languages',async({page})=>{
+    await page.addInitScript(()=>Object.defineProperty(window,'WebGL2RenderingContext',{value:undefined}));
+    const viewer=[];
+    page.on('request',req=>{if(new URL(req.url()).pathname.endsWith('/devices.js'))viewer.push(req.url())});
+    for(const prefix of ['', '/en']){
+      await page.goto(prefix+route);
+      for(const device of ['phone','watch']){
+        const host=page.locator('[data-device='+device+']');
+        await host.scrollIntoViewIfNeeded();
+        await expect(host).toHaveClass(/fallback/);
+        const still=host.locator('img');
+        await still.evaluate(el=>el.decode());
+        await expect(still).toBeVisible();
+        expect(await still.evaluate(el=>el.currentSrc.includes('/screens/'))).toBe(true);
+        await expect(host.locator('.loading')).toBeHidden();
+      }
+      await expect(page.locator('#motion')).toBeHidden();
+      await expect(page.locator('#watch-motion')).toBeHidden();
+    }
+    expect(viewer).toEqual([]);
+  });
+
+  test('Façade comparison opens the original after a responsive preview',async({page})=>{
+    await page.goto('/projects/shcherbinka-facade/');
+    const panel=page.locator('.wall-survey .study-compare:visible');
+    const previews=await panel.locator('.compare-stack img').evaluateAll(async images=>{
+      await Promise.all(images.map(i=>i.decode()));
+      return images.map(i=>[i.currentSrc,i.src]);
+    });
+    expect(previews).toHaveLength(2);
+    // Only the foreground picture may be clipped. An img after <source> is also a second child.
+    const layers=panel.locator('.compare-stack picture');
+    const slider=panel.locator('input');
+    for (const x of [0,44,100]) {
+      await slider.fill(String(x));
+      await expect(layers.first()).toHaveCSS('clip-path','none');
+      await expect(layers.last()).toHaveCSS('clip-path',new RegExp((100-x)+'%'));
+      for(const img of await layers.locator('img').all())await expect(img).toHaveCSS('clip-path','none');
+    }
+    for(const [small,full] of previews){
+      expect(small).toMatch(/-w\d+\.avif$/);
+      expect(full).toMatch(/\.webp$/);
+      expect(small).not.toBe(full);
+    }
+    const original=panel.locator('[data-zoom]').first();
+    const src=await original.getAttribute('data-zoom');
+    await original.click();
+    const full=page.locator('.folio-lightbox:visible img');
+    await expect(full).toHaveAttribute('src',src);
+    await full.evaluate(el=>el.decode());
+    await page.keyboard.press('Escape');
+    await expect(original).toBeFocused();
+  });
+});

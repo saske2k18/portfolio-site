@@ -7,7 +7,7 @@ const mediaDir = path.join(publicDir, 'media');
 const projects = JSON.parse(fs.readFileSync(path.join(publicDir, 'data', 'projects.json'), 'utf8'));
 const markup = projects.map(p => path.join(publicDir, 'projects', p.id, 'index.html'))
   .filter(file => fs.existsSync(file)).map(file => fs.readFileSync(file, 'utf8')).join('\n');
-const serialized = JSON.stringify(projects) + JSON.stringify(markup.match(/\/media\/[^"'<>\\\s,?#]+\.(?:webp|pdf|mp4|webm|png|jpe?g|svg|glb)\b/giu) || []);
+const serialized = JSON.stringify(projects) + JSON.stringify(markup.match(/\/media\/[^"'<>\\\s,?#]+\.(?:webp|avif|pdf|mp4|webm|png|jpe?g|svg|glb)\b/giu) || []);
 const requiredStaticMedia = [
   ...['210835', '210843', '210902', '210917', '210941', '211037', '211140', '211201'].map((time) => `vniizht-${time}.webp`),
   'vniizht-catalog.pdf',

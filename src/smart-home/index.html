@@ -25,7 +25,7 @@
   </div>
   <div class="device-model">
    <div class="device-canvas" data-device="phone">
-    <img class="device-fallback" src="{{base}}control.webp" alt="{{Карта устройств в разделе управления|Device cards on the control screen}}">
+    <img class="device-fallback" fetchpriority="high" {{phonePoster}} alt="{{Карта устройств в разделе управления|Device cards on the control screen}}">
     <span class="loading">{{Загружается модель телефона…|Loading the phone…}}</span>
    </div>
    <div class="hero-caption">
@@ -42,8 +42,8 @@
    <p>{{Пустая схема требует знания всех блоков. Поэтому в библиотеке есть десять готовых сценариев. В «Вечернем фильме» уже связаны лампа и шторы. Можно начать с замены одного значения.|A blank canvas assumes you know every block. The library offers ten starting points. Movie Night already links the lights and curtains, so a first edit can be as small as changing one value.}}</p>
   </div>
   <div class="two-screens">
-   <figure><img src="{{home}}" width="579" height="1206" alt="{{Карточки чайника, лампы и розетки. Настройка сценариев находится справа сверху.|Kettle, lamp and socket cards with the routine editor at the top right.}}"><figcaption>{{Команда устройству|Device controls}}</figcaption></figure>
-   <figure><img src="{{library}}" width="579" height="1206" alt="{{Список готовых сценариев и кнопка создания нового|Routine templates with a button to create a new one}}"><figcaption>{{Шаблоны сценариев|Routine templates}}</figcaption></figure>
+   <figure><img loading="lazy" src="{{home}}" width="579" height="1206" alt="{{Карточки чайника, лампы и розетки. Настройка сценариев находится справа сверху.|Kettle, lamp and socket cards with the routine editor at the top right.}}"><figcaption>{{Команда устройству|Device controls}}</figcaption></figure>
+   <figure><img loading="lazy" src="{{library}}" width="579" height="1206" alt="{{Список готовых сценариев и кнопка создания нового|Routine templates with a button to create a new one}}"><figcaption>{{Шаблоны сценариев|Routine templates}}</figcaption></figure>
   </div>
  </section>
  <section id="scenario" class="scenario pad">
@@ -81,7 +81,7 @@
   </div>
  </section>
  <figure class="walkthrough pad">
-  <video controls playsinline preload="none" width="1440" height="810" poster="{{poster}}" src="{{video}}" aria-label="{{Обзор декабрьского прототипа|December prototype walkthrough}}"><track kind="captions" src="/captions/smart-home-{{lang}}.vtt" srclang="{{lang}}" label="{{Русский|English}}" default></video>
+  <video controls playsinline loading="lazy" preload="none" width="1440" height="810" poster="{{poster}}" src="{{video}}" aria-label="{{Обзор декабрьского прототипа|December prototype walkthrough}}"><track kind="captions" src="/captions/smart-home-{{lang}}.vtt" srclang="{{lang}}" label="{{Русский|English}}" default></video>
   <figcaption>{{Фрагмент демонстрации · 46 секунд · декабрь 2026|Walkthrough excerpt · 46 seconds · December 2026}}</figcaption>
  </figure>
  <section id="modes" class="modes pad">
@@ -91,17 +91,17 @@
    <p>{{В ранней версии я разделил повседневные команды, историю и длительные настройки. У переключателя режимов одно место на всех трёх экранах, а содержание под ним меняется.|I separated everyday controls, activity history and long-term settings in the early design. The mode selector stays in one place while the content below it changes.}}</p>
   </div>
   <div class="phone-line" role="region" aria-label="{{Управление, мониторинг и настройка|Controls, monitoring and settings}}">
-   <figure><figcaption><b>{{Управление|Controls}}</b>{{Включить лампу и увидеть яркость|Turn on a light and check brightness}}</figcaption><div class="phone"><img loading="lazy" src="{{base}}control.webp" alt="{{Избранные устройства с показателями|Device cards with current readings}}"></div></figure>
-   <figure><figcaption><b>{{Мониторинг|Monitoring}}</b>{{Сопоставить график и уведомления|Compare usage with notifications}}</figcaption><div class="phone"><img loading="lazy" src="{{base}}monitor.webp" alt="{{График энергопотребления над историей|Energy chart above the activity log}}"></div></figure>
-   <figure><figcaption><b>{{Настройка|Settings}}</b>{{Задать время работы чайника|Set the kettle’s operating hours}}</figcaption><div class="phone"><img loading="lazy" src="{{base}}settings.webp" alt="{{Параметры активности умного чайника|The smart kettle schedule}}"></div></figure>
+   <figure><figcaption><b>{{Управление|Controls}}</b>{{Включить лампу и увидеть яркость|Turn on a light and check brightness}}</figcaption><div class="phone"><img loading="lazy" {{controlsScreen}} alt="{{Избранные устройства с показателями|Device cards with current readings}}"></div></figure>
+   <figure><figcaption><b>{{Мониторинг|Monitoring}}</b>{{Сопоставить график и уведомления|Compare usage with notifications}}</figcaption><div class="phone"><img loading="lazy" {{monitorScreen}} alt="{{График энергопотребления над историей|Energy chart above the activity log}}"></div></figure>
+   <figure><figcaption><b>{{Настройка|Settings}}</b>{{Задать время работы чайника|Set the kettle’s operating hours}}</figcaption><div class="phone"><img loading="lazy" {{settingsScreen}} alt="{{Параметры активности умного чайника|The smart kettle schedule}}"></div></figure>
   </div>
  </section>
  <section id="device" class="device pad">
-  <figure class="device-whole"><div class="phone"><img loading="lazy" src="{{base}}kettle.webp" alt="{{Экран чайника с уровнем воды, временем работы и температурой|Kettle details with water level, schedule and temperature}}"></div></figure>
+  <figure class="device-whole"><div class="phone"><img loading="lazy" {{kettleScreen}} alt="{{Экран чайника с уровнем воды, временем работы и температурой|Kettle details with water level, schedule and temperature}}"></div></figure>
   <div class="device-detail">
    <h2>{{Что видно до нагрева|Before the kettle heats up}}</h2>
    <p>{{У чайника важно увидеть, сколько воды внутри. Я поставил уровень рядом с регулятором. В центре дуги крупно показана цель, под ней — текущая температура.|The amount of water matters before heating. I placed the level next to the dial. The large value is the target, with the current reading immediately below.}}</p>
-   <div class="crop"><img loading="lazy" src="{{base}}kettle.webp" alt="{{Уровень воды 35 %, цель 60 °C и расписание в нижней части экрана|35% water level, 60 °C target and operating schedule}}"></div>
+   <div class="crop"><img loading="lazy" {{kettleDetail}} alt="{{Уровень воды 35 %, цель 60 °C и расписание в нижней части экрана|35% water level, 60 °C target and operating schedule}}"></div>
    <p class="key">{{Тёмно-зелёные панели группируют показания, персиковый выделяет значения, фиолетовая кнопка сохраняет настройку.|Dark green panels group readings, peach highlights values and a purple button saves the setting.}}</p>
   </div>
  </section>
@@ -117,7 +117,7 @@
     <p id="watch-description">{{Слева уровень воды, справа температура. Значок в центре напоминает, каким устройством управляешь.|Water level is on the left and temperature on the right. The icon in the centre identifies the device.}}</p>
     <div class="watch-playback"><span id="watch-count">01 / 04</span><button id="watch-motion" type="button" hidden>{{Пауза|Pause}}</button></div>
    </div>
-   <div class="device-canvas" data-device="watch"><img class="device-fallback" loading="lazy" src="{{base}}watch-0.webp" alt="{{Экран часов со статусом чайника|Kettle status on the watch}}"><span class="loading">{{Загружается модель часов…|Loading the watch…}}</span></div>
+   <div class="device-canvas" data-device="watch"><img class="device-fallback" loading="lazy" {{watchPoster}} alt="{{Экран часов со статусом чайника|Kettle status on the watch}}"><span class="loading">{{Загружается модель часов…|Loading the watch…}}</span></div>
   </div>
  </section>
  {{recognition}}
@@ -128,5 +128,5 @@
  <div><a href="{{back}}">← {{Все проекты|All work}}</a><a href="{{next}}">{{nextTitle}} →</a></div>
 </footer>
 <script type="module" src="{{section-scroll.js}}"></script>
-<script type="module" src="{{devices.js}}"></script>
+<script type="module" src="{{boot.js}}" data-device-viewer="{{devices.js}}"></script>
 </body></html>

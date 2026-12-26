@@ -24,18 +24,28 @@ const seq={
 const poses={phone:[[.04,-.22,-.06,-.08,0],[.12,.36,.1,.16,.02],[-.08,-.36,-.14,-.16,.04],[.16,.2,.15,.06,0],[-.1,-.3,.07,-.12,.04],[.07,.34,-.1,.14,.02]],watch:[[.12,-.32,-.08,0,0],[.24,.36,.14,.12,.02],[-.12,-.38,.1,-.12,0],[.2,.2,-.18,.06,.03]]};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,ease=t=>t*t*t*(t*(t*6-15)+10);
 const HOLD=1.7, TRANSITION=2.2, CYCLE=HOLD+TRANSITION;
-async function mount(kind,host){
- if(!window.WebGL2RenderingContext) {host.classList.add('fallback');return;}
- const canvas=document.createElement('canvas');const context=canvas.getContext('webgl2',{alpha:true,antialias:true,powerPreference:'high-performance'});
- if(!context){host.classList.add('fallback');return;}
+export async function mount(kind,host,canvas,context){
  let r;try{r=new T.WebGLRenderer({canvas,context,antialias:true,alpha:true,powerPreference:'high-performance'});}catch{host.classList.add('fallback');return;}
  r.setPixelRatio(Math.min(Math.max(devicePixelRatio,1.5),2));r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1;r.shadowMap.enabled=false;r.shadowMap.type=T.VSMShadowMap;host.append(r.domElement);r.domElement.setAttribute('aria-label',kind==='phone'?(en?'Phone showing six screens':'Трёхмерный телефон со сменой экранов'):(en?'Watch showing four screens':'Трёхмерные часы с четырьмя экранами'));
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(31,1,.1,100);camera.position.set(0,0,14);camera.lookAt(0,0,0);
  const env=new RoomEnvironment(),pm=new T.PMREMGenerator(r);scene.environment=pm.fromScene(env,.025).texture;env.dispose();pm.dispose();scene.add(new T.HemisphereLight(0xffffff,0x4d5a52,1.1));
  const key=new T.DirectionalLight(0xfff1df,3.2);key.position.set(kind==='phone'?2:-4,kind==='phone'?9:6,kind==='phone'?6:8);scene.add(key);const edge=new T.DirectionalLight(0xe1edff,2.6);edge.position.set(5,-1,4);scene.add(edge);
- const model=await new GLTFLoader().loadAsync(media(kind+'-model.glb?v=3')),alignment=new T.Group(),pivot=new T.Group();alignment.rotation.x=Math.PI/2;alignment.add(model.scene);if(kind==='watch')alignment.position.z=1.2;pivot.add(alignment);scene.add(pivot);
+ const poster=host.querySelector('.device-fallback');
+ // The first frame doubles as the static fallback. Resolve the other frames in its directory.
+ const source=poster.currentSrc||poster.src;
+ const loader=new T.TextureLoader();
+ const [model,frames]=await Promise.all([
+  new GLTFLoader().loadAsync(media(kind+'-model.glb?v=3')),
+  Promise.all(seq[kind].map(async ([name,label,title,description])=>{
+   const tex=await loader.loadAsync(new URL(name,source).href);
+   tex.colorSpace=T.SRGBColorSpace;
+   tex.flipY=false;
+   tex.anisotropy=r.capabilities.getMaxAnisotropy();
+   return {tex,label,title,description};
+  }))
+ ]);
+ const alignment=new T.Group(),pivot=new T.Group();alignment.rotation.x=Math.PI/2;alignment.add(model.scene);if(kind==='watch')alignment.position.z=1.2;pivot.add(alignment);scene.add(pivot);
  let screen;model.scene.traverse(o=>{if(o.isMesh){o.castShadow=false;o.receiveShadow=false;if(o.name===(kind==='phone'?'PhoneScreen':'WatchScreen'))screen=o;if(kind==='watch'&&o.material.metalness>.5)o.material.envMapIntensity=1.25;}});
- const frames=await Promise.all(seq[kind].map(async row=>{const tex=await new T.TextureLoader().loadAsync(media(row[0]));tex.colorSpace=T.SRGBColorSpace;tex.flipY=false;tex.anisotropy=r.capabilities.getMaxAnisotropy();return{tex,label:row[1],title:row[2],description:row[3]};}));
  const blend={value:0},nextMap={value:frames[1].tex},mat=new T.MeshBasicMaterial({map:frames[0].tex,side:T.DoubleSide,toneMapped:false});
  mat.onBeforeCompile=s=>{s.uniforms.nextScreen=nextMap;s.uniforms.screenBlend=blend;s.fragmentShader='uniform sampler2D nextScreen;\nuniform float screenBlend;\n'+s.fragmentShader;s.fragmentShader=s.fragmentShader.replace('#include <map_fragment>','diffuseColor *= mix(texture2D(map, vMapUv), texture2D(nextScreen, vMapUv), screenBlend);');};screen.material=mat;
  let needsRender=true;
@@ -75,15 +85,3 @@ async function mount(kind,host){
   r.render(scene,camera);Object.assign(info,{triangles:r.info.render.triangles,blend:blend.value,elapsed,position:pivot.position.toArray(),rotation:pivot.quaternion.toArray()});
  }frame(performance.now());
 }
-const nearViewport=new IntersectionObserver(entries=>{
- for(const entry of entries){
-  if(!entry.isIntersecting)continue;
-  const host=entry.target;
-  nearViewport.unobserve(host);
-  mount(host.dataset.device,host).catch(()=>{
-   host.classList.add('fallback');
-   host.closest('section,header').querySelector('#motion,#watch-motion').hidden=true;
-  });
- }
-},{rootMargin:'700px'});
-document.querySelectorAll('.device-canvas').forEach(host=>nearViewport.observe(host));

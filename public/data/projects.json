@@ -2972,7 +2972,21 @@
       },
       "/media/35ef74d84278-otr-gallery.webp": {
         "width": 2400,
-        "height": 1180
+        "height": 1180,
+        "variants": [
+          {
+            "url": "/media/35ef74d84278-otr-gallery-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/35ef74d84278-otr-gallery-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/35ef74d84278-otr-gallery-w1600.webp",
+            "width": 1600
+          }
+        ]
       },
       "/media/ede4d92d27a1-otr-end-w480.webp": {
         "width": 480,
@@ -3034,17 +3048,20 @@
           {
             "src": "/media/55115a1e8bab-campus-town.webp",
             "alt": "Осенняя панорама с депо, вокзалом и фасадом института",
-            "altEn": "Autumn view of the depot, station and institute"
+            "altEn": "Autumn view of the depot, station and institute",
+            "mobileWidth": 736
           },
           {
             "src": "/media/f7cefb79f8a5-campus-train.webp",
             "alt": "Красный состав на диагональном пути",
-            "altEn": "Red train on a diagonal track"
+            "altEn": "Red train on a diagonal track",
+            "mobileWidth": 736
           },
           {
             "src": "/media/1d22bbf15adf-campus-station.webp",
             "alt": "Фрагменты зданий перед поездом",
-            "altEn": "Buildings in front of the train"
+            "altEn": "Buildings in front of the train",
+            "mobileWidth": 736
           },
           {
             "src": "/media/cc77de023736-campus-depot.webp",
@@ -3403,6 +3420,10 @@
             "width": 480
           },
           {
+            "url": "/media/55115a1e8bab-campus-town-w736.webp",
+            "width": 736
+          },
+          {
             "url": "/media/55115a1e8bab-campus-town-w960.webp",
             "width": 960
           },
@@ -3421,6 +3442,10 @@
             "width": 480
           },
           {
+            "url": "/media/f7cefb79f8a5-campus-train-w736.webp",
+            "width": 736
+          },
+          {
             "url": "/media/f7cefb79f8a5-campus-train-w960.webp",
             "width": 960
           },
@@ -3437,6 +3462,10 @@
           {
             "url": "/media/1d22bbf15adf-campus-station-w480.webp",
             "width": 480
+          },
+          {
+            "url": "/media/1d22bbf15adf-campus-station-w736.webp",
+            "width": 736
           },
           {
             "url": "/media/1d22bbf15adf-campus-station-w960.webp",
@@ -4191,7 +4220,8 @@
           {
             "src": "/media/abf133351b7c-stone-court-tall-0.webp",
             "alt": "Светлая галька. Дорожка из плит STONE на газоне у террасы.",
-            "altEn": "Light pebble. A STONE path across the lawn to the porch."
+            "altEn": "Light pebble. A STONE path across the lawn to the porch.",
+            "mobileWidth": 736
           },
           {
             "src": "/media/e4ccb25999f9-stone-court-1.webp",
@@ -4201,7 +4231,8 @@
           {
             "src": "/media/101bf4fe7263-stone-court-tall-1.webp",
             "alt": "Графитовый серый. Дорожка из плит STONE на газоне у террасы.",
-            "altEn": "Graphite grey. A STONE path across the lawn to the porch."
+            "altEn": "Graphite grey. A STONE path across the lawn to the porch.",
+            "mobileWidth": 736
           },
           {
             "src": "/media/0340acddce7f-stone-court-2.webp",
@@ -4211,7 +4242,8 @@
           {
             "src": "/media/0a5aaf1b04d9-stone-court-tall-2.webp",
             "alt": "Чёрный сланец. Дорожка из плит STONE на газоне у террасы.",
-            "altEn": "Black slate. A STONE path across the lawn to the porch."
+            "altEn": "Black slate. A STONE path across the lawn to the porch.",
+            "mobileWidth": 736
           },
           {
             "src": "/media/5eb0586bd33b-stone-camera.webp",
@@ -4689,6 +4721,10 @@
             "width": 480
           },
           {
+            "url": "/media/abf133351b7c-stone-court-tall-0-w736.webp",
+            "width": 736
+          },
+          {
             "url": "/media/abf133351b7c-stone-court-tall-0-w960.webp",
             "width": 960
           }
@@ -4721,6 +4757,10 @@
             "width": 480
           },
           {
+            "url": "/media/101bf4fe7263-stone-court-tall-1-w736.webp",
+            "width": 736
+          },
+          {
             "url": "/media/101bf4fe7263-stone-court-tall-1-w960.webp",
             "width": 960
           }
@@ -4751,6 +4791,10 @@
           {
             "url": "/media/0a5aaf1b04d9-stone-court-tall-2-w480.webp",
             "width": 480
+          },
+          {
+            "url": "/media/0a5aaf1b04d9-stone-court-tall-2-w736.webp",
+            "width": 736
           },
           {
             "url": "/media/0a5aaf1b04d9-stone-court-tall-2-w960.webp",
@@ -9278,7 +9322,8 @@
           {
             "src": "/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде.webp",
             "alt": "Отдельный рендер в лесном окружении",
-            "altEn": "A separate render in a forest setting"
+            "altEn": "A separate render in a forest setting",
+            "mobileWidth": 736
           }
         ]
       }
@@ -9291,6 +9336,11 @@
         "url": "/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w480.webp",
         "width": 480,
         "height": 269
+      },
+      {
+        "url": "/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w736.webp",
+        "width": 736,
+        "height": 412
       },
       {
         "url": "/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w960.webp",
@@ -9313,6 +9363,11 @@
             "url": "/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w480.webp",
             "width": 480,
             "height": 269
+          },
+          {
+            "url": "/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w736.webp",
+            "width": 736,
+            "height": 412
           },
           {
             "url": "/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w960.webp",
@@ -9581,6 +9636,10 @@
       "/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w480.webp": {
         "width": 480,
         "height": 269
+      },
+      "/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w736.webp": {
+        "width": 736,
+        "height": 412
       },
       "/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w960.webp": {
         "width": 960,
@@ -10084,22 +10143,26 @@
           {
             "src": "/media/fdbd1f2f8ba8-winter-night-city.webp",
             "alt": "Площадь с ёлкой, флажками и красной лентой",
-            "altEn": "The square with a tree, pennants and red ribbon"
+            "altEn": "The square with a tree, pennants and red ribbon",
+            "mobileWidth": 736
           },
           {
             "src": "/media/b011a16dbd64-winter-warm-city.webp",
             "alt": "Тёплые гирлянды и венки на фасаде",
-            "altEn": "Warm lights and wreaths on the façade"
+            "altEn": "Warm lights and wreaths on the façade",
+            "mobileWidth": 736
           },
           {
             "src": "/media/b7b5436513eb-winter-ice-city.webp",
             "alt": "Серебристая ель и крупные снежинки",
-            "altEn": "A silver tree and large snowflakes"
+            "altEn": "A silver tree and large snowflakes",
+            "mobileWidth": 736
           },
           {
             "src": "/media/55115a1e8bab-campus-town.webp",
             "alt": "Исходная осенняя панорама",
-            "altEn": "The original autumn panorama"
+            "altEn": "The original autumn panorama",
+            "mobileWidth": 736
           }
         ],
         "notes": [
@@ -10256,6 +10319,11 @@
         "height": 216
       },
       {
+        "url": "/media/b011a16dbd64-winter-warm-city-w736.webp",
+        "width": 736,
+        "height": 331
+      },
+      {
         "url": "/media/b011a16dbd64-winter-warm-city-w960.webp",
         "width": 960,
         "height": 432
@@ -10278,6 +10346,11 @@
             "height": 216
           },
           {
+            "url": "/media/b011a16dbd64-winter-warm-city-w736.webp",
+            "width": 736,
+            "height": 331
+          },
+          {
             "url": "/media/b011a16dbd64-winter-warm-city-w960.webp",
             "width": 960,
             "height": 432
@@ -10298,6 +10371,10 @@
             "width": 480
           },
           {
+            "url": "/media/fdbd1f2f8ba8-winter-night-city-w736.webp",
+            "width": 736
+          },
+          {
             "url": "/media/fdbd1f2f8ba8-winter-night-city-w960.webp",
             "width": 960
           },
@@ -10316,6 +10393,10 @@
             "width": 480
           },
           {
+            "url": "/media/b7b5436513eb-winter-ice-city-w736.webp",
+            "width": 736
+          },
+          {
             "url": "/media/b7b5436513eb-winter-ice-city-w960.webp",
             "width": 960
           },
@@ -10332,6 +10413,10 @@
           {
             "url": "/media/55115a1e8bab-campus-town-w480.webp",
             "width": 480
+          },
+          {
+            "url": "/media/55115a1e8bab-campus-town-w736.webp",
+            "width": 736
           },
           {
             "url": "/media/55115a1e8bab-campus-town-w960.webp",
@@ -10624,6 +10709,10 @@
       "/media/b011a16dbd64-winter-warm-city-w480.webp": {
         "width": 480,
         "height": 216
+      },
+      "/media/b011a16dbd64-winter-warm-city-w736.webp": {
+        "width": 736,
+        "height": 331
       },
       "/media/b011a16dbd64-winter-warm-city-w960.webp": {
         "width": 960,
@@ -12795,7 +12884,8 @@
             "src": "/media/f3f844b9dadf-gravity-orb.webp",
             "alt": "Пролёт мимо планеты с малиновыми и синими потоками",
             "altEn": "A flyby of a planet covered in blue and crimson currents",
-            "video": "/media/a882424a5ae8-gravity-orb.mp4"
+            "video": "/media/a882424a5ae8-gravity-orb.mp4",
+            "posterWidth": 1280
           },
           {
             "src": "/media/10ba566aca6b-gravity-time.webp",
@@ -12951,6 +13041,10 @@
           {
             "url": "/media/f3f844b9dadf-gravity-orb-w960.webp",
             "width": 960
+          },
+          {
+            "url": "/media/f3f844b9dadf-gravity-orb-w1280.webp",
+            "width": 1280
           },
           {
             "url": "/media/f3f844b9dadf-gravity-orb-w1600.webp",
@@ -13330,6 +13424,7 @@
         ]
       }
     ],
+    "archiveImage": "/media/9c1409711574-feed-transport-2.webp",
     "coverWidth": 1396,
     "coverHeight": 1127,
     "coverVariants": [
@@ -15462,6 +15557,7 @@
         29
       ]
     },
+    "archiveImage": "/media/c639ac992230-motion-duet-young.webp",
     "coverWidth": 1024,
     "coverHeight": 1024,
     "coverVariants": [
@@ -16125,22 +16221,30 @@
           {
             "src": "/media/2ef632071856-wall-approach-photo.webp",
             "alt": "До отделки, со стороны флагштоков",
-            "altEn": "Site photo seen from the flagpoles"
+            "altEn": "Site photo seen from the flagpoles",
+            "mobileWidth": 736,
+            "pairedPreview": true
           },
           {
             "src": "/media/399f7782123e-wall-approach-scheme.webp",
             "alt": "Светлые панели и тёмный угол",
-            "altEn": "Light cladding with a dark return"
+            "altEn": "Light cladding with a dark return",
+            "mobileWidth": 736,
+            "pairedPreview": true
           },
           {
             "src": "/media/bc444043f9a7-wall-windows-photo.webp",
             "alt": "Кирпичная стена вдоль витража",
-            "altEn": "Brick wall above the glazing"
+            "altEn": "Brick wall above the glazing",
+            "mobileWidth": 736,
+            "pairedPreview": true
           },
           {
             "src": "/media/729e4f306530-wall-windows-scheme.webp",
             "alt": "Ряд окон и тёмные корзины",
-            "altEn": "Windows and dark equipment screens"
+            "altEn": "Windows and dark equipment screens",
+            "mobileWidth": 736,
+            "pairedPreview": true
           }
         ]
       },
@@ -16177,7 +16281,8 @@
           {
             "src": "/media/f12b920b4e9c-wall-approach-clear.webp",
             "alt": "Вариант с прозрачным витражом",
-            "altEn": "Option with uninterrupted glazing"
+            "altEn": "Option with uninterrupted glazing",
+            "mobileWidth": 736
           },
           {
             "src": "/media/729e4f306530-wall-windows-scheme.webp",
@@ -16187,7 +16292,8 @@
           {
             "src": "/media/155b21d14564-wall-windows-clear.webp",
             "alt": "Остекление со стороны газона",
-            "altEn": "Glazing seen from the lawn"
+            "altEn": "Glazing seen from the lawn",
+            "mobileWidth": 736
           }
         ]
       },
@@ -16222,6 +16328,11 @@
         "height": 360
       },
       {
+        "url": "/media/f12b920b4e9c-wall-approach-clear-w736.webp",
+        "width": 736,
+        "height": 552
+      },
+      {
         "url": "/media/f12b920b4e9c-wall-approach-clear-w960.webp",
         "width": 960,
         "height": 720
@@ -16239,6 +16350,11 @@
             "height": 360
           },
           {
+            "url": "/media/f12b920b4e9c-wall-approach-clear-w736.webp",
+            "width": 736,
+            "height": 552
+          },
+          {
             "url": "/media/f12b920b4e9c-wall-approach-clear-w960.webp",
             "width": 960,
             "height": 720
@@ -16254,12 +16370,34 @@
             "width": 480
           },
           {
+            "url": "/media/2ef632071856-wall-approach-photo-w736.webp",
+            "width": 736
+          },
+          {
             "url": "/media/2ef632071856-wall-approach-photo-w960.webp",
             "width": 960
           },
           {
             "url": "/media/2ef632071856-wall-approach-photo-w1600.webp",
             "width": 1600
+          }
+        ],
+        "avif": [
+          {
+            "url": "/media/2ef632071856-wall-approach-photo-w480.avif",
+            "width": 480
+          },
+          {
+            "url": "/media/2ef632071856-wall-approach-photo-w736.avif",
+            "width": 736
+          },
+          {
+            "url": "/media/2ef632071856-wall-approach-photo-w960.avif",
+            "width": 960
+          },
+          {
+            "url": "/media/2ef632071856-wall-approach-photo-w1280.avif",
+            "width": 1280
           }
         ]
       },
@@ -16272,8 +16410,30 @@
             "width": 480
           },
           {
+            "url": "/media/399f7782123e-wall-approach-scheme-w736.webp",
+            "width": 736
+          },
+          {
             "url": "/media/399f7782123e-wall-approach-scheme-w960.webp",
             "width": 960
+          }
+        ],
+        "avif": [
+          {
+            "url": "/media/399f7782123e-wall-approach-scheme-w480.avif",
+            "width": 480
+          },
+          {
+            "url": "/media/399f7782123e-wall-approach-scheme-w736.avif",
+            "width": 736
+          },
+          {
+            "url": "/media/399f7782123e-wall-approach-scheme-w960.avif",
+            "width": 960
+          },
+          {
+            "url": "/media/399f7782123e-wall-approach-scheme-w1280.avif",
+            "width": 1280
           }
         ]
       },
@@ -16286,12 +16446,34 @@
             "width": 480
           },
           {
+            "url": "/media/bc444043f9a7-wall-windows-photo-w736.webp",
+            "width": 736
+          },
+          {
             "url": "/media/bc444043f9a7-wall-windows-photo-w960.webp",
             "width": 960
           },
           {
             "url": "/media/bc444043f9a7-wall-windows-photo-w1600.webp",
             "width": 1600
+          }
+        ],
+        "avif": [
+          {
+            "url": "/media/bc444043f9a7-wall-windows-photo-w480.avif",
+            "width": 480
+          },
+          {
+            "url": "/media/bc444043f9a7-wall-windows-photo-w736.avif",
+            "width": 736
+          },
+          {
+            "url": "/media/bc444043f9a7-wall-windows-photo-w960.avif",
+            "width": 960
+          },
+          {
+            "url": "/media/bc444043f9a7-wall-windows-photo-w1280.avif",
+            "width": 1280
           }
         ]
       },
@@ -16304,8 +16486,30 @@
             "width": 480
           },
           {
+            "url": "/media/729e4f306530-wall-windows-scheme-w736.webp",
+            "width": 736
+          },
+          {
             "url": "/media/729e4f306530-wall-windows-scheme-w960.webp",
             "width": 960
+          }
+        ],
+        "avif": [
+          {
+            "url": "/media/729e4f306530-wall-windows-scheme-w480.avif",
+            "width": 480
+          },
+          {
+            "url": "/media/729e4f306530-wall-windows-scheme-w736.avif",
+            "width": 736
+          },
+          {
+            "url": "/media/729e4f306530-wall-windows-scheme-w960.avif",
+            "width": 960
+          },
+          {
+            "url": "/media/729e4f306530-wall-windows-scheme-w1280.avif",
+            "width": 1280
           }
         ]
       },
@@ -16316,6 +16520,10 @@
           {
             "url": "/media/155b21d14564-wall-windows-clear-w480.webp",
             "width": 480
+          },
+          {
+            "url": "/media/155b21d14564-wall-windows-clear-w736.webp",
+            "width": 736
           },
           {
             "url": "/media/155b21d14564-wall-windows-clear-w960.webp",
@@ -16350,6 +16558,10 @@
       "/media/f12b920b4e9c-wall-approach-clear-w480.webp": {
         "width": 480,
         "height": 360
+      },
+      "/media/f12b920b4e9c-wall-approach-clear-w736.webp": {
+        "width": 736,
+        "height": 552
       },
       "/media/f12b920b4e9c-wall-approach-clear-w960.webp": {
         "width": 960,
@@ -18650,6 +18862,7 @@
         "type": "gallery"
       }
     ],
+    "archiveImage": "/media/45332ba48197-railway.webp",
     "coverWidth": 2400,
     "coverHeight": 1076,
     "coverVariants": [

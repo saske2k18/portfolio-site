@@ -17,7 +17,7 @@
 .study-compare {display:grid;gap:12px;min-width:0}
 .compare-stack {display:grid;position:relative;isolation:isolate;overflow:hidden}
 .compare-stack img {display:block;grid-area:1/1;width:100%;min-width:0;height:auto;pointer-events:none}
-.compare-stack img:nth-child(2) {clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.compare-stack > :is(img,picture):nth-child(2) {clip-path:inset(0 calc(100% - var(--split)) 0 0)}
 .compare-stack input {appearance:none;margin:0;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .compare-stack input::-webkit-slider-thumb {appearance:none;width:1px;height:54px}
 .compare-stack input::-moz-range-thumb {width:1px;height:54px}

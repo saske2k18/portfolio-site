@@ -35,7 +35,7 @@ module.exports=function broadcast(ctx) {
       <div class="folio-brief"><p>${esc(e.task)}</p><p>${esc(e.role)}</p></div>
     </header>
     <section class="otr-room" aria-label="${t('Эфирная аппаратная','Production control room')}">
-      <div class="otr-wall" aria-hidden="true">${image({src:p.studio,alt:'',altEn:''},true,'100vw')}</div>
+      <div class="otr-wall" aria-hidden="true">${image({src:p.studio,alt:'',altEn:''},true,'(max-width:860px) 185vw, 100vw')}</div>
       ${studio}
     </section>
     <section class="otr-section otr-symbol">

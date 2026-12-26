@@ -1431,17 +1431,20 @@
           {
             "src": "/uploads/portfolio-2026/campus-town.webp",
             "alt": "Осенняя панорама с депо, вокзалом и фасадом института",
-            "altEn": "Autumn view of the depot, station and institute"
+            "altEn": "Autumn view of the depot, station and institute",
+            "mobileWidth": 736
           },
           {
             "src": "/uploads/portfolio-2026/campus-train.png",
             "alt": "Красный состав на диагональном пути",
-            "altEn": "Red train on a diagonal track"
+            "altEn": "Red train on a diagonal track",
+            "mobileWidth": 736
           },
           {
             "src": "/uploads/portfolio-2026/campus-station.png",
             "alt": "Фрагменты зданий перед поездом",
-            "altEn": "Buildings in front of the train"
+            "altEn": "Buildings in front of the train",
+            "mobileWidth": 736
           },
           {
             "src": "/uploads/portfolio-2026/campus-depot.png",
@@ -1985,7 +1988,8 @@
           {
             "src": "/uploads/portfolio-2026/stone-court-tall-0.png",
             "alt": "Светлая галька. Дорожка из плит STONE на газоне у террасы.",
-            "altEn": "Light pebble. A STONE path across the lawn to the porch."
+            "altEn": "Light pebble. A STONE path across the lawn to the porch.",
+            "mobileWidth": 736
           },
           {
             "src": "/uploads/portfolio-2026/stone-court-1.png",
@@ -1995,7 +1999,8 @@
           {
             "src": "/uploads/portfolio-2026/stone-court-tall-1.png",
             "alt": "Графитовый серый. Дорожка из плит STONE на газоне у террасы.",
-            "altEn": "Graphite grey. A STONE path across the lawn to the porch."
+            "altEn": "Graphite grey. A STONE path across the lawn to the porch.",
+            "mobileWidth": 736
           },
           {
             "src": "/uploads/portfolio-2026/stone-court-2.png",
@@ -2005,7 +2010,8 @@
           {
             "src": "/uploads/portfolio-2026/stone-court-tall-2.png",
             "alt": "Чёрный сланец. Дорожка из плит STONE на газоне у террасы.",
-            "altEn": "Black slate. A STONE path across the lawn to the porch."
+            "altEn": "Black slate. A STONE path across the lawn to the porch.",
+            "mobileWidth": 736
           },
           {
             "src": "/uploads/portfolio-2026/stone-camera.png",
@@ -4348,7 +4354,8 @@
           {
             "src": "/uploads/проект кобра/превью и финальный рендер в среде.png",
             "alt": "Отдельный рендер в лесном окружении",
-            "altEn": "A separate render in a forest setting"
+            "altEn": "A separate render in a forest setting",
+            "mobileWidth": 736
           }
         ]
       }
@@ -4620,22 +4627,26 @@
           {
             "src": "/uploads/portfolio-2026/winter-night-city.png",
             "alt": "Площадь с ёлкой, флажками и красной лентой",
-            "altEn": "The square with a tree, pennants and red ribbon"
+            "altEn": "The square with a tree, pennants and red ribbon",
+            "mobileWidth": 736
           },
           {
             "src": "/uploads/portfolio-2026/winter-warm-city.png",
             "alt": "Тёплые гирлянды и венки на фасаде",
-            "altEn": "Warm lights and wreaths on the façade"
+            "altEn": "Warm lights and wreaths on the façade",
+            "mobileWidth": 736
           },
           {
             "src": "/uploads/portfolio-2026/winter-ice-city.png",
             "alt": "Серебристая ель и крупные снежинки",
-            "altEn": "A silver tree and large snowflakes"
+            "altEn": "A silver tree and large snowflakes",
+            "mobileWidth": 736
           },
           {
             "src": "/uploads/portfolio-2026/campus-town.webp",
             "alt": "Исходная осенняя панорама",
-            "altEn": "The original autumn panorama"
+            "altEn": "The original autumn panorama",
+            "mobileWidth": 736
           }
         ],
         "notes": [
@@ -5718,7 +5729,8 @@
             "src": "/uploads/portfolio-2026/gravity-orb.png",
             "alt": "Пролёт мимо планеты с малиновыми и синими потоками",
             "altEn": "A flyby of a planet covered in blue and crimson currents",
-            "video": "/uploads/portfolio-2026/gravity-orb.mp4"
+            "video": "/uploads/portfolio-2026/gravity-orb.mp4",
+            "posterWidth": 1280
           },
           {
             "src": "/uploads/portfolio-2026/gravity-time.png",
@@ -6111,7 +6123,8 @@
           }
         ]
       }
-    ]
+    ],
+    "archiveImage": "/uploads/portfolio-2026/feed-transport-2.png"
   },
   {
     "id": "social-motion-collection",
@@ -7826,7 +7839,8 @@
         8,
         29
       ]
-    }
+    },
+    "archiveImage": "/uploads/portfolio-2026/motion-duet-young.png"
   },
   {
     "id": "shcherbinka-facade",
@@ -7867,22 +7881,30 @@
           {
             "src": "/uploads/portfolio-2026/wall-approach-photo.jpg",
             "alt": "До отделки, со стороны флагштоков",
-            "altEn": "Site photo seen from the flagpoles"
+            "altEn": "Site photo seen from the flagpoles",
+            "mobileWidth": 736,
+            "pairedPreview": true
           },
           {
             "src": "/uploads/portfolio-2026/wall-approach-scheme.png",
             "alt": "Светлые панели и тёмный угол",
-            "altEn": "Light cladding with a dark return"
+            "altEn": "Light cladding with a dark return",
+            "mobileWidth": 736,
+            "pairedPreview": true
           },
           {
             "src": "/uploads/portfolio-2026/wall-windows-photo.jpg",
             "alt": "Кирпичная стена вдоль витража",
-            "altEn": "Brick wall above the glazing"
+            "altEn": "Brick wall above the glazing",
+            "mobileWidth": 736,
+            "pairedPreview": true
           },
           {
             "src": "/uploads/portfolio-2026/wall-windows-scheme.png",
             "alt": "Ряд окон и тёмные корзины",
-            "altEn": "Windows and dark equipment screens"
+            "altEn": "Windows and dark equipment screens",
+            "mobileWidth": 736,
+            "pairedPreview": true
           }
         ]
       },
@@ -7919,7 +7941,8 @@
           {
             "src": "/uploads/portfolio-2026/wall-approach-clear.png",
             "alt": "Вариант с прозрачным витражом",
-            "altEn": "Option with uninterrupted glazing"
+            "altEn": "Option with uninterrupted glazing",
+            "mobileWidth": 736
           },
           {
             "src": "/uploads/portfolio-2026/wall-windows-scheme.png",
@@ -7929,7 +7952,8 @@
           {
             "src": "/uploads/portfolio-2026/wall-windows-clear.png",
             "alt": "Остекление со стороны газона",
-            "altEn": "Glazing seen from the lawn"
+            "altEn": "Glazing seen from the lawn",
+            "mobileWidth": 736
           }
         ]
       },
@@ -9081,7 +9105,8 @@
         ],
         "type": "gallery"
       }
-    ]
+    ],
+    "archiveImage": "/uploads/social-motion/railway.jpg"
   },
   {
     "id": "discount-finder",

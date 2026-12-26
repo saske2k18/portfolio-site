@@ -66,6 +66,10 @@ a {text-decoration:none}
 .work-tile a {display:block}
 .work-cover {aspect-ratio:16/10}
 .work-cover img {height:100%;object-fit:cover}
+#work-social-graphics .work-cover img {object-position:right center}
+#work-social-motion-collection .work-cover {display:grid;place-items:center;background:#f4bd45}
+#work-social-motion-collection .work-cover img {width:90%;height:auto;object-fit:contain;rotate:-4deg;box-shadow:0 7px 22px #50230030}
+#work-railway-scenes .work-cover img {object-position:50% 77%}
 #work-ancient-gods .work-cover {background:#080808}
 #work-ancient-gods img,#work-discount-finder img {object-fit:contain}
 #work-discount-finder .work-cover {background:#103c2d}

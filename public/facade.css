@@ -13,6 +13,7 @@
 .wall-survey .study-choices button[aria-pressed=true]::before {background:currentColor}
 .wall-survey .study-panels {margin-top:0}
 .wall-survey .compare-stack {aspect-ratio:1.91;background:#d9d9d6}
+.wall-survey .compare-stack picture {position:absolute;inset:0;pointer-events:none}
 .wall-survey .compare-stack img {height:100%;object-fit:cover;object-position:top}
 .wall-survey .compare-handle {width:1px}
 .wall-survey .compare-handle i {background:var(--spot);color:white;box-shadow:0 2px 6px #0001}

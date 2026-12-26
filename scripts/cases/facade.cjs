@@ -1,14 +1,21 @@
 const {esc,num}=require('../layout.cjs');
 module.exports=function wall(ctx){
-  const {blocks,t,brief,image,label}=ctx;
+  const {blocks,t,brief,image,label,p}=ctx;
   const {heading,enlarge,tabs}=require('./controls.cjs')(ctx);
   const [approach,detail,glass,corner]=blocks;
   const names=[t('Со стороны флагов','Flagpoles'),t('Вдоль витража','Glazed wall')];
+  function view(a,eager){
+    const sizes='(max-width:620px) 100vw, 88vw';
+    const alternatives=p.imageMetadata[a.src].avif||[];
+    const set=alternatives.map(v=>esc(v.url)+' '+v.width+'w').join(', ');
+    const source=set?`<source type="image/avif" media="(max-width:620px)" sizes="100vw" srcset="${set}">`:'';
+    return `<picture>${source}${image(a,eager,sizes)}</picture>`;
+  }
   const survey=tabs(names.map((name,i)=>({name,i})),({i,name})=>{
     const [photo,proposal]=approach.assets.slice(i*2,i*2+2);
     return `<div class="study-compare" style="--split:44%">
         <div class="compare-stack">
-          ${image(proposal,i===0,'(max-width:760px) 100vw, 88vw')}${image(photo,i===0,'(max-width:760px) 100vw, 88vw')}
+          ${view(proposal,i===0)}${view(photo,i===0)}
           <span class="compare-handle" aria-hidden="true"><i>↔</i></span>
           <input type="range" min="0" max="100" step="1" value="44" aria-label="${t('Сравнить с фотографией','Compare with site photo')} · ${esc(name)}">
         </div>

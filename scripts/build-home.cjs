@@ -29,9 +29,16 @@ module.exports = function home(lang) {
     </a>
     <div class="split-preview-caption"><span>${esc(local(p.editorial,lang).context)}</span><a class="mobile-arrow" ${attrs(p)}>${t('Смотреть','Open')} ↗</a></div>
   </section>`).join('\n');
+  function tileImage(p) {
+    const src=p.archiveImage||p.coverImage;
+    const {width,height}=p.imageMetadata[src];
+    // Wider compositions fill a 16:10 tile, so the displayed width may exceed the box.
+    const scale=Math.max(1,width/height/1.6);
+    return img(p,src,'',`(max-width: 650px) ${Math.ceil(scale*90)}vw, ${Math.ceil(scale*43)}vw`);
+  }
   const archive = items.map(p=>`<article class="work-tile" data-groups="${group(p)}" id="work-${p.id}">
     <a ${attrs(p)}>
-      <div class="work-cover">${img(p,p.coverImage,'','(max-width: 650px) 90vw, 43vw')}</div>
+      <div class="work-cover">${tileImage(p)}</div>
       <div class="work-label"><h3>${title(p)}</h3><span aria-hidden="true">↗</span></div>
       <p>${category(p.category,lang)} · ${esc(local(p.editorial,lang).context)}</p>
     </a>
