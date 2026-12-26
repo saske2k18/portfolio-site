@@ -19,7 +19,7 @@ export function bindControls(root,on) {
       section.style.setProperty('--icon-width',button.dataset.iconSize+'px');
     });
   }
-  for(const set of root.querySelectorAll('.stone-reels')){
+  for(const set of root.querySelectorAll('.stone-reels,.gift-mugs')){
     let current=set.querySelector('[data-choice-panel]:not([hidden]) input');
     on(set,'selection',()=>{
       const next=set.querySelector('[data-choice-panel]:not([hidden]) input');
@@ -263,7 +263,10 @@ function bindFrameReaders(root,on) {
     let queued=null;
     const show=index=>{
       slider.value=String(Math.max(1,Math.min(index,count)));
-      display.textContent=slider.value.padStart(3,'0');
+      if(viewer.dataset.degrees){
+        display.textContent=(Number(slider.value)-1)*Number(viewer.dataset.degrees)+'°';
+        slider.setAttribute('aria-valuetext',display.textContent);
+      }else display.textContent=slider.value.padStart(3,'0');
       if(needle){
         const point=path.getItem(Number(slider.value)-1);
         const box=viewer.querySelector('svg').viewBox.baseVal;
@@ -287,6 +290,7 @@ function bindFrameReaders(root,on) {
     for(const cue of viewer.querySelectorAll('[data-frame-to]'))on(cue,'click',()=>select(Number(cue.dataset.frameTo)));
     for(const step of viewer.querySelectorAll('[data-jump]'))on(step,'click',()=>select(Number(slider.value)+Number(step.dataset.jump)));
     on(movie,'loadedmetadata',seek);
+    if(viewer.dataset.degrees)show(slider.value);
     const sync=()=>{if(queued===null&&!movie.seeking)show(1+Math.floor(movie.currentTime*fps+1e-4))};
     on(movie,'timeupdate',sync);
     on(movie,'seeked',sync);

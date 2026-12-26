@@ -2285,7 +2285,7 @@
     "category": "print",
     "date": "2025–2026",
     "client": "ВНИИЖТ · Упаковка и предметы",
-    "description": "Обложки с чертежами, подарочные наборы, упаковка и десять фигур для гирлянды.",
+    "description": "Чертежи на блокнотах, кружки «Эльбрус», значки и настольный календарь. Серия упаковок и световых фигур.",
     "coverImage": "/uploads/portfolio-2026/gift-grid.png",
     "secondary": [],
     "featured": false,
@@ -2293,17 +2293,17 @@
       "en": {
         "title": "Merchandise",
         "context": "VNIIZhT · Packaging and objects",
-        "summary": "Engineering drawings on notebooks, gift sets, packaging and ten ornaments for a string of lights.",
+        "summary": "Engineering notebooks, Elbrus mugs, badges and a desk calendar. Gift packaging and illuminated ornaments.",
         "task": "VNIIZhT needed a recognisable family of gifts. I used three motifs from the institute’s work and surroundings — its façade, the test track and equipment drawings.",
         "role": "I developed the graphics from scratch, adapted them to the shape of each object and prepared the production artwork.",
-        "result": "The deliverables include print and product graphics, packaging layouts and ten vector outlines for the lights. The objects shown here are visualisations."
+        "result": "I prepared product graphics, a twelve-month calendar, packaging artwork and ten vector outlines for the lights. The objects shown here are visualisations of these designs."
       },
       "title": "Сувенирная продукция",
       "context": "ВНИИЖТ · Упаковка и предметы",
-      "summary": "Обложки с чертежами, подарочные наборы, упаковка и десять фигур для гирлянды.",
+      "summary": "Чертежи на блокнотах, кружки «Эльбрус», значки и настольный календарь. Серия упаковок и световых фигур.",
       "task": "ВНИИЖТ нужна была серия подарков с узнаваемым рисунком. Я перенёс на предметы три мотива из жизни института — фасад, испытательное кольцо и чертежи оборудования.",
       "role": "Нарисовал графику с нуля, адаптировал её к форме каждого предмета и подготовил макеты для производства.",
-      "result": "Я подготовил макеты для печати и нанесения на предметы, развёртки упаковки и десять векторных контуров гирлянды. Здесь они показаны на визуализациях."
+      "result": "Я подготовил графику для нанесения на предметы, календарь на 12 месяцев, развёртки упаковки и десять векторных контуров гирлянды. Здесь по макетам сделаны предметные визуализации."
     },
     "blocks": [
       {
@@ -2500,6 +2500,203 @@
             "src": "/uploads/portfolio-2026/gift-lights-tall-off.png",
             "alt": "Контуры фигур без подсветки",
             "altEn": "Ornament outlines with the lights off"
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "title": "Когда диаметр вдвое меньше",
+        "text": "На значке 50 мм помещаются и колёса, и лицо поезда. На значке 25 мм я оставил контур кабины и красную надпись на светлом поле. В обоих вариантах год основания стоит под названием.",
+        "en": {
+          "title": "Half the diameter",
+          "text": "The 50 mm badge has room for the wheels and the train’s face. On the 25 mm version I kept the cab outline and red lettering on a light ground. Both designs place the founding year beneath the name."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/gift-pins.png",
+            "alt": "Значки диаметром 50 и 25 мм в одном масштабе",
+            "altEn": "The 50 mm and 25 mm badges at the same scale"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-enamel.png",
+            "alt": "Малый значок с силуэтом поезда и датой основания",
+            "altEn": "The smaller badge with a train silhouette and founding year"
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "title": "Как обойти ручку",
+        "text": "Для проекта «Эльбрус» я сделал две развёртки. На белой кружке повторил знак с двух сторон, чтобы его было видно в любой руке. На чёрной протянул линии графика от одного края до другого. Даты 2026 и 2027 стоят напротив ручки.",
+        "en": {
+          "title": "Working around the handle",
+          "text": "I made two wraps for the Elbrus project. The white mug repeats the mark on both sides so it faces out in either hand. On the black mug the lines of a timetable run across the surface. The two years sit opposite the handle."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/gift-turn-white.png",
+            "alt": "Поворот белой кружки с двумя блоками пиктограмм",
+            "altEn": "The white mug with two panels of icons",
+            "video": "/uploads/portfolio-2026/gift-turn-white.mp4"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-turn-black.png",
+            "alt": "Поворот чёрной кружки с графиком и тремя знаками",
+            "altEn": "The black mug with a timetable and three marks",
+            "video": "/uploads/portfolio-2026/gift-turn-black.mp4"
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "title": "Сетка на весь год",
+        "text": "В настольном календаре на 2026 год я закрепил дни недели в левой части листа. Выходные и праздники набраны красным. Справа каждый месяц появляется новая пиктограмма. Перелистните март и июнь, чтобы сравнить кольцо и прямой отрезок пути.",
+        "en": {
+          "title": "A grid for the year",
+          "text": "On the 2026 desk calendar the weekdays keep their positions on the left. Weekends and holidays appear in red. A different icon fills the right side each month. Compare the test loop in March with a straight section of track in June."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/vendor-calendar-13.png",
+            "alt": "Обложка · фрагменты фирменного узора",
+            "altEn": "Cover · details from the graphic pattern",
+            "month": "Обложка",
+            "monthEn": "Cover"
+          },
+          {
+            "src": "/uploads/portfolio-2026/vendor-calendar-1.png",
+            "alt": "Январь · атом",
+            "altEn": "January · atom",
+            "month": "Январь",
+            "monthEn": "January"
+          },
+          {
+            "src": "/uploads/portfolio-2026/vendor-calendar-2.png",
+            "alt": "Февраль · шестерня и контакты",
+            "altEn": "February · gear and contacts",
+            "month": "Февраль",
+            "monthEn": "February"
+          },
+          {
+            "src": "/uploads/portfolio-2026/vendor-calendar-3.png",
+            "alt": "Март · испытательное кольцо",
+            "altEn": "March · test loop",
+            "month": "Март",
+            "monthEn": "March"
+          },
+          {
+            "src": "/uploads/portfolio-2026/vendor-calendar-4.png",
+            "alt": "Апрель · микроскоп",
+            "altEn": "April · microscope",
+            "month": "Апрель",
+            "monthEn": "April"
+          },
+          {
+            "src": "/uploads/portfolio-2026/vendor-calendar-5.png",
+            "alt": "Май · рукопожатие",
+            "altEn": "May · handshake",
+            "month": "Май",
+            "monthEn": "May"
+          },
+          {
+            "src": "/uploads/portfolio-2026/vendor-calendar-6.png",
+            "alt": "Июнь · фрагмент пути",
+            "altEn": "June · track",
+            "month": "Июнь",
+            "monthEn": "June"
+          },
+          {
+            "src": "/uploads/portfolio-2026/vendor-calendar-7.png",
+            "alt": "Июль · мозг и цепи",
+            "altEn": "July · brain and circuits",
+            "month": "Июль",
+            "monthEn": "July"
+          },
+          {
+            "src": "/uploads/portfolio-2026/vendor-calendar-8.png",
+            "alt": "Август · четыре руки",
+            "altEn": "August · four hands",
+            "month": "Август",
+            "monthEn": "August"
+          },
+          {
+            "src": "/uploads/portfolio-2026/vendor-calendar-9.png",
+            "alt": "Сентябрь · документы и портфель",
+            "altEn": "September · documents and briefcase",
+            "month": "Сентябрь",
+            "monthEn": "September"
+          },
+          {
+            "src": "/uploads/portfolio-2026/vendor-calendar-10.png",
+            "alt": "Октябрь · поезд и календарь",
+            "altEn": "October · train and calendar",
+            "month": "Октябрь",
+            "monthEn": "October"
+          },
+          {
+            "src": "/uploads/portfolio-2026/vendor-calendar-11.png",
+            "alt": "Ноябрь · локомотив",
+            "altEn": "November · locomotive",
+            "month": "Ноябрь",
+            "monthEn": "November"
+          },
+          {
+            "src": "/uploads/portfolio-2026/vendor-calendar-12.png",
+            "alt": "Декабрь · фасад",
+            "altEn": "December · façade",
+            "month": "Декабрь",
+            "monthEn": "December"
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "title": "Ещё три носителя",
+        "text": "Для серии 2027 года я проверял, где линия пути может продолжаться и где её лучше обрезать.",
+        "en": {
+          "title": "Three more formats",
+          "text": "For the 2027 series I explored where the track could keep running and where it needed to stop."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/gift-kaleido.png",
+            "alt": "Две дуги пути на тёмном корпусе",
+            "altEn": "Two curved tracks around the dark casing"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-kaleido-red.png",
+            "alt": "Боковой рисунок на красном корпусе",
+            "altEn": "Side illustration on the red casing"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-darktrain.png",
+            "alt": "Стикер с поездом на тёмном поле",
+            "altEn": "Train sticker on a dark background"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-nose.png",
+            "alt": "Стикер по контуру кабины",
+            "altEn": "Sticker following the shape of the cab"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-trax.png",
+            "alt": "Рельсы в перспективе на прямоугольном стикере",
+            "altEn": "Perspective rails on a wide sticker"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-axle.png",
+            "alt": "Колесо и ось на квадратном стикере",
+            "altEn": "Wheel and axle on a square sticker"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-wrap-blue.png",
+            "alt": "Синяя обечайка с поездом",
+            "altEn": "Blue sleeve with a train"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gift-wrap-red.png",
+            "alt": "Красная обечайка с закруглением путей",
+            "altEn": "Red sleeve with a bend in the track"
           }
         ]
       }
