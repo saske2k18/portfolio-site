@@ -6833,6 +6833,65 @@
             "video": "/media/18bdeb31be5f-expo-invite.mp4"
           }
         ]
+      },
+      {
+        "type": "exhibit-map",
+        "title": "Что видно за фасадом",
+        "text": "Для экранной карты я оставил здания почти белыми. На этом фоне выделяются локомотивы, рабочие места и точки диагностики. Выберите участок, затем сравните общий вид с разрезом.",
+        "en": {
+          "title": "Behind the façades",
+          "text": "I kept the buildings almost white so the locomotives, workstations and test points stand out. Pick a location and switch between the exterior and the cutaway."
+        },
+        "assets": [
+          {
+            "src": "/media/671e13f1fa83-exhibit-park-1.webp",
+            "alt": "Макет городка с депо и испытательным кольцом",
+            "altEn": "Model town with a depot and test track"
+          },
+          {
+            "src": "/media/8d700077ef47-exhibit-park-7.webp",
+            "alt": "Рабочие места и подписи на карте выставки",
+            "altEn": "Cutaways and captions on the exhibition map"
+          }
+        ],
+        "places": [
+          [
+            "Депо",
+            "Depot",
+            843,
+            31,
+            502,
+            "За воротами депо я открыл зал с мониторами. Красные кресла и цистерны перед въездом вместе показывают, где следят за движением поездов.",
+            "I cut into the depot to reveal a bank of monitors. Red chairs inside and the tank cars at the entrance tie this room to train operations."
+          ],
+          [
+            "Главный корпус",
+            "Main building",
+            1772,
+            174,
+            527,
+            "У здания с колоннами я снял часть стены на верхнем этаже. Остались видны вывеска и фасад, поэтому небольшую комнату легко соотнести с корпусом.",
+            "I opened the upper floor of the columned building. The façade and sign stay in view, so the small room is easy to locate."
+          ],
+          [
+            "Вокзал",
+            "Station",
+            100,
+            555,
+            752,
+            "Кассы, пассажиры и турникеты находятся в одном разрезе. По силуэтам людей можно оценить масштаб зала и понять, где выход к платформе.",
+            "The ticket desks, passengers and gates share one cutaway. The figures give the hall a sense of scale and show where it leads to the platform."
+          ],
+          [
+            "Кольцо",
+            "Test track",
+            896,
+            266,
+            1080,
+            "Четыре неполадки я разнёс по пути. Подпись стоит над конкретным участком, а красное пятно под рельсом указывает, где искать дефект.",
+            "I spaced four faults along the track. Each label sits over its own section, with a red spot under the rail marking where to look."
+          ]
+        ]
       }
     ],
     "coverWidth": 1920,
@@ -7106,6 +7165,42 @@
           {
             "url": "/media/de2ebee6b061-expo-invite-w480.webp",
             "width": 480
+          }
+        ]
+      },
+      "/media/671e13f1fa83-exhibit-park-1.webp": {
+        "width": 2400,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/671e13f1fa83-exhibit-park-1-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/671e13f1fa83-exhibit-park-1-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/671e13f1fa83-exhibit-park-1-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/8d700077ef47-exhibit-park-7.webp": {
+        "width": 2400,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/8d700077ef47-exhibit-park-7-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/8d700077ef47-exhibit-park-7-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/8d700077ef47-exhibit-park-7-w1600.webp",
+            "width": 1600
           }
         ]
       },

@@ -3,7 +3,34 @@ const {esc}=require('../layout.cjs');
 module.exports=function exhibition(ctx) {
   const {brief,blocks,t,asset,image,label}=ctx;
   const {heading,enlarge,tabs}=require('./controls.cjs')(ctx);
-  const [stand,room,years,mark,invite]=blocks;
+  const [stand,room,years,mark,invite,map]=blocks;
+  const scene=(detail=false)=>map.assets.map((a,i)=>`<div data-park-view="${i}"${i?'':' hidden'}>${image(a,false,detail?'2400px':'(max-width:920px) 94vw,60vw',detail?'':label(a))}</div>`).join('');
+  const park=`<section class="expo-park">
+    ${heading(map,t('Макет выставочной карты','Exhibition map concept'))}
+    <div class="expo-park-tools">
+      <div role="group" aria-label="${t('Состояние макета','Map state')}">
+        <button type="button" aria-pressed="false" data-park-face="0">${t('Общий вид','Exterior')}</button>
+        <button type="button" aria-pressed="true" data-park-face="1">${t('В разрезе','Cutaway')}</button>
+      </div>
+      ${map.assets.map((a,i)=>`<button type="button" data-zoom="${esc(a.src)}" data-alt="${esc(label(a))}" data-park-view="${i}"${i?'':' hidden'}>${t('Вся карта','Full map')} ↗</button>`).join('')}
+    </div>
+    <div class="expo-park-focus">
+      <div class="expo-park-image">
+        ${scene()}
+        <i aria-hidden="true"></i>
+        <div role="group" aria-label="${t('Место на карте','Map location')}">
+          ${map.places.map(([ru,en,x,y,w],i)=>`<button data-park-zone="${i}" type="button" aria-label="${esc(t(ru,en))}" aria-pressed="${!i}" data-rect="${x} ${y} ${w}" style="left:${(x+w/2)/24}%;top:${(y+w/3)/10.8}%">${i+1}</button>`).join('')}
+        </div>
+      </div>
+      <figure class="expo-park-spot">
+        <div class="expo-park-lens" aria-hidden="true">${scene(true)}</div>
+        <figcaption aria-live="polite">
+          ${map.places.map(([ru,en,x,y,w,note,translation],i)=>`<div data-park-info="${i}"${i?' hidden':''}><h3>${esc(t(ru,en))}</h3><p>${esc(t(note,translation))}</p></div>`).join('')}
+        </figcaption>
+      </figure>
+    </div>
+    <a class="expo-park-link" href="${t('','/en')}/projects/vniizht-website/">${t('Как устроена карта для сайта','How the website map works')} ↗</a>
+  </section>`;
   const [sign,panels,reflections]=mark.assets;
   const names=[t('Витрины и VR','Showcases and VR'),t('Кресла и AR','Seats and AR')];
   const walk=[t('Слева','Left'),t('Прямо','Front'),t('Справа','Right')];
@@ -56,6 +83,7 @@ module.exports=function exhibition(ctx) {
       ${heading(room,t('Планировка с AR · 10 мест','AR layout · 10 seats'))}
       <div class="expo-room">${room.assets.map(a=>`<figure>${enlarge(a,false,'(max-width:650px) 92vw,43vw')}<figcaption>${esc(label(a))}</figcaption></figure>`).join('')}</div>
     </section>
+    ${park}
     <section class="expo-screen">
       ${heading(years,t('2025 / Экранная графика · 2816 × 512 пикселей','2025 / Screen graphics · 2816 × 512 pixels'))}
       <div data-clip-player class="expo-track">
