@@ -12,7 +12,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Архитектура. Готика","description":"От общего вида Кёльнского собора до одной опоры и вопроса о её назначении.","url":"https://shcherbinin.vercel.app/projects/gothic-architecture-interactive-app/","image":"https://shcherbinin.vercel.app/media/c2e68043df23-gothic-cover-preview-og.webp","inLanguage":"ru","creator":{"@type":"Person","@id":"https://shcherbinin.vercel.app/#person","name":"Даниил Щербинин","url":"https://shcherbinin.vercel.app/","sameAs":["https://t.me/Saske_2k18"],"jobTitle":"Мультимедийный дизайнер и арт-директор"},"genre":"3D"}</script>
-<link rel="stylesheet" href="/projects/gothic-architecture-interactive-app/style.css?v=dd911aa1bb7c">
+<link rel="preload" href="/projects/gothic-architecture-interactive-app/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/projects/gothic-architecture-interactive-app/style.css?v=101a85127a90">
 </head><body>
 <a class="skip" href="#anatomy">К содержанию</a>
 <div class="reading-progress" aria-hidden="true"></div>
@@ -22,12 +23,12 @@
 <div class="scene">
 <div class="scene-grid" aria-hidden="true"></div>
 <div class="scene-word" aria-hidden="true">GOTHIC</div>
-<figure class="cathedral"><img src="/media/14e1d7bd4c70-левое-правое-большое.webp" alt="Авторская визуализация Кёльнского собора в городской среде" fetchpriority="high"><figcaption>Кёльнский собор / Городская сцена в Unreal Engine 5</figcaption>
+<figure class="cathedral"><img src="/media/14e1d7bd4c70-левое-правое-большое.webp" srcset="/media/14e1d7bd4c70-левое-правое-большое-w320.webp 320w, /media/14e1d7bd4c70-левое-правое-большое-w480.webp 480w, /media/14e1d7bd4c70-левое-правое-большое-w720.webp 720w, /media/14e1d7bd4c70-левое-правое-большое-w960.webp 960w, /media/14e1d7bd4c70-левое-правое-большое-w1280.webp 1280w, /media/14e1d7bd4c70-левое-правое-большое-w1600.webp 1600w, /media/14e1d7bd4c70-левое-правое-большое.webp 2208w" sizes="(max-width:900px) 90vw, 50vw" alt="Авторская визуализация Кёльнского собора в городской среде" width="2208" height="1950" decoding="auto" fetchpriority="high"><figcaption>Кёльнский собор / Городская сцена в Unreal Engine 5</figcaption>
 </figure>
 <div class="floating-parts">
-<div class="part part-buttress"><img src="/projects/gothic-architecture-interactive-app/source-media/buttress.png" alt="Аркбутан" decoding="async"><span>01 / Аркбутан</span></div>
-<div class="part part-pinnacle"><img src="/projects/gothic-architecture-interactive-app/source-media/pinnacle.png" alt="Пинакль" decoding="async"><span>02 / Пинакль</span></div>
-<div class="part part-window"><img src="/projects/gothic-architecture-interactive-app/source-media/window.png" alt="Стрельчатое окно" decoding="async"><span>03 / Стрельчатое окно</span></div></div>
+<div class="part part-buttress"><img fetchpriority="low" src="/media/2c315edbaeeb-picture4.webp" srcset="/media/2c315edbaeeb-picture4-w320.webp 320w, /media/2c315edbaeeb-picture4-w480.webp 480w, /media/2c315edbaeeb-picture4-w720.webp 720w, /media/2c315edbaeeb-picture4-w960.webp 960w, /media/2c315edbaeeb-picture4.webp 1431w" sizes="(max-width:900px) min(86vw, 306px), 29vw" alt="Аркбутан с каменной облицовкой" width="1431" height="2058" decoding="async" loading="lazy"><span>01 / Аркбутан</span></div>
+<div class="part part-pinnacle"><img fetchpriority="low" src="/media/4c5edbaf9c80-picture3.webp" alt="Пинакль с резным шпилем" width="306" height="1029" decoding="async" loading="lazy"><span>02 / Пинакль</span></div>
+<div class="part part-window"><img fetchpriority="low" src="/media/995d5b53c9a1-picture5.webp" srcset="/media/995d5b53c9a1-picture5-w320.webp 320w, /media/995d5b53c9a1-picture5-w480.webp 480w, /media/995d5b53c9a1-picture5-w720.webp 720w, /media/995d5b53c9a1-picture5.webp 997w" sizes="(max-width:900px) min(86vw, 216px), 29vw" alt="Каменный переплёт стрельчатого окна" width="997" height="2400" decoding="async" loading="lazy"><span>03 / Стрельчатое окно</span></div></div>
 <article class="story-panel intro" data-panel="0">
 <p class="eyebrow">Дипломный проект · МИЭТ · 2025</p><h1><span>Архитектура.</span> Готика<span class="dot">.</span></h1>
 <p class="intro-lead">С фасада не видно, на что опирается арка. В учебном приложении студент может обойти собор, выделить арку и проверить, как она работает.</p>
@@ -42,19 +43,19 @@
 <p class="eyebrow">01 / Анатомия собора · 01</p>
 <h2>Как держится<br><em>свод?</em>
 </h2><h3>Аркбутан</h3><p>Полуарка передаёт распор свода на наружную опору. Сбоку виден промежуток между опорой и стеной. Именно его скрывает вид спереди.</p>
-<button class="text-link" data-zoom="/projects/gothic-architecture-interactive-app/source-media/buttress.png">Увеличить деталь ↗</button><img class="mobile-detail" src="/projects/gothic-architecture-interactive-app/source-media/buttress.png" alt="Аркбутан с материалом">
+<button class="text-link" data-zoom="/projects/gothic-architecture-interactive-app/source-media/buttress.png">Увеличить деталь ↗</button><img class="mobile-detail" src="/media/2c315edbaeeb-picture4.webp" srcset="/media/2c315edbaeeb-picture4-w320.webp 320w, /media/2c315edbaeeb-picture4-w480.webp 480w, /media/2c315edbaeeb-picture4-w720.webp 720w, /media/2c315edbaeeb-picture4-w960.webp 960w, /media/2c315edbaeeb-picture4.webp 1431w" sizes="(max-width:900px) min(86vw, 306px), 29vw" alt="Аркбутан с каменной облицовкой" width="1431" height="2058" decoding="async" loading="lazy">
 </article>
 <article class="story-panel detail-panel detail-pinnacle" data-panel="3">
 <p class="eyebrow">01 / Анатомия собора · 02</p>
 <h2>Верх<br><em>опоры</em>
 </h2><h3>Пинакль</h3><p>На силуэте собора пинакль легко принять за часть башни. Отдельно видны его основание, вытянутый шпиль и резные выступы по краям.</p>
-<button class="text-link" data-zoom="/projects/gothic-architecture-interactive-app/source-media/pinnacle.png">Увеличить деталь ↗</button><img class="mobile-detail" src="/projects/gothic-architecture-interactive-app/source-media/pinnacle.png" alt="Пинакль с материалом">
+<button class="text-link" data-zoom="/projects/gothic-architecture-interactive-app/source-media/pinnacle.png">Увеличить деталь ↗</button><img class="mobile-detail" src="/media/4c5edbaf9c80-picture3.webp" alt="Пинакль с резным шпилем" width="306" height="1029" decoding="async" loading="lazy">
 </article>
 <article class="story-panel detail-panel detail-window" data-panel="4">
 <p class="eyebrow">01 / Анатомия собора · 03</p>
 <h2>Где кончается<br><em>проём?</em>
 </h2><h3>Стрельчатое окно</h3><p>Я убрал соседний декор, чтобы показать, как каменный узор переплёта вписан в стрельчатую арку. При повороте видна глубина рамы.</p>
-<button class="text-link" data-zoom="/projects/gothic-architecture-interactive-app/source-media/window.png">Увеличить деталь ↗</button><img class="mobile-detail" src="/projects/gothic-architecture-interactive-app/source-media/window.png" alt="Стрельчатое окно с материалом">
+<button class="text-link" data-zoom="/projects/gothic-architecture-interactive-app/source-media/window.png">Увеличить деталь ↗</button><img class="mobile-detail" src="/media/995d5b53c9a1-picture5.webp" srcset="/media/995d5b53c9a1-picture5-w320.webp 320w, /media/995d5b53c9a1-picture5-w480.webp 480w, /media/995d5b53c9a1-picture5-w720.webp 720w, /media/995d5b53c9a1-picture5.webp 997w" sizes="(max-width:900px) min(86vw, 216px), 29vw" alt="Каменный переплёт стрельчатого окна" width="997" height="2400" decoding="async" loading="lazy">
 </article>
 <div class="scene-bottom"><span id="scene-label">От целого к элементу</span>
 <div class="scene-links"><a href="#anatomy">Обзор</a><a href="#buttress">Аркбутан</a><a href="#pinnacle">Пинакль</a><a href="#window">Стрельчатое окно</a></div>
@@ -69,7 +70,7 @@
 </h2>
 <p class="section-description">Студент выбирает аркбутан в списке. Сиреневый цвет сразу показывает все такие арки на сером фасаде. Когда студент скрывает остальные части, рядом с аркой появляется объяснение, зачем она нужна.</p>
 <div class="sequence-stage">
-<video src="/projects/gothic-architecture-interactive-app/element-demo.mp4" poster="/media/cee304146725-второе-фото.webp" muted loop playsinline controls preload="metadata" aria-label="Автоматическая демонстрация выбора и изоляции аркбутана">
+<video width="1920" height="1080" loading="lazy" src="/projects/gothic-architecture-interactive-app/element-demo.mp4" poster="/media/cee304146725-второе-фото.webp" muted loop playsinline controls preload="none" aria-label="Выбор и изоляция аркбутана">
 </video></div>
 <p class="caption">Запись из учебного приложения</p>
 </section></div>
@@ -79,7 +80,7 @@
 </h2>
 <p class="section-description viewer-instruction">Поверните собор до бокового фасада и найдите ряд открытых арок над крышей. В веб-версии можно осмотреть здание. Выделение элементов и тест показаны в записи приложения.</p>
 <p class="touch-help">Проведите в сторону, чтобы повернуть собор. Увеличьте модель двумя пальцами или кнопкой «+».</p>
-<div id="viewer-shell"><aside class="viewer-help" aria-label="Управление моделью">
+<div id="viewer-shell" data-viewer="/projects/gothic-architecture-interactive-app/viewer.js?v=41fc19fe154b"><aside class="viewer-help" aria-label="Управление моделью">
 <div class="mouse-hint"><svg viewBox="0 0 32 42" aria-hidden="true"><rect x="4" y="2" width="24" height="38" rx="12" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M16 3v16M5 19h22" fill="none" stroke="currentColor" stroke-width="1"/><path d="M15 4C9 4 6 8 6 14v3h9z" fill="currentColor"/></svg><span><strong>Левая кнопка</strong><small>Вращать</small></span></div>
 <div class="mouse-hint"><svg viewBox="0 0 32 42" aria-hidden="true"><rect x="4" y="2" width="24" height="38" rx="12" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M16 3v16M5 19h22" fill="none" stroke="currentColor" stroke-width="1"/><rect x="13" y="8" width="6" height="10" rx="3" fill="currentColor"/></svg><span><strong>Средняя / правая</strong><small>Перемещать</small></span></div>
 <div class="mouse-hint"><svg viewBox="0 0 32 42" aria-hidden="true"><rect x="4" y="2" width="24" height="38" rx="12" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M16 3v16M5 19h22" fill="none" stroke="currentColor" stroke-width="1"/><rect x="13" y="8" width="6" height="10" rx="3" fill="currentColor"/><path d="M1 13V5m-2 2 2-2 2 2M31 22v8m-2-2 2 2 2-2" fill="none" stroke="currentColor"/></svg><span><strong>Колесо мыши</strong><small>Приближать / отдалять</small></span></div></aside>
@@ -211,7 +212,7 @@
 <h2 class="section-title">Запись <em>урока</em>
 </h2>
 <p class="section-description">На сайте доступна модель для осмотра. Полный учебный маршрут с тестом записан в приложении и показан в видео и презентации.</p>
-<video aria-label="Демонстрация приложения" poster="/media/ae59fb115db0-третье-фото.webp" controls playsinline preload="none">
+<video width="1920" height="1080" loading="lazy" aria-label="Демонстрация приложения" poster="/media/ae59fb115db0-третье-фото.webp" controls playsinline preload="none">
  <source media="(max-width: 760px)" src="/media/ee0e5abbaf98-gothic-architecture-interactive-app-720p.mp4" type="video/mp4">
  <source src="/media/bdbe8d855956-итд-42-щербинин-даниил-демонстрационныи-видеоролик.mp4" type="video/mp4">
  <track kind="captions" src="/captions/gothic-ru.vtt" srclang="ru" label="Русские субтитры">
@@ -226,4 +227,4 @@
 <p id="lightbox-caption"></p>
 <button id="zoom-toggle" aria-pressed="false">Масштаб 1:1</button>
 <button id="lightbox-close" aria-label="Закрыть изображение">Закрыть ×</button></div>
-<div class="lightbox-content"><img alt=""></div></dialog><script type="module" src="/projects/gothic-architecture-interactive-app/bundle.js?v=2ba2e3232988"></script></body></html>
+<div class="lightbox-content"><img alt=""></div></dialog><script type="module" src="/projects/gothic-architecture-interactive-app/bundle.js?v=87347377f56d"></script></body></html>

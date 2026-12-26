@@ -159,6 +159,8 @@ async function main() {
     for (const mockup of project.catalog?.mockups || []) galleryUrls.add(mockup.src);
     for (const slide of project.catalog?.slides || []) galleryUrls.add(slide.src);
     for (const entry of project.motion?.entries || []) galleryUrls.add(entry.poster);
+    const plateUrls = new Set((project.plates || []).map(plate => plate.src));
+    for (const url of plateUrls) galleryUrls.add(url);
     for (const url of imageUrls) {
       const imagePath = path.join(rootDir, 'public', url);
       const info = await sharp(imagePath).metadata();
@@ -167,7 +169,8 @@ async function main() {
         entry.variants = project.coverVariants;
       } else if (galleryUrls.has(url)) {
         entry.variants = [];
-        for (const width of [480, 960, 1600].filter(width => width * 1.12 < info.width)) {
+        const widths = plateUrls.has(url) ? [320, 480, 720, 960, 1280, 1600] : [480, 960, 1600];
+        for (const width of widths.filter(width => width * 1.12 < info.width)) {
           const name = `${path.basename(url, '.webp')}-w${width}.webp`;
           const destination = path.join(outputMediaDir, name);
           if (!fs.existsSync(destination)) await sharp(imagePath).resize({ width }).webp({ quality: 78 }).toFile(destination);

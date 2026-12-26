@@ -10,7 +10,7 @@ module.exports = function standalone(project, files, extra) {
   const bundles = {};
   for (const [file,entry] of Object.entries(files)) {
     esbuild.buildSync({ entryPoints:[path.join(source,entry)], outfile:path.join(out,file),
-      bundle:true, external:['*.ttf'], format:'esm', minify:true, target:'es2022' });
+      bundle:true, external:['*.ttf','*.woff2'], format:'esm', minify:true, target:'es2022' });
     bundles[file]=versioned(base+file);
   }
   const template = fs.readFileSync(path.join(source,'index.html'),'utf8');

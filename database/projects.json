@@ -80,7 +80,33 @@
     },
     "blocks": [],
     "template": "gothic",
-    "presentation": "/uploads/portfolio-2026/gothic-slides.pdf"
+    "presentation": "/uploads/portfolio-2026/gothic-slides.pdf",
+    "plates": [
+      {
+        "src": "/uploads/ИНТЕРАКТИВНОЕ ЦИФРОВОЕ ОБУЧАЮЩЕЕ ПРИЛОЖЕНИЕ/первый блок с фото/левое правое большое.png",
+        "id": "city",
+        "alt": "Авторская визуализация Кёльнского собора в городской среде",
+        "altEn": "My rendering of Cologne Cathedral in its urban setting"
+      },
+      {
+        "src": "/uploads/ИНТЕРАКТИВНОЕ ЦИФРОВОЕ ОБУЧАЮЩЕЕ ПРИЛОЖЕНИЕ/models/Picture4.png",
+        "id": "buttress",
+        "alt": "Аркбутан с каменной облицовкой",
+        "altEn": "Textured flying buttress"
+      },
+      {
+        "src": "/uploads/ИНТЕРАКТИВНОЕ ЦИФРОВОЕ ОБУЧАЮЩЕЕ ПРИЛОЖЕНИЕ/models/Picture3.png",
+        "id": "pinnacle",
+        "alt": "Пинакль с резным шпилем",
+        "altEn": "Pinnacle with a carved spire"
+      },
+      {
+        "src": "/uploads/ИНТЕРАКТИВНОЕ ЦИФРОВОЕ ОБУЧАЮЩЕЕ ПРИЛОЖЕНИЕ/models/Picture5.png",
+        "id": "window",
+        "alt": "Каменный переплёт стрельчатого окна",
+        "altEn": "Stone tracery of a pointed window"
+      }
+    ]
   },
   {
     "id": "vniizht-services-catalog",

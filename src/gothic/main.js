@@ -59,10 +59,42 @@ function updateApplication(y){
 const dialog=$('#lightbox'),zoom=$('#zoom-toggle'),lightImage=dialog.querySelector('img'),lightContent=$('.lightbox-content');
 all('[data-zoom]').forEach(b=>b.addEventListener('click',()=>{lightImage.src=b.dataset.zoom;const title=b.querySelector('img')?.alt||b.closest('article')?.querySelector('h3')?.textContent||t('Изображение','Image');lightImage.alt=title;$('#lightbox-caption').textContent=title;lightContent.classList.remove('native');zoom.setAttribute('aria-pressed','false');zoom.textContent=t('Масштаб 1:1','Actual size');dialog.showModal();}));
 $('#lightbox-close').onclick=()=>dialog.close();zoom.onclick=()=>{const native=lightContent.classList.toggle('native');zoom.setAttribute('aria-pressed',String(native));zoom.textContent=native?t('Вписать в экран','Fit image'):t('Масштаб 1:1','Actual size')};dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
-new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(!e.isIntersecting)v.pause();else if(!paused&&!reduced.matches)v.play().catch(()=>{})}),{threshold:.55}).observe($('.sequence video'));
+const lesson=$('.sequence video');
+let lessonVisible=false,manualPause=false;
+function syncLesson(){
+  if(!lessonVisible||paused||reduced.matches)lesson.pause();
+  else if(!manualPause)lesson.play().catch(()=>{});
+}
+lesson.addEventListener('pause',()=>{
+  if(lessonVisible&&!paused&&!document.hidden)manualPause=true;
+});
+lesson.addEventListener('play',()=>{manualPause=false;});
+new IntersectionObserver(([entry])=>{
+  lessonVisible=entry.isIntersecting&&entry.intersectionRatio>=.25;
+  syncLesson();
+},{threshold:[0,.25]}).observe(lesson);
+pause.addEventListener('click',syncLesson);
+reduced.addEventListener('change',syncLesson);
 
-import {initCathedral} from './cathedral-viewer.js';
-initCathedral();
+// Load the WebGL library only as the reader approaches the interactive model.
+const shell=$('#viewer-shell'),launch=$('#load-viewer');
+let viewer;
+function prepareViewer() {
+  if(!viewer) {
+    viewer=import(shell.dataset.viewer)
+      .then(module=>module.initCathedral())
+      .catch(()=>{
+        viewer=undefined;
+        $('#viewer-status').textContent=t('Не удалось открыть просмотр модели.','Could not open the model viewer.');
+        launch.textContent=t('Повторить загрузку','Retry');
+      });
+  }
+  return viewer;
+}
+launch.onclick=async()=>{const start=await prepareViewer();start?.();};
+new IntersectionObserver((entries,observer)=>{
+  if(entries[0].isIntersecting){observer.disconnect();prepareViewer();}
+},{rootMargin:'720px'}).observe(shell);
 document.addEventListener('play',event=>all('video').forEach(v=>{if(v!==event.target)v.pause()}),true);
-pause.addEventListener('click',()=>{if(paused)$('.sequence video').pause()});
+
 

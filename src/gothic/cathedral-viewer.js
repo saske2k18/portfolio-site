@@ -21,4 +21,5 @@ if(assetFailed)throw new Error('Model material failed to load');const model=gltf
 launch.onclick=start;spin.onclick=()=>{auto=!auto;if(auto)resetView();spinLabel();wake()};document.querySelector('#model-reset').onclick=resetView;
 for(const [id,factor] of [['model-in',.8],['model-out',1.25]])document.getElementById(id).onclick=()=>{auto=false;spinLabel();const offset=camera.position.clone().sub(controls.target),distance=offset.length(),next=THREE.MathUtils.clamp(distance*factor,home.length()*.3,home.length()*1.6);camera.position.copy(controls.target).add(offset.multiplyScalar(next/distance));controls.update();wake()};
 new ResizeObserver(()=>{resize();wake()}).observe(shell);new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;if(visible)wake();else{cancelAnimationFrame(raf);raf=0;}},{threshold:0}).observe(shell);new IntersectionObserver((entries,observer)=>{if(entries[0].isIntersecting){start();observer.disconnect();}},{rootMargin:'300px'}).observe(shell);document.addEventListener('visibilitychange',wake);
+return start;
 }

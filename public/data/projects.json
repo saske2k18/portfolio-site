@@ -154,6 +154,32 @@
     "blocks": [],
     "template": "gothic",
     "presentation": "/media/5fa1a3788c47-gothic-slides.pdf",
+    "plates": [
+      {
+        "src": "/media/14e1d7bd4c70-левое-правое-большое.webp",
+        "id": "city",
+        "alt": "Авторская визуализация Кёльнского собора в городской среде",
+        "altEn": "My rendering of Cologne Cathedral in its urban setting"
+      },
+      {
+        "src": "/media/2c315edbaeeb-picture4.webp",
+        "id": "buttress",
+        "alt": "Аркбутан с каменной облицовкой",
+        "altEn": "Textured flying buttress"
+      },
+      {
+        "src": "/media/4c5edbaf9c80-picture3.webp",
+        "id": "pinnacle",
+        "alt": "Пинакль с резным шпилем",
+        "altEn": "Pinnacle with a carved spire"
+      },
+      {
+        "src": "/media/995d5b53c9a1-picture5.webp",
+        "id": "window",
+        "alt": "Каменный переплёт стрельчатого окна",
+        "altEn": "Stone tracery of a pointed window"
+      }
+    ],
     "presentationBytes": 5297610,
     "coverWidth": 1376,
     "coverHeight": 768,
@@ -184,6 +210,81 @@
             "url": "/media/c2e68043df23-gothic-cover-preview-w960.webp",
             "width": 960,
             "height": 536
+          }
+        ]
+      },
+      "/media/14e1d7bd4c70-левое-правое-большое.webp": {
+        "width": 2208,
+        "height": 1950,
+        "variants": [
+          {
+            "url": "/media/14e1d7bd4c70-левое-правое-большое-w320.webp",
+            "width": 320
+          },
+          {
+            "url": "/media/14e1d7bd4c70-левое-правое-большое-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/14e1d7bd4c70-левое-правое-большое-w720.webp",
+            "width": 720
+          },
+          {
+            "url": "/media/14e1d7bd4c70-левое-правое-большое-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/14e1d7bd4c70-левое-правое-большое-w1280.webp",
+            "width": 1280
+          },
+          {
+            "url": "/media/14e1d7bd4c70-левое-правое-большое-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/2c315edbaeeb-picture4.webp": {
+        "width": 1431,
+        "height": 2058,
+        "variants": [
+          {
+            "url": "/media/2c315edbaeeb-picture4-w320.webp",
+            "width": 320
+          },
+          {
+            "url": "/media/2c315edbaeeb-picture4-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/2c315edbaeeb-picture4-w720.webp",
+            "width": 720
+          },
+          {
+            "url": "/media/2c315edbaeeb-picture4-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/4c5edbaf9c80-picture3.webp": {
+        "width": 306,
+        "height": 1029,
+        "variants": []
+      },
+      "/media/995d5b53c9a1-picture5.webp": {
+        "width": 997,
+        "height": 2400,
+        "variants": [
+          {
+            "url": "/media/995d5b53c9a1-picture5-w320.webp",
+            "width": 320
+          },
+          {
+            "url": "/media/995d5b53c9a1-picture5-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/995d5b53c9a1-picture5-w720.webp",
+            "width": 720
           }
         ]
       },

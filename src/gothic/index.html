@@ -1,4 +1,5 @@
 <!doctype html><html lang="{{lang}}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b0e13">{{meta}}
+<link rel="preload" href="{{base}}cormorant.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{style.css}}">
 </head><body>
 <a class="skip" href="#anatomy">{{К содержанию|Skip to the lesson}}</a>
@@ -9,12 +10,12 @@
 <div class="scene">
 <div class="scene-grid" aria-hidden="true"></div>
 <div class="scene-word" aria-hidden="true">GOTHIC</div>
-<figure class="cathedral"><img src="/media/14e1d7bd4c70-левое-правое-большое.webp" alt="{{Авторская визуализация Кёльнского собора в городской среде|My rendering of Cologne Cathedral in its urban setting}}" fetchpriority="high"><figcaption>{{Кёльнский собор / Городская сцена в Unreal Engine 5|Cologne Cathedral / Urban scene in Unreal Engine 5}}</figcaption>
+<figure class="cathedral">{{city}}<figcaption>{{Кёльнский собор / Городская сцена в Unreal Engine 5|Cologne Cathedral / Urban scene in Unreal Engine 5}}</figcaption>
 </figure>
 <div class="floating-parts">
-<div class="part part-buttress"><img src="{{base}}source-media/buttress.png" alt="{{Аркбутан|My model of a flying buttress}}" decoding="async"><span>{{01 / Аркбутан|01 / Flying buttress}}</span></div>
-<div class="part part-pinnacle"><img src="{{base}}source-media/pinnacle.png" alt="{{Пинакль|My model of a pinnacle}}" decoding="async"><span>{{02 / Пинакль|02 / Pinnacle}}</span></div>
-<div class="part part-window"><img src="{{base}}source-media/window.png" alt="{{Стрельчатое окно|My model of a pointed window}}" decoding="async"><span>{{03 / Стрельчатое окно|03 / Pointed window}}</span></div></div>
+<div class="part part-buttress">{{buttress}}<span>{{01 / Аркбутан|01 / Flying buttress}}</span></div>
+<div class="part part-pinnacle">{{pinnacle}}<span>{{02 / Пинакль|02 / Pinnacle}}</span></div>
+<div class="part part-window">{{window}}<span>{{03 / Стрельчатое окно|03 / Pointed window}}</span></div></div>
 <article class="story-panel intro" data-panel="0">
 <p class="eyebrow">{{Дипломный проект · МИЭТ · 2025|Bachelor’s project · MIET · 2025}}</p><h1><span>{{Архитектура.|Gothic}}</span> {{Готика|Architecture}}<span class="dot">.</span></h1>
 <p class="intro-lead">{{С фасада не видно, на что опирается арка. В учебном приложении студент может обойти собор, выделить арку и проверить, как она работает.|A front view hides what supports the arch. In the learning app, students can look around the cathedral, isolate the arch and test what they know.}}</p>
@@ -29,19 +30,19 @@
 <p class="eyebrow">{{01 / Анатомия собора · 01|01 / Anatomy · 01}}</p>
 <h2>{{Как держится|What supports}}<br><em>{{свод?|the vault?}}</em>
 </h2><h3>{{Аркбутан|Flying buttress}}</h3><p>{{Полуарка передаёт распор свода на наружную опору. Сбоку виден промежуток между опорой и стеной. Именно его скрывает вид спереди.|The arch carries the vault’s lateral thrust to an external pier. Turn to the side and the gap between the pier and the wall becomes visible.}}</p>
-<button class="text-link" data-zoom="{{base}}source-media/buttress.png">{{Увеличить деталь ↗|Enlarge detail ↗}}</button><img class="mobile-detail" src="{{base}}source-media/buttress.png" alt="{{Аркбутан с материалом|Textured flying buttress}}">
+<button class="text-link" data-zoom="{{base}}source-media/buttress.png">{{Увеличить деталь ↗|Enlarge detail ↗}}</button>{{buttressPlate}}
 </article>
 <article class="story-panel detail-panel detail-pinnacle" data-panel="3">
 <p class="eyebrow">{{01 / Анатомия собора · 02|01 / Anatomy · 02}}</p>
 <h2>{{Верх|The top}}<br><em>{{опоры|of a pier}}</em>
 </h2><h3>{{Пинакль|Pinnacle}}</h3><p>{{На силуэте собора пинакль легко принять за часть башни. Отдельно видны его основание, вытянутый шпиль и резные выступы по краям.|A pinnacle can look like part of a tower in silhouette. In isolation, you can see its base, tapering spire and carved projections.}}</p>
-<button class="text-link" data-zoom="{{base}}source-media/pinnacle.png">{{Увеличить деталь ↗|Enlarge detail ↗}}</button><img class="mobile-detail" src="{{base}}source-media/pinnacle.png" alt="{{Пинакль с материалом|Textured pinnacle}}">
+<button class="text-link" data-zoom="{{base}}source-media/pinnacle.png">{{Увеличить деталь ↗|Enlarge detail ↗}}</button>{{pinnaclePlate}}
 </article>
 <article class="story-panel detail-panel detail-window" data-panel="4">
 <p class="eyebrow">{{01 / Анатомия собора · 03|01 / Anatomy · 03}}</p>
 <h2>{{Где кончается|Where does the}}<br><em>{{проём?|opening end?}}</em>
 </h2><h3>{{Стрельчатое окно|Pointed window}}</h3><p>{{Я убрал соседний декор, чтобы показать, как каменный узор переплёта вписан в стрельчатую арку. При повороте видна глубина рамы.|Hiding the surrounding decoration reveals how the stone tracery fits within the pointed arch. A turn shows the depth of the frame.}}</p>
-<button class="text-link" data-zoom="{{base}}source-media/window.png">{{Увеличить деталь ↗|Enlarge detail ↗}}</button><img class="mobile-detail" src="{{base}}source-media/window.png" alt="{{Стрельчатое окно с материалом|Textured pointed window}}">
+<button class="text-link" data-zoom="{{base}}source-media/window.png">{{Увеличить деталь ↗|Enlarge detail ↗}}</button>{{windowPlate}}
 </article>
 <div class="scene-bottom"><span id="scene-label">{{От целого к элементу|From building to detail}}</span>
 <div class="scene-links"><a href="#anatomy">{{Обзор|Overview}}</a><a href="#buttress">{{Аркбутан|Flying buttress}}</a><a href="#pinnacle">{{Пинакль|Pinnacle}}</a><a href="#window">{{Стрельчатое окно|Pointed window}}</a></div>
@@ -56,7 +57,7 @@
 </h2>
 <p class="section-description">{{Студент выбирает аркбутан в списке. Сиреневый цвет сразу показывает все такие арки на сером фасаде. Когда студент скрывает остальные части, рядом с аркой появляется объяснение, зачем она нужна.|A student selects “flying buttress” in the list. Lilac highlights every matching arch on the grey façade. Hiding the rest of the building brings up a short explanation of what the arch does.}}</p>
 <div class="sequence-stage">
-<video src="{{base}}element-demo.mp4" poster="/media/cee304146725-второе-фото.webp" muted loop playsinline controls preload="metadata" aria-label="{{Автоматическая демонстрация выбора и изоляции аркбутана|Selecting and isolating a flying buttress}}">
+<video width="1920" height="1080" loading="lazy" src="{{base}}element-demo.mp4" poster="/media/cee304146725-второе-фото.webp" muted loop playsinline controls preload="none" aria-label="{{Выбор и изоляция аркбутана|Selecting and isolating a flying buttress}}">
 </video></div>
 <p class="caption">{{Запись из учебного приложения|Recording from the learning app}}</p>
 </section></div>
@@ -66,7 +67,7 @@
 </h2>
 <p class="section-description viewer-instruction">{{Поверните собор до бокового фасада и найдите ряд открытых арок над крышей. В веб-версии можно осмотреть здание. Выделение элементов и тест показаны в записи приложения.|Rotate to a side elevation and look for a row of open arches above the roof. This web viewer is for exploring the building. The video shows part selection and the quiz in the app.}}</p>
 <p class="touch-help">{{Проведите в сторону, чтобы повернуть собор. Увеличьте модель двумя пальцами или кнопкой «+».|Swipe sideways to rotate the cathedral. Pinch or press + to zoom.}}</p>
-<div id="viewer-shell"><aside class="viewer-help" aria-label="{{Управление моделью|Model controls}}">
+<div id="viewer-shell" data-viewer="{{viewer.js}}"><aside class="viewer-help" aria-label="{{Управление моделью|Model controls}}">
 <div class="mouse-hint"><svg viewBox="0 0 32 42" aria-hidden="true"><rect x="4" y="2" width="24" height="38" rx="12" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M16 3v16M5 19h22" fill="none" stroke="currentColor" stroke-width="1"/><path d="M15 4C9 4 6 8 6 14v3h9z" fill="currentColor"/></svg><span><strong>{{Левая кнопка|Left button}}</strong><small>{{Вращать|Rotate}}</small></span></div>
 <div class="mouse-hint"><svg viewBox="0 0 32 42" aria-hidden="true"><rect x="4" y="2" width="24" height="38" rx="12" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M16 3v16M5 19h22" fill="none" stroke="currentColor" stroke-width="1"/><rect x="13" y="8" width="6" height="10" rx="3" fill="currentColor"/></svg><span><strong>{{Средняя / правая|Middle / right button}}</strong><small>{{Перемещать|Pan}}</small></span></div>
 <div class="mouse-hint"><svg viewBox="0 0 32 42" aria-hidden="true"><rect x="4" y="2" width="24" height="38" rx="12" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M16 3v16M5 19h22" fill="none" stroke="currentColor" stroke-width="1"/><rect x="13" y="8" width="6" height="10" rx="3" fill="currentColor"/><path d="M1 13V5m-2 2 2-2 2 2M31 22v8m-2-2 2 2 2-2" fill="none" stroke="currentColor"/></svg><span><strong>{{Колесо мыши|Scroll wheel}}</strong><small>{{Приближать / отдалять|Zoom in or out}}</small></span></div></aside>
@@ -198,7 +199,7 @@
 <h2 class="section-title">{{Запись|Watch the}} <em>{{урока|lesson}}</em>
 </h2>
 <p class="section-description">{{result}}</p>
-<video aria-label="{{Демонстрация приложения|Application walkthrough}}" poster="/media/ae59fb115db0-третье-фото.webp" controls playsinline preload="none">
+<video width="1920" height="1080" loading="lazy" aria-label="{{Демонстрация приложения|Application walkthrough}}" poster="/media/ae59fb115db0-третье-фото.webp" controls playsinline preload="none">
  <source media="(max-width: 760px)" src="{{webFilm}}" type="video/mp4">
  <source src="{{film}}" type="video/mp4">
  {{tracks}}

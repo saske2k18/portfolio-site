@@ -10,10 +10,16 @@
 .deck-face {grid-template-columns:1fr 1.65fr}
 .deck-fan {position:relative;aspect-ratio:1.59;isolation:isolate;margin:3% 0}
 .deck-fan::before {content:'';position:absolute;inset:2% 2%;background:radial-gradient(closest-side,#60401f70,transparent);border:1px solid var(--hair);border-radius:100%;outline:1px solid var(--hair);outline-offset:10px}
-.deck-fan>div {position:absolute;left:34%;top:5%;width:32%;transform-origin:50% 130%;transform:rotate(calc(var(--splay) * 13deg));transition:transform .32s ease}
+.deck-fan>div {position:absolute;left:34%;top:5%;width:32%;transform-origin:50% 130%;transform:rotate(calc(var(--splay) * var(--arc,13deg)));transition:transform .32s ease}
 .deck-fan img,.deck-row img {border-radius:5%;box-shadow:0 12px 26px #07040380}
 .deck-fan img {outline:.75px solid #c2966170}
-.deck-fan>div:is(:hover,:focus-within) {z-index:1;transform:rotate(calc(var(--splay) * 15deg)) translateY(-11%)}
+.deck-fan>div:has(:focus-visible) {z-index:1}
+@media (prefers-reduced-motion:no-preference) {
+ .deck-fan>div:has(:focus-visible) {transform:rotate(calc(var(--splay) * var(--lift,15deg))) translateY(-11%)}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+ .deck-fan>div:hover {transform:rotate(calc(var(--splay) * var(--lift,15deg))) translateY(-11%)}
+}
 .antiquity .deck-fan .study-image {border-radius:5%}
 .deck-fan .study-image span {display:none}
 .deck-face .study-image {overflow:hidden;mix-blend-mode:lighten}
@@ -52,6 +58,7 @@
  .deck-game .study-heading {gap:0;margin-bottom:32px}
  .deck-game .study-heading p {margin-top:16px}
  .deck-fan {width:100%;max-width:500px}
+ .deck-fan>div {left:36%;width:28%;--arc:8deg;--lift:10deg;translate:calc(var(--splay) * 32%) 0}
  .deck-top {display:block}
  .deck-index .deck-list {margin-top:12px}
  .deck-index .deck-groups {margin-top:20px}
@@ -62,5 +69,4 @@
 }
 @media(prefers-reduced-motion:reduce) {
  .deck-fan>div {transition:none}
- .deck-fan>div:is(:hover,:focus-within) {transform:rotate(calc(var(--splay) * 13deg))}
 }
