@@ -16234,9 +16234,9 @@
         "assets": [
           {
             "src": "/media/64a89c00c6fd-post-cosmonaut.webp",
-            "alt": "День космонавтики. Открытка из Figma",
-            "altEn": "Cosmonautics Day. Figma artwork",
-            "note": "На открытке космонавт и Земля стоят рядом. Чтобы поместить «65 лет» справа, я сдвинул космонавта влево. Земля ненадолго заслоняет цифры, затем уходит за край кадра.",
+            "alt": "День космонавтики. Космонавт и Земля на открытке без даты",
+            "altEn": "Cosmonautics Day card with an astronaut beside Earth",
+            "note": "На открытке без даты Земля занимает всё место справа от космонавта. Для юбилейной версии я уменьшил планету и поднял её над цифрами. В ролике она на миг закрывает пятёрку. Это видно на кадре 137.",
             "short": "Космос",
             "film": 24,
             "caption": "Куда поставить «65 лет»",
@@ -16255,7 +16255,7 @@
               ]
             ],
             "en": {
-              "note": "The astronaut and Earth sit side by side on the card. In the anniversary film I moved the astronaut left to fit “65 years” on the right. Earth passes in front of the number and leaves the frame, revealing the full message again.",
+              "note": "In the first layout Earth fills the space to the right of the astronaut. For the anniversary I made the planet smaller and moved it above the number. In the film it briefly covers the 5. Look at frame 137.",
               "short": "Space",
               "caption": "Making room for “65 years”",
               "marks": [
@@ -16279,6 +16279,11 @@
               "45": "/media/7dc0371b65e9-still-space-045.webp",
               "137": "/media/d4be2d0c7956-still-space-137.webp",
               "293": "/media/a98c636fd737-still-space-293.webp"
+            },
+            "alternative": {
+              "src": "/media/7b687fd5c76b-orbit-anniversary.webp",
+              "alt": "Юбилейная открытка. Земля над цифрами «65»",
+              "altEn": "Anniversary card with Earth above the number 65"
             }
           },
           {
@@ -17251,6 +17256,10 @@
       "/media/a98c636fd737-still-space-293.webp": {
         "width": 1280,
         "height": 1032
+      },
+      "/media/7b687fd5c76b-orbit-anniversary.webp": {
+        "width": 1368,
+        "height": 1104
       },
       "/media/faafc2a3ee88-feed-metrology.webp": {
         "width": 1368,

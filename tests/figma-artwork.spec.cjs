@@ -80,9 +80,25 @@ for(const [width,prefix] of routes){
       expect(start.width).toBeCloseTo(44,3);
       expect(start.height).toBeCloseTo(44,3);
       const dimensions=i===3?[2052,1656]:[1368,1104];
-      await expect(panel.locator('.board-source figcaption span').last()).toHaveText(dimensions.join(' × '));
-      await zoom(page,panel.locator('[data-zoom]'),dimensions);
-      const original=await panel.locator('.board-source img').boundingBox();
+      await expect(panel.locator('.board-source:visible figcaption span').last()).toHaveText(dimensions.join(' × '));
+      await zoom(page,panel.locator('[data-zoom]:visible'),dimensions);
+      if(!i){
+        const active=panel.locator('.board-source:visible');
+        const base=panel.locator('.board-switch [value=base]');
+        const year=panel.locator('.board-switch [value=year]');
+        await expect(base).toBeChecked();
+        await panel.locator('[data-sign-frame="137"]').click();
+        await base.press('ArrowRight');
+        await expect(year).toBeChecked();
+        await expect(active.locator('img')).toHaveAttribute('src',/orbit-anniversary/);
+        await zoom(page,active.locator('[data-zoom]'),dimensions);
+        await expect(frame).toHaveValue('137');
+        await expect(panel.locator('.frame-open')).toBeVisible();
+        await base.click();
+        await expect(active.locator('img')).toHaveAttribute('src',/post-cosmonaut/);
+        await expect(frame).toHaveValue('137');
+      }
+      const original=await panel.locator('.board-source:visible img').boundingBox();
       const video=await movie.boundingBox();
       expect(Math.abs(original.width-video.width)).toBeLessThan(1);
       expect(Math.abs(original.height-video.height)).toBeLessThan(1);
@@ -110,7 +126,7 @@ for(const [width,prefix] of routes){
     if(!prefix.includes('#')){
       for(const [id,picture] of [['family-in-motion',/post-daisies/],['space-in-motion',/post-cosmonaut/],['may-in-motion',/feed-first-0/],['opzt-in-motion',/feed-industry-0/]]){
         await page.goto(href(prefix,'social-motion-collection',id));
-        await expect(panel.locator('.board-source img')).toHaveAttribute('src',picture);
+        await expect(panel.locator('.board-source:visible img')).toHaveAttribute('src',picture);
         await expect.poll(()=>root.evaluate(el=>Math.abs(el.getBoundingClientRect().top-84))).toBeLessThan(3);
       }
     }
