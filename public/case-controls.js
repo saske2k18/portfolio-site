@@ -9,13 +9,40 @@ export function bindControls(root,on) {
   // owns one history entry, regardless of how many tabs the reader visits.
   const language=root.querySelector('.folio-bar a[lang]');
   const gallery=root.querySelector('.feed-composition, .motion-boards');
-  const prefix=root.closest('#project-modal')?'#project/'+root.dataset.project+'/':'#';
+  const inDialog=root.closest('#project-modal');
+  const prefix=inDialog?'#project/'+root.dataset.project+'/':'#';
+  // A modal address contains both the project and the chapter, so it cannot
+  // rely on the browser's native #id navigation. Keep the dialog mounted.
+  const reveal=section=>{
+    if(!section.hasAttribute('tabindex'))section.tabIndex=-1;
+    section.focus({preventScroll:true});
+    section.scrollIntoView({block:'start',behavior:'instant'});
+  };
+  if(inDialog)on(root,'click',event=>{
+    if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return;
+    const link=event.target.closest('a[href]:not([target]):not([download])');
+    if(!link?.hash||link.origin!==location.origin)return;
+    const here=link.getAttribute('href').startsWith('#')||link.pathname===(document.documentElement.lang==='en'?'/en':'')+'/projects/'+root.dataset.project+'/';
+    const target=here&&document.getElementById(link.hash.slice(1));
+    if(!target||!root.contains(target)||!target.matches('section'))return;
+    event.preventDefault();
+    history.replaceState(history.state,'',prefix+target.id);
+    if(language)language.hash=target.id;
+    reveal(target);
+  });
   const restore=()=>{
     if(!root.isConnected)return;
     const id=location.hash.startsWith(prefix)?location.hash.slice(prefix.length):'';
     const target=id&&document.getElementById(id);
     if(language)language.hash=target&&root.contains(target)?target.id:'';
-    if(!target||!gallery?.contains(target))return;
+    if(!target||!root.contains(target))return;
+    if(inDialog&&target.matches('section')){
+      requestAnimationFrame(()=>{
+        if(target.isConnected&&location.hash===prefix+id)reveal(target);
+      });
+      return;
+    }
+    if(!gallery?.contains(target))return;
     const choice=target.closest('[data-choice]');
     if(!choice)return;
     choose(choice);
@@ -84,6 +111,28 @@ export function bindControls(root,on) {
     });
     on(track,'input',sync);
     for(const event of ['playing','seeked','timeupdate','pause'])on(movie,event,sync);
+    sync();
+  }
+  for(const study of root.querySelectorAll('.feed-assembly')){
+    const input=study.querySelector('[data-layer-mix]');
+    const stage=study.querySelector('.feed-layout');
+    const stops=[...study.querySelectorAll('[data-layer-stop]')];
+    const sync=(jump=false)=>{
+      const value=input.valueAsNumber,phase=value/50;
+      // The first half moves the crops. The second reveals the finished artwork.
+      stage.classList.toggle('feed-jump',jump);
+      input.style.setProperty('--progress',value+'%');
+      stage.style.setProperty('--position',Math.min(1,phase));
+      stage.style.setProperty('--finish',Math.max(0,phase-1));
+      for(const button of stops)button.setAttribute('aria-pressed',String(Number(button.dataset.layerStop)===value));
+      const from=stops[Math.floor(phase)],to=stops[Math.ceil(phase)];
+      input.setAttribute('aria-valuetext',from===to?from.textContent:`${from.textContent} → ${to.textContent}, ${(value%50)*2}%`);
+    };
+    for(const button of stops)on(button,'click',()=>{
+      input.value=button.dataset.layerStop;
+      sync(true);
+    });
+    on(input,'input',()=>sync());
     sync();
   }
   for(const study of root.querySelectorAll('.feed-vehicles')){
@@ -171,15 +220,7 @@ export function bindControls(root,on) {
       }
       for(const measure of quiz.querySelectorAll('[data-view]'))measure.hidden=measure.dataset.view!==view;
     });
-    const shortcut=winter.querySelector('.quiz-link');
-    if(root.closest('#project-modal'))on(shortcut,'click',event=>{
-      event.preventDefault();
-      history.replaceState(history.state,'',prefix+quiz.id);
-      if(language)language.hash=quiz.id;
-      quiz.focus({preventScroll:true});
-      quiz.scrollIntoView({block:'start'});
-    });
-    if(location.hash===prefix+quiz.id)requestAnimationFrame(()=>quiz.scrollIntoView({block:'start'}));
+    if(!inDialog&&location.hash===prefix+quiz.id)requestAnimationFrame(()=>quiz.scrollIntoView({block:'start'}));
   }
   bindExhibition(root,on);
   for(const section of root.querySelectorAll('.deck-translation')){

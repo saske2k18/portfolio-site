@@ -25,7 +25,7 @@ module.exports=function formats(ctx,groups){
         ${image(line,false,'(max-width:680px) 90vw, 36vw','')}
       </span>`;
     };
-    const related=b.to&&(b.to==='quality-in-motion'?p:{id:'social-motion-collection'});
+    const related=b.to&&(['quality-in-motion','transport-layers'].includes(b.to)?p:{id:'social-motion-collection'});
     const standaloneLink=related?`<a class="feed-other" href="${urlFor(lang,related)}#${esc(b.to)}">${esc(b.compare)} <span aria-hidden="true">↗</span></a>`:'';
     return `<div class="feed-matrix">
         <figure class="feed-compact">

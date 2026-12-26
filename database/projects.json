@@ -5960,17 +5960,17 @@
       "en": {
         "title": "Social graphics",
         "context": "VNIIZhT · Social media and web",
-        "summary": "Eight stories for social media and the web. Compare three layouts for each and test a centre crop.",
-        "task": "A story appears in the feed, in a news list and on its own page. The widest layout is more than twice as wide as the narrowest. How do you keep both the headline and the subject in view?",
-        "role": "I composed the artwork in Figma, adjusted the scale of the illustrations and reworked the line breaks. For animation, I separated the vehicles and background into layers.",
-        "result": "I made 24 layouts for eight events. The title is part of each feed card, while the article header leaves it editable. I also made separate feed and Story films for Moscow Transport Day."
+        "summary": "How one news item fits the feed, Stories and the web. Explore Figma layouts, compare versions and assemble a post layer by layer.",
+        "task": "An article header is 2.4 times as wide as a feed card, and a Story is vertical. How do you keep both the headline and the subject in view?",
+        "role": "I laid out posts, Stories, previews and article headers in Figma. I adjusted the size of the artwork and the line breaks for each format, using ChatGPT for some of the illustrations.",
+        "result": "I made three feed and web layouts for each of eight events. Three further examples show how I set the headlines. I also made separate feed and Story films for Moscow Transport Day."
       },
       "title": "Графика для соцсетей",
       "context": "ВНИИЖТ · Соцсети и портал",
-      "summary": "Восемь сюжетов для ленты и портала. На каждом можно сравнить три макета и проверить, что исчезнет при обрезке.",
-      "task": "Одна новость выходит в ленте, в списке на портале и на странице статьи. Ширина макетов отличается больше чем вдвое. Как сохранить заголовок и главный объект в каждом формате?",
-      "role": "В Figma я менял расположение иллюстраций, их масштаб и переносы строк. Для анимации разделял транспорт и фон на отдельные слои.",
-      "result": "Я подготовил 24 макета для восьми событий. В карточках заголовок стал частью рисунка, в шапках его можно менять отдельно. Для Дня московского транспорта собрал два ролика под разные форматы."
+      "summary": "Как разместить одну новость в ленте, сторис и на портале. Макеты из Figma, сравнение версий и сборка поста по слоям.",
+      "task": "Шапка статьи в 2,4 раза шире поста, а сторис вытянуты по вертикали. Как сохранить заголовок и главный объект при такой смене пропорций?",
+      "role": "В Figma я сверстал посты, сторис, превью и шапки статей. Для каждого формата менял масштаб рисунка и переносы строк. Часть иллюстраций сделал с помощью ChatGPT.",
+      "result": "Для восьми событий я сделал по три макета для ленты и портала. Ещё на трёх сюжетах показал, как меняется вёрстка заголовка. Для Дня московского транспорта собрал два ролика под разные форматы."
     },
     "blocks": [
       {
@@ -5986,7 +5986,8 @@
       {
         "en": {
           "title": "Transport",
-          "text": "A centre crop loses the red rule and leaves the headline against the edge. On the card I split the headline over three lines and moved the train down. In the header the vehicles sit on the right, leaving room for copy on the left."
+          "text": "A centre crop loses the red rule and leaves the headline against the edge. On the card I split the headline over three lines and moved the train down. In the header the vehicles sit on the right, leaving room for copy on the left.",
+          "compare": "Assemble the post layer by layer"
         },
         "title": "Транспорт",
         "text": "После обрезки красная черта исчезает, а заголовок оказывается у левого края. В карточке я разбил подпись на три строки и сдвинул поезд вниз. В шапке весь транспорт собрал справа, оставив слева место под текст.",
@@ -6008,7 +6009,9 @@
             "altEn": "Header · Transport"
           }
         ],
-        "anchor": "format-transport"
+        "anchor": "format-transport",
+        "to": "transport-layers",
+        "compare": "Собрать пост по слоям"
       },
       {
         "en": {
@@ -6239,39 +6242,17 @@
       },
       {
         "en": {
-          "title": "One, two and three lines",
-          "text": "A red rule marks the start of each headline. Its left edge sits about 8% of the card width from the edge. Its height follows the number of lines."
+          "title": "What stays in the frame",
+          "text": "The version on the left includes a trackside cabinet. On the right I left it out and enlarged the train. The pantograph stands out above the roof against the diagram on the standards document."
         },
-        "title": "Одна, две и три строки",
-        "text": "Красная черта отмечает начало заголовка. Её левый край во всех трёх макетах отстоит от границы примерно на 8% ширины. Высота меняется вместе с числом строк.",
+        "title": "Что оставить в кадре",
+        "text": "В варианте слева есть ещё и шкаф у путей. Справа я убрал его и укрупнил поезд. Теперь над крышей хорошо виден токоприёмник, а за ним — схема на листе ГОСТа.",
         "type": "feature",
         "assets": [
           {
             "src": "/uploads/portfolio-2026/feed-rule-0.jpg",
-            "alt": "Новый ГОСТ",
-            "altEn": "New technical standard",
-            "note": "Тему электроснабжения я показал через токоприёмник и контактный провод. Лист со схемой за поездом связывает их с документом.",
-            "en": {
-              "note": "The pantograph and overhead wire show the subject of the standard, electric supply. A diagram behind the train connects the equipment to the document."
-            }
-          },
-          {
-            "src": "/uploads/portfolio-2026/feed-rule-1.jpg",
-            "alt": "День инженера-механика",
-            "altEn": "Mechanical Engineers’ Day",
-            "note": "Название профессии заняло две строки. Ниже я собрал шестерню, пружину и колёсную пару так, чтобы было видно форму каждой детали.",
-            "en": {
-              "note": "The job title fills two lines. Below it I arranged the gear, spring and wheelset so each has a distinct silhouette."
-            }
-          },
-          {
-            "src": "/uploads/portfolio-2026/feed-rule-2.jpg",
-            "alt": "Всемирный день стандартов",
-            "altEn": "World Standards Day",
-            "note": "Дата добавила третью строку. Я опустил глобус и линейку к нижнему краю, оставив просвет между буквами и шестернёй.",
-            "en": {
-              "note": "The date adds a third line. I moved the globe and ruler down, leaving a gap between the type and the gear."
-            }
+            "alt": "Вариант со шкафом",
+            "altEn": "With cabinet"
           }
         ]
       },
@@ -6307,10 +6288,10 @@
       {
         "en": {
           "title": "Three modes of transport",
-          "text": "In the light version for Transport Workers’ Day the train leads. The bus follows its direction and the plane sits to the right of the headline. I separated the vehicles and background for animation."
+          "text": "In the light version for Transport Workers’ Day the train and bus travel in the same direction. I moved them apart so both silhouettes stand out against the pale background."
         },
         "title": "Три вида транспорта",
-        "text": "В светлом варианте ко Дню работника транспорта поезд занимает передний план. Автобус повторяет его направление, а самолёт помещается справа от заголовка. Для ролика я разложил транспорт и фон по слоям.",
+        "text": "На открытке ко Дню работника транспорта поезд и автобус едут в одну сторону. Между белыми корпусами я оставил просвет, чтобы силуэты не сливались.",
         "type": "feature",
         "assets": [
           {
@@ -6408,6 +6389,225 @@
             "src": "/uploads/portfolio-2026/feed-sign-5.png",
             "alt": "Знак с галочкой",
             "altEn": "Approval badge"
+          }
+        ]
+      },
+      {
+        "type": "adaptations",
+        "title": "Один отступ, три заголовка",
+        "text": "У всех трёх постов красная черта стоит в 55 пикселях от края. Её высота меняется вместе с числом строк. Переключите формат, чтобы сравнить переносы и положение рисунка.",
+        "en": {
+          "title": "One margin, three headlines",
+          "text": "On each post the red rule sits 55 pixels from the left edge. Its height follows the number of lines. Switch formats to compare line breaks and the position of the artwork."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/board-gost-social.png",
+            "alt": "Новый ГОСТ · Пост",
+            "altEn": "New technical standard · Post",
+            "layout": "social",
+            "subject": "Новый ГОСТ",
+            "rule": [
+              55,
+              52,
+              68
+            ],
+            "point": 64,
+            "note": "Два коротких слова поместились в одну строку. Под ней хватило места и для поезда, и для листа со схемой.",
+            "en": {
+              "subject": "New technical standard",
+              "note": "Both words fit on one line. That left enough space below for the train and the sheet with the wiring diagram."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/board-mechanic-social.png",
+            "alt": "День инженера-механика · Пост",
+            "altEn": "Mechanical Engineers’ Day · Post",
+            "layout": "social",
+            "subject": "День инженера-механика",
+            "rule": [
+              55,
+              56,
+              100
+            ],
+            "point": 48,
+            "note": "Я перенёс вторую часть слова «инженер-механик» по дефису. В просвете под короткой строкой виден верхний виток пружины.",
+            "en": {
+              "subject": "Mechanical Engineers’ Day",
+              "note": "I broke the Russian job title at the hyphen. The shorter second line leaves space above the top coil of the spring."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/board-standards-social.png",
+            "alt": "День стандартов · Пост",
+            "altEn": "World Standards Day · Post",
+            "layout": "social",
+            "subject": "День стандартов",
+            "rule": [
+              55,
+              45,
+              155
+            ],
+            "point": 44,
+            "note": "Дату я вынес в первую строку. Шестерню опустил ниже последней, чтобы зубцы не касались букв.",
+            "en": {
+              "subject": "World Standards Day",
+              "note": "I gave the date its own line and lowered the gear to keep its teeth clear of the type."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/board-gost-preview.png",
+            "alt": "Новый ГОСТ · Превью",
+            "altEn": "New technical standard · Preview",
+            "layout": "preview",
+            "subject": "Новый ГОСТ",
+            "rule": [
+              304,
+              181,
+              179
+            ],
+            "point": 80,
+            "note": "В широком превью заголовок стоит рядом с поездом. Я поставил слова друг под другом и поднял кегль с 64 до 80 пикселей.",
+            "en": {
+              "subject": "New technical standard",
+              "note": "The headline sits next to the train in the wide preview. I stacked the words and increased the type size from 64 to 80 pixels."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/board-mechanic-preview.png",
+            "alt": "День инженера-механика · Превью",
+            "altEn": "Mechanical Engineers’ Day · Preview",
+            "layout": "preview",
+            "subject": "День инженера-механика",
+            "rule": [
+              214,
+              177,
+              190
+            ],
+            "point": 55,
+            "note": "Для шестерни и пружины я сохранил масштаб поста. Слева от них осталось место под узкую колонку в три строки.",
+            "en": {
+              "subject": "Mechanical Engineers’ Day",
+              "note": "I kept the gear and spring at the scale of the post. That left a narrow column on the left for a three-line heading."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/board-standards-preview.png",
+            "alt": "День стандартов · Превью",
+            "altEn": "World Standards Day · Preview",
+            "layout": "preview",
+            "subject": "День стандартов",
+            "rule": [
+              220,
+              199,
+              155
+            ],
+            "point": 50,
+            "note": "Разбивка на три строки сохранилась. Глобус теперь справа, поэтому я увеличил и его, и кегль заголовка.",
+            "en": {
+              "subject": "World Standards Day",
+              "note": "The same three lines still work. Moving the globe to the right gave me room for a larger illustration and larger type."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/board-gost-header.png",
+            "alt": "Новый ГОСТ · Шапка",
+            "altEn": "New technical standard · Header",
+            "layout": "header",
+            "subject": "Новый ГОСТ",
+            "rule": [
+              913
+            ],
+            "point": 0,
+            "note": "Лист и поезд сдвинуты к правому краю. Слева я оставил только фрагмент кольца, чтобы заголовок статьи не лёг поверх схемы.",
+            "en": {
+              "subject": "New technical standard",
+              "note": "I moved the sheet and train to the right. Only the edge of a ring sits on the left, so the article title can stay clear of the diagram."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/board-mechanic-header.png",
+            "alt": "День инженера-механика · Шапка",
+            "altEn": "Mechanical Engineers’ Day · Header",
+            "layout": "header",
+            "subject": "День инженера-механика",
+            "rule": [
+              987
+            ],
+            "point": 0,
+            "note": "Колёсная пара на переднем плане связывает пружину с шестернёй. Все три детали занимают правую часть шапки.",
+            "en": {
+              "subject": "Mechanical Engineers’ Day",
+              "note": "The wheelset in front connects the spring and gear. All three parts sit on the right of the header."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/board-standards-header.png",
+            "alt": "День стандартов · Шапка",
+            "altEn": "World Standards Day · Header",
+            "layout": "header",
+            "subject": "День стандартов",
+            "rule": [
+              1000
+            ],
+            "point": 0,
+            "note": "Ось глобуса теперь ближе к правому краю. Я оставил линейку под наклоном, чтобы её деления читались отдельно от подставки.",
+            "en": {
+              "subject": "World Standards Day",
+              "note": "The globe sits closer to the right edge. I angled the ruler so its markings remain separate from the stand."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/board-mechanic-story.png",
+            "alt": "День инженера-механика · Сторис",
+            "altEn": "Mechanical Engineers’ Day · Story",
+            "layout": "story",
+            "subject": "День инженера-механика",
+            "rule": [
+              80,
+              210,
+              350
+            ],
+            "point": 108,
+            "note": "В сторис я дал каждому слову отдельную строку. Шестерня и пружина остались рядом, а колёсная пара легла поперёк экрана.",
+            "en": {
+              "subject": "Mechanical Engineers’ Day",
+              "note": "I gave each word a line of its own. The gear and spring remain side by side, with the wheelset spanning the screen below them."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/board-standards-story.png",
+            "alt": "День стандартов · Сторис",
+            "altEn": "World Standards Day · Story",
+            "layout": "story",
+            "subject": "День стандартов",
+            "rule": [
+              67,
+              200,
+              461
+            ],
+            "point": 108,
+            "note": "В узком формате название заняло три строки. Дату я набрал мельче, 88 пикселей против 108 у названия.",
+            "en": {
+              "subject": "World Standards Day",
+              "note": "The narrow format takes three lines for the event name. I set the date in smaller type, at 88 pixels against 108 for the name."
+            }
+          }
+        ]
+      },
+      {
+        "type": "assembly",
+        "title": "Как собрать пост из одного рисунка",
+        "text": "На синем фоне я поставил поезд перед автобусом. Оба силуэта видны, а крупный нос поезда выходит на первый план. Самолёт занял просвет справа от заголовка.",
+        "en": {
+          "title": "From one illustration to a post",
+          "text": "On blue I put the train in front of the bus. Both silhouettes are visible, with the nose of the train closest to the viewer. The plane fits beside the headline."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/board-transport-sample.png",
+            "alt": "Поезд, автобус и самолёт на одном листе",
+            "altEn": "Train, bus and plane on one sheet"
           }
         ]
       }

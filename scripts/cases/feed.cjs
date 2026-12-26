@@ -1,8 +1,8 @@
-const {local,esc,urlFor}=require('../layout.cjs');
+const {esc,urlFor}=require('../layout.cjs');
 const frames=require('./frames.cjs');
 module.exports=function feed(ctx){
   const {p,lang,e,t,blocks,title,image,label}=ctx;
-  const {heading,enlarge,tabs}=require('./controls.cjs')(ctx);
+  const {heading,enlarge}=require('./controls.cjs')(ctx);
   const [cut]=blocks;
   const groups=blocks.filter(b=>b.type==='series');
   const [office,rules,transport,quality]=blocks.filter(b=>b.type==='feature');
@@ -27,7 +27,9 @@ module.exports=function feed(ctx){
       ${image(proof,true,'100vw','')}
       <div><p>${esc(e.context)} · ${esc(p.date)}</p><h1>${title}</h1></div>
     </header>
-    <div class="feed-lead folio-brief"><p>${esc(e.task)}</p><p>${esc(e.role)}</p></div>
+    <div class="feed-lead folio-brief"><p>${esc(e.task)}</p><p>${esc(e.role)}
+      <a class="feed-sheet-link" href="${urlFor(lang,p)}#headline-grid">${t('Сравнить вёрстку заголовков','Compare headline layouts')} ↓</a>
+    </p></div>
     <section class="feed-composition">
       ${heading(cut)}
       <div class="feed-modes">
@@ -51,18 +53,7 @@ module.exports=function feed(ctx){
         </figure>
       </div>
     </section>
-    <section class="feed-type">
-      ${heading(rules)}
-      ${toggle('feed-lines',t('Показать направляющие','Show guides'))}
-      <div class="feed-rules">
-        ${rules.assets.map((a,i)=>`<figure style="--top:${[9.2,10.1,8.15][i]}%;--base:${[21.5,28.25,36.1][i]}%">
-          <div>${enlarge(a,false,'(max-width:700px) 91vw, 31vw')}
-            <span class="feed-guides" aria-hidden="true"><i></i><b>≈ 8%</b></span>
-          </div>
-          <figcaption><h3>${esc(label(a))}</h3><p>${esc(local(a,lang).note)}</p></figcaption>
-        </figure>`).join('')}
-      </div>
-    </section>
+    ${require('./type-proof.cjs')(ctx,rules,blocks.find(b=>b.type==='adaptations'),toggle)}
     ${require('./professions.cjs')(ctx,routes,toggle)}
     <section class="feed-vehicles">
       <div class="feed-notes">
@@ -83,6 +74,7 @@ module.exports=function feed(ctx){
         <figcaption>${t('Схема выделения объектов','Object placement guide')} ${original(bright,t('Макет','Artwork'))}</figcaption>
       </figure>
     </section>
+    ${require('./transport-layers.cjs')(ctx,blocks.find(b=>b.type==='assembly'),groups.find(b=>b.anchor==='format-transport'))}
     ${require('./transit.cjs')(ctx,transit)}
     <section class="feed-quality" data-feed-cues id="quality-in-motion">
       <div>
