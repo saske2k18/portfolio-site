@@ -13774,6 +13774,206 @@
     }
   },
   {
+    "id": "railway-portraits",
+    "title": "Портреты учёных",
+    "category": "motion",
+    "date": "2026",
+    "client": "ВНИИЖТ · «Волшебники стальных магистралей»",
+    "description": "Заставки для трёх выпусков о людях железнодорожной науки. В каждой важен порядок, в котором появляются портрет, архивная деталь и название.",
+    "coverImage": "/media/5f16d65eaa3c-portraits-station-wide.webp",
+    "secondary": [
+      "print"
+    ],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Portraits of Scientists",
+        "context": "VNIIZHT · “Wizards of the Railways”",
+        "summary": "Three animated introductions to railway researchers. The order of the portrait, archive material and title sets the pace of each piece.",
+        "task": "I made three animated collages for a series about railway scientists. Viewers have only a few seconds to see a face and make a connection to the scientist’s work.",
+        "role": "I chose details from photographs and diagrams, composed the collages and timed each layer in After Effects.",
+        "result": "I made three 15-second openers and covers for the announcements. Each has its own timing. The foreground portrait and title ribbon hold the series together."
+      },
+      "title": "Портреты учёных",
+      "context": "ВНИИЖТ · «Волшебники стальных магистралей»",
+      "summary": "Заставки для трёх выпусков о людях железнодорожной науки. В каждой важен порядок, в котором появляются портрет, архивная деталь и название.",
+      "task": "Для рубрики об учёных я собрал три анимированных коллажа. У зрителя есть несколько секунд, чтобы разглядеть лицо и понять, с чем связана работа героя.",
+      "role": "Я выбрал фрагменты снимков и схем, собрал композиции и настроил порядок появления каждого слоя в After Effects.",
+      "result": "Три заставки по 15 секунд и обложки для анонсов. Ритм у выпусков разный, а портрет на первом плане и лента с названием связывают их в серию."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "The station plan",
+          "text": "An orange disc marks the spot where the face will appear. Station photos spread out on either side. I raised the fine track lines above the glasses to keep the eyes clear."
+        },
+        "title": "Схема станции",
+        "text": "Оранжевый круг отмечает место, где появится лицо. Затем по краям расходятся фотографии станции. Тонкую схему путей я поднял выше очков, чтобы линии не пересекали взгляд.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/d829f3db2f10-portraits-station.webp",
+            "alt": "Учёный на фоне схемы путей и фотографий станции",
+            "altEn": "Researcher in front of a track diagram and two station photographs",
+            "video": "/media/8e21bc9c3db8-portraits-station.mp4"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A photo album",
+          "text": "With so many faces in the background, the central portrait needed a larger scale and an orange outline. The photographs arrive one at a time, as if someone were laying them out on a table."
+        },
+        "title": "Снимки из альбома",
+        "text": "На заднем плане много лиц. Я сделал центральный портрет крупнее и обвёл его оранжевым. Снимки разного размера появляются по очереди, как если бы их раскладывали на столе.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/23f014967d72-portraits-album.webp",
+            "alt": "Портрет с оранжевой обводкой на фоне групповых фотографий",
+            "altEn": "Orange outline separating a portrait from a group of archival photos",
+            "video": "/media/5c1a5fd04248-portraits-album.mp4"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Map and book",
+          "text": "The route lines lead towards the centre, where the portrait rises into view. A light map on the left balances the dark binding on the right. The title ribbon picks up the colour of the book."
+        },
+        "title": "Карта и книга",
+        "text": "Здесь всё начинается с линий маршрута. Они ведут к центру, где поднимается портрет. Светлая карта слева уравновешивает тёмный переплёт справа. В конце я повторил цвет книги в ленте заголовка.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/20c0612fa09a-portraits-atlas.webp",
+            "alt": "Схема линий, портрет, карта и обложка книги о транспорте",
+            "altEn": "Route lines, portrait, map and a book on transport",
+            "video": "/media/f3f3e98c0eef-portraits-atlas.mp4"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A wider cover",
+          "text": "In the post the photographs reach the edge of the frame. For the wide announcement I moved them closer to the portrait and left space on either side. The face, title and two visual clues fit in the middle."
+        },
+        "title": "Тот же коллаж в анонсе",
+        "text": "В посте снимки доходят до края кадра. Для широкого анонса я сдвинул их ближе к портрету и оставил поля по бокам. Лицо, подпись и обе подсказки к теме помещаются в середине обложки.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/5f16d65eaa3c-portraits-station-wide.webp",
+            "alt": "Анонс со схемой станции",
+            "altEn": "Station plan cover"
+          },
+          {
+            "src": "/media/c85b203f7bb9-portraits-atlas-wide.webp",
+            "alt": "Анонс с книгой и картой",
+            "altEn": "Map and book cover"
+          }
+        ]
+      }
+    ],
+    "coverWidth": 1380,
+    "coverHeight": 538,
+    "coverVariants": [
+      {
+        "url": "/media/5f16d65eaa3c-portraits-station-wide-w480.webp",
+        "width": 480,
+        "height": 187
+      },
+      {
+        "url": "/media/5f16d65eaa3c-portraits-station-wide-w960.webp",
+        "width": 960,
+        "height": 374
+      }
+    ],
+    "ogImage": "/media/5f16d65eaa3c-portraits-station-wide-og.webp",
+    "imageMetadata": {
+      "/media/5f16d65eaa3c-portraits-station-wide.webp": {
+        "width": 1380,
+        "height": 538,
+        "variants": [
+          {
+            "url": "/media/5f16d65eaa3c-portraits-station-wide-w480.webp",
+            "width": 480,
+            "height": 187
+          },
+          {
+            "url": "/media/5f16d65eaa3c-portraits-station-wide-w960.webp",
+            "width": 960,
+            "height": 374
+          }
+        ]
+      },
+      "/media/d829f3db2f10-portraits-station.webp": {
+        "width": 1120,
+        "height": 904,
+        "variants": [
+          {
+            "url": "/media/d829f3db2f10-portraits-station-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/d829f3db2f10-portraits-station-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/23f014967d72-portraits-album.webp": {
+        "width": 782,
+        "height": 632,
+        "variants": [
+          {
+            "url": "/media/23f014967d72-portraits-album-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/20c0612fa09a-portraits-atlas.webp": {
+        "width": 1120,
+        "height": 908,
+        "variants": [
+          {
+            "url": "/media/20c0612fa09a-portraits-atlas-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/20c0612fa09a-portraits-atlas-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/c85b203f7bb9-portraits-atlas-wide.webp": {
+        "width": 1380,
+        "height": 538,
+        "variants": [
+          {
+            "url": "/media/c85b203f7bb9-portraits-atlas-wide-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/c85b203f7bb9-portraits-atlas-wide-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/5f16d65eaa3c-portraits-station-wide-w480.webp": {
+        "width": 480,
+        "height": 187
+      },
+      "/media/5f16d65eaa3c-portraits-station-wide-w960.webp": {
+        "width": 960,
+        "height": 374
+      },
+      "/media/5f16d65eaa3c-portraits-station-wide-og.webp": {
+        "width": 1200,
+        "height": 630
+      }
+    }
+  },
+  {
     "id": "vdnkh-night",
     "title": "ВДНХ. Первый контакт",
     "category": "motion",

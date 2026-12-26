@@ -4,6 +4,28 @@ import {bindExhibition} from './exhibition.js';
 // Scoped to a single mounted article. Keyboard navigation is local to each group.
 export function bindControls(root,on) {
   bindFrameReaders(root,on);
+  for(const shelf of root.querySelectorAll('.dossier-tabs')){
+    let visible=shelf.querySelector('.study-panel:not([hidden]) input');
+    on(shelf,'selection',()=>{
+      const next=shelf.querySelector('.study-panel:not([hidden]) input');
+      if(visible===next)return;
+      const frame=visible.value;
+      visible=next;
+      if(next.value!==frame){
+        next.value=frame;
+        next.dispatchEvent(new Event('input'));
+      }
+    });
+    for(const cue of shelf.querySelectorAll('[data-portrait-stop]')){
+      on(cue,'click',()=>{
+        visible.value=cue.dataset.portraitStop;
+        visible.dispatchEvent(new Event('input'));
+        const movie=cue.closest('.dossier-leaf').querySelector('video');
+        const rect=movie.getBoundingClientRect();
+        if(rect.top<60||rect.bottom>innerHeight)movie.scrollIntoView({block:'center',behavior:'instant'});
+      });
+    }
+  }
   bindGravity(root,on);
   for(const winter of root.querySelectorAll('.frost')){
     const map=winter.querySelector('.frost-panorama');
