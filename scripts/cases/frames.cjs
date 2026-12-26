@@ -1,7 +1,7 @@
 const {esc}=require('../layout.cjs');
 
 /** Stops on the requested frame. A native video player remains available. */
-module.exports=function frames({asset,t},clip,{fps,count,start=1,name,duration}) {
+module.exports=function frames({asset,t},clip,{fps,count,start=1,name,duration,cropLabel}) {
   const hint=t('Номер кадра','Frame number');
   return `<figure class="frame-reader" data-frames data-fps="${fps}">
     ${duration?`<div class="film-launch" data-duration="${esc(duration)}">${asset(clip)}</div>`:asset(clip)}
@@ -10,6 +10,6 @@ module.exports=function frames({asset,t},clip,{fps,count,start=1,name,duration})
       <input type="range" min="1" max="${count}" value="${start}" aria-label="${hint}">
       <button type="button" data-jump="1" aria-label="${t('На кадр вперёд','Next frame')}">→</button>
     </div>
-    <figcaption><span>${esc(name)}</span><span><span data-frame>${String(start).padStart(3,'0')}</span> / ${count}</span></figcaption>
+    <figcaption><span>${cropLabel?`<button type="button" aria-pressed="false" data-rail-crop>${esc(cropLabel)}</button>`:esc(name)}</span><span><span data-frame>${String(start).padStart(3,'0')}</span> / ${count}</span></figcaption>
   </figure>`;
 };

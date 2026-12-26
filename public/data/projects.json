@@ -15264,7 +15264,8 @@
                 ]
               ]
             },
-            "start": 293
+            "start": 293,
+            "anchor": "space-in-motion"
           },
           {
             "src": "/media/faafc2a3ee88-feed-metrology.webp",
@@ -15351,7 +15352,8 @@
                 ]
               ]
             },
-            "start": 294
+            "start": 294,
+            "anchor": "family-in-motion"
           }
         ]
       },
@@ -19049,14 +19051,14 @@
         "context": "VNIIZHT Railway Research Institute",
         "task": "VNIIZHT needed a film for an ultra-wide screen and greetings for social media. The panorama shows the whole town. In the square film the viewer meets the train on the platform.",
         "role": "I assembled the scenes in Blender, set the lighting and animated the trains. I chose camera angles and type placement to suit each format.",
-        "result": "I delivered a panoramic film, a series of banners and artwork for Railway Workers’ Day and Moscow Transport Day for VNIIZHT."
+        "result": "I made three banners, a panoramic ident and three social videos. Moscow Transport Day has separate edits for the feed and Stories."
       },
       "title": "Железная дорога в миниатюре",
       "summary": "Макет города для широкого экрана, три баннера и вид на поезд с перрона.",
       "context": "АО «ВНИИЖТ»",
       "task": "Для ВНИИЖТ я готовил заставку на широкий экран и поздравления для соцсетей. В панораме зритель видит весь город. В квадратном ролике он встречает поезд на перроне.",
       "role": "Я собрал сцены в Blender, настроил свет и анимировал поезда. Для каждого формата заново выбрал точку съёмки и место для текста.",
-      "result": "Для ВНИИЖТ я подготовил панорамный ролик, серию баннеров и поздравления ко Дню железнодорожника и Дню московского транспорта."
+      "result": "Я подготовил три баннера, панорамную заставку и три ролика для соцсетей. Для Дня московского транспорта сделал отдельные версии для ленты и сторис."
     },
     "blocks": [
       {
@@ -19165,11 +19167,11 @@
         "type": "gallery"
       },
       {
-        "title": "Знак остаётся между поездами",
-        "text": "На широком макете поезда стоят рядом. В вертикальном кадре я разнёс подиумы по высоте. Так обе модели помещаются под знаком московского транспорта, а над ним остаётся место для трёх строк.",
+        "title": "Как уместить оба поезда",
+        "text": "В ленте подиумы стоят рядом. Если обрезать кадр по центру для сторис, синий поезд исчезнет. Я поднял красный поезд и поставил синий чуть ниже. Теперь оба видны на повороте, а над знаком помещаются три строки поздравления.",
         "en": {
-          "title": "Fitting the symbol and both trains",
-          "text": "The wider layout pairs the trains side by side. For the portrait version I staggered the two plinths. Both trains fit below the Moscow Transport symbol, leaving room above for a three-line heading."
+          "title": "Room for both trains",
+          "text": "The plinths sit side by side in the feed. A centre crop for Stories would cut out the blue train. I raised the red train and set the blue one lower. Both stay in view as they turn, with room for three lines of type above the symbol."
         },
         "assets": [
           {
@@ -19184,8 +19186,8 @@
           },
           {
             "src": "/media/048a675c5b50-process-27.webp",
-            "alt": "Квадратная и вертикальная версии поздравления",
-            "altEn": "Square and portrait greeting"
+            "alt": "Макеты для ленты и сторис",
+            "altEn": "Feed and Story artwork"
           },
           {
             "src": "/media/bfd7bfdfa222-process-28.webp",
@@ -19193,12 +19195,20 @@
             "altEn": "Rolling stock studies"
           },
           {
-            "src": "/media/3cda1c8df4c1-rail-cameras.webp",
-            "alt": "Два формата открытки в движении, новый рендер без текстур",
-            "altEn": "Two animated layouts, re-rendered without textures",
-            "video": "/media/55ab9ff8cb9d-rail-cameras.mp4",
-            "width": 1240,
-            "height": 702
+            "src": "/media/0e980b5b59ec-rail-two-films.webp",
+            "alt": "День московского транспорта. Версии для ленты и сторис",
+            "altEn": "Moscow Transport Day. Feed and Story edits",
+            "video": "/media/a9dffbaa9a55-rail-two-films.mp4",
+            "width": 1350,
+            "height": 736
+          },
+          {
+            "src": "/media/172d4a3169df-rail-two-scenes.webp",
+            "alt": "Обе сцены Blender без текстур",
+            "altEn": "Both Blender scenes without textures",
+            "video": "/media/cacf471cc149-rail-two-scenes.mp4",
+            "width": 1350,
+            "height": 736
           }
         ],
         "type": "gallery"
@@ -19479,16 +19489,30 @@
           }
         ]
       },
-      "/media/3cda1c8df4c1-rail-cameras.webp": {
-        "width": 1240,
-        "height": 702,
+      "/media/0e980b5b59ec-rail-two-films.webp": {
+        "width": 1350,
+        "height": 736,
         "variants": [
           {
-            "url": "/media/3cda1c8df4c1-rail-cameras-w480.webp",
+            "url": "/media/0e980b5b59ec-rail-two-films-w480.webp",
             "width": 480
           },
           {
-            "url": "/media/3cda1c8df4c1-rail-cameras-w960.webp",
+            "url": "/media/0e980b5b59ec-rail-two-films-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/172d4a3169df-rail-two-scenes.webp": {
+        "width": 1350,
+        "height": 736,
+        "variants": [
+          {
+            "url": "/media/172d4a3169df-rail-two-scenes-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/172d4a3169df-rail-two-scenes-w960.webp",
             "width": 960
           }
         ]

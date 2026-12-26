@@ -15,9 +15,6 @@
 .dossier-leaf {display:grid;grid-template-columns:minmax(0,1.36fr) minmax(0,1fr);align-items:center;gap:var(--gutter);padding:clamp(26px,3.8vw,72px)}
 .dossier-film {display:grid;min-width:0}
 .dossier-film .film-launch {background:#d6d3ca;box-shadow:0 1px 5px #271c101f}
-.dossier-film .film-launch .film-start {align-items:flex-start;justify-content:flex-end;font-size:0;background:transparent;padding:14px;gap:0}
-.dossier-film .film-launch .film-start::before {box-shadow:0 1px 9px #0f141659}
-.dossier-film .film-launch .film-start:hover::before {background-color:#f5e1c4}
 .dossier-film .dossier-zoom {justify-self:center;align-self:end;font-size:14px;color:var(--spot);min-height:44px;margin:-33px 0 -11px}
 .dossier-stops {margin-top:24px;border-top:1px solid var(--line)}
 .dossier-stops button {display:grid;grid-template-columns:5ch 1fr auto;align-items:center;gap:16px;color:var(--type);min-height:51px;border-bottom:1px solid var(--line);font-size:16px;text-align:left;width:100%}
@@ -49,7 +46,6 @@
  .dossier-formats .study-heading,.dossier-pair {grid-template-columns:minmax(0,1fr);gap:20px}
  .dossier-pair figure:first-child {width:57%}
  .dossier-pair figcaption {margin-top:9px}
- .dossier-film .film-launch .film-start {padding:10px}
 }
 @media(max-width:440px),(min-width:746px) and (max-width:920px) {
  .dossier-film .dossier-zoom {margin:5px 0 -14px;justify-self:start}

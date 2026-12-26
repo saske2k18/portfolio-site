@@ -102,6 +102,13 @@ for(const [width,prefix] of routes){
     await expect(choices.first()).toHaveAttribute('aria-pressed','true');
     await expect.poll(()=>root.locator('video').evaluateAll(vs=>vs.every(v=>v.paused))).toBe(true);
     await expect(page.locator('.motion-entry')).toHaveCount(30);
+    if(!prefix.includes('#')){
+      for(const [id,picture] of [['family-in-motion',/post-daisies/],['space-in-motion',/post-cosmonaut/]]){
+        await page.goto(href(prefix,'social-motion-collection',id));
+        await expect(panel.locator('.board-source img')).toHaveAttribute('src',picture);
+        await expect.poll(()=>root.evaluate(el=>Math.abs(el.getBoundingClientRect().top-84))).toBeLessThan(3);
+      }
+    }
     expect(issues).toEqual([]);
   });
 }

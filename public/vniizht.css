@@ -176,7 +176,6 @@
 .vcat-finishes .study-choices {border-bottom:1px solid var(--line);gap:4px 26px}
 .vcat-finishes .study-panels {margin-top:22px}
 .vcat-finishes .frame-reader figcaption {margin:0}
-.vcat-finishes .film-start {background:linear-gradient(transparent 62%,#122032c2)}
 @media(max-width:820px) {
   .vcat-sample {grid-template-columns:minmax(0,1fr)}
   .vcat-sample>figure {margin:0;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:var(--g)}

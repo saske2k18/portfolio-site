@@ -34,7 +34,7 @@ export function bindControls(root,on) {
       track.value=cue.dataset.signFrame;
       track.dispatchEvent(new Event('input'));
     });
-    on(track,'input',()=>{flow.classList.add('is-inspecting');sync()});
+    on(track,'input',sync);
     for(const event of ['playing','seeked','timeupdate','pause'])on(movie,event,sync);
     sync();
   }
@@ -204,6 +204,34 @@ export function bindControls(root,on) {
       if(active===1&&!reduced.matches)run();
     });
   }
+  // Match the edited and untextured renders even if a still is inspected in between.
+  for(const group of root.querySelectorAll('.rail-layouts')){
+    const visible=()=>group.querySelector('[data-choice-panel]:not([hidden]) [data-frames]');
+    let reader=visible(),frame;
+    const crops=group.querySelectorAll('[data-rail-crop]');
+    for(const crop of crops)on(crop,'click',()=>{
+      const active=group.classList.toggle('is-cropped');
+      for(const button of crops)button.setAttribute('aria-pressed',String(active));
+    });
+    on(group,'selection',()=>{
+      const next=visible();
+      if(reader===next)return;
+      if(reader){
+        const video=reader.querySelector('video');
+        const input=reader.querySelector('input');
+        frame=video.currentTime>0&&!video.seeking
+          ? Math.min(Number(input.max),1+Math.floor(video.currentTime*Number(reader.dataset.fps)+1e-4))
+          : input.valueAsNumber;
+      }
+      reader=next;
+      if(reader&&frame){
+        const input=reader.querySelector('input');
+        if(frame===input.valueAsNumber&&!reader.querySelector('video').readyState)return;
+        input.valueAsNumber=frame;
+        input.dispatchEvent(new Event('input'));
+      }
+    });
+  }
   for(const panel of root.querySelectorAll('.rail-projector')){
     const film=panel.querySelector('video');
     const scales=[...panel.querySelectorAll('[data-rail-view]')];
@@ -246,6 +274,11 @@ export function bindControls(root,on) {
       play.textContent=action+' · '+screen.dataset.duration;
     }else play.className=screen.matches('.eco-premiere')?'eco-start':'otr-start';
     play.setAttribute('aria-label',(play.textContent||action)+' · '+movie.getAttribute('aria-label'));
+    const scrub=screen.closest('.frame-reader')?.querySelector('.frame-scrub');
+    if(scrub){
+      bindScrubPlayback(movie,play,scrub,on);
+      continue;
+    }
     screen.append(play);
     movie.controls=false;
     const reveal=()=>{
@@ -405,6 +438,31 @@ export function bindControls(root,on) {
   }
 }
 
+
+// Keep the entire picture visible on pause, including the bottom edge on mobile.
+function bindScrubPlayback(movie,play,scrub,on){
+  scrub.prepend(play);
+  const title=play.getAttribute('aria-label');
+  play.textContent='';
+  const pause=(document.documentElement.lang==='en'?'Pause':'Пауза')+' · '+movie.getAttribute('aria-label');
+  const update=()=>{
+    const active=!movie.paused;
+    const native=active||movie.error||document.fullscreenElement===movie||movie.webkitDisplayingFullscreen;
+    if(!native&&movie===document.activeElement)play.focus({preventScroll:true});
+    movie.controls=Boolean(native);
+    play.classList.toggle('is-playing',active);
+    play.setAttribute('aria-label',active?pause:title);
+  };
+  const launch=()=>{
+    if(!movie.paused){movie.pause();return}
+    if(movie.duration-movie.currentTime<.1)movie.currentTime=0;
+    movie.play().catch(error=>{if(error.name!=='AbortError')movie.controls=true});
+  };
+  on(play,'click',launch);
+  on(movie,'click',()=>{if(!movie.controls)launch()});
+  for(const name of ['play','pause','error','ended','fullscreenchange','webkitendfullscreen'])on(movie,name,update);
+  update();
+}
 
 function bindFrameReaders(root,on) {
   for(const viewer of root.querySelectorAll('[data-frames]')){

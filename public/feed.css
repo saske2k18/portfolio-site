@@ -150,15 +150,9 @@
 .feed-signs img {display:block;width:100%;height:auto;transform:scale(1.76)}
 .feed-quality .frame-reader {background:#fff}
 .feed-quality .frame-reader video {aspect-ratio:57/46}
-.feed-quality .film-launch .film-start {inset:auto 10px 10px auto;min-height:44px;padding:7px 12px 7px 9px;gap:7px;font-size:15px;line-height:1;background:#0a1c39ee;color:white}
-.feed-quality .film-launch .film-start::before {width:30px;height:30px;background-size:16px}
-.feed-quality .film-launch .film-start:hover::before {background-color:#dbe4fc}
-.feed-quality .film-launch .film-start:focus-visible {outline-offset:-3px}
-.feed-quality.is-inspecting .film-start {font-size:0;gap:0;padding:7px}
 .feed-parts-art button[aria-current] {color:var(--spot);border-top-color:var(--spot)}
 .feed-parts-art button[aria-current] .feed-sign-n {color:inherit;font-weight:bold}
 @media(max-width:480px) {
- .feed-quality .film-launch .film-start {font-size:0;gap:0;padding:7px;inset:auto 6px 6px auto}
 }
 @media(max-width:1030px) {
   .feed-parts-art button {grid-template-columns:auto 1fr;gap:4px 12px}
@@ -228,9 +222,6 @@
 .transit-table button:is(:hover,:focus-visible) {text-decoration:underline;text-underline-offset:.25em}
 .transit-table .frame-reader {margin:0}
 .transit-table .film-launch {background:#f8f8fb}
-.transit-table .film-launch .film-start {color:white;inset:auto 10px 10px auto;width:44px;height:44px;min-height:44px;background:var(--sheet);border-radius:50%;font-size:0;line-height:0;padding:0;gap:0;align-items:center;justify-content:center}
-.transit-table .film-launch .film-start::before {width:32px;height:32px;background-size:16px}
-.transit-table .film-launch .film-start:focus-visible {outline:3px solid #ba331f;outline-offset:3px}
 .transit-table .frame-reader figcaption {min-height:20px}
 .transit-stops {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:7px;gap:14px}
 .transit-stops button {display:flex;align-items:center;justify-content:start;flex-wrap:wrap;gap:4px 10px;text-align:left;border-top:1px solid var(--line);padding-block:10px;font-size:clamp(15px,1.17vw,19px);line-height:1.25;min-height:44px}
@@ -247,7 +238,6 @@
  .transit-heading {gap:18px}
  .transit-table {gap:36px}
  .transit-table>div>p {margin-top:10px}
- .transit-table .film-launch .film-start {inset:auto 6px 6px auto}
 }
 @media(max-width:400px) {
  .transit-heading h2 {font-size:31px}
