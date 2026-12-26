@@ -4,7 +4,22 @@ import {bindExhibition} from './exhibition.js';
 // Scoped to a single mounted article. Keyboard navigation is local to each group.
 export function bindControls(root,on) {
   bindFrameReaders(root,on);
-  for(const flow of root.querySelectorAll('.feed-quality')){
+  for(const study of root.querySelectorAll('.transit-study')){
+    const input=study.querySelector('input');
+    const stack=study.querySelector('.transit-stack');
+    const sync=()=>{
+      stack.style.setProperty('--open',input.valueAsNumber/100);
+      stack.dataset.assembled=String(input.valueAsNumber===0);
+      input.setAttribute('aria-valuetext',input.value+'%');
+    };
+    for(const button of study.querySelectorAll('[data-apart]'))on(button,'click',()=>{
+      input.value=button.dataset.apart;
+      sync();
+    });
+    on(input,'input',sync);
+    sync();
+  }
+  for(const flow of root.querySelectorAll('[data-feed-cues]')){
     const track=flow.querySelector('.frame-scrub input');
     const cues=[...flow.querySelectorAll('[data-sign-frame]')];
     const movie=flow.querySelector('video');
@@ -21,6 +36,7 @@ export function bindControls(root,on) {
     });
     on(track,'input',()=>{flow.classList.add('is-inspecting');sync()});
     for(const event of ['playing','seeked','timeupdate','pause'])on(movie,event,sync);
+    sync();
   }
   for(const study of root.querySelectorAll('.feed-vehicles')){
     const parts=[...study.querySelectorAll('[data-feed-object]')];

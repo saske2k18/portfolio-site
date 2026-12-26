@@ -5,7 +5,7 @@ module.exports=function feed(ctx){
   const {heading,enlarge,tabs}=require('./controls.cjs')(ctx);
   const [cut]=blocks;
   const groups=blocks.filter(b=>b.type==='series');
-  const [office,rules,transport,quality]=blocks.slice(-4);
+  const [office,rules,transport,transit,quality]=blocks.slice(-5);
   const toggle=(key,caption,checked=false)=>`<label class="feed-switch"><input type="checkbox" role="switch" data-${key}${checked?' checked':''}><span>${caption}</span></label>`;
   const original=(a,text)=>`<button class="feed-open" type="button" data-zoom="${a.src}" data-alt="${esc(label(a))}">${esc(text)} ↗</button>`;
   const tag=(type,w)=>`<figcaption><span>${type}</span><span>${w} × 552</span></figcaption>`;
@@ -96,7 +96,8 @@ module.exports=function feed(ctx){
         <figcaption>${t('Схема выделения объектов','Object placement guide')} ${original(bright,t('Макет','Artwork'))}</figcaption>
       </figure>
     </section>
-    <section class="feed-quality">
+    ${require('./transit.cjs')(ctx,transit)}
+    <section class="feed-quality" data-feed-cues>
       <div>
         ${heading(quality)}
         <div class="feed-parts-art" role="group" aria-label="${t('Пиктограммы в ролике','Icons in the film')}">

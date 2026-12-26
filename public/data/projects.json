@@ -13151,14 +13151,14 @@
         "summary": "News cards, previews and article headers. Five examples of how I adjusted the composition to fit each width.",
         "task": "A story appears in the feed, in a news list and on its own page. The widest layout is more than twice as wide as the narrowest. How do you keep both the headline and the subject in view?",
         "role": "I composed the artwork in Figma, adjusted the scale of the illustrations and reworked the line breaks. For animation, I separated the vehicles and background into layers.",
-        "result": "I prepared three layouts for each of five events. Editors can use the card with its built-in headline in a feed or a wide illustration behind the article title."
+        "result": "I made three layouts for each of five events. Feed cards include the headline, while article headers leave it editable. I also made separate feed and Story films for Moscow Transport Day."
       },
       "title": "Графика для соцсетей",
       "context": "ВНИИЖТ · Соцсети и портал",
       "summary": "Новостные карточки, превью и шапки портала. Пять примеров того, как я менял композицию под ширину экрана.",
       "task": "Одна новость выходит в ленте, в списке на портале и на странице статьи. Ширина макетов отличается больше чем вдвое. Как сохранить заголовок и главный объект в каждом формате?",
       "role": "В Figma я менял расположение иллюстраций, их масштаб и переносы строк. Для анимации разделял транспорт и фон на отдельные слои.",
-      "result": "Для пяти событий я подготовил по три макета. Редактор может взять карточку с готовой подписью для ленты или широкую иллюстрацию под заголовок статьи."
+      "result": "Для пяти событий я подготовил по три макета. В ленте заголовок входит в композицию, а в шапке статьи его можно менять отдельно. Для Дня московского транспорта сделал ещё два ролика под разные форматы."
     },
     "blocks": [
       {
@@ -13278,10 +13278,10 @@
       {
         "en": {
           "title": "Moscow",
-          "text": "I kept just the city name on the second line. That left room for the spire on the right and the fireworks in the background."
+          "text": "I put “Moscow!” on the second line to leave room for the spire on the right. I used AI to help prepare the tower and domes, then resized and positioned them in Figma for each format."
         },
         "title": "Москва",
-        "text": "В карточке я оставил во второй строке одно слово, чтобы название города не налезло на шпиль. Башня заняла свободный угол справа, а фейерверк остался на фоне.",
+        "text": "Я вынес «Москва!» на вторую строку, чтобы справа осталось место для шпиля. Башню и купола подготовил с помощью ИИ, а в Figma менял их масштаб и положение в каждом формате.",
         "type": "series",
         "assets": [
           {
@@ -13373,6 +13373,40 @@
             "src": "/media/a9706a9111c4-feed-rule-3.webp",
             "alt": "Поезд, автобус и самолёт на светлой карточке",
             "altEn": "Train, bus and plane in the light layout"
+          }
+        ]
+      },
+      {
+        "type": "transit",
+        "title": "Почему город появляется позже",
+        "text": "У автобуса, поезда и башен один и тот же тонкий контур. Если вести все линии сразу, рисунки сливаются. Я оставил заголовок на месте, сначала прорисовал транспорт и только потом проявил за ним панораму Москвы.",
+        "en": {
+          "title": "Why the skyline comes last",
+          "text": "The bus, trains and towers all use fine outlines. Drawing them together would make the vehicles hard to pick out. I kept the headline still, drew the vehicles first and then faded in the Moscow skyline behind them."
+        },
+        "assets": [
+          {
+            "src": "/media/24b7b7379b43-transit-figma.webp",
+            "alt": "Макет ко Дню московского транспорта. Три вида транспорта на фоне Москвы",
+            "altEn": "Moscow Transport Day feed card with three vehicles against the city skyline"
+          },
+          {
+            "src": "/media/7c42f2881bc7-transit-city.webp",
+            "alt": "Панорама Москвы от Спасской башни до небоскрёбов Сити",
+            "altEn": "Moscow skyline from Spasskaya Tower to the Moscow City skyscrapers"
+          },
+          {
+            "src": "/media/56c7d1e9a12d-transit-lines.webp",
+            "alt": "Линейный рисунок транспорта и красные акценты",
+            "altEn": "Transport drawing with red accents"
+          },
+          {
+            "src": "/media/9a4362044e13-transit-split.webp",
+            "alt": "День московского транспорта. Одновременно показаны версии для ленты и сторис",
+            "altEn": "Moscow Transport Day. Feed and Story edits side by side",
+            "video": "/media/2376b832d1fd-transit-split.mp4",
+            "width": 2014,
+            "height": 1104
           }
         ]
       },
@@ -13785,6 +13819,74 @@
           }
         ]
       },
+      "/media/24b7b7379b43-transit-figma.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/24b7b7379b43-transit-figma-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/24b7b7379b43-transit-figma-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/7c42f2881bc7-transit-city.webp": {
+        "width": 2400,
+        "height": 1034,
+        "variants": [
+          {
+            "url": "/media/7c42f2881bc7-transit-city-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/7c42f2881bc7-transit-city-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/7c42f2881bc7-transit-city-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/56c7d1e9a12d-transit-lines.webp": {
+        "width": 2400,
+        "height": 1800,
+        "variants": [
+          {
+            "url": "/media/56c7d1e9a12d-transit-lines-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/56c7d1e9a12d-transit-lines-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/56c7d1e9a12d-transit-lines-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/9a4362044e13-transit-split.webp": {
+        "width": 2014,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/9a4362044e13-transit-split-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/9a4362044e13-transit-split-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/9a4362044e13-transit-split-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
       "/media/95bd23e44562-feed-quality.webp": {
         "width": 1254,
         "height": 1012,
@@ -13859,14 +13961,14 @@
         "summary": "Thirty short films for VNIIZhT’s social feed. Five examples show how the occasion comes across with the sound off.",
         "context": "VNIIZHT Railway Research Institute",
         "task": "Professional holidays can look interchangeable in a feed. I chose a distinct object or gesture for each one so the subject comes through before the viewer reads the greeting.",
-        "role": "I developed the metaphors and animated the graphics. For Stories I recomposed each shot around a vertical frame.",
+        "role": "I developed the visual ideas, composed and animated each scene, and rearranged the artwork and type for Stories. I used AI to help prepare some of the illustrations.",
         "result": "I created a series of greetings for VNIIZHT. The collection brings together 30 short films and five side-by-side comparisons across formats."
       },
       "title": "По случаю",
       "summary": "Тридцать коротких роликов для ленты ВНИИЖТ. В пяти из них я показываю, как узнать праздник без звука.",
       "context": "АО «ВНИИЖТ»",
       "task": "В ленте поздравления с профессиональными праздниками легко спутать. Для каждого повода я выбрал свой предмет или жест, который можно узнать ещё до того, как прочтёшь текст.",
-      "role": "Я придумал метафоры, сделал графику и анимацию. Для сторис заново расставил объекты и заголовки в вертикальном кадре.",
+      "role": "Я придумал образы, собрал сцены и анимировал их. Для сторис заново расставил объекты и заголовки. Часть иллюстраций подготовил с помощью ИИ.",
       "result": "Для ВНИИЖТ я подготовил серию поздравлений. Здесь собраны 30 коротких роликов и пять сравнений композиций для разных экранов.",
       "demo": "/media/abfb87594868-motion-selected-30s.mp4"
     },
@@ -15087,7 +15189,7 @@
         },
         {
           "title": "День семьи, любви и верности",
-          "description": "Ромашки и белая линия обрамляют семейную фотографию на фоне неба.",
+          "description": "Два слоя ромашек обрамляют семью. В центре я оставил цветы ниже, чтобы они не закрывали лица детей.",
           "group": "calendar",
           "label": "Календарь",
           "url": "/media/b8bb0f915132-family-2026-web.mp4",
@@ -15097,7 +15199,7 @@
           "duration": 15.015,
           "en": {
             "title": "Day of Family, Love and Fidelity",
-            "description": "Daisies and a white line frame a family against the sky.",
+            "description": "Two layers of daisies frame the family. I kept the flowers low in the middle so the children’s faces stay visible.",
             "label": "Calendar"
           }
         },
@@ -15151,7 +15253,7 @@
         },
         {
           "title": "День знаний",
-          "description": "Красная единица, рюкзак и звонок складываются в дату начала учебного года.",
+          "description": "Слева от красной единицы я поставил рюкзак, над ним подвесил звонок. Теперь понятно, что речь о первом сентября.",
           "group": "calendar",
           "label": "Календарь",
           "url": "/media/66a9bff5d0b0-knowledge-wide-web.mp4",
@@ -15161,13 +15263,13 @@
           "duration": 10,
           "en": {
             "title": "Knowledge Day",
-            "description": "A red numeral one, school bag and bell mark the first day of school.",
+            "description": "I hung a bell above the backpack to the left of the red numeral. Together they mark the first day of school.",
             "label": "Calendar"
           }
         },
         {
           "title": "День города Москвы",
-          "description": "Цветные купола и башня Кремля выделяются на голубом фоне.",
+          "description": "Сначала появляются купола, затем справа вырастает башня. Поздравление остаётся на месте даже во время салюта.",
           "group": "calendar",
           "label": "Календарь",
           "url": "/media/0b9ecbd431aa-moscow-wide-web.mp4",
@@ -15177,7 +15279,7 @@
           "duration": 15.033333,
           "en": {
             "title": "Moscow City Day",
-            "description": "Colourful domes and a Kremlin tower stand against a blue sky.",
+            "description": "The domes appear first, then the tower rises on the right. The greeting stays still even during the fireworks.",
             "label": "Calendar"
           }
         },
@@ -15375,7 +15477,7 @@
         },
         {
           "title": "70 лет НИИАС",
-          "description": "Юбилейное число находится над моделями техники.",
+          "description": "Поезд и монитор связаны красной линией. Тот же цвет в заголовке выделяет число 70.",
           "group": "railway",
           "label": "Железные дороги",
           "url": "/media/af26dc7ca90e-niias-web.mp4",
@@ -15385,7 +15487,7 @@
           "duration": 15.015,
           "en": {
             "title": "NIIAS at 70",
-            "description": "The anniversary number sits above models of railway equipment.",
+            "description": "A red line connects the train and the monitor. The same red picks out the number 70 in the headline.",
             "label": "Railways"
           }
         },
