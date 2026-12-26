@@ -4928,8 +4928,8 @@
     "category": "3d",
     "date": "",
     "client": "АО «ВНИИЖТ»",
-    "description": "Как оставить поезду главную роль в насыщенной городской сцене.",
-    "coverImage": "/uploads/portfolio-2026/process-26.png",
+    "description": "Макет города для широкого экрана, три баннера и вид на поезд с перрона.",
+    "coverImage": "/uploads/portfolio-2026/rail-winter.png",
     "secondary": [
       "motion"
     ],
@@ -4937,82 +4937,163 @@
     "editorial": {
       "en": {
         "title": "A Railway in Miniature",
-        "summary": "Keeping the train visible in a detailed city scene.",
+        "summary": "A miniature town in a winter banner and a panoramic film, with a second view from the platform.",
         "context": "VNIIZHT Railway Research Institute",
-        "task": "A VNIIZHT greeting needs a recognisable train and a sense of place. I explored two levels of detail for the surroundings.",
-        "role": "I built the railway scenes in 3D and composed them for several publishing formats.",
-        "result": "The series includes vehicle studies, two scenes and social-media crops."
+        "task": "VNIIZHT needed a film for an ultra-wide screen and greetings for social media. The panorama shows the whole town. In the square film the viewer meets the train on the platform.",
+        "role": "I assembled the scenes in Blender, set the lighting and animated the trains. I chose camera angles and type placement to suit each format.",
+        "result": "I delivered a panoramic film, a series of banners and artwork for Railway Workers’ Day and Moscow Transport Day for VNIIZHT."
       },
       "title": "Железная дорога в миниатюре",
-      "summary": "Как оставить поезду главную роль в насыщенной городской сцене.",
+      "summary": "Макет города для широкого экрана, три баннера и вид на поезд с перрона.",
       "context": "АО «ВНИИЖТ»",
-      "task": "В праздничном кадре ВНИИЖТ нужно узнать и поезд, и место действия. Я проверил две степени детализации окружения.",
-      "role": "Я собрал 3D-сцены с железнодорожной техникой и подготовил композиции под разные форматы публикации.",
-      "result": "Серия включает виды техники, две сцены и примеры кадрирования для социальных сетей."
+      "task": "Для ВНИИЖТ я готовил заставку на широкий экран и поздравления для соцсетей. В панораме зритель видит весь город. В квадратном ролике он встречает поезд на перроне.",
+      "role": "Я собрал сцены в Blender, настроил свет и анимировал поезда. Для каждого формата заново выбрал точку съёмки и место для текста.",
+      "result": "Для ВНИИЖТ я подготовил панорамный ролик, серию баннеров и поздравления ко Дню железнодорожника и Дню московского транспорта."
     },
     "blocks": [
       {
+        "title": "Как узнать один и тот же город",
+        "text": "Депо, здание института и башня вокзала образуют треугольник. Внутри него я менял детали к празднику. Летом в центре кольца работает фонтан, зимой рядом с ним появляется снеговик. Ко Дню железнодорожника я поставил на месте фонтана поезд.",
         "en": {
-          "title": "A model town",
-          "text": "I kept the buildings and tracks close to white. Red carriages and green trees trace the route through a town that otherwise recedes into the background."
+          "title": "One town, three occasions",
+          "text": "The depot, the institute and the station tower form a triangle. Inside it, the fountain runs in summer, a snowman stands beside it in winter and a train replaces the fountain on Railway Workers’ Day."
         },
-        "title": "Макет города",
-        "text": "Белые здания и пути я оставил почти одного тона. Красные борта поезда и зелёные деревья отмечают маршрут в городе, где всё остальное служит фоном.",
-        "type": "pair",
         "assets": [
           {
-            "src": "/uploads/portfolio-2026/process-26.png",
-            "alt": "Общий вид миниатюрного города с поездами",
-            "altEn": "Miniature city with trains"
+            "src": "/uploads/portfolio-2026/rail-winter.png",
+            "alt": "Зимний баннер с заснеженным сквером и красными птицами",
+            "altEn": "Winter banner with a snow-covered square and red birds"
+          },
+          {
+            "src": "/uploads/portfolio-2026/rail-model.png",
+            "alt": "Баннер для сайта с фонтаном и поездами у депо",
+            "altEn": "Website banner with a fountain and trains outside the depot"
+          },
+          {
+            "src": "/uploads/portfolio-2026/rail-day.jpg",
+            "alt": "Поезд на круглом постаменте ко Дню железнодорожника",
+            "altEn": "A train on a circular plinth for Railway Workers’ Day"
+          }
+        ],
+        "type": "gallery"
+      },
+      {
+        "title": "Два поезда идут навстречу",
+        "text": "В кадре 2816 × 512 пикселей мало места по высоте. Я пустил паровоз слева направо по ближнему пути, а скоростной поезд — в обратную сторону по дальнему. Когда они расходятся, между ними открывается вид на сквер. Дальше камера поднимается к знаку института.",
+        "en": {
+          "title": "Two trains crossing",
+          "text": "The screen is 2,816 pixels wide and just 512 pixels tall. I sent the steam engine to the right in the foreground and the high-speed train to the left behind it. As they pass, a view of the square opens up. The camera rises to the institute’s emblem."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/rail-ribbon.png",
+            "alt": "Панорама ВНИИЖТ от депо до фасада института",
+            "altEn": "VNIIZHT panorama from the depot to the institute façade",
+            "video": "/uploads/portfolio-2026/rail-ribbon.mp4",
+            "width": 2816,
+            "height": 512
           },
           {
             "src": "/uploads/portfolio-2026/process-25.png",
             "alt": "Паровоз, путевая машина и скоростной поезд",
             "altEn": "Steam engine, track machine and high-speed train"
+          },
+          {
+            "src": "/uploads/portfolio-2026/process-26.png",
+            "alt": "Общий вид миниатюрного города с поездами",
+            "altEn": "Miniature city with trains"
           }
-        ]
+        ],
+        "type": "gallery"
       },
       {
+        "title": "Перрон на уровне глаз",
+        "text": "С высоты видно весь маршрут, с платформы — как близко проходит поезд. Я опустил камеру к путям. Рельсы сходятся слева, и оттуда же в кадр въезжает поезд. В цветной версии красная кабина выделяется на фоне светлых путей и розовой стены вокзала.",
         "en": {
           "title": "At platform level",
-          "text": "For the next scene I placed the camera beside the tracks. The rails converge in the distance and a low roofline leaves room for text above the station."
+          "text": "An overhead view shows the route. From the platform you can tell how close the train comes. I lowered the camera so the tracks converge on the left. The red cab stands out against pale rails and the pink station wall."
         },
-        "title": "На уровне перрона",
-        "text": "Для второго кадра я поставил камеру у путей. Перспектива собирает рельсы в дальней точке, а низкая линия крыши оставляет над станцией место для текста.",
-        "type": "gallery",
         "assets": [
+          {
+            "src": "/uploads/portfolio-2026/rail-plaster.png",
+            "alt": "Новый рендер без текстур",
+            "altEn": "New clay render"
+          },
+          {
+            "src": "/uploads/portfolio-2026/rail-salmon.png",
+            "alt": "Исходный рендер в цвете",
+            "altEn": "Original colour render"
+          },
           {
             "src": "/uploads/portfolio-2026/process-30.png",
             "alt": "Станция до добавления неба",
             "altEn": "Station before the sky was added"
           },
           {
-            "src": "/uploads/portfolio-2026/process-29.png",
-            "alt": "Открытка ко Дню железнодорожника",
-            "altEn": "Railway Workers’ Day artwork"
+            "src": "/uploads/portfolio-2026/rail-platform.png",
+            "alt": "Вид с соседней платформы после настройки света",
+            "altEn": "The view from the opposite platform with lighting in place"
+          }
+        ],
+        "type": "gallery"
+      },
+      {
+        "title": "Куда поместить поздравление",
+        "text": "Поезд приближается снизу и к четвёртой секунде останавливается у края кадра. Текст я оставил над крышей вокзала. Там он остаётся на одном месте, даже когда внизу появляются воздушные шары.",
+        "en": {
+          "title": "Room for the greeting",
+          "text": "The train approaches along the bottom of the frame and comes to a stop about four seconds in. I kept the greeting above the roofline so it stays in place even as balloons enter from below."
+        },
+        "assets": [
+          {
+            "src": "/uploads/social-motion/railway.jpg",
+            "video": "/uploads/editorial-2026/video/railway-web.mp4",
+            "width": 1024,
+            "height": 1024,
+            "alt": "Поздравление ко Дню железнодорожника",
+            "altEn": "Railway Workers’ Day greeting"
+          }
+        ],
+        "type": "gallery"
+      },
+      {
+        "title": "Знак остаётся между поездами",
+        "text": "На широком макете поезда стоят рядом. В вертикальном кадре я разнёс подиумы по высоте. Так обе модели помещаются под знаком московского транспорта, а над ним остаётся место для трёх строк.",
+        "en": {
+          "title": "Fitting the symbol and both trains",
+          "text": "The wider layout pairs the trains side by side. For the portrait version I staggered the two plinths. Both trains fit below the Moscow Transport symbol, leaving room above for a three-line heading."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/rail-square.png",
+            "alt": "Расстановка объектов в широкой сцене",
+            "altEn": "Object placement in the wide scene"
+          },
+          {
+            "src": "/uploads/portfolio-2026/rail-portrait.png",
+            "alt": "Расстановка объектов в вертикальной сцене",
+            "altEn": "Object placement in the portrait scene"
+          },
+          {
+            "src": "/uploads/portfolio-2026/process-27.png",
+            "alt": "Квадратная и вертикальная версии поздравления",
+            "altEn": "Square and portrait greeting"
           },
           {
             "src": "/uploads/portfolio-2026/process-28.png",
             "alt": "Формы подвижного состава",
             "altEn": "Rolling stock studies"
-          }
-        ]
-      },
-      {
-        "en": {
-          "title": "Changing the crop",
-          "text": "In the portrait version I shortened the lines above the symbol. The train stays near the lower edge instead of shrinking with the whole composition."
-        },
-        "title": "Смена формата",
-        "text": "В вертикальной версии я собрал заголовок в более короткие строки над знаком. Поезд остаётся у нижнего края, поэтому его не приходится уменьшать вместе со всей композицией.",
-        "type": "feature",
-        "assets": [
+          },
           {
-            "src": "/uploads/portfolio-2026/process-27.png",
-            "alt": "Квадратная и вертикальная версии поздравления",
-            "altEn": "Square and portrait greeting"
+            "src": "/uploads/portfolio-2026/rail-cameras.png",
+            "alt": "Два формата открытки в движении, новый рендер без текстур",
+            "altEn": "Two animated layouts, re-rendered without textures",
+            "video": "/uploads/portfolio-2026/rail-cameras.mp4",
+            "width": 1240,
+            "height": 702
           }
-        ]
+        ],
+        "type": "gallery"
       }
     ]
   },

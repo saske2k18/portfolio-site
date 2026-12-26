@@ -1,6 +1,25 @@
 // Scoped to a single mounted article. Keyboard navigation is local to each group.
 export function bindControls(root,on) {
   bindFrameReaders(root,on);
+  for(const panel of root.querySelectorAll('.rail-projector')){
+    const film=panel.querySelector('video');
+    const scales=[...panel.querySelectorAll('[data-rail-view]')];
+    const frame=()=>{
+      // Follow the steam engine, then centre the square and reveal the full closing title.
+      const progress=Math.min(1,Math.max(0,(film.currentTime-1.6)/1.8));
+      const focus=12+38*progress*progress*(3-2*progress);
+      film.style.setProperty('--sight',focus.toFixed(2)+'%');
+      panel.classList.toggle('is-title',film.currentTime>8.42);
+    };
+    const scale=which=>{
+      scales.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===which)));
+      panel.classList.toggle('is-close',which===1);
+      frame();
+    };
+    scale(matchMedia('(max-width:760px)').matches?1:0);
+    for(const [i,button] of scales.entries())on(button,'click',()=>scale(i));
+    for(const event of ['timeupdate','seeked','loadedmetadata','ended'])on(film,event,frame);
+  }
   for(const slider of root.querySelectorAll('[data-layer-gap]')){
     const separate=()=>slider.closest('figure').style.setProperty('--lift',(-Number(slider.value)*1.3)+'px');
     on(slider,'input',separate);

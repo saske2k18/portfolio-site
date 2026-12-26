@@ -1,0 +1,64 @@
+const {esc}=require('../layout.cjs');
+const frames=require('./frames.cjs');
+
+module.exports=function railway(ctx) {
+  const {blocks,t,asset,label,brief}=ctx;
+  const {tabs,heading,enlarge,compare}=require('./controls.cjs')(ctx);
+  const [town,wide,station,card,transport]=blocks;
+  const [film,trio,city]=wide.assets;
+  const [grey,colour,setup,side]=station.assets;
+  const [landscape,portrait,layouts,train,study]=transport.assets;
+  const switches=(items,names)=>items.map((a,i)=>({a,name:names[i]}));
+  const figure=(a,sizes='(max-width:760px) 90vw, 45vw')=>`<figure>${enlarge(a,false,sizes)}<figcaption>${esc(label(a))}</figcaption></figure>`;
+  const townTabs=tabs(switches(town.assets,[t('Зима','Winter'),t('Лето','Summer'),t('День железнодорожника','Railway Workers’ Day')]),
+    ({a},i)=>enlarge(a,i===0,'100vw'),{name:town.title,kind:'rail-seasons'});
+  const track=[[0.5,t('Депо','Depot')],[3.9,t('Сквер','Square')],[6.6,t('Институт','Institute')],[9.6,t('Знак','Emblem')]];
+  const options=[t('Вся панорама','Full width'),t('Крупнее','Closer view')];
+  const choice=tabs(switches([setup,side,card.assets[0]],[t('Сцена','Scene'),t('Свет','Lighting'),t('Ролик','Film')]),
+    ({a},i)=>i===2?asset(a):figure(a),{name:card.title,kind:'rail-light',index:2});
+  const studies=[{name:t('Открытки','Artwork'),art:enlarge(layouts,false,'(max-width:760px) 96vw, 61vw')},
+    {name:t('Модели','Models'),art:enlarge(train,false,'(max-width:760px) 96vw, 61vw')},
+    {name:t('Камеры','Cameras'),art:`<div class="rail-stills">${enlarge(landscape)}${enlarge(portrait)}</div>`}];
+  studies.push({name:t('Движение','Motion'),art:frames(ctx,study,{fps:12,count:90,start:71,name:t('Две камеры · 12 кадров/с','Two cameras · 12 fps')})});
+  return `<article class="railway">
+    ${brief}
+    <section class="rail-town">
+      ${townTabs}
+      ${heading(town,t('01 / Баннеры','01 / Banners'))}
+    </section>
+    <section class="rail-film">
+      ${heading(wide,t('02 / Панорамная заставка · 11 с','02 / Panoramic ident · 11 s'))}
+      <div class="rail-projector" data-cue-player>
+        <div class="rail-select" role="group" aria-label="${t('Масштаб заставки','Playback scale')}">
+          ${options.map((name,i)=>`<button type="button" aria-pressed="${i===0}" data-rail-view="${i}">${esc(name)}</button>`).join('')}
+        </div>
+        <div class="rail-scope">${asset(film)}</div>
+        <div class="rail-stops" role="group" aria-label="${t('Перейти к моменту в заставке','Jump to a scene')}">
+          ${track.map(([time,name],i)=>`<button type="button" data-cue="${time}" aria-pressed="${i===0}"><span>${name}</span><small>00:0${time}</small></button>`).join('')}
+        </div>
+      </div>
+      <details class="rail-reference">
+        <summary>${t('Рассмотреть технику и макет города','Inspect the vehicles and the set')}</summary>
+        <div>${figure(trio)}${figure(city)}</div>
+      </details>
+    </section>
+    <section class="rail-station">
+      <div>
+        ${heading(station,t('03 / Камера и материалы','03 / Camera and materials'))}
+        <p class="rail-note">${t('Сдвиньте границу, чтобы сравнить геометрию сцены с цветным кадром.','Drag the divider to compare the geometry with the original colour render.')}</p>
+      </div>
+      ${compare(grey,colour,t('Сравнить материалы поезда и станции','Compare the train and station materials'),43)}
+    </section>
+    <section class="rail-card">
+      ${heading(card,t('04 / День железнодорожника · 10 с','04 / Railway Workers’ Day · 10 s'))}
+      ${choice}
+    </section>
+    <section class="rail-last">
+      <div>
+        ${heading(transport,t('05 / День московского транспорта','05 / Moscow Transport Day'))}
+        <p class="rail-note">${t('Для сравнения я заново вывел обе сцены из Blender без текстур. Так виднее, как поворачиваются поезда.','I rendered both scenes again without textures to show how the trains turn.')}</p>
+      </div>
+      ${tabs(studies,({art})=>art,{name:transport.title,kind:'rail-layouts'})}
+    </section>
+  </article>`;
+};

@@ -1,0 +1,62 @@
+const {test,expect}=require('@playwright/test');
+for(const [width,path] of [[1440,'/projects/railway-scenes/'],[390,'/en/projects/railway-scenes/'],[760,'/#project/railway-scenes']]){
+  test('Railway film, camera, scale and colour comparison at '+width,async({page})=>{
+    test.setTimeout(50000);
+    const errors=[];
+    page.on('pageerror',err=>errors.push(err.message));
+    await page.setViewportSize({width,height:844});
+    await page.goto(path,{waitUntil:'domcontentloaded'});
+    const root=page.locator('.railway');
+    const seasons=root.locator('.rail-seasons');
+    await seasons.locator('[data-choice]').first().press('End');
+    await expect(seasons.locator('.study-panel:visible img')).toHaveAttribute('src',/rail-day/);
+    await seasons.locator('.study-panel:visible button').click();
+    await expect(page.locator('.folio-lightbox img')).toHaveAttribute('src',/rail-day/);
+    await page.keyboard.press('Escape');
+    const scope=root.locator('.rail-projector');
+    const film=scope.locator('video');
+    await expect(scope.locator('[data-rail-view="'+Number(width<=760)+'"]')).toHaveAttribute('aria-pressed','true');
+    await scope.locator('[data-rail-view="1"]').click();
+    const h=(await film.boundingBox()).height;
+    await expect(film).toHaveCSS('object-fit','cover');
+    for(const cue of await scope.locator('[data-cue]').all()){
+      await cue.click();
+      await expect.poll(()=>film.evaluate(v=>v.paused&&!v.seeking&&v.readyState>=2)).toBe(true);
+      expect(await film.evaluate(v=>v.currentTime)).toBeCloseTo(Number(await cue.getAttribute('data-cue')),1);
+      await expect(cue).toHaveAttribute('aria-pressed','true');
+    }
+    await expect(film).toHaveCSS('object-fit','contain');
+    await scope.locator('[data-rail-view="0"]').click();
+    expect((await film.boundingBox()).height).toBeLessThan(h);
+    expect(await film.evaluate(v=>v.currentTime)).toBeCloseTo(9.6,1);
+    await scope.locator('[data-cue]').first().click();
+    await film.evaluate(v=>{v.muted=true;return v.play()});
+    await expect.poll(()=>film.evaluate(v=>v.currentTime)).toBeGreaterThan(.6);
+    await root.locator('.rail-reference summary').click();
+    await expect(root.locator('.rail-reference img:visible')).toHaveCount(2);
+    const slider=root.locator('.compare-stack').getByRole('slider');
+    await slider.press('Home');
+    await expect(slider).toHaveAttribute('aria-valuetext',/ 0%,/);
+    await slider.press('End');
+    await expect(slider).toHaveAttribute('aria-valuetext',/ 100%,/);
+    const card=root.locator('.rail-light video');
+    await card.evaluate(v=>{v.muted=true;return v.play()});
+    expect(await film.evaluate(v=>v.paused)).toBe(true);
+    await root.locator('.rail-light [data-choice]').nth(1).click();
+    expect(await card.evaluate(v=>v.paused)).toBe(true);
+    const group=root.locator('.rail-layouts');
+    await group.locator('[data-choice]').nth(2).click();
+    await expect(group.locator('img:visible')).toHaveCount(2);
+    await group.locator('[data-choice]').last().click();
+    const study=group.locator('video:visible');
+    await study.evaluate(v=>{v.muted=true;return v.play()});
+    await expect.poll(()=>study.evaluate(v=>v.currentTime)).toBeGreaterThan(.1);
+    const stepper=group.getByRole('slider');
+    await stepper.press('End');
+    await expect(group.locator('[data-frame]')).toHaveText('090');
+    await expect.poll(()=>study.evaluate(v=>v.paused&&!v.seeking&&v.currentTime>7.4)).toBe(true);
+    await group.locator('[data-jump="-1"]').click();
+    await expect(group.locator('[data-frame]')).toHaveText('089');
+    expect(errors).toEqual([]);
+  });
+}

@@ -15,7 +15,7 @@ function controls({p,asset,image,t,label}) {
     const step=(direction,icon)=>`<button type="button" data-shift="${direction}" aria-label="${direction<0?t('Назад','Previous'):t('Вперёд','Next')}">${icon}</button>`;
     return `<div class="study-choice ${kind}" data-options>
       <div class="study-choices" role="group" aria-label="${esc(name)}">${nav}</div>
-      ${loop?`<div class="study-paging">${step(-1,'←')}<span data-readout>${num(index+1)} / ${num(items.length)}</span>${step(1,'→')}</div>`:''}
+${loop?`      <div class="study-paging">${step(-1,'←')}<span data-readout>${num(index+1)} / ${num(items.length)}</span>${step(1,'→')}</div>`:''}
       <div class="study-panels" aria-live="polite">
         ${items.map((it,i)=>`<div class="study-panel" data-choice-panel="${i}"${i===index?'':' hidden'}>${render(it,i)}</div>`).join('\n')}
       </div>
