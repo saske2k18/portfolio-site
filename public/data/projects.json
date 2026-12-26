@@ -13041,6 +13041,714 @@
     }
   },
   {
+    "id": "social-graphics",
+    "title": "Графика для соцсетей",
+    "category": "print",
+    "date": "2025–2026",
+    "client": "ВНИИЖТ · Соцсети и портал",
+    "description": "Новостные карточки, превью и шапки портала. Пять примеров того, как я менял композицию под ширину экрана.",
+    "coverImage": "/media/a9706a9111c4-feed-rule-3.webp",
+    "secondary": [],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Social graphics",
+        "context": "VNIIZhT · Social media and web",
+        "summary": "News cards, previews and article headers. Five examples of how I adjusted the composition to fit each width.",
+        "task": "A story appears in the feed, in a news list and on its own page. The widest layout is more than twice as wide as the narrowest. How do you keep both the headline and the subject in view?",
+        "role": "I composed the artwork in Figma, adjusted the scale of the illustrations and reworked the line breaks. For animation, I separated the vehicles and background into layers.",
+        "result": "I prepared three layouts for each of five events. Editors can use the card with its built-in headline in a feed or a wide illustration behind the article title."
+      },
+      "title": "Графика для соцсетей",
+      "context": "ВНИИЖТ · Соцсети и портал",
+      "summary": "Новостные карточки, превью и шапки портала. Пять примеров того, как я менял композицию под ширину экрана.",
+      "task": "Одна новость выходит в ленте, в списке на портале и на странице статьи. Ширина макетов отличается больше чем вдвое. Как сохранить заголовок и главный объект в каждом формате?",
+      "role": "В Figma я менял расположение иллюстраций, их масштаб и переносы строк. Для анимации разделял транспорт и фон на отдельные слои.",
+      "result": "Для пяти событий я подготовил по три макета. Редактор может взять карточку с готовой подписью для ленты или широкую иллюстрацию под заголовок статьи."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "What a centre crop loses",
+          "text": "Turn on the crop to see which part of the preview would land in the feed. Turn it off to compare my layout at the same size."
+        },
+        "title": "Если обрезать по центру",
+        "text": "Включите обрезку. Рамка на превью показывает, что попало бы в ленту. Выключите её, чтобы увидеть мою вёрстку в том же размере.",
+        "type": "crops",
+        "assets": []
+      },
+      {
+        "en": {
+          "title": "Transport",
+          "text": "A centre crop loses the red rule and leaves the headline against the edge. On the card I split the headline over three lines and moved the train down. In the header the vehicles sit on the right, leaving room for copy on the left."
+        },
+        "title": "Транспорт",
+        "text": "После обрезки красная черта исчезает, а заголовок оказывается у левого края. В карточке я разбил подпись на три строки и сдвинул поезд вниз. В шапке весь транспорт собрал справа, оставив слева место под текст.",
+        "type": "series",
+        "assets": [
+          {
+            "src": "/media/332f10d439dd-feed-transport-0.webp",
+            "alt": "Карточка · Транспорт",
+            "altEn": "Feed card · Transport"
+          },
+          {
+            "src": "/media/2f8eca9c00c6-feed-transport-1.webp",
+            "alt": "Превью · Транспорт",
+            "altEn": "Preview · Transport"
+          },
+          {
+            "src": "/media/9c1409711574-feed-transport-2.webp",
+            "alt": "Шапка · Транспорт",
+            "altEn": "Header · Transport"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Science Day",
+          "text": "Trains orbit a nucleus. A centre crop loses most of the DNA strands, so I brought them in towards the middle of the card and left room for two lines above the nucleus."
+        },
+        "title": "День науки",
+        "text": "Вместо электронов вокруг ядра идут поезда. При обрезке спирали ДНК почти пропадают. Я приблизил их к центру карточки и оставил над ядром две строки текста.",
+        "type": "series",
+        "assets": [
+          {
+            "src": "/media/0d7de7de92f1-feed-science-0.webp",
+            "alt": "Карточка · День науки",
+            "altEn": "Feed card · Science Day"
+          },
+          {
+            "src": "/media/13976a7c4763-feed-science-1.webp",
+            "alt": "Превью · День науки",
+            "altEn": "Preview · Science Day"
+          },
+          {
+            "src": "/media/5ac166b8f857-feed-science-2.webp",
+            "alt": "Шапка · День науки",
+            "altEn": "Header · Science Day"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "May Day",
+          "text": "The red numeral anchors the left edge of the collage. I kept it together with the lettering and the flag bearer as I moved the group to the right side of the header."
+        },
+        "title": "1 мая",
+        "text": "Красная единица держит левый край коллажа. Я перенёс её вместе с подписью и фигурой со знаменем как единый блок. В шапке этот блок целиком уходит вправо.",
+        "type": "series",
+        "assets": [
+          {
+            "src": "/media/3ab1143cb8b8-feed-first-0.webp",
+            "alt": "Карточка · 1 мая",
+            "altEn": "Feed card · May Day"
+          },
+          {
+            "src": "/media/ce84d55fda6b-feed-first-1.webp",
+            "alt": "Превью · 1 мая",
+            "altEn": "Preview · May Day"
+          },
+          {
+            "src": "/media/43cd6b8e9282-feed-first-2.webp",
+            "alt": "Шапка · 1 мая",
+            "altEn": "Header · May Day"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Mechanics",
+          "text": "The red circle ties the tools together. I enlarged it to almost the width of the headline and let the small gears run off the edge. That keeps the tools recognisable in a small feed image."
+        },
+        "title": "Механика",
+        "text": "Красный круг связывает инструменты. В карточке я увеличил его почти до ширины заголовка, а мелкие шестерёнки вывел за край. Так у инструментов остаётся крупный силуэт даже в небольшой карточке.",
+        "type": "series",
+        "assets": [
+          {
+            "src": "/media/156a1fa945b5-feed-tools-0.webp",
+            "alt": "Карточка · Механика",
+            "altEn": "Feed card · Mechanics"
+          },
+          {
+            "src": "/media/fb05a66ae7e0-feed-tools-1.webp",
+            "alt": "Превью · Механика",
+            "altEn": "Preview · Mechanics"
+          },
+          {
+            "src": "/media/7a05e9e2f58f-feed-tools-2.webp",
+            "alt": "Шапка · Механика",
+            "altEn": "Header · Mechanics"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Moscow",
+          "text": "I kept just the city name on the second line. That left room for the spire on the right and the fireworks in the background."
+        },
+        "title": "Москва",
+        "text": "В карточке я оставил во второй строке одно слово, чтобы название города не налезло на шпиль. Башня заняла свободный угол справа, а фейерверк остался на фоне.",
+        "type": "series",
+        "assets": [
+          {
+            "src": "/media/479663405fe0-feed-city-0.webp",
+            "alt": "Карточка · Москва",
+            "altEn": "Feed card · Moscow"
+          },
+          {
+            "src": "/media/6bb2150b82c7-feed-city-1.webp",
+            "alt": "Превью · Москва",
+            "altEn": "Preview · Moscow"
+          },
+          {
+            "src": "/media/fd2297dfcbef-feed-city-2.webp",
+            "alt": "Шапка · Москва",
+            "altEn": "Header · Moscow"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Room for a headline",
+          "text": "The workspace preview includes the headline. For the header I shifted the furniture to the right, leaving space for the title on the page. Try the same wording over the header."
+        },
+        "title": "Место для заголовка",
+        "text": "В превью новость о рабочем пространстве уже подписана. В шапке я сдвинул мебель вправо и оставил поле для заголовка на странице. Примерьте тот же текст поверх шапки.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/ab664726e6d8-feed-desk-0.webp",
+            "alt": "Превью новости о новом рабочем пространстве",
+            "altEn": "Preview of the new workspace story"
+          },
+          {
+            "src": "/media/ba17a56bf60b-feed-desk-1.webp",
+            "alt": "Шапка с мебелью у правого края",
+            "altEn": "Furniture grouped on the right in the article header"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "One, two and three lines",
+          "text": "A red rule marks the start of each headline. Its left edge sits about 8% of the card width from the edge. Its height follows the number of lines."
+        },
+        "title": "Одна, две и три строки",
+        "text": "Красная черта отмечает начало заголовка. Её левый край во всех трёх макетах отстоит от границы примерно на 8% ширины. Высота меняется вместе с числом строк.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/0f097fbf488e-feed-rule-0.webp",
+            "alt": "Новый ГОСТ",
+            "altEn": "New technical standard",
+            "note": "Тему электроснабжения я показал через токоприёмник и контактный провод. Лист со схемой за поездом связывает их с документом.",
+            "en": {
+              "note": "The pantograph and overhead wire show the subject of the standard, electric supply. A diagram behind the train connects the equipment to the document."
+            }
+          },
+          {
+            "src": "/media/e77c35e38142-feed-rule-1.webp",
+            "alt": "День инженера-механика",
+            "altEn": "Mechanical Engineers’ Day",
+            "note": "Название профессии заняло две строки. Ниже я собрал шестерню, пружину и колёсную пару так, чтобы было видно форму каждой детали.",
+            "en": {
+              "note": "The job title fills two lines. Below it I arranged the gear, spring and wheelset so each has a distinct silhouette."
+            }
+          },
+          {
+            "src": "/media/bc44e0a3245b-feed-rule-2.webp",
+            "alt": "Всемирный день стандартов",
+            "altEn": "World Standards Day",
+            "note": "Дата добавила третью строку. Я опустил глобус и линейку к нижнему краю, оставив просвет между буквами и шестернёй.",
+            "en": {
+              "note": "The date adds a third line. I moved the globe and ruler down, leaving a gap between the type and the gear."
+            }
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Three modes of transport",
+          "text": "In the light version for Transport Workers’ Day the train leads. The bus follows its direction and the plane sits to the right of the headline. I separated the vehicles and background for animation."
+        },
+        "title": "Три вида транспорта",
+        "text": "В светлом варианте ко Дню работника транспорта поезд занимает передний план. Автобус повторяет его направление, а самолёт помещается справа от заголовка. Для ролика я разложил транспорт и фон по слоям.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/a9706a9111c4-feed-rule-3.webp",
+            "alt": "Поезд, автобус и самолёт на светлой карточке",
+            "altEn": "Train, bus and plane in the light layout"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Six symbols around the globe",
+          "text": "I held the headline still in the World Quality Day film. As the viewer reads the two lines, the icons appear around the globe in sequence. Select a pair to pause at that moment."
+        },
+        "title": "Шесть знаков вокруг Земли",
+        "text": "В ролике ко Дню качества я оставил заголовок неподвижным. Пока зритель читает две строки, вокруг Земли по очереди появляются пиктограммы. Нажмите на пару, чтобы остановить ролик в этот момент.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/95bd23e44562-feed-quality.webp",
+            "alt": "Всемирный день качества, ролик для ленты",
+            "altEn": "World Quality Day feed animation",
+            "video": "/media/a97b2b55cae8-feed-quality.mp4"
+          },
+          {
+            "src": "/media/02f22b9f1b30-feed-sign-0.webp",
+            "alt": "Оценка",
+            "altEn": "Feedback"
+          },
+          {
+            "src": "/media/798911f81079-feed-sign-1.webp",
+            "alt": "Лист проверки",
+            "altEn": "Checklist"
+          },
+          {
+            "src": "/media/98946d1f89c9-feed-sign-2.webp",
+            "alt": "Звезда",
+            "altEn": "Star"
+          },
+          {
+            "src": "/media/723b9118ce8a-feed-sign-3.webp",
+            "alt": "Рост показателя",
+            "altEn": "Growth chart"
+          },
+          {
+            "src": "/media/3c55dbcfc5de-feed-sign-4.webp",
+            "alt": "Шестерня",
+            "altEn": "Gear"
+          },
+          {
+            "src": "/media/a657b861c7bc-feed-sign-5.webp",
+            "alt": "Знак с галочкой",
+            "altEn": "Approval badge"
+          }
+        ]
+      }
+    ],
+    "coverWidth": 1396,
+    "coverHeight": 1127,
+    "coverVariants": [
+      {
+        "url": "/media/a9706a9111c4-feed-rule-3-w480.webp",
+        "width": 480,
+        "height": 388
+      },
+      {
+        "url": "/media/a9706a9111c4-feed-rule-3-w960.webp",
+        "width": 960,
+        "height": 775
+      }
+    ],
+    "ogImage": "/media/a9706a9111c4-feed-rule-3-og.webp",
+    "imageMetadata": {
+      "/media/a9706a9111c4-feed-rule-3.webp": {
+        "width": 1396,
+        "height": 1127,
+        "variants": [
+          {
+            "url": "/media/a9706a9111c4-feed-rule-3-w480.webp",
+            "width": 480,
+            "height": 388
+          },
+          {
+            "url": "/media/a9706a9111c4-feed-rule-3-w960.webp",
+            "width": 960,
+            "height": 775
+          }
+        ]
+      },
+      "/media/332f10d439dd-feed-transport-0.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/332f10d439dd-feed-transport-0-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/332f10d439dd-feed-transport-0-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/2f8eca9c00c6-feed-transport-1.webp": {
+        "width": 2400,
+        "height": 936,
+        "variants": [
+          {
+            "url": "/media/2f8eca9c00c6-feed-transport-1-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/2f8eca9c00c6-feed-transport-1-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/2f8eca9c00c6-feed-transport-1-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/9c1409711574-feed-transport-2.webp": {
+        "width": 2400,
+        "height": 796,
+        "variants": [
+          {
+            "url": "/media/9c1409711574-feed-transport-2-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/9c1409711574-feed-transport-2-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/9c1409711574-feed-transport-2-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/0d7de7de92f1-feed-science-0.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/0d7de7de92f1-feed-science-0-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/0d7de7de92f1-feed-science-0-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/13976a7c4763-feed-science-1.webp": {
+        "width": 2400,
+        "height": 936,
+        "variants": [
+          {
+            "url": "/media/13976a7c4763-feed-science-1-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/13976a7c4763-feed-science-1-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/13976a7c4763-feed-science-1-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/5ac166b8f857-feed-science-2.webp": {
+        "width": 2400,
+        "height": 796,
+        "variants": [
+          {
+            "url": "/media/5ac166b8f857-feed-science-2-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/5ac166b8f857-feed-science-2-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/5ac166b8f857-feed-science-2-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/3ab1143cb8b8-feed-first-0.webp": {
+        "width": 2052,
+        "height": 1656,
+        "variants": [
+          {
+            "url": "/media/3ab1143cb8b8-feed-first-0-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/3ab1143cb8b8-feed-first-0-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/3ab1143cb8b8-feed-first-0-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/ce84d55fda6b-feed-first-1.webp": {
+        "width": 2400,
+        "height": 936,
+        "variants": [
+          {
+            "url": "/media/ce84d55fda6b-feed-first-1-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/ce84d55fda6b-feed-first-1-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/ce84d55fda6b-feed-first-1-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/43cd6b8e9282-feed-first-2.webp": {
+        "width": 2400,
+        "height": 796,
+        "variants": [
+          {
+            "url": "/media/43cd6b8e9282-feed-first-2-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/43cd6b8e9282-feed-first-2-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/43cd6b8e9282-feed-first-2-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/156a1fa945b5-feed-tools-0.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/156a1fa945b5-feed-tools-0-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/156a1fa945b5-feed-tools-0-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/fb05a66ae7e0-feed-tools-1.webp": {
+        "width": 2400,
+        "height": 936,
+        "variants": [
+          {
+            "url": "/media/fb05a66ae7e0-feed-tools-1-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/fb05a66ae7e0-feed-tools-1-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/fb05a66ae7e0-feed-tools-1-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/7a05e9e2f58f-feed-tools-2.webp": {
+        "width": 2400,
+        "height": 796,
+        "variants": [
+          {
+            "url": "/media/7a05e9e2f58f-feed-tools-2-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/7a05e9e2f58f-feed-tools-2-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/7a05e9e2f58f-feed-tools-2-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/479663405fe0-feed-city-0.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/479663405fe0-feed-city-0-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/479663405fe0-feed-city-0-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/6bb2150b82c7-feed-city-1.webp": {
+        "width": 2400,
+        "height": 936,
+        "variants": [
+          {
+            "url": "/media/6bb2150b82c7-feed-city-1-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/6bb2150b82c7-feed-city-1-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/6bb2150b82c7-feed-city-1-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/fd2297dfcbef-feed-city-2.webp": {
+        "width": 2400,
+        "height": 796,
+        "variants": [
+          {
+            "url": "/media/fd2297dfcbef-feed-city-2-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/fd2297dfcbef-feed-city-2-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/fd2297dfcbef-feed-city-2-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/ab664726e6d8-feed-desk-0.webp": {
+        "width": 2400,
+        "height": 936,
+        "variants": [
+          {
+            "url": "/media/ab664726e6d8-feed-desk-0-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/ab664726e6d8-feed-desk-0-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/ab664726e6d8-feed-desk-0-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/ba17a56bf60b-feed-desk-1.webp": {
+        "width": 2400,
+        "height": 796,
+        "variants": [
+          {
+            "url": "/media/ba17a56bf60b-feed-desk-1-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/ba17a56bf60b-feed-desk-1-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/ba17a56bf60b-feed-desk-1-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/0f097fbf488e-feed-rule-0.webp": {
+        "width": 964,
+        "height": 777,
+        "variants": [
+          {
+            "url": "/media/0f097fbf488e-feed-rule-0-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/e77c35e38142-feed-rule-1.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/e77c35e38142-feed-rule-1-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/e77c35e38142-feed-rule-1-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/bc44e0a3245b-feed-rule-2.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/bc44e0a3245b-feed-rule-2-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/bc44e0a3245b-feed-rule-2-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/95bd23e44562-feed-quality.webp": {
+        "width": 1254,
+        "height": 1012,
+        "variants": [
+          {
+            "url": "/media/95bd23e44562-feed-quality-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/95bd23e44562-feed-quality-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/02f22b9f1b30-feed-sign-0.webp": {
+        "width": 434,
+        "height": 434,
+        "variants": []
+      },
+      "/media/798911f81079-feed-sign-1.webp": {
+        "width": 522,
+        "height": 522,
+        "variants": []
+      },
+      "/media/98946d1f89c9-feed-sign-2.webp": {
+        "width": 486,
+        "height": 386,
+        "variants": []
+      },
+      "/media/723b9118ce8a-feed-sign-3.webp": {
+        "width": 496,
+        "height": 412,
+        "variants": []
+      },
+      "/media/3c55dbcfc5de-feed-sign-4.webp": {
+        "width": 369,
+        "height": 369,
+        "variants": []
+      },
+      "/media/a657b861c7bc-feed-sign-5.webp": {
+        "width": 369,
+        "height": 369,
+        "variants": []
+      },
+      "/media/a9706a9111c4-feed-rule-3-w480.webp": {
+        "width": 480,
+        "height": 388
+      },
+      "/media/a9706a9111c4-feed-rule-3-w960.webp": {
+        "width": 960,
+        "height": 775
+      },
+      "/media/a9706a9111c4-feed-rule-3-og.webp": {
+        "width": 1200,
+        "height": 630
+      }
+    }
+  },
+  {
     "id": "social-motion-collection",
     "title": "По случаю",
     "category": "motion",

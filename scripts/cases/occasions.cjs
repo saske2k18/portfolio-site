@@ -1,4 +1,4 @@
-const {local,esc,num}=require('../layout.cjs');
+const {local,esc,num,urlFor}=require('../layout.cjs');
 const sequence=require('./sequence.cjs');
 const frames=require('./frames.cjs');
 
@@ -97,5 +97,6 @@ module.exports=function occasions(ctx) {
       <div class="motion-grid">${films.map(clip).join('')}</div>
       <button type="button" class="motion-more">${t('Ещё ролики','More videos')} ↓</button>
     </section>
+    <a class="feed-films" href="${urlFor(lang,{id:'social-graphics'})}">${t('Графика для соцсетей · от карточки до шапки портала','Social graphics · from feed card to article header')} ↗</a>
   </article>`;
 };

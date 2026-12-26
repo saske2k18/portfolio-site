@@ -4,6 +4,33 @@ import {bindExhibition} from './exhibition.js';
 // Scoped to a single mounted article. Keyboard navigation is local to each group.
 export function bindControls(root,on) {
   bindFrameReaders(root,on);
+  for(const flow of root.querySelectorAll('.feed-quality')){
+    const track=flow.querySelector('.frame-scrub input');
+    const cues=[...flow.querySelectorAll('[data-sign-frame]')];
+    const movie=flow.querySelector('video');
+    const sync=()=>{
+      const active=movie.paused&&cues.find(cue=>track.value===cue.dataset.signFrame);
+      for(const cue of cues){
+        if(cue===active)cue.setAttribute('aria-current','true');
+        else cue.removeAttribute('aria-current');
+      }
+    };
+    for(const cue of cues)on(cue,'click',()=>{
+      track.value=cue.dataset.signFrame;
+      track.dispatchEvent(new Event('input'));
+    });
+    on(track,'input',()=>{flow.classList.add('is-inspecting');sync()});
+    for(const event of ['playing','seeked','timeupdate','pause'])on(movie,event,sync);
+  }
+  for(const study of root.querySelectorAll('.feed-vehicles')){
+    const parts=[...study.querySelectorAll('[data-feed-object]')];
+    for(const choice of parts)on(choice,'click',()=>{
+      const active=choice.dataset.feedObject;
+      for(const item of parts)item.setAttribute('aria-pressed',String(choice===item));
+      for(const caption of study.querySelectorAll('[data-feed-note]'))caption.hidden=caption.dataset.feedNote!==active;
+      for(const path of study.querySelectorAll('[data-feed-shade]'))path.classList.toggle('selected',path.dataset.feedShade===active);
+    });
+  }
   for(const study of root.querySelectorAll('.wall-study')){
     const reveal=study.querySelector('.wall-survey');
     let marker=reveal.querySelector('[data-choice-panel]:not([hidden]) input');
