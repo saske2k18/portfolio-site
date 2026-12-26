@@ -13361,6 +13361,35 @@
         ]
       },
       {
+        "type": "routes",
+        "title": "Скорость и точность",
+        "text": "В обеих открытках я оставил поздравление в левом верхнем углу. Ниже линии в кабине расходятся веером, а на чертеже сходятся в одной точке.",
+        "en": {
+          "title": "Speed and precision",
+          "text": "I kept both greetings in the top left. Below, the lines fan out behind the cab and converge at a point on the technical drawing."
+        },
+        "assets": [
+          {
+            "src": "/media/12c112e01646-feed-driver.webp",
+            "alt": "День машиниста",
+            "altEn": "Train Driver’s Day",
+            "note": "Машинист смотрит вправо. Я оставил перед лицом свободное место и продолжил линии за креслом до правого края. Изгиб задаёт направление движения даже в стоп-кадре.",
+            "en": {
+              "note": "The driver looks right. I left space in front of his face and carried the lines behind the seat to the right edge. Their curve suggests movement even in a still."
+            }
+          },
+          {
+            "src": "/media/faafc2a3ee88-feed-metrology.webp",
+            "alt": "Всемирный день метрологии",
+            "altEn": "World Metrology Day",
+            "note": "Я расположил шесть приборов вокруг перекрестия. В тонких синих контурах выделил красным стрелки и деления шкал. Теперь их видно даже в небольшой карточке.",
+            "en": {
+              "note": "I arranged six instruments around a crosshair. Red needles and tick marks stand out against the thin blue outlines, even on a small card."
+            }
+          }
+        ]
+      },
+      {
         "en": {
           "title": "Three modes of transport",
           "text": "In the light version for Transport Workers’ Day the train leads. The bus follows its direction and the plane sits to the right of the headline. I separated the vehicles and background for animation."
@@ -13815,6 +13844,34 @@
           },
           {
             "url": "/media/bc44e0a3245b-feed-rule-2-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/12c112e01646-feed-driver.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/12c112e01646-feed-driver-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/12c112e01646-feed-driver-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/faafc2a3ee88-feed-metrology.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/faafc2a3ee88-feed-metrology-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/faafc2a3ee88-feed-metrology-w960.webp",
             "width": 960
           }
         ]
@@ -15158,6 +15215,147 @@
         ]
       },
       {
+        "type": "artboards",
+        "title": "Из открытки в ролик",
+        "text": "В Figma я собрал три открытки. Для каждой в After Effects выбрал, что будет двигаться, а что останется на месте. Под роликом можно остановиться на нужном кадре.",
+        "en": {
+          "title": "From card to film",
+          "text": "I laid out these cards in Figma. In After Effects I chose what should move and what should stay still. Pick a moment below each film to see the change frame by frame."
+        },
+        "assets": [
+          {
+            "src": "/media/64a89c00c6fd-post-cosmonaut.webp",
+            "alt": "День космонавтики. Открытка из Figma",
+            "altEn": "Cosmonautics Day. Figma artwork",
+            "note": "На открытке космонавт и Земля стоят рядом. Чтобы поместить «65 лет» справа, я сдвинул космонавта влево. Земля ненадолго заслоняет цифры, затем уходит за край кадра.",
+            "short": "Космос",
+            "film": 24,
+            "caption": "Куда поставить «65 лет»",
+            "marks": [
+              [
+                45,
+                "Выход в кадр"
+              ],
+              [
+                137,
+                "Пролёт Земли"
+              ],
+              [
+                293,
+                "Цифры"
+              ]
+            ],
+            "en": {
+              "note": "The astronaut and Earth sit side by side on the card. In the anniversary film I moved the astronaut left to fit “65 years” on the right. Earth passes in front of the number and leaves the frame, revealing the full message again.",
+              "short": "Space",
+              "caption": "Making room for “65 years”",
+              "marks": [
+                [
+                  45,
+                  "Entrance"
+                ],
+                [
+                  137,
+                  "Earth passes"
+                ],
+                [
+                  293,
+                  "Number"
+                ]
+              ]
+            },
+            "start": 293
+          },
+          {
+            "src": "/media/faafc2a3ee88-feed-metrology.webp",
+            "alt": "Всемирный день метрологии. Открытка из Figma",
+            "altEn": "World Metrology Day. Figma artwork",
+            "note": "Сначала я прорисовал контуры приборов, затем пустил их по орбите вокруг мишени. Красный столбик термометра легко найти слева внизу и проследить, как он поднимается. Заголовок всё это время остаётся на месте.",
+            "short": "Метрология",
+            "film": 7,
+            "caption": "Как следить за прибором",
+            "marks": [
+              [
+                20,
+                "Контуры"
+              ],
+              [
+                73,
+                "Приборы"
+              ],
+              [
+                293,
+                "Поворот"
+              ]
+            ],
+            "en": {
+              "note": "I drew the outlines on screen, then set the instruments in orbit around the target. Look for the red thermometer at the lower left and follow it up. The title stays in place throughout.",
+              "short": "Metrology",
+              "caption": "Following an instrument",
+              "marks": [
+                [
+                  20,
+                  "Outlines"
+                ],
+                [
+                  73,
+                  "Instruments"
+                ],
+                [
+                  293,
+                  "Rotation"
+                ]
+              ]
+            },
+            "start": 293,
+            "anchor": "metrology-in-motion"
+          },
+          {
+            "src": "/media/807871e89604-post-daisies.webp",
+            "alt": "День семьи, любви и верности. Открытка из Figma",
+            "altEn": "Day of Family, Love and Fidelity. Figma artwork",
+            "note": "Фигуры и ромашки я подготовил с помощью ИИ и собрал на отдельных слоях. В ролике оставил семью на месте. Белая линия постепенно обводит лица сердцем, а в конце на ней появляется ромашка.",
+            "short": "Семья",
+            "film": 1,
+            "caption": "Рамка вокруг лиц",
+            "marks": [
+              [
+                20,
+                "Семья"
+              ],
+              [
+                45,
+                "Линия"
+              ],
+              [
+                73,
+                "Ромашка"
+              ]
+            ],
+            "en": {
+              "note": "I used AI to help prepare the figures and the daisies, then arranged them on separate layers. In the film the family stays still while a white line draws a heart around the faces. A daisy appears on the line.",
+              "short": "Family",
+              "caption": "Framing the faces",
+              "marks": [
+                [
+                  20,
+                  "Family"
+                ],
+                [
+                  45,
+                  "Outline"
+                ],
+                [
+                  73,
+                  "Daisy"
+                ]
+              ]
+            },
+            "start": 294
+          }
+        ]
+      },
+      {
         "en": {
           "title": "Full collection",
           "text": "Choose a video or narrow the collection by topic."
@@ -15900,6 +16098,48 @@
           },
           {
             "url": "/media/b7c1dff72046-motion-duet-square-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/64a89c00c6fd-post-cosmonaut.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/64a89c00c6fd-post-cosmonaut-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/64a89c00c6fd-post-cosmonaut-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/faafc2a3ee88-feed-metrology.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/faafc2a3ee88-feed-metrology-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/faafc2a3ee88-feed-metrology-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/807871e89604-post-daisies.webp": {
+        "width": 1368,
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/807871e89604-post-daisies-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/807871e89604-post-daisies-w960.webp",
             "width": 960
           }
         ]

@@ -86,6 +86,7 @@ module.exports=function occasions(ctx) {
     </details>
     <div class="motion-picks">${picks.map(feature).join('')}</div>
     ${formats()}
+    ${require('./artboards.cjs')(ctx,blocks.find(b=>b.type==='artboards'),films)}
     <section class="motion-collection">
       <h2 class="study-title">${t('Вся серия','Full collection')}</h2>
       <div class="motion-toolbar">

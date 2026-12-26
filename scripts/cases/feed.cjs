@@ -5,7 +5,9 @@ module.exports=function feed(ctx){
   const {heading,enlarge,tabs}=require('./controls.cjs')(ctx);
   const [cut]=blocks;
   const groups=blocks.filter(b=>b.type==='series');
-  const [office,rules,transport,transit,quality]=blocks.slice(-5);
+  const [office,rules,transport,quality]=blocks.filter(b=>b.type==='feature');
+  const transit=blocks.find(b=>b.type==='transit');
+  const routes=blocks.find(b=>b.type==='routes');
   const toggle=(key,caption,checked=false)=>`<label class="feed-switch"><input type="checkbox" role="switch" data-${key}${checked?' checked':''}><span>${caption}</span></label>`;
   const original=(a,text)=>`<button class="feed-open" type="button" data-zoom="${a.src}" data-alt="${esc(label(a))}">${esc(text)} ↗</button>`;
   const tag=(type,w)=>`<figcaption><span>${type}</span><span>${w} × 552</span></figcaption>`;
@@ -77,6 +79,7 @@ module.exports=function feed(ctx){
         </figure>`).join('')}
       </div>
     </section>
+    ${require('./professions.cjs')(ctx,routes,toggle)}
     <section class="feed-vehicles">
       <div class="feed-notes">
         ${heading(transport)}

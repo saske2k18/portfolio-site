@@ -260,3 +260,36 @@
  .transit-glass {background:white;forced-color-adjust:none}
  .transit-stops button[aria-current] {outline:1px solid Highlight}
 }
+
+/* The two originals share their trim. Overlay the geometry at that same scale. */
+.feed-routes {border-top:1px solid var(--line);padding-block:calc(var(--zone)*.8) var(--zone);scroll-margin-top:84px}
+.feed-routes>.study-heading {display:grid;grid-template-columns:1fr .85fr;gap:var(--gap)}
+.feed-routes>.study-heading p {margin:0}
+.feed-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.5vw,46px);margin-top:22px}
+.feed-marked {position:relative;isolation:isolate}
+.feed-marked img {aspect-ratio:57/46}
+.feed-marked svg {display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;background:#001d3e42;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;filter:drop-shadow(0 1px 3px #00224926)}
+.feed-routes:has([data-feed-paths]:checked) .feed-marked svg {display:block}
+.feed-marked .route-key {stroke:#ffdd97;stroke-width:4}
+.feed-marked path {filter:drop-shadow(0 1px 3px #0527525c)}
+.feed-marked circle {fill:#ffdd97;stroke:#08294a;stroke-width:2.8}
+.feed-pair figure+figure .feed-marked svg {background:#fff8;stroke:#174c89}
+.feed-pair figure+figure .route-key {stroke:#b52424}
+.feed-pair figure+figure circle {fill:white;stroke:#b52424;stroke-width:4}
+.feed-pair figure+figure .route-origin {fill:#b52424;stroke:#fff}
+.feed-pair figcaption {margin-top:18px;font-size:clamp(16px,1.22vw,22px);max-width:49ch;text-wrap:pretty}
+.feed-pair figcaption a {display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:8px;color:var(--accent);font-size:clamp(15px,1.08vw,20px);text-decoration:underline;text-underline-offset:.24em}
+.feed-pair figcaption a:hover {color:var(--spot)}
+.feed-pair h3 {font-size:clamp(22px,1.9vw,35px);margin-bottom:10px;letter-spacing:-.03em;color:var(--type);line-height:1.16}
+@media (max-width:800px){
+ .feed-routes>.study-heading {grid-template-columns:minmax(0,1fr);gap:18px}
+ .feed-routes .feed-switch {margin-top:14px}
+}
+@media (max-width:700px){
+ .feed-pair {grid-template-columns:minmax(0,1fr);gap:32px;margin-top:12px}
+ .feed-pair figcaption {margin-top:14px}
+}
+@media (prefers-reduced-motion:no-preference) {
+ @keyframes feedRoute {from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
+ .feed-routes:has([data-feed-paths]:checked) svg path {stroke-dasharray:1600;animation:feedRoute 1.15s ease-out both}
+}

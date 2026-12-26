@@ -1,4 +1,14 @@
 export function bindMotion(section,on,en) {
+  const revealBoard=()=>{
+    if(!location.hash||!section.isConnected)return;
+    const board=section.querySelector('.motion-boards');
+    const target=board?.querySelector('[data-choice] [id="'+CSS.escape(location.hash.slice(1))+'"]');
+    if(!target)return;
+    target.closest('button').click();
+    board.scrollIntoView({block:'start'});
+  };
+  if(location.hash)requestAnimationFrame(revealBoard);
+  on(window,'hashchange',revealBoard);
   const list=Array.from(section.querySelectorAll('.motion-entry'));
   const filters=Array.from(section.querySelectorAll('[data-motion-filter]'));
   const more=section.querySelector('.motion-more');
