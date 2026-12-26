@@ -1,6 +1,6 @@
 const {test,expect}=require('@playwright/test');
 
-for(const [width,path] of [[1440,'/projects/presentation-design/'],[390,'/en/projects/presentation-design/'],[880,'/#project/presentation-design']]){
+for(const [width,path] of [[1440,'/projects/presentation-design/'],[320,'/projects/presentation-design/'],[390,'/en/projects/presentation-design/'],[880,'/#project/presentation-design']]){
  test('Presentation screen, layout studies, guides and tour at '+width,async({page})=>{
   test.setTimeout(60000);
   const errors=[];
@@ -25,7 +25,8 @@ for(const [width,path] of [[1440,'/projects/presentation-design/'],[390,'/en/pro
       await expect.poll(()=>slide.evaluate(e=>e.naturalWidth)).toBeGreaterThan(0);
       seen.add(await slide.getAttribute('src'));
       if(group===screen){
-        const shot=panel.locator('picture img');
+        const shot=screen.locator('picture img');
+        await expect(shot).toHaveCount(1);
         await expect.poll(()=>shot.evaluate(e=>e.naturalWidth)).toBeGreaterThan(0);
         const frame=await shot.boundingBox(),image=await slide.boundingBox();
         expect((image.x-frame.x)/frame.width).toBeCloseTo(width<=700 ? .12834:.22515,2);
@@ -55,6 +56,33 @@ for(const [width,path] of [[1440,'/projects/presentation-design/'],[390,'/en/pro
   }
   for(const src of await root.locator('.deck-photos img').evaluateAll(imgs=>imgs.map(im=>im.getAttribute('src'))))seen.add(src);
   expect(seen.size).toBe(16);
+  const versions=root.locator('.deck-translation');
+  const covers=versions.locator('[data-choice]');
+  await expect(covers).toHaveCount(7);
+  await expect(versions.locator('[data-deck-ver][aria-pressed=true]')).toHaveAttribute('data-deck-ver',path.startsWith('/en')?'1':'0');
+  for(let i=0;i<7;i++){
+    await covers.nth(i).click();
+    for(const n of [1,0]){
+      await versions.locator('[data-deck-ver]').nth(n).click();
+      const art=versions.locator('[data-deck-language]:visible');
+      await expect(art).toHaveAttribute('data-deck-language',String(n));
+      const img=art.locator('img');
+      await img.scrollIntoViewIfNeeded();
+      await img.evaluate(im=>im.decode());
+      seen.add(await img.getAttribute('src'));
+    }
+  }
+  await versions.locator('[data-shift="1"]').click();
+  await expect(covers.first()).toHaveAttribute('aria-pressed','true');
+  await expect(versions.locator('[data-deck-language]:visible')).toHaveAttribute('data-deck-language','0');
+  for(const zoom of await root.locator('.deck-space [data-zoom]').all()){
+    await zoom.click();
+    await expect(page.locator('.folio-lightbox:visible .zoom-canvas img')).toHaveAttribute('src',await zoom.getAttribute('data-zoom'));
+    await page.keyboard.press('Escape');
+    await expect(zoom).toBeFocused();
+    seen.add(await zoom.getAttribute('data-zoom'));
+  }
+  expect(seen.size).toBe(33);
   await expect(root.locator('a[href$=".pdf"],a[href$=".pptx"]')).toHaveCount(0);
   expect(await root.evaluate(el=>{const area=el.closest('main');return area.scrollWidth-area.clientWidth})).toBeLessThanOrEqual(1);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(1);

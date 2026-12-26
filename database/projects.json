@@ -1965,7 +1965,7 @@
     "category": "print",
     "date": "2025–2026",
     "client": "ВНИИЖТ",
-    "description": "Как показать испытания поезда, сравнить два стенда и провести зрителя по цехам. Слайды из шести презентаций ВНИИЖТ.",
+    "description": "Слайды для докладов, экскурсий и стратегической сессии. Семь титульных слайдов на двух языках.",
     "coverImage": "/uploads/portfolio-2026/deck-auditorium.png",
     "secondary": [],
     "featured": false,
@@ -1973,17 +1973,17 @@
       "en": {
         "title": "Presentation design",
         "context": "VNIIZhT",
-        "summary": "Train tests, two test rigs and a tour of the workshops. Selected slides from six VNIIZhT presentations.",
+        "summary": "Slides for talks, a site tour and a strategy session. Seven opening slides in two languages.",
         "task": "VNIIZhT needed slides for a series of talks. One speaker had to compare two test rigs. Another needed to show what happens to a train in a climate chamber.",
-        "role": "I designed the slides in PowerPoint, built diagrams, drew icons and sequenced the slides for each talk.",
-        "result": "I delivered the presentations in PowerPoint. These 16 slides come from six VNIIZhT talks and include two before-and-after comparisons."
+        "role": "I built the decks in PowerPoint. I drew diagrams and icons, selected photographs and adapted the layouts to Russian and English titles.",
+        "result": "These 33 PowerPoint slides include seven pairs of bilingual covers and two examples of how I revised a layout."
       },
       "title": "Дизайн презентаций",
       "context": "ВНИИЖТ",
-      "summary": "Как показать испытания поезда, сравнить два стенда и провести зрителя по цехам. Слайды из шести презентаций ВНИИЖТ.",
+      "summary": "Слайды для докладов, экскурсий и стратегической сессии. Семь титульных слайдов на двух языках.",
       "task": "ВНИИЖТ требовались слайды для выступлений. В одном докладе нужно было сравнить два стенда, в другом — показать, что происходит с поездом в климатической камере.",
-      "role": "Я спроектировал слайды в PowerPoint. Собрал схемы, нарисовал пиктограммы и выстроил последовательность кадров для каждого выступления.",
-      "result": "Для ВНИИЖТ я подготовил презентации в PowerPoint. Здесь собрал 16 слайдов из шести докладов, включая два примера до и после перевёрстки."
+      "role": "Я собирал доклады в PowerPoint. Рисовал схемы и пиктограммы, подбирал фотографии и адаптировал вёрстку к русским и английским заголовкам.",
+      "result": "В подборке 33 слайда из моих презентаций в PowerPoint. Среди них семь пар титульных слайдов на двух языках и два примера до и после перевёрстки."
     },
     "blocks": [
       {
@@ -2139,6 +2139,141 @@
             "src": "/uploads/portfolio-2026/deck-carriages.png",
             "alt": "06 · Вагонный корпус",
             "altEn": "06 · Carriage hall"
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "title": "Одна серия на двух языках",
+        "text": "Для семи тем РЖД я сохранил общую границу фотографии и текстового поля. Над заголовком оставил место для пиктограммы. При переводе менял переносы, чтобы название не заходило на снимок.",
+        "en": {
+          "title": "One series, two languages",
+          "text": "Across seven Russian Railways topics, I kept the same boundary between the photograph and the title area. The icon sits above the heading. I adjusted line breaks in translation to keep the heading clear of the image."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/deck-ru-safety.png",
+            "alt": "Безопасность движения · русский оригинал",
+            "altEn": "Rail safety · Russian",
+            "note": "Русский заголовок занял три строки, английский уместился в две. Нижняя строка в обоих случаях стоит над двумя красными штрихами.",
+            "noteEn": "The Russian heading takes three lines and the English one takes two. The last line stays just above the two red strokes in both layouts.",
+            "topic": "Безопасность движения",
+            "topicEn": "Rail safety"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-en-safety.png",
+            "alt": "Безопасность движения · английская версия",
+            "altEn": "Rail safety · English"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-ru-expressway.png",
+            "alt": "Высокоскоростная магистраль · русский оригинал",
+            "altEn": "High-speed railway · Russian",
+            "note": "В русской версии названия городов стоят на разных строках. В английской маршрут уместился в первую строку, а тип дороги я вынес во вторую.",
+            "noteEn": "The Russian title puts the cities on separate lines. In English, both cities fit on the first line and the type of railway sits on the second.",
+            "topic": "Высокоскоростная магистраль",
+            "topicEn": "High-speed railway"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-en-expressway.png",
+            "alt": "Высокоскоростная магистраль · английская версия",
+            "altEn": "High-speed railway · English"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-ru-people.png",
+            "alt": "Кадровая политика · русский оригинал",
+            "altEn": "Human resources · Russian",
+            "note": "Для короткого названия хватило одной строки. Чтобы сохранить общую ось, я поставил пиктограмму по центру группового снимка.",
+            "noteEn": "The short title fits on a single line. The icon shares a centre line with the group in the photograph.",
+            "topic": "Кадровая политика",
+            "topicEn": "Human resources"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-en-people.png",
+            "alt": "Кадровая политика · английская версия",
+            "altEn": "Human resources · English"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-ru-quantum.png",
+            "alt": "Квантовые коммуникации · русский оригинал",
+            "altEn": "Quantum communications · Russian",
+            "note": "Замок, пиктограмма и заголовок стоят на одной оси. И в русском, и в английском варианте на второй строке остаётся одно длинное слово.",
+            "noteEn": "The lock, the icon and the title line up vertically. Each version leaves a single long word on the second line.",
+            "topic": "Квантовые коммуникации",
+            "topicEn": "Quantum communications"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-en-quantum.png",
+            "alt": "Квантовые коммуникации · английская версия",
+            "altEn": "Quantum communications · English"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-ru-ecology.png",
+            "alt": "Экология · русский оригинал",
+            "altEn": "Environmental safety · Russian",
+            "note": "Поезд и лес задают тему до чтения заголовка. В английской версии я перенёс вторую часть названия целиком, чтобы не разрывать словосочетание.",
+            "noteEn": "The train and the forest set the context. In English I kept the words “technosphere safety” together on the second line.",
+            "topic": "Экология",
+            "topicEn": "Environmental safety"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-en-ecology.png",
+            "alt": "Экология · английская версия",
+            "altEn": "Environmental safety · English"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-ru-system.png",
+            "alt": "Экосистема возможностей · русский оригинал",
+            "altEn": "Ecosystem of capabilities · Russian",
+            "note": "На этой обложке нет конкретного объекта. Связи между сферами поддерживают тему экосистемы, а короткий заголовок оставляет открытым центр изображения.",
+            "noteEn": "Connected spheres suggest a network. The short title below them leaves the centre of the composition clear.",
+            "topic": "Экосистема возможностей",
+            "topicEn": "Ecosystem of capabilities"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-en-system.png",
+            "alt": "Экосистема возможностей · английская версия",
+            "altEn": "Ecosystem of capabilities · English"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-ru-energy.png",
+            "alt": "Энергоэффективность · русский оригинал",
+            "altEn": "Energy efficiency · Russian",
+            "note": "На снимке поезда я сохранил солнечные панели у нижнего края. Они связывают железную дорогу и тему энергии ещё до заголовка.",
+            "noteEn": "I kept the solar panels along the lower edge of the train photograph. They connect the railway to the subject of energy before the title appears.",
+            "topic": "Энергоэффективность",
+            "topicEn": "Energy efficiency"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-en-energy.png",
+            "alt": "Энергоэффективность · английская версия",
+            "altEn": "Energy efficiency · English"
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "title": "Когда доклад меняет тему",
+        "text": "На титуле космонавт занимает весь кадр. Для переходов между разделами я оставил от этой сцены круг иллюминатора на тёмно-синем фоне. Ведущий может сделать паузу, а зритель видит название следующей темы.",
+        "en": {
+          "title": "A pause between topics",
+          "text": "An astronaut fills the opening slide. For the section dividers, I kept the circular shape of a porthole on a dark blue background. The speaker can pause while the audience reads the next topic."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/deck-flight.png",
+            "alt": "Метафора полёта на титульном слайде",
+            "altEn": "The flight theme on the opening slide"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-course.png",
+            "alt": "Переход к разделу о смене маршрута",
+            "altEn": "Introducing a change of course"
+          },
+          {
+            "src": "/uploads/portfolio-2026/deck-crew.png",
+            "alt": "Переход к работе в фокус-группах",
+            "altEn": "Introducing the focus group task"
           }
         ]
       }

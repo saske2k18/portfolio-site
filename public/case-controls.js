@@ -4,6 +4,14 @@ import {bindExhibition} from './exhibition.js';
 export function bindControls(root,on) {
   bindFrameReaders(root,on);
   bindExhibition(root,on);
+  for(const section of root.querySelectorAll('.deck-translation')){
+    const languages=section.querySelectorAll('[data-deck-ver]');
+    const covers=section.querySelectorAll('[data-deck-language]');
+    for(const choice of languages)on(choice,'click',()=>{
+      for(const button of languages)button.setAttribute('aria-pressed',String(button===choice));
+      for(const cover of covers)cover.hidden=choice.dataset.deckVer!==cover.dataset.deckLanguage;
+    });
+  }
   for(const section of root.querySelectorAll('.campus-icons')){
     const sizes=section.querySelectorAll('[data-icon-size]');
     for(const button of sizes)on(button,'click',()=>{

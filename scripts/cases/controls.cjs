@@ -16,7 +16,7 @@ function controls({p,asset,image,t,label}) {
     return `<div class="study-choice ${kind}" data-options>
       <div class="study-choices" role="group" aria-label="${esc(name)}">${nav}</div>
 ${loop?`      <div class="study-paging">${step(-1,'←')}<span data-readout>${num(index+1)} / ${num(items.length)}</span>${step(1,'→')}</div>`:''}
-      <div class="study-panels" aria-live="polite">
+      <div class="study-panels" aria-live="polite">${options.backdrop||''}
         ${items.map((it,i)=>`<div class="study-panel" data-choice-panel="${i}"${i===index?'':' hidden'}>${render(it,i)}</div>`).join('\n')}
       </div>
     </div>`;

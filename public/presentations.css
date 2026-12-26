@@ -11,8 +11,10 @@
 .deck-stage {display:grid;align-items:center;grid-template-columns:1fr auto;gap:22px 4vw}
 .deck-stage .study-panels {grid-area:1/1/2/-1;margin:0 var(--out);touch-action:pan-y pinch-zoom}
 .deck-stage figcaption {margin-inline:var(--margin)}
-.deck-screen {position:relative}
-.deck-screen picture,.deck-screen img,.deck-stage .study-choices img {display:block;width:100%;height:auto}
+.deck-stage .study-panels {position:relative}
+.deck-stage .study-panels>picture {position:absolute;inset:0 auto auto 0;display:block;width:100%}
+.deck-screen {position:relative;aspect-ratio:2216/1220}
+.deck-stage .study-panels>picture img,.deck-screen img,.deck-stage .study-choices img {display:block;width:100%;height:auto}
 .decks .deck-screen .study-image {position:absolute;left:22.515%;top:12.749%;width:54.9701%;background:white;touch-action:pan-y pinch-zoom}
 .deck-screen .study-image img {filter:brightness(.978);aspect-ratio:16/9}
 .deck-stage figcaption {font-size:clamp(18px,1.55vw,26px);color:var(--type)}
@@ -70,6 +72,7 @@
   .deck-guide-toggle {margin-top:12px}
 }
 @media(max-width:700px) {
+  .deck-screen {aspect-ratio:1360/1120}
   .decks .deck-screen .study-image {left:12.834%;top:18.3905%;width:74.332%}
   .deck-stage,.deck-stops {grid-template-columns:100%;gap:16px}
   .deck-stage .study-choices {grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -94,3 +97,43 @@
   .deck-stage .study-paging button:hover {background:#fff;color:#0c1a2c}
   .deck-stage [data-readout] {font-variant-numeric:tabular-nums}
 }
+
+.deck-translation {display:grid;grid-template-columns:37fr 63fr;grid-template-areas:'intro slide' 'langs slide' 'pager slide' 'tabs tabs';grid-template-rows:auto auto 1fr auto;align-items:start;gap:26px var(--edge);margin-inline:var(--out);padding:var(--gap) var(--margin);background:#fff;--line:#b7c3ca}
+.deck-translation .study-heading {grid-area:intro}
+.deck-locales {grid-area:langs;display:flex;align-items:center;gap:26px}
+.deck-locales button {min-height:44px;text-align:left;border-bottom:2px solid transparent;color:var(--muted)}
+.deck-locales button:is(:hover,[aria-pressed=true]) {color:var(--spot);border-bottom-color:currentColor}
+.deck-covers {display:contents}
+.deck-covers .study-paging {grid-area:pager}
+.deck-covers .study-panels {grid-area:slide;margin:0;touch-action:pan-y pinch-zoom}
+.deck-covers .study-image {touch-action:pan-y pinch-zoom}
+.deck-covers .study-choices {grid-area:tabs;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(7px,1vw,20px)}
+.deck-covers .study-choices button {display:block;position:relative;padding:0 0 7px;min-width:0;min-height:44px}
+.deck-covers .study-choices button img {display:block;width:100%;height:auto;opacity:.63;transition:opacity .2s}
+.deck-covers .study-choices button:is([aria-pressed=true],:hover) img {opacity:1}
+.deck-covers .study-choices button span {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.deck-covers figcaption {min-height:4.5em}
+.deck-covers figcaption strong {display:block;color:var(--type);font-size:17px;font-weight:500;line-height:1.28;margin-bottom:6px}
+.deck-space {display:grid;grid-template-columns:minmax(0,37fr) minmax(0,63fr);gap:var(--edge);padding-block:var(--gap)}
+.deck-space>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+.deck-space figure:first-child {grid-column:1/-1}
+.deck-space figcaption {margin-top:9px}
+@media(max-width:900px){
+ .deck-translation {grid-template-columns:1fr max-content;grid-template-rows:auto;grid-template-areas:'intro intro' 'langs pager' 'slide slide' 'tabs tabs';gap:18px}
+ .deck-space {grid-template-columns:1fr}
+ .deck-covers .study-paging {gap:12px}
+ .deck-locales {gap:16px}
+}
+@media(max-width:670px){
+ .deck-covers .study-choices {grid-template-columns:repeat(4,minmax(0,1fr));gap:9px 8px}
+ .deck-covers .study-choices button {padding-bottom:4px}
+ .deck-space>div {gap:18px 12px}
+ .deck-space figcaption {font-size:14px}
+}
+@media(max-width:438px){
+ .deck-translation {grid-template-columns:100%;grid-template-areas:'intro' 'langs' 'slide' 'tabs' 'pager';gap:12px}
+ .deck-covers .study-paging {justify-content:space-between}
+ .deck-locales {gap:26px}
+ .deck-space>div {grid-template-columns:100%}
+}
+

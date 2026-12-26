@@ -4337,7 +4337,7 @@
     "category": "print",
     "date": "2025–2026",
     "client": "ВНИИЖТ",
-    "description": "Как показать испытания поезда, сравнить два стенда и провести зрителя по цехам. Слайды из шести презентаций ВНИИЖТ.",
+    "description": "Слайды для докладов, экскурсий и стратегической сессии. Семь титульных слайдов на двух языках.",
     "coverImage": "/media/71378c685dcd-deck-auditorium.webp",
     "secondary": [],
     "featured": false,
@@ -4345,17 +4345,17 @@
       "en": {
         "title": "Presentation design",
         "context": "VNIIZhT",
-        "summary": "Train tests, two test rigs and a tour of the workshops. Selected slides from six VNIIZhT presentations.",
+        "summary": "Slides for talks, a site tour and a strategy session. Seven opening slides in two languages.",
         "task": "VNIIZhT needed slides for a series of talks. One speaker had to compare two test rigs. Another needed to show what happens to a train in a climate chamber.",
-        "role": "I designed the slides in PowerPoint, built diagrams, drew icons and sequenced the slides for each talk.",
-        "result": "I delivered the presentations in PowerPoint. These 16 slides come from six VNIIZhT talks and include two before-and-after comparisons."
+        "role": "I built the decks in PowerPoint. I drew diagrams and icons, selected photographs and adapted the layouts to Russian and English titles.",
+        "result": "These 33 PowerPoint slides include seven pairs of bilingual covers and two examples of how I revised a layout."
       },
       "title": "Дизайн презентаций",
       "context": "ВНИИЖТ",
-      "summary": "Как показать испытания поезда, сравнить два стенда и провести зрителя по цехам. Слайды из шести презентаций ВНИИЖТ.",
+      "summary": "Слайды для докладов, экскурсий и стратегической сессии. Семь титульных слайдов на двух языках.",
       "task": "ВНИИЖТ требовались слайды для выступлений. В одном докладе нужно было сравнить два стенда, в другом — показать, что происходит с поездом в климатической камере.",
-      "role": "Я спроектировал слайды в PowerPoint. Собрал схемы, нарисовал пиктограммы и выстроил последовательность кадров для каждого выступления.",
-      "result": "Для ВНИИЖТ я подготовил презентации в PowerPoint. Здесь собрал 16 слайдов из шести докладов, включая два примера до и после перевёрстки."
+      "role": "Я собирал доклады в PowerPoint. Рисовал схемы и пиктограммы, подбирал фотографии и адаптировал вёрстку к русским и английским заголовкам.",
+      "result": "В подборке 33 слайда из моих презентаций в PowerPoint. Среди них семь пар титульных слайдов на двух языках и два примера до и после перевёрстки."
     },
     "blocks": [
       {
@@ -4511,6 +4511,141 @@
             "src": "/media/6c9b023eb671-deck-carriages.webp",
             "alt": "06 · Вагонный корпус",
             "altEn": "06 · Carriage hall"
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "title": "Одна серия на двух языках",
+        "text": "Для семи тем РЖД я сохранил общую границу фотографии и текстового поля. Над заголовком оставил место для пиктограммы. При переводе менял переносы, чтобы название не заходило на снимок.",
+        "en": {
+          "title": "One series, two languages",
+          "text": "Across seven Russian Railways topics, I kept the same boundary between the photograph and the title area. The icon sits above the heading. I adjusted line breaks in translation to keep the heading clear of the image."
+        },
+        "assets": [
+          {
+            "src": "/media/d733d72f5f67-deck-ru-safety.webp",
+            "alt": "Безопасность движения · русский оригинал",
+            "altEn": "Rail safety · Russian",
+            "note": "Русский заголовок занял три строки, английский уместился в две. Нижняя строка в обоих случаях стоит над двумя красными штрихами.",
+            "noteEn": "The Russian heading takes three lines and the English one takes two. The last line stays just above the two red strokes in both layouts.",
+            "topic": "Безопасность движения",
+            "topicEn": "Rail safety"
+          },
+          {
+            "src": "/media/f9fb5ab9b1ad-deck-en-safety.webp",
+            "alt": "Безопасность движения · английская версия",
+            "altEn": "Rail safety · English"
+          },
+          {
+            "src": "/media/ab44f7529662-deck-ru-expressway.webp",
+            "alt": "Высокоскоростная магистраль · русский оригинал",
+            "altEn": "High-speed railway · Russian",
+            "note": "В русской версии названия городов стоят на разных строках. В английской маршрут уместился в первую строку, а тип дороги я вынес во вторую.",
+            "noteEn": "The Russian title puts the cities on separate lines. In English, both cities fit on the first line and the type of railway sits on the second.",
+            "topic": "Высокоскоростная магистраль",
+            "topicEn": "High-speed railway"
+          },
+          {
+            "src": "/media/cda6808e5d4c-deck-en-expressway.webp",
+            "alt": "Высокоскоростная магистраль · английская версия",
+            "altEn": "High-speed railway · English"
+          },
+          {
+            "src": "/media/9ba5380490f9-deck-ru-people.webp",
+            "alt": "Кадровая политика · русский оригинал",
+            "altEn": "Human resources · Russian",
+            "note": "Для короткого названия хватило одной строки. Чтобы сохранить общую ось, я поставил пиктограмму по центру группового снимка.",
+            "noteEn": "The short title fits on a single line. The icon shares a centre line with the group in the photograph.",
+            "topic": "Кадровая политика",
+            "topicEn": "Human resources"
+          },
+          {
+            "src": "/media/4fea0675a686-deck-en-people.webp",
+            "alt": "Кадровая политика · английская версия",
+            "altEn": "Human resources · English"
+          },
+          {
+            "src": "/media/d135eae9afc9-deck-ru-quantum.webp",
+            "alt": "Квантовые коммуникации · русский оригинал",
+            "altEn": "Quantum communications · Russian",
+            "note": "Замок, пиктограмма и заголовок стоят на одной оси. И в русском, и в английском варианте на второй строке остаётся одно длинное слово.",
+            "noteEn": "The lock, the icon and the title line up vertically. Each version leaves a single long word on the second line.",
+            "topic": "Квантовые коммуникации",
+            "topicEn": "Quantum communications"
+          },
+          {
+            "src": "/media/136af80fa0f5-deck-en-quantum.webp",
+            "alt": "Квантовые коммуникации · английская версия",
+            "altEn": "Quantum communications · English"
+          },
+          {
+            "src": "/media/efce09b7eab2-deck-ru-ecology.webp",
+            "alt": "Экология · русский оригинал",
+            "altEn": "Environmental safety · Russian",
+            "note": "Поезд и лес задают тему до чтения заголовка. В английской версии я перенёс вторую часть названия целиком, чтобы не разрывать словосочетание.",
+            "noteEn": "The train and the forest set the context. In English I kept the words “technosphere safety” together on the second line.",
+            "topic": "Экология",
+            "topicEn": "Environmental safety"
+          },
+          {
+            "src": "/media/f368dd0eba7f-deck-en-ecology.webp",
+            "alt": "Экология · английская версия",
+            "altEn": "Environmental safety · English"
+          },
+          {
+            "src": "/media/275aab771301-deck-ru-system.webp",
+            "alt": "Экосистема возможностей · русский оригинал",
+            "altEn": "Ecosystem of capabilities · Russian",
+            "note": "На этой обложке нет конкретного объекта. Связи между сферами поддерживают тему экосистемы, а короткий заголовок оставляет открытым центр изображения.",
+            "noteEn": "Connected spheres suggest a network. The short title below them leaves the centre of the composition clear.",
+            "topic": "Экосистема возможностей",
+            "topicEn": "Ecosystem of capabilities"
+          },
+          {
+            "src": "/media/6d82b9e3d9d8-deck-en-system.webp",
+            "alt": "Экосистема возможностей · английская версия",
+            "altEn": "Ecosystem of capabilities · English"
+          },
+          {
+            "src": "/media/e82b02b78bf5-deck-ru-energy.webp",
+            "alt": "Энергоэффективность · русский оригинал",
+            "altEn": "Energy efficiency · Russian",
+            "note": "На снимке поезда я сохранил солнечные панели у нижнего края. Они связывают железную дорогу и тему энергии ещё до заголовка.",
+            "noteEn": "I kept the solar panels along the lower edge of the train photograph. They connect the railway to the subject of energy before the title appears.",
+            "topic": "Энергоэффективность",
+            "topicEn": "Energy efficiency"
+          },
+          {
+            "src": "/media/eb49cd432616-deck-en-energy.webp",
+            "alt": "Энергоэффективность · английская версия",
+            "altEn": "Energy efficiency · English"
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "title": "Когда доклад меняет тему",
+        "text": "На титуле космонавт занимает весь кадр. Для переходов между разделами я оставил от этой сцены круг иллюминатора на тёмно-синем фоне. Ведущий может сделать паузу, а зритель видит название следующей темы.",
+        "en": {
+          "title": "A pause between topics",
+          "text": "An astronaut fills the opening slide. For the section dividers, I kept the circular shape of a porthole on a dark blue background. The speaker can pause while the audience reads the next topic."
+        },
+        "assets": [
+          {
+            "src": "/media/d24f4fab9ae5-deck-flight.webp",
+            "alt": "Метафора полёта на титульном слайде",
+            "altEn": "The flight theme on the opening slide"
+          },
+          {
+            "src": "/media/a8c9b5e5120e-deck-course.webp",
+            "alt": "Переход к разделу о смене маршрута",
+            "altEn": "Introducing a change of course"
+          },
+          {
+            "src": "/media/11522700a823-deck-crew.webp",
+            "alt": "Переход к работе в фокус-группах",
+            "altEn": "Introducing the focus group task"
           }
         ]
       }
@@ -4855,6 +4990,312 @@
           },
           {
             "url": "/media/6c9b023eb671-deck-carriages-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/d733d72f5f67-deck-ru-safety.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/d733d72f5f67-deck-ru-safety-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/d733d72f5f67-deck-ru-safety-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/d733d72f5f67-deck-ru-safety-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/f9fb5ab9b1ad-deck-en-safety.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/f9fb5ab9b1ad-deck-en-safety-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/f9fb5ab9b1ad-deck-en-safety-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/f9fb5ab9b1ad-deck-en-safety-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/ab44f7529662-deck-ru-expressway.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/ab44f7529662-deck-ru-expressway-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/ab44f7529662-deck-ru-expressway-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/ab44f7529662-deck-ru-expressway-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/cda6808e5d4c-deck-en-expressway.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/cda6808e5d4c-deck-en-expressway-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/cda6808e5d4c-deck-en-expressway-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/cda6808e5d4c-deck-en-expressway-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/9ba5380490f9-deck-ru-people.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/9ba5380490f9-deck-ru-people-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/9ba5380490f9-deck-ru-people-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/9ba5380490f9-deck-ru-people-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/4fea0675a686-deck-en-people.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/4fea0675a686-deck-en-people-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/4fea0675a686-deck-en-people-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/4fea0675a686-deck-en-people-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/d135eae9afc9-deck-ru-quantum.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/d135eae9afc9-deck-ru-quantum-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/d135eae9afc9-deck-ru-quantum-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/d135eae9afc9-deck-ru-quantum-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/136af80fa0f5-deck-en-quantum.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/136af80fa0f5-deck-en-quantum-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/136af80fa0f5-deck-en-quantum-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/136af80fa0f5-deck-en-quantum-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/efce09b7eab2-deck-ru-ecology.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/efce09b7eab2-deck-ru-ecology-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/efce09b7eab2-deck-ru-ecology-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/efce09b7eab2-deck-ru-ecology-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/f368dd0eba7f-deck-en-ecology.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/f368dd0eba7f-deck-en-ecology-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/f368dd0eba7f-deck-en-ecology-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/f368dd0eba7f-deck-en-ecology-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/275aab771301-deck-ru-system.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/275aab771301-deck-ru-system-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/275aab771301-deck-ru-system-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/275aab771301-deck-ru-system-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/6d82b9e3d9d8-deck-en-system.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/6d82b9e3d9d8-deck-en-system-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/6d82b9e3d9d8-deck-en-system-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/6d82b9e3d9d8-deck-en-system-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/e82b02b78bf5-deck-ru-energy.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/e82b02b78bf5-deck-ru-energy-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/e82b02b78bf5-deck-ru-energy-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/e82b02b78bf5-deck-ru-energy-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/eb49cd432616-deck-en-energy.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/eb49cd432616-deck-en-energy-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/eb49cd432616-deck-en-energy-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/eb49cd432616-deck-en-energy-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/d24f4fab9ae5-deck-flight.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/d24f4fab9ae5-deck-flight-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/d24f4fab9ae5-deck-flight-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/d24f4fab9ae5-deck-flight-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/a8c9b5e5120e-deck-course.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/a8c9b5e5120e-deck-course-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/a8c9b5e5120e-deck-course-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/a8c9b5e5120e-deck-course-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/11522700a823-deck-crew.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/11522700a823-deck-crew-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/11522700a823-deck-crew-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/11522700a823-deck-crew-w1600.webp",
             "width": 1600
           }
         ]
