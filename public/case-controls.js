@@ -1,6 +1,11 @@
 // Scoped to a single mounted article. Keyboard navigation is local to each group.
 export function bindControls(root,on) {
   bindFrameReaders(root,on);
+  for(const slider of root.querySelectorAll('[data-layer-gap]')){
+    const separate=()=>slider.closest('figure').style.setProperty('--lift',(-Number(slider.value)*1.3)+'px');
+    on(slider,'input',separate);
+    separate();
+  }
   for(const slider of root.querySelectorAll('[data-tilt]')){
     const turn=()=>slider.closest('.word-turn').style.setProperty('--tilt',slider.value+'deg');
     on(slider,'input',turn);

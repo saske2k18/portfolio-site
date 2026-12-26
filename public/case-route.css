@@ -1,4 +1,5 @@
 @import './tokens.css';
+@import './proton.css';
 @import './presentations.css';
 @import './merchandise.css';
 @import './words.css';
@@ -20,9 +21,9 @@
 .case-root [hidden] {display:none!important}
 .folio-page {margin:0;background:var(--paper)}
 .case-root {--sheet:#f5f4ef;--type:#24251f;--spot:#9c452f;--muted:color-mix(in srgb,var(--type) 80%,var(--sheet));--line:color-mix(in srgb,var(--type) 24%,var(--sheet));--margin:clamp(24px,6vw,112px);min-height:100svh;background:var(--sheet);color:var(--type);font:400 17px/1.6 var(--font-body);-webkit-font-smoothing:antialiased}
-.case-root:is([data-project="project-cobra-3d-pipeline"],[data-project="signal-home"],[data-project="vdnkh-night"],[data-project="castle-puzzle"],[data-project="solar-system"],[data-project="ancient-gods"],[data-project="proton"]) {--sheet:#101819;--type:#f4f3e7;--spot:#b9d1b3}
+.case-root:is([data-project="project-cobra-3d-pipeline"],[data-project="signal-home"],[data-project="vdnkh-night"],[data-project="castle-puzzle"],[data-project="solar-system"],[data-project="ancient-gods"]) {--sheet:#101819;--type:#f4f3e7;--spot:#b9d1b3}
 .case-root[data-project="signal-home"] {--sheet:#221713;--spot:#ffc596}
-.case-root:is([data-project="vdnkh-night"],[data-project="solar-system"],[data-project="proton"]) {--sheet:#0e1420;--spot:#b9cbff}
+.case-root:is([data-project="vdnkh-night"],[data-project="solar-system"]) {--sheet:#0e1420;--spot:#b9cbff}
 .case-root[data-project="ancient-gods"],.case-root[data-project="castle-puzzle"] {--sheet:#171513;--spot:#ebc48c}
 .case-root[data-project="moscow-3-architectural-visualization"] {--sheet:#e5ebe3;--type:#203529;--spot:#3b5f48}
 .case-root[data-project="vniizht-services-catalog"] {--sheet:#f5f4f0;--type:#142d40;--spot:#006787}

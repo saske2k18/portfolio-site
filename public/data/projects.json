@@ -9955,7 +9955,7 @@
     "date": "2023",
     "client": "Учебная кампания · МИЭТ",
     "description": "Как показать производственный цикл в заставке сайта, на плакате и в трёх иконках.",
-    "coverImage": "/media/9ae199b301e7-proton4.webp",
+    "coverImage": "/media/8bfca765329e-factory-heat.webp",
     "secondary": [
       "motion",
       "print"
@@ -9966,127 +9966,252 @@
         "title": "Proton Plant",
         "summary": "A production line translated into a web animation, a poster and three icons.",
         "context": "Student campaign · MIET",
-        "task": "A chip disappears in a wide photograph of a factory. I started at the scale of the component and showed production from its point of view.",
-        "role": "I staged the 3D scenes, animated the machinery and designed the poster and services screen.",
-        "result": "The student campaign for Proton includes a poster, homepage animation and three 3D service icons."
+        "task": "The brief called for a website and a poster for an electronics factory. A chip nearly disappears in a wide view of the workshop, so I made it the starting point of the campaign.",
+        "role": "I modelled two scenes, animated the machinery, laid out the site and drew the poster for this student project at MIET.",
+        "result": "The student campaign includes a poster, a 30-second website walkthrough and three animated service icons."
       },
       "title": "Завод «Протон»",
       "summary": "Как показать производственный цикл в заставке сайта, на плакате и в трёх иконках.",
       "context": "Учебная кампания · МИЭТ",
-      "task": "На общей фотографии цеха микросхема теряется. Я начал с самой детали и показал процесс с её точки зрения.",
-      "role": "Я поставил 3D-сцены, анимировал механизмы, собрал плакат и экран услуг.",
-      "result": "Учебный комплект для «Протона» включает плакат, анимацию для главной страницы и три объёмных знака услуг."
+      "task": "На общем плане цеха микросхема едва видна. В учебной кампании для завода я вывел её на первый план и связал этим образом заставку сайта с печатным плакатом.",
+      "role": "Смоделировал две сцены, анимировал механизмы, собрал макет сайта и нарисовал плакат.",
+      "result": "Для учебной кампании я сделал плакат, 30-секундную демонстрацию сайта и три анимированных знака для раздела услуг."
     },
     "blocks": [
       {
+        "type": "feature",
+        "title": "От контакта к конвейеру",
+        "text": "На крупном плане я показал радиатор на плате. Оранжевый свет на синем металле выделяет место нагрева. Во втором кадре этот же цвет помогает найти крошечный чип между двумя манипуляторами.",
         "en": {
-          "title": "From chip to production line",
-          "text": "The camera stays close to the circuit board. Orange light marks the contact point against blue metal. By the time the robotic arms enter, the viewer already knows what they handle."
+          "title": "From a single contact to the assembly line",
+          "text": "I opened with a close-up of the heat sink. Orange light picks out the hot centre against the blue metal. In the wide shot that same colour draws the eye to a tiny chip between two robotic arms."
         },
-        "title": "Сначала деталь, затем линия",
-        "text": "Камера держится близко к плате. Оранжевый свет отмечает место контакта на фоне синего металла. Когда в кадре появляются манипуляторы, уже ясно, с чем они работают.",
-        "type": "wide",
         "assets": [
           {
-            "src": "/media/3071b132e470-silicon.webp",
-            "alt": "Сборка микросхемы и работа манипуляторов",
-            "altEn": "Chip assembly and robotic arms",
-            "video": "/media/e5dc3967d145-silicon.mp4"
+            "src": "/media/8bfca765329e-factory-heat.webp",
+            "alt": "Оранжевое свечение в центре радиатора",
+            "altEn": "Orange light at the centre of the heat sink"
+          },
+          {
+            "src": "/media/6c460cb4c9f9-factory-line.webp",
+            "alt": "Конвейер с двумя манипуляторами",
+            "altEn": "A conveyor flanked by two robotic arms"
           }
         ]
       },
       {
-        "en": {
-          "title": "A still image of a process",
-          "text": "I kept one chip for the vertical poster and led the circuit traces into its centre. The light headline sits in open space above the component."
-        },
-        "title": "Плакат должен работать без движения",
-        "text": "Для вертикального носителя я оставил один чип и свёл дорожки платы к его центру. Светлый заголовок стоит в пустом поле над объектом.",
         "type": "feature",
+        "title": "От робота в цехе к значку услуги",
+        "text": "Сначала в гнездо опускается микросхема. Затем камера показывает весь участок. При прокрутке манипулятор остаётся в поле зрения уже как знак услуги. По силуэту его можно узнать даже без цеха вокруг.",
+        "en": {
+          "title": "From the opening scene to the services",
+          "text": "First the chip settles into its socket. A wider shot reveals the assembly line. As the page scrolls, the robotic arm reappears as a service icon. Its outline still reads clearly without the workshop around it."
+        },
+        "assets": [
+          {
+            "src": "/media/4cf09e31e458-proton-belt.webp",
+            "alt": "Демонстрация макета с прокруткой от чипа до раздела услуг",
+            "altEn": "Website walkthrough from the chip close-up to the service section",
+            "video": "/media/e5dc3967d145-silicon.mp4"
+          },
+          {
+            "src": "/media/8a9df51d889e-machine-1.webp",
+            "alt": "Микросхема",
+            "altEn": "Chip",
+            "at": 0.9
+          },
+          {
+            "src": "/media/464c3eed2f21-machine-2.webp",
+            "alt": "Радиатор",
+            "altEn": "Heat sink",
+            "at": 8.4
+          },
+          {
+            "src": "/media/2b362a7da9c9-machine-3.webp",
+            "alt": "Манипуляторы",
+            "altEn": "Robot arms",
+            "at": 16.5
+          },
+          {
+            "src": "/media/35b71b8767af-machine-4.webp",
+            "alt": "Услуги",
+            "altEn": "Services",
+            "at": 21.6
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "title": "Сборка в одном кадре",
+        "text": "На плакате А4 я разнёс слои микросхемы по высоте. За прозрачными пластинами виден процессор, к нему от краёв листа сходятся дорожки платы. Тонкие штрихи заголовка повторяют эти линии.",
+        "en": {
+          "title": "Assembly in a single frame",
+          "text": "On the A4 poster I separated the layers vertically. The processor shows through the transparent plates and the board traces lead in from the edges. The fine lettering echoes those lines."
+        },
         "assets": [
           {
             "src": "/media/aaf5f1b93c8c-chipprint.webp",
             "alt": "Плакат «От идеи до изделия»",
-            "altEn": "From idea to product poster"
+            "altEn": "Poster titled “From idea to product”"
           }
         ]
       },
       {
+        "type": "feature",
+        "title": "Три силуэта для страницы услуг",
+        "text": "Манипулятор узнаётся по захвату, флешка — по разъёму, плата — по ряду контактов. Я развернул каждую модель так, чтобы эти детали были видны на небольшой карточке. На белом фоне тень показывает, как предмет повёрнут в пространстве.",
         "en": {
-          "title": "Recognisable at icon size",
-          "text": "On the services page, shape carries the identity. I removed the factory background, angled the objects and kept a soft shadow under each one."
+          "title": "Three silhouettes for the services page",
+          "text": "The gripper identifies the arm, the connector identifies the flash drive and the row of pins identifies the board. I rotated each model to keep that feature visible at card size. A soft shadow on white shows the angle."
         },
-        "title": "Форма в малом размере",
-        "text": "На странице услуг тот же материал читается в силуэте. Убрал цех из фона, развернул предметы под углом и сохранил под каждым мягкую тень.",
-        "type": "pair",
         "assets": [
           {
-            "src": "/media/88662d41fabd-proton6.webp",
-            "alt": "Оптика, манипулятор и плата",
-            "altEn": "Optics, robotic arm and chip"
+            "src": "/media/af706c83c64d-factory-icon-arm.webp",
+            "alt": "Захват манипулятора",
+            "altEn": "Robotic gripper"
           },
           {
-            "src": "/media/ec59ce8528f1-chip.webp",
-            "alt": "Вращение трёх иконок",
-            "altEn": "Three rotating service icons",
-            "video": "/media/77580ce39f01-chip.mp4"
+            "src": "/media/d300856155cc-factory-icon-usb.webp",
+            "alt": "Накопитель с колпачком",
+            "altEn": "Flash drive with cap"
+          },
+          {
+            "src": "/media/f5717f6412d5-factory-icon-board.webp",
+            "alt": "Контакты на плате",
+            "altEn": "Pins on the circuit board"
+          },
+          {
+            "src": "/media/9a2f835b8b68-factory-grip.webp",
+            "alt": "Движение захвата",
+            "altEn": "Gripper movement",
+            "video": "/media/3f320dd4c2d4-factory-grip.mp4"
+          },
+          {
+            "src": "/media/5f8a2ebdab13-factory-stick.webp",
+            "alt": "Снятие колпачка флешки",
+            "altEn": "Flash drive cap lifting off",
+            "video": "/media/20ffffa823fb-factory-stick.mp4"
+          },
+          {
+            "src": "/media/60e2877191e7-factory-trio.webp",
+            "alt": "Вращение всех трёх моделей",
+            "altEn": "All three models turning",
+            "video": "/media/0a8e446885d9-factory-trio.mp4"
           }
         ]
       }
     ],
-    "coverWidth": 2001,
-    "coverHeight": 982,
+    "coverWidth": 1920,
+    "coverHeight": 1080,
     "coverVariants": [
       {
-        "url": "/media/9ae199b301e7-proton4-w480.webp",
+        "url": "/media/8bfca765329e-factory-heat-w480.webp",
         "width": 480,
-        "height": 236
+        "height": 270
       },
       {
-        "url": "/media/9ae199b301e7-proton4-w960.webp",
+        "url": "/media/8bfca765329e-factory-heat-w960.webp",
         "width": 960,
-        "height": 471
+        "height": 540
       },
       {
-        "url": "/media/9ae199b301e7-proton4-w1600.webp",
+        "url": "/media/8bfca765329e-factory-heat-w1600.webp",
         "width": 1600,
-        "height": 785
+        "height": 900
       }
     ],
-    "ogImage": "/media/9ae199b301e7-proton4-og.webp",
+    "ogImage": "/media/8bfca765329e-factory-heat-og.webp",
     "imageMetadata": {
-      "/media/9ae199b301e7-proton4.webp": {
-        "width": 2001,
-        "height": 982,
+      "/media/8bfca765329e-factory-heat.webp": {
+        "width": 1920,
+        "height": 1080,
         "variants": [
           {
-            "url": "/media/9ae199b301e7-proton4-w480.webp",
+            "url": "/media/8bfca765329e-factory-heat-w480.webp",
             "width": 480,
-            "height": 236
+            "height": 270
           },
           {
-            "url": "/media/9ae199b301e7-proton4-w960.webp",
+            "url": "/media/8bfca765329e-factory-heat-w960.webp",
             "width": 960,
-            "height": 471
+            "height": 540
           },
           {
-            "url": "/media/9ae199b301e7-proton4-w1600.webp",
+            "url": "/media/8bfca765329e-factory-heat-w1600.webp",
             "width": 1600,
-            "height": 785
+            "height": 900
           }
         ]
       },
-      "/media/3071b132e470-silicon.webp": {
+      "/media/6c460cb4c9f9-factory-line.webp": {
+        "width": 1920,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/6c460cb4c9f9-factory-line-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/6c460cb4c9f9-factory-line-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/6c460cb4c9f9-factory-line-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/4cf09e31e458-proton-belt.webp": {
         "width": 1440,
         "height": 734,
         "variants": [
           {
-            "url": "/media/3071b132e470-silicon-w480.webp",
+            "url": "/media/4cf09e31e458-proton-belt-w480.webp",
             "width": 480
           },
           {
-            "url": "/media/3071b132e470-silicon-w960.webp",
+            "url": "/media/4cf09e31e458-proton-belt-w960.webp",
             "width": 960
+          }
+        ]
+      },
+      "/media/8a9df51d889e-machine-1.webp": {
+        "width": 760,
+        "height": 388,
+        "variants": [
+          {
+            "url": "/media/8a9df51d889e-machine-1-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/464c3eed2f21-machine-2.webp": {
+        "width": 760,
+        "height": 388,
+        "variants": [
+          {
+            "url": "/media/464c3eed2f21-machine-2-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/2b362a7da9c9-machine-3.webp": {
+        "width": 760,
+        "height": 388,
+        "variants": [
+          {
+            "url": "/media/2b362a7da9c9-machine-3-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/35b71b8767af-machine-4.webp": {
+        "width": 760,
+        "height": 388,
+        "variants": [
+          {
+            "url": "/media/35b71b8767af-machine-4-w480.webp",
+            "width": 480
           }
         ]
       },
@@ -10100,51 +10225,83 @@
           }
         ]
       },
-      "/media/88662d41fabd-proton6.webp": {
-        "width": 2001,
-        "height": 982,
+      "/media/af706c83c64d-factory-icon-arm.webp": {
+        "width": 947,
+        "height": 947,
         "variants": [
           {
-            "url": "/media/88662d41fabd-proton6-w480.webp",
+            "url": "/media/af706c83c64d-factory-icon-arm-w480.webp",
             "width": 480
-          },
-          {
-            "url": "/media/88662d41fabd-proton6-w960.webp",
-            "width": 960
-          },
-          {
-            "url": "/media/88662d41fabd-proton6-w1600.webp",
-            "width": 1600
           }
         ]
       },
-      "/media/ec59ce8528f1-chip.webp": {
-        "width": 1280,
-        "height": 720,
+      "/media/d300856155cc-factory-icon-usb.webp": {
+        "width": 947,
+        "height": 947,
         "variants": [
           {
-            "url": "/media/ec59ce8528f1-chip-w480.webp",
+            "url": "/media/d300856155cc-factory-icon-usb-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/f5717f6412d5-factory-icon-board.webp": {
+        "width": 1065,
+        "height": 1065,
+        "variants": [
+          {
+            "url": "/media/f5717f6412d5-factory-icon-board-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/9a2f835b8b68-factory-grip.webp": {
+        "width": 840,
+        "height": 840,
+        "variants": [
+          {
+            "url": "/media/9a2f835b8b68-factory-grip-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/5f8a2ebdab13-factory-stick.webp": {
+        "width": 840,
+        "height": 840,
+        "variants": [
+          {
+            "url": "/media/5f8a2ebdab13-factory-stick-w480.webp",
+            "width": 480
+          }
+        ]
+      },
+      "/media/60e2877191e7-factory-trio.webp": {
+        "width": 1440,
+        "height": 630,
+        "variants": [
+          {
+            "url": "/media/60e2877191e7-factory-trio-w480.webp",
             "width": 480
           },
           {
-            "url": "/media/ec59ce8528f1-chip-w960.webp",
+            "url": "/media/60e2877191e7-factory-trio-w960.webp",
             "width": 960
           }
         ]
       },
-      "/media/9ae199b301e7-proton4-w480.webp": {
+      "/media/8bfca765329e-factory-heat-w480.webp": {
         "width": 480,
-        "height": 236
+        "height": 270
       },
-      "/media/9ae199b301e7-proton4-w960.webp": {
+      "/media/8bfca765329e-factory-heat-w960.webp": {
         "width": 960,
-        "height": 471
+        "height": 540
       },
-      "/media/9ae199b301e7-proton4-w1600.webp": {
+      "/media/8bfca765329e-factory-heat-w1600.webp": {
         "width": 1600,
-        "height": 785
+        "height": 900
       },
-      "/media/9ae199b301e7-proton4-og.webp": {
+      "/media/8bfca765329e-factory-heat-og.webp": {
         "width": 1200,
         "height": 630
       }
