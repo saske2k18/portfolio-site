@@ -1,5 +1,6 @@
 const {projects,esc,num,versioned,urlFor,local,category,author,head,img}=require('./layout.cjs');
 const templates={
+  'meeting-room':require('./cases/meeting-room.cjs'),
   'eco-motion':require('./cases/eco.cjs'),
   'railway-scenes':require('./cases/railway.cjs'),
   'proton':require('./cases/proton.cjs'),

@@ -1876,6 +1876,208 @@
     ]
   },
   {
+    "id": "meeting-room",
+    "title": "Переговорная",
+    "category": "3d",
+    "date": "2026",
+    "client": "ВНИИЖТ · Визуализация интерьера",
+    "description": "Две расстановки мебели и восемь ракурсов для обсуждения проекта офиса.",
+    "coverImage": "/uploads/portfolio-2026/room-meeting-light.png",
+    "secondary": [],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Meeting room",
+        "context": "VNIIZHT · Interior visualisation",
+        "summary": "Two furniture layouts and eight views for an office design review.",
+        "task": "How do you seat ten people in a narrow meeting room and still leave space for desk work and breaks?",
+        "role": "I modelled two layouts in Blender to compare the clearance behind the chairs and the view of the screen from the end seats.",
+        "result": "I prepared eight views of four areas and paired the furniture with its dimensions in the specification for the design review."
+      },
+      "title": "Переговорная",
+      "context": "ВНИИЖТ · Визуализация интерьера",
+      "summary": "Две расстановки мебели и восемь ракурсов для обсуждения проекта офиса.",
+      "task": "Как разместить десять участников встречи в узкой комнате и оставить место для работы и перерывов?",
+      "role": "Я смоделировал две расстановки в Blender, чтобы сравнить проходы за креслами и обзор экрана с крайних мест.",
+      "result": "Для обсуждения с заказчиком я собрал восемь ракурсов четырёх зон и показал выбранную мебель рядом с её размерами из спецификации."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "Four spaces",
+          "text": "Choose a room on the plan."
+        },
+        "title": "Четыре зоны",
+        "text": "Выберите помещение на плане.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/room-rooms.png",
+            "alt": "Вид сверху. По краям кабинет и кухня, в центре переговорная и гардероб.",
+            "altEn": "Top view. The office and kitchenette flank the meeting and waiting areas."
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A table for ten",
+          "text": "I placed the shared screen along the long wall. Four people sit with their backs to it, so I included five tablets on the table, one for each pair of seats."
+        },
+        "title": "Стол на десятерых",
+        "text": "Я поставил общий экран вдоль длинной стены. Чтобы четверым участникам не приходилось оборачиваться, предусмотрел на столе пять планшетов, по одному на двоих.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/room-meeting-light.png",
+            "alt": "Светлая столешница с пятью планшетами и общим экраном слева · обработка с ИИ",
+            "altEn": "Pale tabletop with five tablets and the shared screen on the left · AI post-production"
+          },
+          {
+            "src": "/uploads/portfolio-2026/room-meeting-render.png",
+            "alt": "Светлая столешница с пятью планшетами и общим экраном слева · рендер Blender",
+            "altEn": "Pale tabletop with five tablets and the shared screen on the left · Blender render"
+          },
+          {
+            "src": "/uploads/portfolio-2026/room-meeting-back.png",
+            "alt": "Стойка с экраном между стеной и рядом кресел",
+            "altEn": "The display stand between the wall and a row of chairs"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A place to wait",
+          "text": "I grouped the wardrobe and coat stand by the door, opposite the sofa. Tucking the round table close to the sofa keeps the path between the doors clear."
+        },
+        "title": "Где дождаться встречи",
+        "text": "Шкаф и вешалку я собрал у двери, диван поставил напротив. Круглый столик придвинул к дивану, чтобы оставить прямой проход между дверями.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/room-foyer-light.png",
+            "alt": "Диван напротив зеркала, вешалки и шкафа · обработка с ИИ",
+            "altEn": "Sofa opposite the mirror, coat stand and wardrobe · AI post-production"
+          },
+          {
+            "src": "/uploads/portfolio-2026/room-foyer-render.png",
+            "alt": "Диван напротив зеркала, вешалки и шкафа · рендер Blender",
+            "altEn": "Sofa opposite the mirror, coat stand and wardrobe · Blender render"
+          },
+          {
+            "src": "/uploads/portfolio-2026/room-foyer-back.png",
+            "alt": "Две двери и свободная середина зоны ожидания",
+            "altEn": "Two doorways with a clear route between them"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Two desks against the wall",
+          "text": "The desks face each other, so the screens sit perpendicular to the glazing. A low cabinet fits into the narrow space along the angled wall."
+        },
+        "title": "Два места у глухой стены",
+        "text": "Столы стоят лицом друг к другу. Так оба монитора развёрнуты боком к остеклению, а узкий участок у скошенной стены остаётся под низкую тумбу.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/room-office-light.png",
+            "alt": "Два рабочих места с мониторами и тумба у остекления · обработка с ИИ",
+            "altEn": "Two workstations and a low cabinet beside the glass · AI post-production"
+          },
+          {
+            "src": "/uploads/portfolio-2026/room-office-render.png",
+            "alt": "Два рабочих места с мониторами и тумба у остекления · рендер Blender",
+            "altEn": "Two workstations and a low cabinet beside the glass · Blender render"
+          },
+          {
+            "src": "/uploads/portfolio-2026/room-office-back.png",
+            "alt": "Вид из-за мониторов на проход и навесную полку",
+            "altEn": "View past the monitors towards the aisle and wall shelf"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A table by the glass",
+          "text": "I put the coffee machine, dishes and fridge along one wall. From the other side you can see the direct route to the counter past the table."
+        },
+        "title": "Стол вдоль стекла",
+        "text": "Кофемашину, посуду и холодильник я поставил в один ряд у стены. Со второй точки видно, что к ним можно подойти, не обходя обеденный стол.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/room-coffee-light.png",
+            "alt": "Кофемашина на тумбе, четыре стула у стеклянной перегородки · обработка с ИИ",
+            "altEn": "Coffee station and four seats by the glass partition · AI post-production"
+          },
+          {
+            "src": "/uploads/portfolio-2026/room-coffee-render.png",
+            "alt": "Кофемашина на тумбе, четыре стула у стеклянной перегородки · рендер Blender",
+            "altEn": "Coffee station and four seats by the glass partition · Blender render"
+          },
+          {
+            "src": "/uploads/portfolio-2026/room-coffee-back.png",
+            "alt": "Отдельные линии столешниц по сторонам прохода",
+            "altEn": "Counter and table on opposite sides of the aisle"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "What goes behind the partition?",
+          "text": "Both layouts seat ten. Drag the divider to see how three desks behind the partition give way to a sofa and a wardrobe."
+        },
+        "title": "Что поставить за перегородкой",
+        "text": "В обоих вариантах за столом десять мест. Потяните за разделитель. В одном варианте за перегородкой три рабочих стола, в другом — диван и гардероб.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/room-first-plan.png",
+            "alt": "А · Кабинет",
+            "altEn": "A · Office"
+          },
+          {
+            "src": "/uploads/portfolio-2026/room-second-plan.png",
+            "alt": "Б · Гардероб",
+            "altEn": "B · Cloakroom"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Screen at the end",
+          "text": "In the first layout the display sits beyond the end seat. The side chairs have more room to slide back, but the person at the far end looks across the entire table."
+        },
+        "title": "Экран в торце",
+        "text": "В первом варианте общий экран стоит во главе стола. Кресла вдоль длинных сторон можно отодвинуть, зато с дальнего места смотреть приходится через весь стол.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/room-first-table.png",
+            "alt": "Тёмная столешница, решётчатый потолок и экран между растениями",
+            "altEn": "Dark tabletop, grid ceiling and a display between plants"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Desks next door",
+          "text": "I tested three desks by the window. Only one partition separates them from the meeting. In the alternative layout this space becomes a cloakroom and waiting area, with two desks in a separate office."
+        },
+        "title": "Соседство с кабинетом",
+        "text": "Я примерил три стола вдоль окна. В этой версии между рабочими местами и встречей всего одна перегородка. В другом варианте здесь можно оставить пальто и подождать, а для работы есть отдельный кабинет на двоих.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/room-first-desks.png",
+            "alt": "Три стола вдоль остекления, вид к двери",
+            "altEn": "Three desks beside the glazing, looking towards the door"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "word-for-word",
     "title": "Слово за слово",
     "category": "print",

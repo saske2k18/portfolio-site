@@ -4369,6 +4369,495 @@
     }
   },
   {
+    "id": "meeting-room",
+    "title": "Переговорная",
+    "category": "3d",
+    "date": "2026",
+    "client": "ВНИИЖТ · Визуализация интерьера",
+    "description": "Две расстановки мебели и восемь ракурсов для обсуждения проекта офиса.",
+    "coverImage": "/media/49a4021c9429-room-meeting-light.webp",
+    "secondary": [],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Meeting room",
+        "context": "VNIIZHT · Interior visualisation",
+        "summary": "Two furniture layouts and eight views for an office design review.",
+        "task": "How do you seat ten people in a narrow meeting room and still leave space for desk work and breaks?",
+        "role": "I modelled two layouts in Blender to compare the clearance behind the chairs and the view of the screen from the end seats.",
+        "result": "I prepared eight views of four areas and paired the furniture with its dimensions in the specification for the design review."
+      },
+      "title": "Переговорная",
+      "context": "ВНИИЖТ · Визуализация интерьера",
+      "summary": "Две расстановки мебели и восемь ракурсов для обсуждения проекта офиса.",
+      "task": "Как разместить десять участников встречи в узкой комнате и оставить место для работы и перерывов?",
+      "role": "Я смоделировал две расстановки в Blender, чтобы сравнить проходы за креслами и обзор экрана с крайних мест.",
+      "result": "Для обсуждения с заказчиком я собрал восемь ракурсов четырёх зон и показал выбранную мебель рядом с её размерами из спецификации."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "Four spaces",
+          "text": "Choose a room on the plan."
+        },
+        "title": "Четыре зоны",
+        "text": "Выберите помещение на плане.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/1e469217c650-room-rooms.webp",
+            "alt": "Вид сверху. По краям кабинет и кухня, в центре переговорная и гардероб.",
+            "altEn": "Top view. The office and kitchenette flank the meeting and waiting areas."
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A table for ten",
+          "text": "I placed the shared screen along the long wall. Four people sit with their backs to it, so I included five tablets on the table, one for each pair of seats."
+        },
+        "title": "Стол на десятерых",
+        "text": "Я поставил общий экран вдоль длинной стены. Чтобы четверым участникам не приходилось оборачиваться, предусмотрел на столе пять планшетов, по одному на двоих.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/49a4021c9429-room-meeting-light.webp",
+            "alt": "Светлая столешница с пятью планшетами и общим экраном слева · обработка с ИИ",
+            "altEn": "Pale tabletop with five tablets and the shared screen on the left · AI post-production"
+          },
+          {
+            "src": "/media/49634ef7ae62-room-meeting-render.webp",
+            "alt": "Светлая столешница с пятью планшетами и общим экраном слева · рендер Blender",
+            "altEn": "Pale tabletop with five tablets and the shared screen on the left · Blender render"
+          },
+          {
+            "src": "/media/07f2f5733ed4-room-meeting-back.webp",
+            "alt": "Стойка с экраном между стеной и рядом кресел",
+            "altEn": "The display stand between the wall and a row of chairs"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A place to wait",
+          "text": "I grouped the wardrobe and coat stand by the door, opposite the sofa. Tucking the round table close to the sofa keeps the path between the doors clear."
+        },
+        "title": "Где дождаться встречи",
+        "text": "Шкаф и вешалку я собрал у двери, диван поставил напротив. Круглый столик придвинул к дивану, чтобы оставить прямой проход между дверями.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/2bae5e2dcaf7-room-foyer-light.webp",
+            "alt": "Диван напротив зеркала, вешалки и шкафа · обработка с ИИ",
+            "altEn": "Sofa opposite the mirror, coat stand and wardrobe · AI post-production"
+          },
+          {
+            "src": "/media/10964b990775-room-foyer-render.webp",
+            "alt": "Диван напротив зеркала, вешалки и шкафа · рендер Blender",
+            "altEn": "Sofa opposite the mirror, coat stand and wardrobe · Blender render"
+          },
+          {
+            "src": "/media/8ffaafecba63-room-foyer-back.webp",
+            "alt": "Две двери и свободная середина зоны ожидания",
+            "altEn": "Two doorways with a clear route between them"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Two desks against the wall",
+          "text": "The desks face each other, so the screens sit perpendicular to the glazing. A low cabinet fits into the narrow space along the angled wall."
+        },
+        "title": "Два места у глухой стены",
+        "text": "Столы стоят лицом друг к другу. Так оба монитора развёрнуты боком к остеклению, а узкий участок у скошенной стены остаётся под низкую тумбу.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/7fb75e049991-room-office-light.webp",
+            "alt": "Два рабочих места с мониторами и тумба у остекления · обработка с ИИ",
+            "altEn": "Two workstations and a low cabinet beside the glass · AI post-production"
+          },
+          {
+            "src": "/media/13771feda434-room-office-render.webp",
+            "alt": "Два рабочих места с мониторами и тумба у остекления · рендер Blender",
+            "altEn": "Two workstations and a low cabinet beside the glass · Blender render"
+          },
+          {
+            "src": "/media/81bbc73feade-room-office-back.webp",
+            "alt": "Вид из-за мониторов на проход и навесную полку",
+            "altEn": "View past the monitors towards the aisle and wall shelf"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A table by the glass",
+          "text": "I put the coffee machine, dishes and fridge along one wall. From the other side you can see the direct route to the counter past the table."
+        },
+        "title": "Стол вдоль стекла",
+        "text": "Кофемашину, посуду и холодильник я поставил в один ряд у стены. Со второй точки видно, что к ним можно подойти, не обходя обеденный стол.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/26b14999e3ab-room-coffee-light.webp",
+            "alt": "Кофемашина на тумбе, четыре стула у стеклянной перегородки · обработка с ИИ",
+            "altEn": "Coffee station and four seats by the glass partition · AI post-production"
+          },
+          {
+            "src": "/media/654bc887d22e-room-coffee-render.webp",
+            "alt": "Кофемашина на тумбе, четыре стула у стеклянной перегородки · рендер Blender",
+            "altEn": "Coffee station and four seats by the glass partition · Blender render"
+          },
+          {
+            "src": "/media/38c91f5d4a53-room-coffee-back.webp",
+            "alt": "Отдельные линии столешниц по сторонам прохода",
+            "altEn": "Counter and table on opposite sides of the aisle"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "What goes behind the partition?",
+          "text": "Both layouts seat ten. Drag the divider to see how three desks behind the partition give way to a sofa and a wardrobe."
+        },
+        "title": "Что поставить за перегородкой",
+        "text": "В обоих вариантах за столом десять мест. Потяните за разделитель. В одном варианте за перегородкой три рабочих стола, в другом — диван и гардероб.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/0d1b1123ef87-room-first-plan.webp",
+            "alt": "А · Кабинет",
+            "altEn": "A · Office"
+          },
+          {
+            "src": "/media/92b188f3647a-room-second-plan.webp",
+            "alt": "Б · Гардероб",
+            "altEn": "B · Cloakroom"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Screen at the end",
+          "text": "In the first layout the display sits beyond the end seat. The side chairs have more room to slide back, but the person at the far end looks across the entire table."
+        },
+        "title": "Экран в торце",
+        "text": "В первом варианте общий экран стоит во главе стола. Кресла вдоль длинных сторон можно отодвинуть, зато с дальнего места смотреть приходится через весь стол.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/01173e6b04a9-room-first-table.webp",
+            "alt": "Тёмная столешница, решётчатый потолок и экран между растениями",
+            "altEn": "Dark tabletop, grid ceiling and a display between plants"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Desks next door",
+          "text": "I tested three desks by the window. Only one partition separates them from the meeting. In the alternative layout this space becomes a cloakroom and waiting area, with two desks in a separate office."
+        },
+        "title": "Соседство с кабинетом",
+        "text": "Я примерил три стола вдоль окна. В этой версии между рабочими местами и встречей всего одна перегородка. В другом варианте здесь можно оставить пальто и подождать, а для работы есть отдельный кабинет на двоих.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/media/7642013404a9-room-first-desks.webp",
+            "alt": "Три стола вдоль остекления, вид к двери",
+            "altEn": "Three desks beside the glazing, looking towards the door"
+          }
+        ]
+      }
+    ],
+    "coverWidth": 1672,
+    "coverHeight": 941,
+    "coverVariants": [
+      {
+        "url": "/media/49a4021c9429-room-meeting-light-w480.webp",
+        "width": 480,
+        "height": 270
+      },
+      {
+        "url": "/media/49a4021c9429-room-meeting-light-w960.webp",
+        "width": 960,
+        "height": 540
+      },
+      {
+        "url": "/media/49a4021c9429-room-meeting-light-w1600.webp",
+        "width": 1600,
+        "height": 900
+      }
+    ],
+    "ogImage": "/media/49a4021c9429-room-meeting-light-og.webp",
+    "imageMetadata": {
+      "/media/49a4021c9429-room-meeting-light.webp": {
+        "width": 1672,
+        "height": 941,
+        "variants": [
+          {
+            "url": "/media/49a4021c9429-room-meeting-light-w480.webp",
+            "width": 480,
+            "height": 270
+          },
+          {
+            "url": "/media/49a4021c9429-room-meeting-light-w960.webp",
+            "width": 960,
+            "height": 540
+          },
+          {
+            "url": "/media/49a4021c9429-room-meeting-light-w1600.webp",
+            "width": 1600,
+            "height": 900
+          }
+        ]
+      },
+      "/media/1e469217c650-room-rooms.webp": {
+        "width": 2240,
+        "height": 717,
+        "variants": [
+          {
+            "url": "/media/1e469217c650-room-rooms-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/1e469217c650-room-rooms-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/1e469217c650-room-rooms-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/49634ef7ae62-room-meeting-render.webp": {
+        "width": 1672,
+        "height": 941,
+        "variants": [
+          {
+            "url": "/media/49634ef7ae62-room-meeting-render-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/49634ef7ae62-room-meeting-render-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/07f2f5733ed4-room-meeting-back.webp": {
+        "width": 1672,
+        "height": 941,
+        "variants": [
+          {
+            "url": "/media/07f2f5733ed4-room-meeting-back-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/07f2f5733ed4-room-meeting-back-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/2bae5e2dcaf7-room-foyer-light.webp": {
+        "width": 1672,
+        "height": 941,
+        "variants": [
+          {
+            "url": "/media/2bae5e2dcaf7-room-foyer-light-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/2bae5e2dcaf7-room-foyer-light-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/10964b990775-room-foyer-render.webp": {
+        "width": 1672,
+        "height": 941,
+        "variants": [
+          {
+            "url": "/media/10964b990775-room-foyer-render-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/10964b990775-room-foyer-render-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/8ffaafecba63-room-foyer-back.webp": {
+        "width": 1672,
+        "height": 941,
+        "variants": [
+          {
+            "url": "/media/8ffaafecba63-room-foyer-back-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/8ffaafecba63-room-foyer-back-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/7fb75e049991-room-office-light.webp": {
+        "width": 1672,
+        "height": 941,
+        "variants": [
+          {
+            "url": "/media/7fb75e049991-room-office-light-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/7fb75e049991-room-office-light-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/13771feda434-room-office-render.webp": {
+        "width": 1672,
+        "height": 941,
+        "variants": [
+          {
+            "url": "/media/13771feda434-room-office-render-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/13771feda434-room-office-render-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/81bbc73feade-room-office-back.webp": {
+        "width": 1672,
+        "height": 941,
+        "variants": [
+          {
+            "url": "/media/81bbc73feade-room-office-back-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/81bbc73feade-room-office-back-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/26b14999e3ab-room-coffee-light.webp": {
+        "width": 1672,
+        "height": 941,
+        "variants": [
+          {
+            "url": "/media/26b14999e3ab-room-coffee-light-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/26b14999e3ab-room-coffee-light-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/654bc887d22e-room-coffee-render.webp": {
+        "width": 1672,
+        "height": 941,
+        "variants": [
+          {
+            "url": "/media/654bc887d22e-room-coffee-render-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/654bc887d22e-room-coffee-render-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/38c91f5d4a53-room-coffee-back.webp": {
+        "width": 1672,
+        "height": 941,
+        "variants": [
+          {
+            "url": "/media/38c91f5d4a53-room-coffee-back-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/38c91f5d4a53-room-coffee-back-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/0d1b1123ef87-room-first-plan.webp": {
+        "width": 1480,
+        "height": 503,
+        "variants": [
+          {
+            "url": "/media/0d1b1123ef87-room-first-plan-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/0d1b1123ef87-room-first-plan-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/92b188f3647a-room-second-plan.webp": {
+        "width": 1480,
+        "height": 503,
+        "variants": [
+          {
+            "url": "/media/92b188f3647a-room-second-plan-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/92b188f3647a-room-second-plan-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/01173e6b04a9-room-first-table.webp": {
+        "width": 1440,
+        "height": 810,
+        "variants": [
+          {
+            "url": "/media/01173e6b04a9-room-first-table-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/01173e6b04a9-room-first-table-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/7642013404a9-room-first-desks.webp": {
+        "width": 1440,
+        "height": 810,
+        "variants": [
+          {
+            "url": "/media/7642013404a9-room-first-desks-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/7642013404a9-room-first-desks-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/49a4021c9429-room-meeting-light-w480.webp": {
+        "width": 480,
+        "height": 270
+      },
+      "/media/49a4021c9429-room-meeting-light-w960.webp": {
+        "width": 960,
+        "height": 540
+      },
+      "/media/49a4021c9429-room-meeting-light-w1600.webp": {
+        "width": 1600,
+        "height": 900
+      },
+      "/media/49a4021c9429-room-meeting-light-og.webp": {
+        "width": 1200,
+        "height": 630
+      }
+    }
+  },
+  {
     "id": "word-for-word",
     "title": "Слово за слово",
     "category": "print",
