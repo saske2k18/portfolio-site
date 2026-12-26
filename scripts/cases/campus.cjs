@@ -57,6 +57,7 @@ module.exports=function campus(ctx) {
           ${compare(...proof.assets,t('Сопоставить модель и карту','Compare model and map'),46)}
         </div>
       </details>
+      <a class="campus-season" href="${urlFor(lang,{id:'winter-identity'})}">${t('Сравнить осеннюю карту с зимней','Compare the autumn and winter maps')} ↗</a>
     </section>
     <section class="campus-entrances">
       ${heading(entry,'01 / '+t('Навигация','Navigation'))}

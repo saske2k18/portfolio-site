@@ -3,6 +3,21 @@ import {bindExhibition} from './exhibition.js';
 // Scoped to a single mounted article. Keyboard navigation is local to each group.
 export function bindControls(root,on) {
   bindFrameReaders(root,on);
+  for(const winter of root.querySelectorAll('.frost')){
+    const map=winter.querySelector('.frost-panorama');
+    let split=map.querySelector('[data-choice-panel]:not([hidden]) input');
+    on(map,'selection',()=>{
+      const next=map.querySelector('[data-choice-panel]:not([hidden]) input');
+      if(next===split)return;
+      next.value=split.value;
+      split=next;
+      split.dispatchEvent(new Event('input'));
+    });
+    const colours=winter.querySelector('.frost-family');
+    on(colours,'selection',event=>winter.dataset.tone=event.detail.index);
+    const guide=winter.querySelector('.frost-guide');
+    on(guide,'click',()=>guide.setAttribute('aria-pressed',String(guide.getAttribute('aria-pressed')!=='true')));
+  }
   bindExhibition(root,on);
   for(const section of root.querySelectorAll('.deck-translation')){
     const languages=section.querySelectorAll('[data-deck-ver]');

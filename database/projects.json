@@ -4356,6 +4356,214 @@
     ]
   },
   {
+    "id": "winter-identity",
+    "title": "Новый год в ВНИИЖТ",
+    "category": "print",
+    "date": "2026",
+    "client": "Сезонное оформление",
+    "description": "Три палитры для поздравлений, анонсов и сезонного знака. Зимняя версия карты института.",
+    "coverImage": "/uploads/portfolio-2026/winter-warm-city.png",
+    "secondary": [],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Winter at VNIIZHT",
+        "context": "Seasonal graphics",
+        "summary": "Three palettes for greetings, announcements and the seasonal mark, plus winter versions of the institute map.",
+        "task": "VNIIZHT needed a consistent look for its 2027 greetings in the feed, announcements and emails. The website map still had to show the familiar buildings and tracks.",
+        "role": "I developed three visual directions, adapted the illustrations to each format and prepared winter versions of the VNIIZHT panorama.",
+        "result": "I prepared three winter maps and layouts for posts, announcements, emails and the seasonal mark. These are design proposals."
+      },
+      "title": "Новый год в ВНИИЖТ",
+      "context": "Сезонное оформление",
+      "summary": "Три палитры для поздравлений, анонсов и сезонного знака. Зимняя версия карты института.",
+      "task": "К 2027 году ВНИИЖТ нужен был общий стиль для поздравлений в ленте, анонсов и писем. На карте сайта важно было сохранить знакомые здания и пути.",
+      "role": "Я разработал три варианта оформления, разложил иллюстрации по форматам и подготовил зимние версии панорамы ВНИИЖТ.",
+      "result": "Я подготовил три варианта зимней карты и макеты для постов, анонсов, писем и сезонного знака. В кейсе показаны варианты дизайна до публикации."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "From fountain to fir tree",
+          "text": "The station on the left, the institute on the right and the loop of track between them stay in place. A fir tree replaces the fountain. The red in the flower beds moves to ribbons and lights.",
+          "notes": [
+            "Pennants lead from the depot to the tree. Ribbon on a column echoes the garland.",
+            "Gold lights pick out both the depot and station. Wreaths frame the institute entrance.",
+            "Silver brings the tree closer to the snowy roofs. The red tram and bullfinches still stand out."
+          ]
+        },
+        "title": "Фонтан стал ёлкой",
+        "text": "При смене сезона я сохранил положение вокзала, депо и института. В центре кольца поставил ёлку. Пока двигаете границу, обратите внимание, как красный цвет переходит с клумб на ленты и фонари.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/winter-night-city.png",
+            "alt": "Площадь с ёлкой, флажками и красной лентой",
+            "altEn": "The square with a tree, pennants and red ribbon"
+          },
+          {
+            "src": "/uploads/portfolio-2026/winter-warm-city.png",
+            "alt": "Тёплые гирлянды и венки на фасаде",
+            "altEn": "Warm lights and wreaths on the façade"
+          },
+          {
+            "src": "/uploads/portfolio-2026/winter-ice-city.png",
+            "alt": "Серебристая ель и крупные снежинки",
+            "altEn": "A silver tree and large snowflakes"
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-town.webp",
+            "alt": "Исходная осенняя панорама",
+            "altEn": "The original autumn panorama"
+          }
+        ],
+        "notes": [
+          "Флажки ведут от депо к ёлке. Красная лента на колонне повторяет её гирлянду.",
+          "Золотой свет повторяется на депо и на вокзале. У входа в институт появились венки.",
+          "Холодное серебро сближает ёлку с заснеженными крышами. Точками цвета остались трамвай и снегири."
+        ]
+      },
+      {
+        "en": {
+          "title": "From post to announcement",
+          "text": "I set the year at the top left of the nearly square post. On a wide banner the same side fits four lines of copy. The illustration moves to the right, with colour picking out the occasion.",
+          "notes": [
+            "White type stands out against navy beside the lit clock. Red connects the year to the signal light.",
+            "On a warm ivory ground the type turns navy. A present moves from a wagon to the hook of a crane.",
+            "Pale blue keeps the dark outlines of wheels and rails visible. The red switch lever echoes the year."
+          ]
+        },
+        "title": "От поста к анонсу",
+        "text": "В почти квадратном посте я поднял год в левый верхний угол. В горизонтальном анонсе на той же стороне помещается четыре строки. Иллюстрация сдвигается вправо, а цвет выделяет повод встречи.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/winter-night-card.png",
+            "alt": "Часы на платформе",
+            "altEn": "A station clock"
+          },
+          {
+            "src": "/uploads/portfolio-2026/winter-warm-card.png",
+            "alt": "Вагон с подарками",
+            "altEn": "A wagon carrying gifts"
+          },
+          {
+            "src": "/uploads/portfolio-2026/winter-ice-card.png",
+            "alt": "Колёсная пара в снегу",
+            "altEn": "A wheelset in the snow"
+          },
+          {
+            "src": "/uploads/portfolio-2026/winter-night-first.png",
+            "alt": "Анонс с путевым сигналом",
+            "altEn": "A signal above the tracks"
+          },
+          {
+            "src": "/uploads/portfolio-2026/winter-warm-first.png",
+            "alt": "Анонс со снегоочистителем",
+            "altEn": "A snowplough"
+          },
+          {
+            "src": "/uploads/portfolio-2026/winter-ice-first.png",
+            "alt": "Анонс со стрелочным переводом",
+            "altEn": "A railway switch"
+          },
+          {
+            "src": "/uploads/portfolio-2026/winter-night-second.png",
+            "alt": "Второй анонс с пультом управления",
+            "altEn": "A control desk"
+          },
+          {
+            "src": "/uploads/portfolio-2026/winter-warm-second.png",
+            "alt": "Второй анонс с краном и подарком",
+            "altEn": "A crane lifting a gift"
+          },
+          {
+            "src": "/uploads/portfolio-2026/winter-ice-second.png",
+            "alt": "Второй анонс с токоприёмником",
+            "altEn": "A pantograph"
+          }
+        ],
+        "notes": [
+          "На синем фоне белые буквы читаются рядом с освещённым циферблатом. Красный связывает год с огнём сигнала.",
+          "На тёплой бумажной подложке я сменил белые буквы на синие. Подарки перекочевали с вагона на крюк крана.",
+          "Светло-голубой фон оставляет видимыми тёмные контуры колёс и рельсов. Красный рычаг стрелки перекликается с годом."
+        ]
+      },
+      {
+        "en": {
+          "title": "Making room in a narrow header",
+          "text": "For the email I kept one scene on the right and clear space on the left. The partner layout puts a logo at the top, so I centred the railway equipment beneath it."
+        },
+        "title": "Что осталось на узкой полосе",
+        "text": "Для письма я оставил одну сцену у правого края и свободное поле слева. В партнёрском варианте логотип занимает верхнюю строку, поэтому технику поставил по центру под ним.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/winter-night-head.png",
+            "alt": "Шапка с навесом платформы и фонарями",
+            "altEn": "Platform canopy and lanterns"
+          },
+          {
+            "src": "/uploads/portfolio-2026/winter-warm-head.png",
+            "alt": "Шапка с арочным мостом",
+            "altEn": "An arched bridge"
+          },
+          {
+            "src": "/uploads/portfolio-2026/winter-ice-head.png",
+            "alt": "Шапка с торцами рельсов",
+            "altEn": "The profiles of two rails"
+          },
+          {
+            "src": "/uploads/portfolio-2026/winter-night-partner.png",
+            "alt": "Поворотный круг под знаком РЖД",
+            "altEn": "A turntable below the RZD mark"
+          },
+          {
+            "src": "/uploads/portfolio-2026/winter-warm-partner.png",
+            "alt": "Переводные рычаги под знаком РЖД",
+            "altEn": "Point levers below the RZD mark"
+          },
+          {
+            "src": "/uploads/portfolio-2026/winter-ice-partner.png",
+            "alt": "Путевая машина под знаком РЖД",
+            "altEn": "Track equipment below the RZD mark"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A snowflake in place of the atom",
+          "text": "I kept the name panel and the arrangement of the modules from the screen graphic. A snowflake takes the top square. Branches and ribbons extend past the edges where they leave the lettering clear."
+        },
+        "title": "Снежинка вместо атома",
+        "text": "У экранного знака я сохранил плашку с названием и расположение модулей. Верхний квадрат заняла снежинка. Ветки и ленты выходят за рамку там, где они не закрывают буквы.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/expo-emblem.png",
+            "alt": "Знак для экранных заставок",
+            "altEn": "The original screen graphic"
+          },
+          {
+            "src": "/uploads/portfolio-2026/winter-night-brand.png",
+            "alt": "Знак с ветвями и ягодами",
+            "altEn": "Branches and berries"
+          },
+          {
+            "src": "/uploads/portfolio-2026/winter-warm-brand.png",
+            "alt": "Знак с красным бантом",
+            "altEn": "A red bow"
+          },
+          {
+            "src": "/uploads/portfolio-2026/winter-ice-brand.png",
+            "alt": "Знак с голубым инеем",
+            "altEn": "Blue frost"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "railway-dictionary",
     "title": "Железнодорожный словарь",
     "category": "motion",
