@@ -4395,14 +4395,14 @@
         "context": "VNIIZHT · Site concept",
         "task": "VNIIZHT needed a way to discuss a possible redesign of its Moscow-3 campus. An aerial view shows how the buildings connect but says little about approaching an entrance.",
         "role": "I developed the visual concept and 3D views, chose camera angles, lighting and materials, and used AI to finish some images.",
-        "result": "A set of concept views for discussion. These images document a design proposal and make no claim about construction or completion."
+        "result": "A site plan and a series of views for discussion. All images show a design proposal."
       },
       "title": "Москва-3",
       "summary": "Какие вопросы о территории решает вид сверху и что можно оценить только от входа в здание.",
       "context": "ВНИИЖТ · Концепция благоустройства",
       "task": "Руководству ВНИИЖТ нужно было обсудить возможный облик территории «Москва-3». С высоты видны связи корпусов, но трудно представить, как выглядит подход к двери.",
       "role": "Я проработал визуальную концепцию, собрал 3D-виды, выбрал ракурсы, свет и материалы. Для части кадров использовал ИИ при постобработке.",
-      "result": "Серия визуализаций для обсуждения концепции. Это проектные виды, по ним нельзя судить о ходе строительства или о том, что было реализовано."
+      "result": "Общий план и серия ракурсов для обсуждения концепции. Все виды показывают проектное предложение."
     },
     "blocks": [
       {
@@ -4521,6 +4521,88 @@
             "src": "/uploads/архитектурная визуализация москва-3/seedream-5.0-pro_Transform_this_architectural_render_into_an_ultra-photorealistic_visualization_w-0 (9).jpg",
             "alt": "Озеленение у бокового двора",
             "altEn": "Planting near a side courtyard"
+          }
+        ]
+      },
+      {
+        "type": "feature",
+        "title": "Откуда снят этот вид",
+        "text": "Для разговора о территории я выбрал шесть камер из сцены Blender. Выберите точку на плане. Сектор показывает направление взгляда, а в четырёх ракурсах можно сравнить рендер с обработанным кадром.",
+        "en": {
+          "title": "Where the camera stood",
+          "text": "I picked six cameras from the Blender scene to show the site. Select a point on the plan to see its field of view. Four angles also let you compare the render with the finished image."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/district-plan.png",
+            "alt": "План корпусов и дворов в проекции сверху",
+            "altEn": "An overhead projection of the buildings and courtyards"
+          },
+          {
+            "src": "/uploads/portfolio-2026/district-view-5.png",
+            "alt": "Вход с улицы",
+            "altEn": "Street entrance",
+            "x": 50.315,
+            "y": 85.625,
+            "bearing": -119.2,
+            "angle": 71.51,
+            "reason": "Я опустил камеру к тротуару. Нижняя грань портала попала в кадр, и стало видно, насколько глубоко дверь уходит под козырёк.",
+            "reasonEn": "I lowered the camera to the pavement. With the underside of the canopy in view, you can see how far back the door sits."
+          },
+          {
+            "src": "/uploads/portfolio-2026/district-view-17.png",
+            "alt": "Скамьи под деревьями",
+            "altEn": "Benches under the trees",
+            "x": 35.678,
+            "y": 62.59,
+            "bearing": 61.6,
+            "angle": 61.93,
+            "reason": "Низкая точка у газона показывает край мощения. Отсюда видно, где люди смогут присесть в тени и сколько дорожки останется для прохода.",
+            "reasonEn": "From the lawn, the edge of the paving is visible. This angle shows the shade over the benches and the path left clear for pedestrians."
+          },
+          {
+            "src": "/uploads/portfolio-2026/district-view-7.png",
+            "alt": "Перед внутренним двором",
+            "altEn": "Approach to the courtyard",
+            "x": 56.718,
+            "y": 57.223,
+            "bearing": -59.2,
+            "angle": 71.51,
+            "reason": "Я оставил флаг у левого края как ориентир. Взгляд проходит по дуге газона до входа между двумя крыльями.",
+            "reasonEn": "I kept the flag on the left as a landmark. The curve of the lawn leads the eye to the entrance between the two wings."
+          },
+          {
+            "src": "/uploads/portfolio-2026/district-view-9.png",
+            "alt": "Корпуса и переход",
+            "altEn": "The connecting bridge",
+            "x": 78.191,
+            "y": 56.075,
+            "bearing": -131.2,
+            "angle": 71.51,
+            "reason": "С этой высоты переход не сливается с фасадом. Видны и крытый путь между корпусами, и пространство под ним.",
+            "reasonEn": "Raising the camera separates the bridge from the façade. You can trace the covered route between buildings and see the space underneath."
+          },
+          {
+            "src": "/uploads/portfolio-2026/district-view-8.png",
+            "alt": "С обратной стороны",
+            "altEn": "Reverse angle",
+            "x": 83.584,
+            "y": 21.75,
+            "bearing": 156.0,
+            "angle": 71.51,
+            "reason": "Я развернул камеру вдоль длинного фасада. Переход остался слева и помогает найти тот же угол здания с другой стороны.",
+            "reasonEn": "I turned the camera along the long façade. The bridge on the left helps locate the same corner from the other side."
+          },
+          {
+            "src": "/uploads/portfolio-2026/district-view-16.png",
+            "alt": "Вид из-за ограды",
+            "altEn": "From beyond the fence",
+            "x": 10.214,
+            "y": 67.791,
+            "bearing": 3.2,
+            "angle": 73.74,
+            "reason": "Передний план задаёт границу участка. За оградой виден просвет между посадками, а тёплый свет отмечает центральную часть фасада.",
+            "reasonEn": "The fence marks the edge of the site. Beyond it, a gap in the planting opens onto the centre of the façade, picked out in warm light."
           }
         ]
       }

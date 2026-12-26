@@ -21,9 +21,9 @@ ${loop?`      <div class="study-paging">${step(-1,'←')}<span data-readout>${nu
       </div>
     </div>`;
   };
-  const compare=(a,b,key,initial=50)=>`<div class="study-compare" style="--split:${initial}%">
+  const compare=(a,b,key,initial=50,sizes)=>`<div class="study-compare" style="--split:${initial}%">
     <div class="compare-stack">
-      ${image(b)}${image(a)}
+      ${image(b,false,sizes)}${image(a,false,sizes)}
       <span class="compare-handle" aria-hidden="true"><i>↔</i></span>
       <input type="range" min="0" max="100" step="1" value="${initial}" aria-label="${esc(key)}">
     </div>
