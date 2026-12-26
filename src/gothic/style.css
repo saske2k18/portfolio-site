@@ -115,7 +115,7 @@ footer a {display:inline-flex;align-items:center;min-height:44px;font-size:14px}
 }
 @media(max-width:700px),(pointer:coarse) {
  .viewer-help {display:none}
- .touch-help {display:block;position:absolute;top:10px;left:12px;right:12px;pointer-events:none;color:var(--muted);font-size:13px;line-height:1.45}
+ .touch-help {display:block;color:var(--muted);font-size:14px;line-height:1.45;margin:0 0 14px;text-wrap:pretty}
 }
 @media(max-width:580px) {
  nav {font-size:14px;gap:16px}
@@ -133,3 +133,56 @@ footer a {display:inline-flex;align-items:center;min-height:44px;font-size:14px}
  .detail-panel h2,.chapter .section-title {font-size:36px}
 }
 @media(prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
+
+/* Without scroll animation, keep the desktop plate and its caption together. */
+@media(min-width:901px) and (prefers-reduced-motion:reduce), (min-width:740px) and (max-width:900px) {
+  :root {--pad:max(5.5vw, (100vw - 1510px) / 2)}
+  .scene {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:5vw;align-items:center;padding-top:clamp(115px,13vh,172px)}
+  .scene-grid {inset:0 var(--pad) auto;height:min(90vh,980px)}
+  .scene-word {font-size:27vw;top:3vw}
+  .story-panel.intro {grid-area:1/1}
+  .story-panel.intro h1 {font-size:clamp(72px,9.3vw,164px)}
+  :lang(en) .story-panel.intro h1 {font-size:clamp(64px,6.45vw,118px)}
+  .story-panel.intro p.intro-lead {font-size:clamp(23px,2.1vw,39px);max-width:29ch}
+  .story-panel p:not(.eyebrow) {max-width:54ch;text-wrap:pretty}
+  .cathedral {grid-area:1/2;height:auto;margin:0;align-self:center}
+  .cathedral img {display:block;height:auto;max-height:min(67svh,754px)}
+  .intro,.assembly,.detail-panel {scroll-margin-top:94px}
+  .cathedral figcaption {text-align:center;font-size:13px;margin-top:12px}
+  .assembly {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px 5vw;align-items:start;padding:clamp(64px,8vw,130px) 0 24px}
+  .assembly .eyebrow {grid-column:1/-1;margin:0}
+  .assembly h2 {grid-row:2/4;font-size:clamp(46px,5.3vw,90px)}
+  .assembly p,.assembly .source-note {margin:0}
+  .detail-panel {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:5vw;align-content:center;align-items:center;justify-items:start;padding:clamp(40px,5vw,90px) 0}
+  .detail-panel>* {grid-column:1}
+  .detail-panel .eyebrow {align-self:end;margin-top:auto}
+  .detail-panel h2 {font-size:clamp(44px,5.1vw,91px)}
+  .detail-panel .text-link {align-self:start;margin-bottom:auto}
+  .detail-panel .mobile-detail {grid-row:1/6;grid-column:2;margin:0;height:clamp(400px,32vw,620px)}
+  .detail-pinnacle>* {grid-column:2}
+  .detail-pinnacle .mobile-detail {grid-column:1}
+  .chapter,.film {padding-block:clamp(48px,5.5vw,100px)}
+  .chapter .section-title,.film .section-title {font-size:clamp(46px,4.6vw,78px)}
+  .chapter .section-description {max-width:75ch;text-wrap:pretty}
+  .sequence-stage {max-width:1180px;align-self:center}
+  #viewer-shell {height:clamp(460px,66vh,760px)}
+  .geometry {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr);gap:0 4vw}
+  .geometry .section-top {grid-column:1/-1}
+  .geometry .large-wireframe {grid-column:2;grid-row:2/4;width:100%;margin:0;height:100%;min-height:450px}
+  .geometry-copy {width:auto}
+  .drawing-gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw}
+  .drawing-gallery figure {height:min(44vw,690px);margin-bottom:0}
+  .app-stage {display:grid;gap:clamp(52px,6vw,112px)}
+  .app-stage .app-slide {display:grid;grid-template-columns:minmax(0,1.85fr) minmax(0,1fr);align-items:center;gap:4.5vw;margin:0}
+  .app-stage .app-slide figcaption {margin:0}
+  .app-stage .app-slide h3 {font-size:clamp(32px,3vw,52px)}
+  .interface-parts.ui-board {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ui-board .ui-cell {grid-column:auto}
+  .ui-board .ui-cell:is(.ui-title,.ui-country,.ui-information) {grid-column:1/-1}
+  .ui-board .ui-cell.ui-information {height:310px}
+  .material-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:4vw;width:min(100%,1080px);align-self:center}
+  .material-grid figure {min-width:0}
+  .development .dev-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .film video {max-height:78svh;object-fit:contain}
+}
+

@@ -154,3 +154,18 @@
 .vcat-leaf-front::after, .vcat-leaf-back::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#142d4038,transparent 15%,#fff4 65%,#142d4020); animation: vcat-leaf-shade .9s ease-in-out both; }
 .vcat-turn-backward .vcat-page-half::after { background: linear-gradient(270deg,#142d4038,transparent 15%,#fff4 65%,#142d4020); }
 @keyframes vcat-leaf-shade { 0%,100% { opacity: 0; } 50% { opacity: 1; } }
+
+.vcat-ruler {display:inline-flex;align-items:center;gap:12px;min-height:44px;margin:0 0 24px;cursor:pointer}
+.vcat-ruler input {appearance:none;width:44px;height:26px;cursor:pointer;margin:0;border:1px solid currentColor;border-radius:20px;padding:4px;color:#004881}
+.vcat-ruler input::before {content:'';display:block;width:16px;height:16px;background:currentColor;border-radius:50%}
+.vcat-ruler input:checked {background:#004881}
+.vcat-ruler input:checked::before {transform:translateX(18px);background:#fff}
+@media(forced-colors:active) {.vcat-ruler input {appearance:auto}.vcat-ruler input::before {display:none}}
+.vcat-ruler:has(input:checked)+.vcat-rhythm .vcat-flat::before {
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to right,#db4a1742 4%,transparent 4% 46.9%,#db4a1742 46.9% 53.1%,transparent 53.1% 96%,#db4a1742 96%)
+}
+.vcat-ruler:has(input:checked)+.vcat-rhythm .vcat-flat::after {
+  content:'';position:absolute;left:50%;top:0;bottom:0;pointer-events:none;
+  border-left:1.5px dashed #e64419;box-shadow:1px 0 #fff8
+}

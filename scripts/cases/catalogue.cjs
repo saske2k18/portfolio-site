@@ -11,7 +11,7 @@ module.exports=function catalogue({p,e,lang,t,en,title,blocks}) {
     ${img(p,m.src,mock(m).title,hero?'(min-width: 861px) 48vw, 90vw':'(max-width: 760px) 85vw, 39vw',hero)}
     ${hero?'':`<span>${esc(mock(m).title)} <span aria-hidden="true">↗</span></span>`}
    </button>`;
-  const arrow=(direction,dialog=false)=>`<button class="vcat-arrow" type="button" data-${dialog?'dialog-':''}${direction}" aria-label="${direction==='prev'?t('Предыдущий разворот','Previous spread'):t('Следующий разворот','Next spread')}">${direction==='prev'?'←':'→'}</button>`;
+  const arrow=(direction,dialog=false)=>`<button class="vcat-arrow" type="button" data-${dialog?'dialog-':''}${direction} aria-label="${direction==='prev'?t('Предыдущий разворот','Previous spread'):t('Следующий разворот','Next spread')}">${direction==='prev'?'←':'→'}</button>`;
   const indexFor=id=>spreads.findIndex(s=>s.id===id);
   const thumb=src=>p.imageMetadata[src].variants?.[0]?.url||src;
   const chapterSamples=['210957','211008','211037','211056','211103','211140','211149'].map(id=>entries.find(s=>s.id===id));
@@ -80,7 +80,11 @@ module.exports=function catalogue({p,e,lang,t,en,title,blocks}) {
    </div>
   </section>
   <section class="vcat-section">
-   <div class="vcat-heading"><h2>${esc(grid.title)}</h2><p>${t('В гарнитуре FS Railway я использовал три размера для трёх уровней чтения. На полосе 33 это 28 пунктов для темы, 12 для названия услуги и 10 для описания. Дальше размер главного элемента меняется вместе с задачей разворота.','On page 33, the FS Railway type hierarchy uses 28 points for the subject, 12 for a service name and 10 for body text. The main element then changes with the purpose of each spread.')}</p></div>
+   <div class="vcat-heading"><h2>${esc(grid.title)}</h2><p>${t('В гарнитуре FS Railway я использовал три размера для трёх уровней чтения. На полосе 33 это 28 пунктов для темы, 12 для названия услуги и 10 для описания. Ширина текстового поля одна и та же. В него помещаются два описания, одна фотография поезда или несколько чисел.','On page 33, the FS Railway type hierarchy uses 28 points for the subject, 12 for a service name and 10 for body text. The same column width accommodates two descriptions, a single train photo or a group of figures.')}</p></div>
+   <label class="vcat-ruler">
+    <input type="checkbox" role="switch">
+    <span>${t('Показать поля и сгиб','Show margins and fold')}</span>
+   </label>
    <div class="vcat-rhythm">${grid.assets.map((a,i)=>{
     const s=spreads[indexFor(a.spread)];
     return `<figure>${opener(s)}<figcaption><span class="story-label">${s.pages}</span><h3>${caption[i]}</h3><p>${esc(s.note)}</p></figcaption></figure>`;

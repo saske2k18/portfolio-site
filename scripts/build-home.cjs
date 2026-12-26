@@ -41,9 +41,9 @@ module.exports = function home(lang) {
   const close=`<button class="info-modal-close" data-close type="button" aria-label="${t('Закрыть','Close')}">×</button>`;
   const role=t('Мультимедийный дизайнер и арт-директор','Multimedia designer and art director');
   const jobs = [
-    [t('Июнь 2025 — сейчас','June 2025 – present'),t('ВНИИЖТ','VNIIZHT'),t('Ведущий специалист по графическому дизайну и арт-директор','Lead graphic designer and art director'), t('Проектирую издания для инженеров и заказчиков института, визуализирую архитектурные концепции, создаю выставочную графику и короткие ролики.','I design publications for engineers and clients, visualise architectural concepts and create exhibition graphics and short films.'),['vniizht-services-catalog','moscow-3-architectural-visualization','social-motion-collection']],
+    [t('Июнь 2025 — сейчас','June 2025 – present'),t('ВНИИЖТ','VNIIZHT'),t('Ведущий специалист по графическому дизайну и арт-директор','Lead graphic designer and art director'), t('Оформляю технические издания и презентации для докладов. Разрабатываю сувенирную продукцию, делаю архитектурные визуализации и короткие ролики.','I design technical publications, presentation slides and merchandise. I also produce architectural visualisations and short films.'),['vniizht-services-catalog','presentation-design','vniizht-merchandise','moscow-3-architectural-visualization','social-motion-collection']],
     [t('Октябрь 2023 — июнь 2025','October 2023 – June 2025'),'TV BRICS',t('Графический дизайнер','Graphic designer'),t('Создавал иллюстрации для веб-журнала, восстанавливал архивные фотографии для «За рубежом» и готовил макеты к печати.','I illustrated stories for the online magazine, restored archive photographs for Za Rubezhom and prepared artwork for print.')],
-    [t('Сентябрь 2022 — июнь 2025','September 2022 – June 2025'),t('Ангстрем','Angstrem'),t('Графический и промышленный дизайнер','Graphic and industrial designer'),t('Проектировал корпуса электронных устройств, готовил 3D-визуализации и материалы для музея, снимал и монтировал корпоративные ролики.','I designed electronic component housings, produced renders and museum graphics, and shot and edited corporate films.'),['angstrom']]
+    [t('Сентябрь 2022 — июнь 2025','September 2022 – June 2025'),t('Ангстрем','Angstrem'),t('Графический и промышленный дизайнер','Graphic and industrial designer'),t('Проектировал корпуса электронных устройств, готовил 3D-визуализации и материалы для музея, снимал и монтировал корпоративные ролики.','I designed electronic component housings, produced renders and museum graphics, and shot and edited corporate films.')]
   ];
   const exp = jobs.map(([when,place,position,detail,links])=>`<article class="job"><div><p>${when}</p><h3>${place}</h3></div><div><h4>${position}</h4><p>${detail}</p>${links?`<div class="job-links">${links.map(id=>projects.find(p=>p.id===id)).filter(Boolean).map(projectLink).join('')}</div>`:''}</div></article>`).join('');
   const html=`${head(lang,'home')}
@@ -69,7 +69,7 @@ module.exports = function home(lang) {
    <h1>${t('Интерфейсы, 3D<br>и <em>анимация.</em>','Interfaces, 3D<br>and <em>motion.</em>')}</h1>
   </div>
   <div class="journal-intro-bottom">
-   <p>${t('Проектирую управление умным домом, собираю учебные 3D-сцены и верстаю технические издания для ВНИИЖТ.','I design smart home controls, build interactive 3D lessons and lay out technical publications for VNIIZHT.')}</p>
+   <p>${t('Проектирую интерфейсы умного дома и учебные 3D-сцены. Во ВНИИЖТ оформляю технические издания и презентации.','I design smart home interfaces and interactive 3D lessons. At VNIIZhT, I design technical publications and presentations.')}</p>
    <div class="index-links"><a href="#work-index">${t('Избранное','Selected work')} ↓</a><a href="#archive">${t('Другие работы','More projects')} ↓</a></div>
   </div>
  </header>
