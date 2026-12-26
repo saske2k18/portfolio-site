@@ -23,7 +23,7 @@ export function bindControls(root,on) {
     on(movie,'loadedmetadata',reveal);
     on(movie,'error',reveal);
   }
-  for(const entry of root.querySelectorAll('.district [data-section]'))on(entry,'click',()=>{
+  for(const entry of root.querySelectorAll('.district [data-section], .stone-jump'))on(entry,'click',()=>{
     const target=root.querySelector('[data-place-target="'+entry.dataset.section+'"]');
     target.focus({preventScroll:true});
     target.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});

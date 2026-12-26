@@ -2550,15 +2550,15 @@
         "title": "STONE",
         "summary": "A product film for ZKING. Showing surface relief, edge thickness and scale in a garden.",
         "context": "Product film · ZKING",
-        "task": "Someone choosing a path needs to see both the grain of a slab and how a row of them looks outside a house. I used camera movement to connect those two scales for STONE.",
+        "task": "Buyers need to see the texture of a single slab and how a path looks outside a house. In the 28-second STONE film I move from a close-up of the edge to a row of slabs in a garden.",
         "role": "I modelled the slabs in Blender, set up materials, lighting and animation, edited the shots and added graphics.",
         "result": "The ZKING film moves from a close-up of the texture to dimensions, three surface finishes and a path in a garden. This case study includes two surviving edits and new renders of the model."
       },
       "title": "STONE",
       "summary": "Рекламный ролик для садовых дорожек ZKING. Как показать рельеф, толщину плиты и её масштаб в саду.",
       "context": "Предметная реклама · ZKING",
-      "task": "Покупателю важно увидеть, как выглядит камень вблизи и какой получится дорожка у дома. Для плит STONE я связал эти два масштаба движением камеры.",
-      "role": "Я смоделировал плиты в Blender, настроил материалы, свет и движение, смонтировал сцены и добавил графику.",
+      "task": "Покупателю важно увидеть и рельеф плиты, и дорожку у дома. В 28-секундном ролике STONE я начал с крупного плана кромки, а закончил рядом плит в саду.",
+      "role": "Я смоделировал плиты в Blender, настроил материалы и свет, сделал анимацию, монтаж и графику.",
       "result": "В ролике для ZKING крупный план фактуры переходит в схему размеров, затем в сравнение трёх отделок и вид готовой дорожки. Здесь показаны две сохранившиеся монтажные версии и новые рендеры модели."
     },
     "blocks": [
@@ -2735,6 +2735,36 @@
             "src": "/media/a7b275c4fe52-st-clean-5.webp",
             "alt": "Визуализация дорожки у дома",
             "altEn": "Visualisation of a path outside a house"
+          },
+          {
+            "src": "/media/054fbcbac59f-stone-court-0.webp",
+            "alt": "Светлая галька. Дорожка из плит STONE на газоне у террасы.",
+            "altEn": "Light pebble. A STONE path across the lawn to the porch."
+          },
+          {
+            "src": "/media/abf133351b7c-stone-court-tall-0.webp",
+            "alt": "Светлая галька. Дорожка из плит STONE на газоне у террасы.",
+            "altEn": "Light pebble. A STONE path across the lawn to the porch."
+          },
+          {
+            "src": "/media/e4ccb25999f9-stone-court-1.webp",
+            "alt": "Графитовый серый. Дорожка из плит STONE на газоне у террасы.",
+            "altEn": "Graphite grey. A STONE path across the lawn to the porch."
+          },
+          {
+            "src": "/media/101bf4fe7263-stone-court-tall-1.webp",
+            "alt": "Графитовый серый. Дорожка из плит STONE на газоне у террасы.",
+            "altEn": "Graphite grey. A STONE path across the lawn to the porch."
+          },
+          {
+            "src": "/media/0340acddce7f-stone-court-2.webp",
+            "alt": "Чёрный сланец. Дорожка из плит STONE на газоне у террасы.",
+            "altEn": "Black slate. A STONE path across the lawn to the porch."
+          },
+          {
+            "src": "/media/0a5aaf1b04d9-stone-court-tall-2.webp",
+            "alt": "Чёрный сланец. Дорожка из плит STONE на газоне у террасы.",
+            "altEn": "Black slate. A STONE path across the lawn to the porch."
           }
         ]
       }
@@ -3029,6 +3059,102 @@
           },
           {
             "url": "/media/e45f7e05d738-st-rig-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/054fbcbac59f-stone-court-0.webp": {
+        "width": 2304,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/054fbcbac59f-stone-court-0-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/054fbcbac59f-stone-court-0-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/054fbcbac59f-stone-court-0-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/abf133351b7c-stone-court-tall-0.webp": {
+        "width": 1104,
+        "height": 1216,
+        "variants": [
+          {
+            "url": "/media/abf133351b7c-stone-court-tall-0-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/abf133351b7c-stone-court-tall-0-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/e4ccb25999f9-stone-court-1.webp": {
+        "width": 2304,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/e4ccb25999f9-stone-court-1-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/e4ccb25999f9-stone-court-1-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/e4ccb25999f9-stone-court-1-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/101bf4fe7263-stone-court-tall-1.webp": {
+        "width": 1104,
+        "height": 1216,
+        "variants": [
+          {
+            "url": "/media/101bf4fe7263-stone-court-tall-1-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/101bf4fe7263-stone-court-tall-1-w960.webp",
+            "width": 960
+          }
+        ]
+      },
+      "/media/0340acddce7f-stone-court-2.webp": {
+        "width": 2304,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/0340acddce7f-stone-court-2-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/0340acddce7f-stone-court-2-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/0340acddce7f-stone-court-2-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/0a5aaf1b04d9-stone-court-tall-2.webp": {
+        "width": 1104,
+        "height": 1216,
+        "variants": [
+          {
+            "url": "/media/0a5aaf1b04d9-stone-court-tall-2-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/0a5aaf1b04d9-stone-court-tall-2-w960.webp",
             "width": 960
           }
         ]

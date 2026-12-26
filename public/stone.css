@@ -41,3 +41,33 @@
  .stone-film .study-choices {gap:2px 18px}
  .stone-film .study-choices button {font-size:14px}
 }
+
+.stone .stone-jump {display:inline-flex;gap:12px;align-items:center;margin-top:12px;min-height:44px;color:var(--spot);text-decoration:underline;text-underline-offset:6px}
+.stone-jump span {font-size:22px;transition:transform .18s ease-out}
+.stone-jump:hover span {transform:translateY(3px)}
+.stone-film {scroll-margin-top:68px}
+.stone-brief {padding-block:clamp(36px,5vh,80px)}
+.stone .stone-yard {margin-inline:var(--spread);background:var(--sage);color:#fff}
+.stone-yard .study-choice {position:relative}
+.stone-yard .study-panels {margin:0}
+.stone-yard picture,.stone-yard img {width:100%;height:auto;display:block}
+.stone-yard .study-choices {position:absolute;inset:0 0 auto;padding:clamp(24px,3vw,54px) var(--margin) 8%;background:linear-gradient(to bottom,#031107ce,transparent);gap:clamp(18px,3vw,50px);pointer-events:none}
+.stone-yard .study-choices button[data-choice] {display:flex;align-items:center;gap:14px;min-height:48px;color:inherit;pointer-events:auto;font-size:clamp(15px,1.24vw,22px);text-shadow:0 1px 5px #000b;border:none}
+.stone-sample {width:34px;height:24px;flex-shrink:0;display:block;box-shadow:0 4px 0 #1118,inset 0 1px 1px #fff7;outline:1px solid #fff9;outline-offset:0;background:#dbd1c2}
+.stone-yard [data-choice="1"] .stone-sample {background:#948d82}
+.stone-yard [data-choice="2"] .stone-sample {background:#453e37}
+.stone-yard [data-choice]:hover .stone-sample,.stone-yard [aria-pressed=true] .stone-sample {outline:2px solid currentColor;outline-offset:4px}
+.stone-yard [aria-pressed=true] .stone-sample:before {content:"";display:block;width:8px;height:14px;transform:translate(12px,2px) rotate(45deg);border:solid #142015;border-width:0 2px 2px 0}
+.stone-yard [data-choice="2"] .stone-sample:before {border-color:#fff}
+.stone .stone-yard figcaption {color:#dae4d8;padding:18px var(--margin);font-size:14px;line-height:1.45;border-bottom:1px solid #ffffff3d}
+@media(max-width:980px){
+ .stone .stone-brief {padding-block:34px 26px;gap:20px}
+ .stone-brief .folio-brief p+p {margin-top:12px}
+ .stone-brief h1 {margin-top:12px}
+}
+@media(max-width:700px){
+ .stone-yard .study-choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:20px 4vw 13%;background:linear-gradient(#041406e6,#0513068a 64%,transparent)}
+ .stone-yard .study-choices button[data-choice] {flex-direction:column;text-align:center;gap:11px;font-size:14px;text-wrap:balance;padding:8px 0}
+ .stone .stone-yard figcaption {font-size:13px}
+}
+

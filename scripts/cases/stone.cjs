@@ -12,12 +12,27 @@ module.exports=function stone(ctx) {
   ];
   const views=[{name:t('Крупный план','Detail'),i:0},{name:t('Плита целиком','Whole slab'),i:2}];
   const finishes=[t('Чёрный сланец','Black slate'),t('Графитовый серый','Graphite grey'),t('Светлая галька','Light pebble')];
+  const garden=finishes.slice().reverse().map((name,i)=>({
+    tab:`<span class="stone-sample" aria-hidden="true"></span>${esc(name)}`,
+    wide:path.assets[1+i*2],tall:path.assets[2+i*2]
+  }));
+  function landscape({wide,tall},i){
+    const {variants=[],width,height}=p.imageMetadata[tall.src];
+    const sources=[...variants.filter(v=>v.width<width),{width,url:tall.src}];
+    return `<picture><source media="(max-width:700px)" sizes="100vw" width="${width}" height="${height}" srcset="${sources.map(v=>esc(v.url)+' '+v.width+'w').join(', ')}">${image(wide,i===0,'100vw')}</picture>`;
+  }
   return `<article class="stone">
     <header class="stone-brief">
       <div><p class="story-label">${esc(e.context)} · ${esc(p.date)}</p><h1>${title}</h1></div>
-      <div class="folio-brief"><p>${esc(e.task)}</p><p>${esc(e.role)}</p></div>
+      <div class="folio-brief"><p>${esc(e.task)}</p><p>${esc(e.role)}</p>
+        <button type="button" class="stone-jump" data-section="stone-film">${t('Смотреть ролик','Watch the film')} <span aria-hidden="true">↓</span></button>
+      </div>
     </header>
-    <section class="stone-film">
+    <figure class="stone-yard">
+      ${tabs(garden,landscape,{name:t('Отделка плит в саду','Garden paving finishes')})}
+      <figcaption>${t('Визуализация для портфолио. Оттенки переданы приблизительно.','A new render for this case study. Colours are approximate.')}</figcaption>
+    </figure>
+    <section class="stone-film" tabindex="-1" data-place-target="stone-film">
       ${heading(cut,t('Рекламный ролик','Product film'))}
       ${tabs(versions,({a,cues})=>sequence(ctx,a,cues,{name:t('Рассмотреть план','Inspect a shot')}),{name:t('Два монтажа','Two edits')})}
     </section>

@@ -65,7 +65,7 @@ function img(p, src, alt, sizes, eager=false) {
   if (!details) throw new Error('Unmeasured image in ' + p.id + ' ' + src);
   const {width,height,variants=[]} = details;
   const set = [...variants.filter(v=>v.width < width), {url:src,width}].map(v=>esc(v.url)+' '+v.width+'w');
-  return `<img src="${esc(src)}"${set.length>1 ? ` srcset="${set.join(', ')}" sizes="${sizes}"` : ''} alt="${esc(alt)}" width="${width}" height="${height}" decoding="async" ${eager?'fetchpriority="high"':'loading="lazy"'}>`;
+  return `<img src="${esc(src)}"${set.length>1 ? ` srcset="${set.join(', ')}" sizes="${sizes}"` : ''} alt="${esc(alt)}" width="${width}" height="${height}" decoding="${eager?'auto':'async'}" ${eager?'fetchpriority="high"':'loading="lazy"'}>`;
 }
 function save(lang, p, html) {
   const folder = path.join(dir,urlFor(lang,p));
