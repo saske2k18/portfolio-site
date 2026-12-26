@@ -1,6 +1,41 @@
 // Scoped to a single mounted article. Keyboard navigation is local to each group.
 export function bindControls(root,on) {
   bindFrameReaders(root,on);
+  for(const town of root.querySelectorAll('.campus-town')){
+    const train=town.querySelector('.campus-train');
+    const toggle=town.querySelector('[data-mask]');
+    const play=town.querySelector('[data-drive]');
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    let pose=0;
+    const run=()=>{
+      for(const effect of train.getAnimations())effect.cancel();
+      if(reduced.matches){
+        pose=(pose+1)%3;
+        train.style.transform=['none','translate(16%,-16%)','translate(-12%,12%)'][pose];
+      }else{
+        train.style.transform='';
+        train.animate([{transform:'translate(100%,-100%)'},{transform:'translate(0,0)'}],{
+          duration:4000,easing:'cubic-bezier(.28,.71,.36,1)'
+        });
+      }
+    };
+    on(reduced,'change',()=>{
+      for(const effect of train.getAnimations())effect.cancel();
+      pose=0;
+      train.style.transform='';
+    });
+    on(play,'click',run);
+    on(toggle,'click',()=>{
+      const visible=toggle.getAttribute('aria-pressed')!=='true';
+      toggle.setAttribute('aria-pressed',String(visible));
+      town.querySelector('.campus-foreground').hidden=!visible;
+    });
+    on(town,'selection',event=>{
+      const active=event.detail.index;
+      for(const label of town.querySelectorAll('[data-map-label]'))label.hidden=Number(label.dataset.mapLabel)!==active;
+      if(active===1&&!reduced.matches)run();
+    });
+  }
   for(const panel of root.querySelectorAll('.rail-projector')){
     const film=panel.querySelector('video');
     const scales=[...panel.querySelectorAll('[data-rail-view]')];

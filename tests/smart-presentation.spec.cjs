@@ -36,7 +36,7 @@ test('Legacy link opens published case and returns to portfolio',async({page})=>
  await back.first().click();
  await expect(page).toHaveURL(/\/#work-smart-home-interactive-system$/);
  await expect(page.locator('#work-smart-home-interactive-system')).toBeInViewport();
- await expect(page.locator('[data-slide]')).toHaveCount(6);
+ await expect(page.locator('[data-slide]')).toHaveCount(require('../public/data/projects.json').filter(p=>p.featured).length);
 });
 test('Both device sequences animate and pause their progress',async({page})=>{
  await page.emulateMedia({reducedMotion:'no-preference'});await page.goto(route);

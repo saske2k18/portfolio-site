@@ -31,7 +31,7 @@ test('homepage loads no case modules, case styles or video', async ({ page }) =>
   const requests=[];
   page.on('request', request=>requests.push(request.url()));
   await page.goto('/');
-  await expect(page.locator('[data-slide]')).toHaveCount(6);
+  await expect(page.locator('[data-slide]')).toHaveCount(projects.filter(p=>p.featured).length);
   expect(requests.filter(url=>/smart-home.*\.js|vniizht.*\.js|social-motion.*\.js|\/style\.css|\.mp4/.test(url))).toEqual([]);
   const results=await new AxeBuilder({page}).analyze();
   expect(results.violations.filter(v=>['critical','serious'].includes(v.impact))).toEqual([]);

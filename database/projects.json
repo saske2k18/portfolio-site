@@ -1228,6 +1228,272 @@
     "studio": "/uploads/portfolio-2026/otr-gallery.png"
   },
   {
+    "id": "vniizht-website",
+    "title": "Сайт ВНИИЖТ",
+    "category": "ui-ux",
+    "date": "2026",
+    "client": "Прототип главной страницы",
+    "description": "Интерактивная карта института. Поезд проходит за зданием вокзала, меняет ракурс и ведёт по шкале времени.",
+    "coverImage": "/uploads/portfolio-2026/campus-overview.png",
+    "secondary": [
+      "3d",
+      "motion"
+    ],
+    "featured": true,
+    "editorial": {
+      "en": {
+        "title": "VNIIZHT website",
+        "context": "Homepage prototype",
+        "summary": "An interactive campus map. A train slips behind the station, changes perspective and leads into the timeline.",
+        "task": "Specialists need a quick route to a service. First-time visitors need to understand what the institute does before they can choose one.",
+        "role": "I designed the homepage, built the 3D campus map and animated the transition from services to the institute’s history.",
+        "result": "I built a homepage prototype with an interactive map, a directory and a timeline. This case study recreates the interactions with the original artwork alongside screens from the prototype."
+      },
+      "title": "Сайт ВНИИЖТ",
+      "context": "Прототип главной страницы",
+      "summary": "Интерактивная карта института. Поезд проходит за зданием вокзала, меняет ракурс и ведёт по шкале времени.",
+      "task": "Специалисту нужен быстрый путь к услуге. Человеку, который впервые слышит о ВНИИЖТ, сначала нужно понять, чем занимается институт.",
+      "role": "Я спроектировал главную страницу, собрал объёмную карту и анимировал переход от услуг к истории института.",
+      "result": "Я собрал прототип главной страницы с картой, каталогом направлений и хронологией. В кейсе можно проверить механику на исходной графике и сравнить её с экранами прототипа."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "Six points on the map",
+          "text": "I linked each topic to an object. Select a red marker to explore the buildings and tracks."
+        },
+        "title": "Шесть точек на карте",
+        "text": "На карте я связал темы с объектами. Выберите красную точку, чтобы увидеть, что находится внутри здания или на путях.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/campus-town.webp",
+            "alt": "Осенняя панорама с депо, вокзалом и фасадом института",
+            "altEn": "Autumn view of the depot, station and institute"
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-train.png",
+            "alt": "Красный состав на диагональном пути",
+            "altEn": "Red train on a diagonal track"
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-station.png",
+            "alt": "Фрагменты зданий перед поездом",
+            "altEn": "Buildings in front of the train"
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-depot.png",
+            "alt": "Диспетчерская в разрезе",
+            "altEn": "Cutaway of a control room",
+            "key": "depot"
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-cutaway.png",
+            "alt": "Зал в здании института",
+            "altEn": "Hall inside the institute",
+            "key": "cutaway"
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-defects.png",
+            "alt": "Участки пути для диагностики",
+            "altEn": "Rail defects highlighted on the track",
+            "key": "defects"
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-terminal.png",
+            "alt": "Пассажирский зал вокзала",
+            "altEn": "Station concourse",
+            "key": "terminal"
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-rail.png",
+            "alt": "Фрагмент путевого хозяйства",
+            "altEn": "Section of rail infrastructure",
+            "key": "rail"
+          }
+        ],
+        "points": [
+          {
+            "name": "Диспетчеризация и логистика",
+            "labelEn": "Dispatch and logistics",
+            "x": 42.5,
+            "y": 17,
+            "layer": "depot"
+          },
+          {
+            "name": "ВСМ и подвижной состав",
+            "labelEn": "High-speed rail and rolling stock",
+            "x": 60,
+            "y": 17
+          },
+          {
+            "name": "История ВНИИЖТ",
+            "labelEn": "Institute history",
+            "x": 75,
+            "y": 17,
+            "layer": "cutaway"
+          },
+          {
+            "name": "Диагностика и роботизация",
+            "labelEn": "Diagnostics and robotics",
+            "x": 79.2,
+            "y": 56.5,
+            "layer": "defects"
+          },
+          {
+            "name": "Пассажирские перевозки",
+            "labelEn": "Passenger services",
+            "x": 34,
+            "y": 58,
+            "layer": "terminal"
+          },
+          {
+            "name": "Инфраструктура",
+            "labelEn": "Infrastructure",
+            "x": 21,
+            "y": 17,
+            "layer": "rail"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Two ways to find a service",
+          "text": "I put a direct catalogue link on the opening screen and listed the seven service areas further down. The six map markers are a separate route to projects and the institute’s history."
+        },
+        "title": "Два входа в раздел услуг",
+        "text": "Я оставил кнопку каталога на первом экране. Ниже те же семь направлений можно просмотреть списком. Шесть точек на карте ведут к темам проектов и истории института.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/campus-overview.png",
+            "alt": "Первый экран с точками на карте и кнопкой каталога",
+            "altEn": "Opening screen with map markers and the catalogue link"
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-services.png",
+            "alt": "Семь направлений слева, состав справа",
+            "altEn": "Seven service areas on the left, the train on the right"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "How the track became a timeline",
+          "text": "The train crosses the services screen diagonally. Over two seconds I turn the camera and move above the train. The track is now vertical, with room for dates along its edge."
+        },
+        "title": "Как путь стал шкалой времени",
+        "text": "На экране услуг поезд идёт по диагонали. За две секунды я разворачиваю камеру и поднимаю её над составом. Теперь путь стоит вертикально, и вдоль него можно расставить даты.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/campus-turn.png",
+            "alt": "Поворот от вида в три четверти к виду сверху",
+            "altEn": "From a three-quarter view to an overhead shot",
+            "video": "/uploads/portfolio-2026/campus-turn.mp4",
+            "width": 1360,
+            "height": 918
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A date and an event on one line",
+          "text": "I made the current year larger and darker than its neighbours. The event appears opposite it. As the timeline advances, visitors can keep their eyes on the same line."
+        },
+        "title": "Год и событие на одной высоте",
+        "text": "Текущий год я сделал крупнее и темнее соседних. Справа на той же высоте появляется событие. В длинной хронологии эта пара остаётся на месте, пока меняется содержание.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/campus-era-1.png",
+            "alt": "1918 · Паровоз на первом экране хронологии",
+            "altEn": "1918 · Steam locomotive at the start of the timeline",
+            "year": 1918
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-era-3.png",
+            "alt": "1937 · Архивная фотография локомотива",
+            "altEn": "1937 · Archival photograph of a locomotive",
+            "year": 1937
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-era-4.png",
+            "alt": "1942 · Выход первого номера журнала",
+            "altEn": "1942 · First issue of the institute journal",
+            "year": 1942
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-era-5.png",
+            "alt": "1944 · Открытие аспирантуры",
+            "altEn": "1944 · Start of the postgraduate programme",
+            "year": 1944
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-era-6.png",
+            "alt": "1968 · Испытательный полигон",
+            "altEn": "1968 · Testing facility",
+            "year": 1968
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-era-8.png",
+            "alt": "1994 · Международное сотрудничество",
+            "altEn": "1994 · International cooperation",
+            "year": 1994
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-era-9.png",
+            "alt": "2012 · Премия за исследовательский проект",
+            "altEn": "2012 · Railway research award",
+            "year": 2012
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-era-10.png",
+            "alt": "2018 · Столетие института",
+            "altEn": "2018 · Institute centenary",
+            "year": 2018
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-era-11.png",
+            "alt": "2021 · Фотостенды на выставке",
+            "altEn": "2021 · Photographs on display",
+            "year": 2021
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-era-12.png",
+            "alt": "2022 · Испытательное кольцо с высоты",
+            "altEn": "2022 · Aerial view of the test track",
+            "year": 2022
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "From one track to a network",
+          "text": "For the geography section I sent the same train around a globe. A separate row below the animation holds the country names and descriptions, so visitors can read them at their own pace."
+        },
+        "title": "От одного пути к целой сети",
+        "text": "В разделе географии я пустил тот же поезд вокруг глобуса. Страны вынес в отдельный ряд под анимацией. Названия и описания можно читать в своём темпе.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/campus-globe.png",
+            "alt": "Поезд огибает глобус по пересекающимся путям",
+            "altEn": "A train on crossing routes around the globe",
+            "video": "/uploads/portfolio-2026/campus-globe.mp4",
+            "width": 1080,
+            "height": 720
+          },
+          {
+            "src": "/uploads/portfolio-2026/campus-world.png",
+            "alt": "Раздел географии с карточками стран под глобусом",
+            "altEn": "Country cards beneath the globe in the geography section"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "stone",
     "title": "STONE",
     "category": "3d",
