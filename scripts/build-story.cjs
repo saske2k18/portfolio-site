@@ -6,6 +6,13 @@ module.exports=function buildCase(lang,p,index) {
   const e=local(p.editorial,lang);
   const title=esc(e.title);
   const prev=projects[(index-1+projects.length)%projects.length],next=projects[(index+1)%projects.length];
+  const sibling=(relation,project)=>{
+    const name=esc(local(project.editorial,lang).title);
+    const back=relation==='prev';
+    const direction=back?t('Предыдущий проект','Previous project'):t('Следующий проект','Next project');
+    const icon=`<span aria-hidden="true">${back?'←':'→'}</span>`;
+    return `<a rel="${relation}" href="${urlFor(lang,project)}" aria-label="${direction}, ${name}">${back?icon:''}<span class="case-name">${name}</span>${back?'':icon}</a>`;
+  };
   const other=en?'ru':'en';
   const label=a=>en?a.altEn:a.alt;
   const image=(a,eager=false,sizes='(max-width: 760px) 90vw, 56vw',alt=label(a))=>img(p,a.src,alt,sizes,eager);
@@ -55,8 +62,8 @@ module.exports=function buildCase(lang,p,index) {
  ${content}
  <footer class="case-ending"><p>${esc(e.result)}</p>${p.catalog?action:''}
   <nav aria-label="${t('Другие проекты','Other projects')}">
-   <a rel="prev" href="${urlFor(lang,prev)}">← ${esc(local(prev.editorial,lang).title)}</a>
-   <a rel="next" href="${urlFor(lang,next)}">${esc(local(next.editorial,lang).title)} →</a>
+   ${sibling('prev',prev)}
+   ${sibling('next',next)}
   </nav>
  </footer>
 </main>
