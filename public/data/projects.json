@@ -3341,6 +3341,49 @@
             "noteEn": "Here a red line picks out the shoulders of the figure in front. The group is still visible at a small size."
           }
         ]
+      },
+      {
+        "type": "feature",
+        "title": "Площадь к 9 Мая",
+        "text": "Я сравнил светлый и серый камень под звездой, сохранив ракурс. В двух других макетах меняется и сама композиция площади.",
+        "notes": [
+          "На светлом камне хорошо видны тени от лучей звезды. В масштабе шапки край основания почти сливается с мощением.",
+          "Серый камень темнее мощения. Даже на узком экране виден весь круг, который повторяет поворот путей.",
+          "Красные гвоздики образуют ещё один круг вокруг звезды. На маленьком экране он заметнее отдельных цветов.",
+          "Стела выше звезды и перекрывает часть клумбы. Взгляд поднимается от ступеней к огню."
+        ],
+        "en": {
+          "title": "The square on 9 May",
+          "text": "I compared pale and grey stone under the star from the same angle. The other two versions show different arrangements of the square.",
+          "notes": [
+            "Warm stone shows the shadows under the points of the star. At header size, the edge of the base almost disappears against the pale square.",
+            "The grey stone is darker than the paving. Even at a small size, the whole circle is visible and echoes the curve of the tracks.",
+            "Red carnations form a second ring around the star. On a smaller screen the ring is clearer than the individual flowers.",
+            "The taller monument overlaps the flower bed and draws the eye up from the steps to the flame."
+          ]
+        },
+        "assets": [
+          {
+            "src": "/media/2ef1cf9ce900-map-square-sand.webp",
+            "alt": "Звезда на светлом камне между путями и главным зданием ВНИИЖТ",
+            "altEn": "Star on pale stone between the tracks and the main VNIIZHT building"
+          },
+          {
+            "src": "/media/adf9828612a9-map-square-grey.webp",
+            "alt": "Та же звезда на сером основании",
+            "altEn": "The same star on a grey plinth"
+          },
+          {
+            "src": "/media/0d31af82ad7c-map-square-flowers.webp",
+            "alt": "Красные гвоздики у звезды и по внешнему контуру клумб",
+            "altEn": "Red carnations by the star and around the flower beds"
+          },
+          {
+            "src": "/media/976678d832b3-map-square-monument.webp",
+            "alt": "Стела со звездой в центре площади",
+            "altEn": "A monument with a star in the square"
+          }
+        ]
       }
     ],
     "coverWidth": 2400,
@@ -3938,6 +3981,78 @@
           {
             "url": "/media/4793faebdc3d-campus-icon-chair-w480.webp",
             "width": 480
+          }
+        ]
+      },
+      "/media/2ef1cf9ce900-map-square-sand.webp": {
+        "width": 2400,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/2ef1cf9ce900-map-square-sand-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/2ef1cf9ce900-map-square-sand-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/2ef1cf9ce900-map-square-sand-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/adf9828612a9-map-square-grey.webp": {
+        "width": 2400,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/adf9828612a9-map-square-grey-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/adf9828612a9-map-square-grey-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/adf9828612a9-map-square-grey-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/0d31af82ad7c-map-square-flowers.webp": {
+        "width": 2400,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/0d31af82ad7c-map-square-flowers-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/0d31af82ad7c-map-square-flowers-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/0d31af82ad7c-map-square-flowers-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/976678d832b3-map-square-monument.webp": {
+        "width": 2400,
+        "height": 1080,
+        "variants": [
+          {
+            "url": "/media/976678d832b3-map-square-monument-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/976678d832b3-map-square-monument-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/976678d832b3-map-square-monument-w1600.webp",
+            "width": 1600
           }
         ]
       },
