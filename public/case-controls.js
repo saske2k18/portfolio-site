@@ -83,6 +83,16 @@ export function bindControls(root,on) {
     if(language)language.hash=id;
     if(location.hash!==prefix+id)history.replaceState(history.state,'',prefix+id);
   });
+  for(const pair of root.querySelectorAll('.globe-match')){
+    const input=pair.querySelector('input');
+    const sync=()=>{
+      const offset=input.valueAsNumber+'%';
+      pair.style.setProperty('--crop',offset);
+      input.setAttribute('aria-valuetext',offset);
+    };
+    on(input,'input',sync);
+    sync();
+  }
   for(const lens of root.querySelectorAll('.issue-glass')){
     const input=lens.querySelector('input');
     const sync=()=>{

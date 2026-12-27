@@ -2,7 +2,7 @@ const {esc,urlFor}=require('../layout.cjs');
 module.exports=function winter(ctx) {
   const {t,lang,intro,blocks,image,label}=ctx;
   const {enlarge,tabs,heading}=require('./controls.cjs')(ctx);
-  const [city,series,letter,seal,quiz]=blocks;
+  const [city,series,letter,seal,quiz,globe]=blocks;
   const trims=[t('Ленты','Ribbons'),t('Венки','Wreaths'),t('Снежинки','Snowflakes')];
   const colours=[t('Вечер','Dusk'),t('Тепло','Warmth'),t('Иней','Frost')];
   const link=id=>urlFor(lang,{id});
@@ -59,6 +59,7 @@ module.exports=function winter(ctx) {
         ${display}
       </div>
     </section>
+    ${require('./winter-globe.cjs')(ctx,globe)}
     ${require('./winter-quiz.cjs')(ctx,quiz)}
   </article>`;
 };
