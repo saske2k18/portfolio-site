@@ -115,7 +115,7 @@ module.exports=function catalogue(ctx) {
     <div class="vcat-reader" data-reader data-mode="book">
      ${arrow('prev')}
      <button class="vcat-book" type="button" data-reader-open aria-label="${t('Увеличить разворот','Enlarge spread')}">
-      <span class="vcat-book-paper" data-kind="spread" data-book-paper><img src="${spreads[0].src}" alt="${esc(spreads[0].title)}"></span>
+      <span class="vcat-book-paper" data-kind="spread" data-book-paper><img loading="lazy" decoding="async" src="${spreads[0].src}" alt="${esc(spreads[0].title)}"></span>
       <span class="vcat-book-hint">${t('Рассмотреть','Enlarge')} ↗</span>
      </button>
      ${arrow('next')}

@@ -275,7 +275,7 @@ export function bindControls(root,on) {
       section.style.setProperty('--icon-width',button.dataset.iconSize+'px');
     });
   }
-  for(const set of root.querySelectorAll('.stone-reels,.gift-mugs,.vcat-finishes')){
+  for(const set of root.querySelectorAll('.stone-reels,.vcat-finishes')){
     let current=set.querySelector('[data-choice-panel]:not([hidden]) input');
     on(set,'selection',()=>{
       const next=set.querySelector('[data-choice-panel]:not([hidden]) input');
@@ -641,6 +641,33 @@ function steamIndicator(stage){
   };
 }
 
+// Both mug designs use one film. Their flat artwork has different print
+// widths, but the camera and the 3° turn per frame are the same in Blender.
+function mugProjection(study) {
+  const sheets=[...study.querySelectorAll('[data-wrap-width]')].map(node=>({
+    mask:node.querySelector('.gift-sight'),
+    arc:360*Number(node.dataset.wrapWidth)/257
+  }));
+  // The lens is 10.65 cylinder radii from its axis. Tangents to the
+  // cylinder delimit the visible sector, before occlusion by the handle.
+  const half=Math.acos(1/10.65)*180/Math.PI;
+  return frame=>{
+    const facing=(frame-1)*3-90;
+    for(const {mask,arc} of sheets){
+      const fractions=[];
+      // Facing the handle can put both ends of a wrap in view.
+      for(const center of [facing-360,facing,facing+360]){
+        const left=Math.max(0,.5+(center-half)/arc);
+        const right=Math.min(1,.5+(center+half)/arc);
+        if(left<right)fractions.push(left,right);
+      }
+      for(const [i,name] of ['a','b','c','d'].entries()){
+        mask.style.setProperty('--'+name,100*(fractions[i]??1)+'%');
+      }
+    }
+  };
+}
+
 function bindFrameReaders(root,on) {
   for(const viewer of root.querySelectorAll('[data-frames]')){
     const movie=viewer.querySelector('video');
@@ -649,7 +676,8 @@ function bindFrameReaders(root,on) {
     const fps=Number(viewer.dataset.fps);
     const count=Number(slider.max);
     const steam=viewer.closest('.steam-demo');
-    const project=steam?steamIndicator(steam):null;
+    const mugs=viewer.closest('.gift-cups');
+    const project=steam?steamIndicator(steam):mugs?mugProjection(mugs):null;
     const needle=viewer.querySelector('[data-needle]');
     const path=needle?viewer.querySelector('polyline').points:null;
     const position=bindPausedSeek(movie,on,fps);

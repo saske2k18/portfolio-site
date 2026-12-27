@@ -1,37 +1,5 @@
 const {projects,esc,num,versioned,urlFor,local,category,author,head,img}=require('./layout.cjs');
-const templates={
-  'spring-greetings':require('./cases/spring.cjs'),
-  'railway-innovations':require('./cases/digest.cjs'),
-  'social-graphics':require('./cases/feed.cjs'),
-  'shcherbinka-facade':require('./cases/facade.cjs'),
-  'railway-portraits':require('./cases/portraits.cjs'),
-  'particles-and-orbits':require('./cases/gravity.cjs'),
-  'winter-identity':require('./cases/winter.cjs'),
-  'exhibition-design':require('./cases/exhibition.cjs'),
-  'expressik':require('./cases/express.cjs'),
-  'railway-dictionary':require('./cases/dictionary.cjs'),
-  'vniizht-website':require('./cases/campus.cjs'),
-  'meeting-room':require('./cases/meeting-room.cjs'),
-  'eco-motion':require('./cases/eco.cjs'),
-  'railway-scenes':require('./cases/railway.cjs'),
-  'proton':require('./cases/proton.cjs'),
-  'presentation-design':require('./cases/presentations.cjs'),
-  'vniizht-merchandise':require('./cases/merchandise.cjs'),
-  'word-for-word':require('./cases/words.cjs'),
-  'ancient-gods':require('./cases/antiquity.cjs'),
-  'discount-finder':require('./cases/offers.cjs'),
-  'moscow-3-architectural-visualization':require('./cases/district.cjs'),
-  'project-cobra-3d-pipeline':require('./cases/cobra.cjs'),
-  'social-motion-collection':require('./cases/occasions.cjs'),
-  'castle-puzzle':require('./cases/castle.cjs'),
-  'solar-system':require('./cases/solar.cjs'),
-  'vdnkh-night':require('./cases/park.cjs'),
-  'signal-home':require('./cases/signal.cjs'),
-  'stone':require('./cases/stone.cjs'),
-  'otr-rebrand':require('./cases/otr.cjs'),
-  'hrenovium':require('./cases/hrenovium.cjs'),
-  'vniizht-services-catalog':require('./cases/catalogue.cjs')
-};
+const layouts = require('./case-layouts.cjs');
 module.exports=function buildCase(lang,p,index) {
   const en=lang==='en';
   const t=(ru,eng)=>en?eng:ru;
@@ -72,8 +40,10 @@ module.exports=function buildCase(lang,p,index) {
   <div class="folio-brief"><p>${esc(e.task)}</p><p>${esc(e.role)}</p>${action}${extra}</div>
  </header>`;
   const brief=intro();
-  const content=templates[p.id]?.({p,e,lang,t,en,title,label,asset,image,block,brief,intro,action,blocks:p.blocks.map(b=>local(b,lang))}) || (brief+p.blocks.map(block).join('\n'));
-  return `${head(lang,'case-route',p)}
+  const layout = layouts[p.id];
+  const render = layout && require('./cases/' + layout.template + '.cjs');
+  const content=render?.({p,e,lang,t,en,title,label,asset,image,block,brief,intro,action,blocks:p.blocks.map(b=>local(b,lang))}) || (brief+p.blocks.map(block).join('\n'));
+  return `${head(lang,layout ? 'case-' + layout.css : 'case-route',p)}
 <body class="folio-page">
 <div class="case-root" data-project="${p.id}">
 <header class="folio-bar">

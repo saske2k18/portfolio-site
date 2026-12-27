@@ -2721,23 +2721,27 @@
       {
         "type": "feature",
         "title": "Как обойти ручку",
-        "text": "Для проекта «Эльбрус» я сделал две развёртки. На белой кружке повторил знак с двух сторон, чтобы его было видно в любой руке. На чёрной протянул линии графика от одного края до другого. Даты 2026 и 2027 стоят напротив ручки.",
+        "text": "На белой кружке я повторил блок пиктограмм с двух сторон. Так знак виден и в правой, и в левой руке. На чёрной растянул график движения поездов вдоль всей развёртки. Даты 2026 и 2027 поставил напротив ручки.",
         "en": {
           "title": "Working around the handle",
-          "text": "I made two wraps for the Elbrus project. The white mug repeats the mark on both sides so it faces out in either hand. On the black mug the lines of a timetable run across the surface. The two years sit opposite the handle."
+          "text": "I repeated the icons on both sides of the white mug so the mark faces out in either hand. On the black mug I ran the train timetable across the full wrap and placed the years 2026 and 2027 opposite the handle."
         },
         "assets": [
           {
-            "src": "/uploads/portfolio-2026/gift-turn-white.png",
-            "alt": "Поворот белой кружки с двумя блоками пиктограмм",
-            "altEn": "The white mug with two panels of icons",
-            "video": "/uploads/portfolio-2026/gift-turn-white.mp4"
+            "src": "/uploads/portfolio-2026/cup-projection.png",
+            "alt": "Две 3D-модели кружек «Эльбрус» вращаются под одним углом",
+            "altEn": "Two Elbrus mug renders rotating at the same angle",
+            "video": "/uploads/portfolio-2026/cup-projection.mp4"
           },
           {
-            "src": "/uploads/portfolio-2026/gift-turn-black.png",
-            "alt": "Поворот чёрной кружки с графиком и тремя знаками",
-            "altEn": "The black mug with a timetable and three marks",
-            "video": "/uploads/portfolio-2026/gift-turn-black.mp4"
+            "src": "/uploads/portfolio-2026/cup-layout-white.png",
+            "alt": "Белая кружка. Два блока пиктограмм и тонкие линии между ними",
+            "altEn": "White mug wrap with two sets of icons joined by fine lines"
+          },
+          {
+            "src": "/uploads/portfolio-2026/cup-layout-black.png",
+            "alt": "Чёрная кружка. График с датами 2026 и 2027 в центре",
+            "altEn": "Black mug wrap with the years 2026 and 2027 at the centre of the timetable"
           }
         ]
       },

@@ -22,7 +22,7 @@ document.addEventListener('keydown',e=>{
 });
 matchMedia('(max-width:1100px)').addEventListener('change',()=>menu(false));
 
-let trigger, pending, dispose, style;
+let trigger, pending, dispose, style, returnPosition;
 function show(dialog, opener){
   trigger=opener || document.activeElement;
   for(const el of [document.documentElement,document.body])el.classList.add('modal-open');
@@ -40,15 +40,33 @@ function hide(dialog) {
   if(dialog===project)body.replaceChildren();
   for(const el of [document.documentElement,document.body])el.classList.remove('modal-open');
   const returnTo=trigger?.getClientRects().length ? trigger : (toggle.offsetWidth?toggle:q('.logo'));
+  if (dialog === project && returnPosition) {
+    // WebKit can scroll to the old fragment even when the image that opened
+    // this case is several rows further down the grid.
+    if (returnPosition.width === innerWidth) {
+      window.scrollTo({top: returnPosition.y, behavior: 'instant'});
+    } else {
+      returnTo?.scrollIntoView({block: 'center', behavior: 'instant'});
+    }
+    returnPosition = null;
+  }
   returnTo?.focus({preventScroll:true});
   update();
 }
+let goingBack = false;
 function close(dialog) {
-  hide(dialog);
-  if(dialog===project && location.hash.startsWith('#project/')) {
-    if(history.state?.portfolioDialog)history.back();
-    else history.replaceState(null,'',location.pathname+location.search);
+  const hasProject = dialog === project && location.hash.startsWith('#project/');
+  if (hasProject && history.state?.portfolioDialog) {
+    // Let hashChanged close the dialog after history restores the underlying
+    // page. Closing earlier lets an #archive jump take focus from the cover.
+    if (!goingBack) {
+      goingBack = true;
+      history.back();
+    }
+    return;
   }
+  hide(dialog);
+  if (hasProject) history.replaceState(null, '', location.pathname + location.search);
 }
 document.querySelectorAll('body > dialog').forEach(dialog=>{
   dialog.addEventListener('cancel',e=>{e.preventDefault();close(dialog)});
@@ -62,18 +80,30 @@ document.querySelectorAll('[data-modal]').forEach(button=>button.addEventListene
   show(q(button.dataset.modal==='resume'?'#experience-modal':'#contacts-modal'),button);
 }));
 
-function loadStyle(url) {
-  if(!style) {
-    style = new Promise((resolve,reject)=>{
-      const link=document.createElement('link');
-      link.rel='stylesheet';
-      link.href=url;
-      link.onload=resolve;
-      link.onerror=()=>{style=null;link.remove();reject(new Error('Case styles unavailable'))};
-      document.head.append(link);
-    });
-  }
-  return style;
+// Keep only the most recent case sheet. An old request must not restyle
+// a different project if the visitor clicks another cover during loading.
+function loadStyle(url, signal) {
+  if (style?.href === url) return;
+  return new Promise((resolve, reject) => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = url;
+    function discard() {
+      signal.removeEventListener('abort', discard);
+      link.remove();
+      reject(new Error('Case styles unavailable'));
+    }
+    link.onload = () => {
+      if (signal.aborted) return;
+      signal.removeEventListener('abort', discard);
+      style?.remove();
+      style = link;
+      resolve();
+    };
+    link.onerror = discard;
+    signal.addEventListener('abort', discard, {once:true});
+    document.head.append(link);
+  });
 }
 async function open(anchor, push) {
   pending?.abort();
@@ -90,9 +120,13 @@ async function open(anchor, push) {
     // Build fresh media elements in the live document. Adopting a video from
     // DOMParser can keep the detached document's MEDIA_ERR_SRC_NOT_SUPPORTED.
     const article=document.importNode(source,true);
-    const [module]=await Promise.all([import('./cases.js'),loadStyle(doc.querySelector('link[rel=stylesheet]').href)]);
+    const [module]=await Promise.all([import('./cases.js'),loadStyle(doc.querySelector('link[rel=stylesheet]').href,signal)]);
     if(signal.aborted)return;
-    if(push) history.pushState({portfolioDialog:true},'','#project/'+anchor.dataset.open);
+    if (push) {
+      const position = {y: scrollY, width: innerWidth};
+      history.pushState({portfolioDialog:true, position}, '', '#project/' + anchor.dataset.open);
+    }
+    returnPosition = history.state?.portfolioDialog ? history.state.position : null;
     body.replaceChildren(article);
     show(project,anchor);
     dispose=module.mountCase(article);
@@ -101,6 +135,7 @@ async function open(anchor, push) {
   }
 }
 function hashChanged(){
+  goingBack = false;
   let id;
   try{id=decodeURIComponent(location.hash.match(/^#project\/([^/]+)(?:\/[\w-]+)?$/)?.[1]||'')}catch{return}
   const link=[...q('#portfolio-grid').querySelectorAll('[data-open]')].find(a=>a.dataset.open===id&&a.getClientRects().length)||

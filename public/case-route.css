@@ -1,36 +1,5 @@
 @import './tokens.css';
-@import './spring.css';
-@import './digest.css';
-@import './feed.css';
-@import './facade.css';
-@import './portraits.css';
-@import './gravity.css';
-@import './winter.css';
-@import './exhibition.css';
-@import './express.css';
-@import './dictionary.css';
-@import './campus.css';
-@import './meeting-room.css';
-@import './eco.css';
-@import './railway.css';
-@import './proton.css';
-@import './presentations.css';
-@import './merchandise.css';
-@import './words.css';
-@import './antiquity.css';
-@import './offers.css';
-@import './district.css';
-@import './cobra.css';
-@import './social-motion.css';
-@import './castle.css';
-@import './solar.css';
-@import './park.css';
-@import './signal.css';
-@import './stone.css';
-@import './otr-case.css';
-@import './hrenovium-case.css';
 @import './case-controls.css';
-@import './vniizht.css';
 .folio-page,.case-root,.case-root * {box-sizing:border-box}
 .case-root [hidden] {display:none!important}
 .folio-page {margin:0;background:var(--paper)}
