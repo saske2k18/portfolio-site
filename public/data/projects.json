@@ -2266,7 +2266,21 @@
       },
       "/media/609e6f4585e2-hro-ribbon.webp": {
         "width": 2172,
-        "height": 724
+        "height": 724,
+        "variants": [
+          {
+            "url": "/media/609e6f4585e2-hro-ribbon-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/609e6f4585e2-hro-ribbon-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/609e6f4585e2-hro-ribbon-w1600.webp",
+            "width": 1600
+          }
+        ]
       },
       "/media/52828200805c-web-carousel-w480.webp": {
         "width": 480,
@@ -17393,7 +17407,17 @@
       },
       "/media/7b687fd5c76b-orbit-anniversary.webp": {
         "width": 1368,
-        "height": 1104
+        "height": 1104,
+        "variants": [
+          {
+            "url": "/media/7b687fd5c76b-orbit-anniversary-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/7b687fd5c76b-orbit-anniversary-w960.webp",
+            "width": 960
+          }
+        ]
       },
       "/media/faafc2a3ee88-feed-metrology.webp": {
         "width": 1368,

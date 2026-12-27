@@ -91,3 +91,23 @@ test.describe('Responsive artwork',()=>{
     await expect(original).toBeFocused();
   });
 });
+
+test('The alternate card, cropped catalogue page and ribbon use mobile images',async({page})=>{
+  await page.setViewportSize({width:390,height:844});
+  const sample=async(el,width)=>{
+    await el.scrollIntoViewIfNeeded();
+    // In Firefox the lazy image request can start after scrolling finishes.
+    await expect.poll(()=>el.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
+    await el.evaluate(img=>img.decode());
+    const [selected,full]=await el.evaluate(img=>[img.currentSrc,img.src]);
+    expect(selected).toMatch(new RegExp('-w'+width+'\\.webp$'));
+    expect(statSync('public'+new URL(selected).pathname).size).toBeLessThan(statSync('public'+new URL(full).pathname).size);
+  };
+  await page.goto('/projects/social-motion-collection/#space-in-motion');
+  await page.locator('.board-switch [value=year]').check();
+  await sample(page.locator('.board-source:visible img'),480);
+  await page.goto('/projects/vniizht-services-catalog/');
+  await sample(page.locator('.vcat-fragment img'),960);
+  await page.goto('/projects/hrenovium/');
+  await sample(page.locator('.hr-feature>img'),480);
+});

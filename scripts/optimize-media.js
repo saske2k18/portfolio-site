@@ -173,8 +173,10 @@ async function main() {
     // Serve reduced images on mobile, retaining the full artwork for zoom.
     const galleryUrls = new Set((project.blocks || []).flatMap(block =>
       [...(block.assets || []), ...(block.cues || []), ...(block.clean || [])]
-        .map(asset => asset.src).concat(block.urls || [])));
+        .flatMap(asset => asset.alternative?.src ? [asset.src, asset.alternative.src] : [asset.src])
+        .concat(block.urls || [])));
     if (project.studio) galleryUrls.add(project.studio);
+    if (project.art?.ribbon) galleryUrls.add(project.art.ribbon);
     if (project.archiveImage) galleryUrls.add(project.archiveImage);
     for (const mockup of project.catalog?.mockups || []) galleryUrls.add(mockup.src);
     for (const slide of project.catalog?.slides || []) galleryUrls.add(slide.src);

@@ -144,7 +144,7 @@ module.exports=function catalogue(ctx) {
    <div class="vcat-details">
     <div class="vcat-fragment">
      <button type="button" data-open="${indexFor('211037')}" aria-label="${t('Рассмотреть полосу 66','Inspect page 66')}">
-      <img loading="lazy" src="${pair.assets[0].src}" width="2150" height="1198" alt="${t('Две карточки приборов на полосе 66','Two product entries on page 66')}">
+      ${img(p,pair.assets[0].src,t('Две карточки приборов на полосе 66','Two product entries on page 66'),'(max-width:860px) 174vw, 82vw')}
       <span class="vcat-lines" data-field="0" aria-hidden="true"></span>
      </button>
     </div>
