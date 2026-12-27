@@ -5,7 +5,7 @@ const {esc}=require('../layout.cjs');
 module.exports=function digest(ctx) {
   const {t,blocks,image,label,intro}=ctx;
   const {heading,enlarge,tabs}=require('./controls.cjs')(ctx);
-  const [desk,series,march]=blocks;
+  const [desk,series,march,word]=blocks;
   const months=t(['Март','Апрель','Май'],['March','April','May']);
   const guides=width=>`<svg viewBox="0 0 2480 3508" preserveAspectRatio="none" aria-hidden="true">
      <path d="M265 0V3508 M2215 0V3508 M0 1167H2480 M0 3168H2480"/>
@@ -39,7 +39,7 @@ module.exports=function digest(ctx) {
         <div><dt>${t('Название','Title')}</dt><dd>FSRAILWAY Bold · 150 px</dd></div>
         <div><dt>${t('Дата','Date')}</dt><dd>FSRAILWAY Book · 50 px</dd></div>
       </dl>
-      <p>${t('Название я разбил на две строки, а месяц набрал втрое мельче. Иллюстрация начинается ниже даты, поэтому даже тёмные арки майского выпуска не мешают читать текст.','I set the title on two lines and the date at a third of its size. The illustration starts below the date, keeping even the dark arches on the May cover clear of the type.')}</p>
+      <p>${t('В майском выпуске я сохранил название в две строки. Кегль даты втрое меньше. Иллюстрация начинается под ней, поэтому тёмные арки не мешают читать текст.','I kept the May title on two lines, with the month at a third of its size. The illustration starts below the date, keeping the dark arches clear of the type.')}</p>
       <label class="issue-guide-switch"><input type="checkbox" checked> ${t('Показать сетку','Show guides')}</label>
     </div>
     ${show}
@@ -61,5 +61,20 @@ module.exports=function digest(ctx) {
       <div class="issue-strips">${ends}</div>
     </div>
     <p class="issue-credit">${t('В мартовском и апрельском макетах использованы иллюстрации, созданные с помощью ИИ.','The March and April layouts use AI-assisted illustrations.')}</p>
+  </section>
+  <section class="issue-word" id="may-cover">
+    <div>
+      ${heading(word,t('Май 2026 · Word','May 2026 · Word'))}
+      <label class="issue-guide-switch"><input type="checkbox" checked> ${t('Показать границы текста','Show text margins')}</label>
+    </div>
+    <div class="issue-documents">
+      ${[t('Если вставить в текст','Inline example'),t('В выпуске','Final issue')].map((line,i)=>`<figure>
+          <div class="issue-width" aria-hidden="true"><span>${i?210:165} ${t('мм','mm')}</span></div>
+          <div class="issue-page">
+            ${enlarge(series.assets[2],false,'(max-width:720px) 48vw, min(27vw,410px)')}
+          </div>
+          <figcaption>${line}</figcaption>
+        </figure>`).join('')}
+    </div>
   </section>`;
 };

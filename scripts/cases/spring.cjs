@@ -99,22 +99,22 @@ module.exports=function spring(ctx) {
   </section>
   <section class="sp-chapter sp-mark" id="spring-mark">
     <div>
-      ${heading(brand,t('Аватар · 1000 × 1000','Profile image · 1000 × 1000'))}
+      ${heading(brand,t('Для сравнения · Аватары ВНИИЖТ','Campaign reference · VNIIZHT avatars'))}
       ${ruler(t('Уменьшить до 64 пикселей','View at 64 pixels'))}
     </div>
     <div class="sp-icons">${brand.assets.map(a=>`<figure>${enlarge(a,false,'(max-width:900px) 42vw,min(22vw,380px)')}</figure>`).join('')}</div>
   </section>
   <section class="sp-chapter sp-city" id="spring-square">
-    ${heading(town,t('Панорама для ВКонтакте','VK cover'))}
+    ${heading(town,t('Для сравнения · Обложки ВНИИЖТ','Campaign reference · VNIIZHT covers'))}
     ${compare(winter,vk,t('Сравнить площадь зимой и в марте','Compare the square in winter and in March'),40,'min(90vw,1580px)')}
     <div class="sp-change">
       <div>
         <h3>${t('Другой ракурс для сайта','A different angle for the website')}</h3>
-        <p>${t('В этом ракурсе лучше виден правый фасад. Я перенёс поздравление туда, а зелёные ели сделал белыми. На светлом фоне красная надпись и восьмёрка на площади читаются вместе.','This angle gives a clearer view of the building on the right. I moved the greeting there and turned the green firs white. Against the pale background the red lettering picks up the colour of the eight in the square.')}</p>
+        <p>${t('В этом ракурсе лучше виден правый фасад. Поздравление теперь на нём, а ели стали белыми. На светлом фоне красная надпись и восьмёрка на площади читаются вместе.','This angle gives a clearer view of the building on the right. The greeting moves there and the green firs turn white. Against the pale background the red lettering picks up the colour of the eight in the square.')}</p>
         <a class="sp-link" href="${urlFor(lang,{id:'vniizht-website'})}#campus-map">${t('Рассмотреть 3D-карту института','Explore the 3D campus map')} <span aria-hidden="true">↗</span></a>
       </div>
       ${enlarge(site,false,max)}
     </div>
-    <p class="sp-credit">${t('Часть украшений площади я подготовил с помощью ИИ.','I used AI for some of the decorations in the square.')}</p>
+    <p class="sp-credit">${t('В оформлении площади есть элементы, созданные с помощью ИИ.','The square includes AI-assisted decorations.')}</p>
   </section>`;
 };

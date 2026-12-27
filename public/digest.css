@@ -85,3 +85,41 @@
   .issue-guide-switch {margin-top:10px}
   .issue-type div {gap:8px}
 }
+
+/* Word page 11906 × 16838 twips. The document's text box is inset
+   1701/850 twips horizontally and 1134 twips vertically. */
+.issue-word {
+  --left-edge:calc(1701 / 11906 * 100%);--right-edge:calc(850 / 11906 * 100%);
+  --top-edge:calc(1134 / 16838 * 100%);
+  display:grid;grid-template-columns:minmax(0,37fr) minmax(0,55fr);align-items:center;
+  gap:clamp(28px,5.6vw,104px);border-top:1px solid var(--line);padding-block:clamp(44px,6vw,108px);scroll-margin-top:70px
+}
+.issue-word .study-heading p {max-width:42ch}
+.issue-documents {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.4vw,36px);width:100%;max-width:860px;margin-inline:auto}
+.issue-documents .issue-page {position:relative;overflow:clip;aspect-ratio:11906 / 16838;background:white;box-shadow:0 12px 30px -14px #26252342,0 1px 5px #10132322}
+.issue-documents .study-image {position:absolute;inset:0;width:100%;height:100%;overflow:clip}
+.issue-documents .study-image img {position:absolute;left:var(--left-edge);top:var(--top-edge);width:calc(100% - var(--left-edge) - var(--right-edge));height:auto;max-width:none;transform:none}
+/* Cover shape from the final file, 597 × 845.2 pt, anchored at (0, 0.15). */
+.issue-documents figure+figure .study-image img {left:0;top:calc(3 / 16838 * 100%);width:calc(11940 / 11906 * 100%);height:calc(16904 / 16838 * 100%)}
+.issue-documents .study-image:focus-visible {outline-offset:-3px}
+.issue-documents .study-image span {z-index:1}
+.issue-documents .issue-page::after {
+  content:'';pointer-events:none;position:absolute;
+  inset:var(--top-edge) var(--right-edge) var(--top-edge) var(--left-edge);
+  border:1.5px dashed var(--rule);box-shadow:0 0 0 1px #fff6,inset 0 0 0 1px #fff5
+}
+.issue-word:not(:has(input:checked)) .issue-page::after {display:none}
+.issue-width {position:relative;border-inline:1px solid;display:flex;align-items:center;justify-content:center;height:16px;margin-bottom:16px;color:var(--spot);font-size:15px;line-height:1;font-variant-numeric:tabular-nums}
+.issue-width::before {content:'';position:absolute;inset:50% 0 auto;border-top:1px solid}
+.issue-width span {position:relative;padding-inline:8px;background:var(--sheet)}
+.issue-documents figure:first-child .issue-width {margin-inline:var(--left-edge) var(--right-edge)}
+.issue-documents figcaption {margin-top:16px;font-size:15px;line-height:1.4;text-align:center;text-wrap:balance}
+@media (max-width:900px) {
+  .issue-word {grid-template-columns:minmax(0,1fr)}
+  .issue-word .study-heading p {max-width:63ch}
+  .issue-documents {max-width:660px}
+}
+@media (max-width:520px) {
+  .issue-documents figcaption,.issue-width {font-size:14px}
+  .issue-width span {padding-inline:5px}
+}

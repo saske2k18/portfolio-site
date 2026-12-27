@@ -78,6 +78,31 @@ for(const [width,base] of [[320,''],[390,'/en'],[880,'modal'],[1440,'']]){
     await expect(strip.last()).toHaveAttribute('data-zoom',/digest-03-edge\.webp/);
     for(const i of [0,1])await zoom(page,strip.nth(i));
     expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
+    const word=page.locator('.issue-word:visible');
+    const pages=word.locator('.issue-page');
+    await expect(pages).toHaveCount(2);
+    const guides=word.locator('input');
+    const checkPages=async visible=>{
+      for(const i of [0,1]){
+        const sheet=pages.nth(i),image=sheet.locator('img');
+        await expect(image).toHaveAttribute('src',/digest-05\.webp/);
+        await image.scrollIntoViewIfNeeded();
+        await image.evaluate(img=>img.decode());
+        const [p,a,show]=await sheet.evaluate(el=>{
+          const rect=n=>{const {x,y,width,height}=n.getBoundingClientRect();return {x,y,width,height}};
+          return [rect(el),rect(el.querySelector('img')),getComputedStyle(el,'::after').display!=='none'];
+        });
+        expect(show).toBe(visible);
+        expect(Math.abs((a.x-p.x)/p.width-(i?0:1701/11906))).toBeLessThan(.001);
+        expect(Math.abs((a.y-p.y)/p.height-(i?3:1134)/16838)).toBeLessThan(.001);
+        expect(Math.abs(a.width/p.width-(i?11940:9355)/11906)).toBeLessThan(.001);
+        if(i)expect(Math.abs(a.height/p.height-16904/16838)).toBeLessThan(.001);
+      }
+    };
+    await checkPages(true);
+    await guides.press('Space');
+    await checkPages(false);
+    await zoom(page,pages.last().locator('button'));
     expect(issues).toEqual([]);
   });
 }

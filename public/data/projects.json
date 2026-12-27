@@ -8222,15 +8222,15 @@
         "summary": "A miniature town in a winter banner and a panoramic film, with a second view from the platform.",
         "context": "VNIIZHT Railway Research Institute",
         "task": "VNIIZHT needed a film for an ultra-wide screen and greetings for social media. The panorama shows the whole town. In the square film the viewer meets the train on the platform.",
-        "role": "I built the scenes in Blender, set the lighting and animated the trains. I picked two views of the station and laid out the feed and web artwork in Figma.",
-        "result": "I made three city panoramas, an ultra-wide ident and three social films. I also made three layouts each for the station and the steam engine. The engine sequence here shows the first 117 frames."
+        "role": "I built the scenes in Blender, set the lighting and animated the trains. The Figma layouts show how each camera angle leaves space for a headline.",
+        "result": "I made three city panoramas, a widescreen opener and three social videos. This page pairs the station renders with three layouts and breaks down the first 117 frames of the steam engine animation."
       },
       "title": "Железная дорога в миниатюре",
       "summary": "Макет города для широкого экрана, три баннера и вид на поезд с перрона.",
       "context": "АО «ВНИИЖТ»",
       "task": "Для ВНИИЖТ я готовил заставку на широкий экран и поздравления для соцсетей. В панораме зритель видит весь город. В квадратном ролике он встречает поезд на перроне.",
-      "role": "Я собрал сцены в Blender, настроил свет и анимировал поезда. Для поста и портала выбрал два ракурса вокзала и сверстал открытки в Figma.",
-      "result": "Я собрал три панорамы города, заставку для широкого экрана и три ролика для соцсетей. Для вокзала и паровоза сделал по три формата открыток. Из анимации паровоза здесь показаны первые 117 кадров."
+      "role": "Я собрал сцены в Blender, выставил свет и анимировал поезда. На макетах из Figma показываю, как ракурс определяет место для заголовка.",
+      "result": "Я подготовил три панорамы города, заставку для широкого экрана и три ролика для соцсетей. Здесь можно сопоставить рендеры вокзала с тремя макетами и разобрать первые 117 кадров анимации паровоза."
     },
     "blocks": [
       {
@@ -8581,18 +8581,18 @@
             "src": "/media/783dd54c354a-rail-platform-preview.webp",
             "alt": "Превью новости",
             "altEn": "News preview",
-            "note": "С этого ракурса поезд занимает меньше места по ширине. Я сдвинул поздравление вправо и увеличил кегль с 46 до 56 пикселей.",
+            "note": "В этом ракурсе поезд занимает меньше места по ширине. Поздравление сдвинуто вправо, а кегль вырос с 46 до 56 пикселей.",
             "en": {
-              "note": "This angle gives the train a narrower profile. I moved the greeting to the right and increased the type size from 46 to 56 pixels."
+              "note": "From this angle the train takes up less of the width. The greeting moves to the right and its type size increases from 46 to 56 pixels."
             }
           },
           {
             "src": "/media/6eb330465076-rail-platform-banner.webp",
             "alt": "Шапка статьи",
             "altEn": "Article header",
-            "note": "В шапке заголовок задаётся на странице. Я поднял вокзал и отвёл левую часть кадра под текст.",
+            "note": "Заголовок появляется на самой странице. В макете слой с вокзалом начинается на 741-м пикселе, чтобы слева осталось место для текста.",
             "en": {
-              "note": "The page supplies the title. I moved the station higher, keeping the left side clear for the headline."
+              "note": "The page supplies the headline. The station layer starts 741 pixels from the left, leaving that area clear for text."
             }
           }
         ]
@@ -10198,16 +10198,16 @@
         "title": "Spring greetings",
         "context": "VNIIZHT Railway Research Institute",
         "summary": "Three postcards, spring artwork for the institute’s portal and a greeting in three screen formats.",
-        "task": "I designed an International Women’s Day greeting for VNIIZHT to send by post, share on social media and show on screens in the building.",
-        "role": "I laid out the cards in Illustrator and Figma, decorated the square on the institute’s 3D map and animated the greeting in After Effects.",
-        "result": "I prepared three double-sided cards and two print sheets, plus a series of banners, two versions of the mark and three film formats."
+        "task": "For International Women’s Day, VNIIZHT needed a greeting for printed postcards, social media, its website and the screens in the building.",
+        "role": "I laid out the postcards in Illustrator, adapted the greeting for the feed and portal in Figma and animated three versions in After Effects.",
+        "result": "I prepared three double-sided cards, two print sheets, layouts for the feed and portal and three versions of the 14-second animation."
       },
       "title": "Открытки к 8 Марта",
       "context": "АО «ВНИИЖТ»",
       "summary": "Три открытки, весеннее оформление портала и поздравление для трёх экранов.",
-      "task": "Для ВНИИЖТ я придумал, как перенести бумажную открытку к 8 Марта в ленту, на сайт и на вертикальный экран в здании.",
-      "role": "Я разработал макеты в Illustrator и Figma, оформил площадь на 3D-карте института и собрал анимацию в After Effects.",
-      "result": "Подготовил три двусторонние открытки и два листа для печати. Для экрана сделал серию баннеров, два варианта знака и три формата ролика."
+      "task": "К 8 Марта ВНИИЖТ нужно было поздравление для бумажной открытки, ленты, сайта и экранов в здании.",
+      "role": "Я сверстал открытки в Illustrator, адаптировал поздравление для ленты и портала в Figma и собрал три версии ролика в After Effects.",
+      "result": "Я подготовил три двусторонние открытки, два листа для печати, макеты для ленты и портала и три версии ролика длиной 14 секунд."
     },
     "blocks": [
       {
@@ -10374,10 +10374,10 @@
       {
         "en": {
           "title": "Flowers around the mark",
-          "text": "The institute’s name still needs to read in a small square. I arranged the flowers around the mark and put the eight in the top cell."
+          "text": "These two campaign avatars show which details survive at a small size. The eight fits into a single cell, and the flowers frame the mark without obscuring the institute’s name."
         },
         "title": "Цветы вокруг знака",
-        "text": "В квадратном аватаре главным должно остаться название института. Цветы я собрал вокруг знака, а восьмёрку поставил в верхнюю ячейку.",
+        "text": "На двух аватарах кампании можно проверить, что остаётся от открытки в маленьком квадрате. Восьмёрка занимает одну ячейку, а цветы обрамляют знак и не перекрывают название.",
         "type": "feature",
         "assets": [
           {
@@ -10395,10 +10395,10 @@
       {
         "en": {
           "title": "An eight in place of the tree",
-          "text": "For the VK cover I replaced the tree in the square with a three-dimensional eight. I arranged flower beds around it in an arc and put the greeting on the façade to the left."
+          "text": "On the VK cover, the eight occupies the site of the tree on the winter map. The flower beds follow the curve of the square and the façade on the left carries the greeting."
         },
         "title": "Восьмёрка вместо ёлки",
-        "text": "В панораме для ВКонтакте я заменил ёлку в центре площади на объёмную восьмёрку. Вокруг неё расставил клумбы по дуге, а поздравление перенёс на фасад слева.",
+        "text": "В обложке для ВКонтакте восьмёрка стоит там же, где на зимней карте была ёлка. Клумбы повторяют изгиб площади. Фасад слева остаётся свободным для поздравления.",
         "type": "feature",
         "assets": [
           {
@@ -17743,15 +17743,15 @@
         "context": "VNIIZHT Railway Research Institute",
         "summary": "Three covers for Railway Innovations, with two ways to frame the train on the March cover.",
         "task": "Readers looking through a folder of documents need to recognise Railway Innovations and find the issue for a particular month.",
-        "role": "I made a cover template in Figma, chose the type weights and fitted three illustrations to the same grid.",
-        "result": "I designed four covers for three issues. The May cover appears in the final document."
+        "role": "I prepared the May cover for Word. The March and April layouts show how the same grid accommodates different illustrations.",
+        "result": "The May cover fills the first page of the issue. It keeps the title, month and full train scene in view while the following pages retain their text margins."
       },
       "title": "Обложки дайджеста",
       "context": "АО «ВНИИЖТ»",
       "summary": "Три обложки «Железнодорожных инноваций» и два способа вписать поезд в мартовский макет.",
       "task": "Читателю «Железнодорожных инноваций» нужно узнать дайджест в подборке документов и найти выпуск за нужный месяц.",
-      "role": "Я собрал в Figma шаблон обложки, выбрал начертания шрифта и вписал три разных иллюстрации в одну сетку.",
-      "result": "Собрал четыре макета для трёх выпусков. Майскую обложку использовали в итоговом документе."
+      "role": "Я подготовил обложку майского выпуска для Word. На макетах марта и апреля показываю, как одна сетка работает с разными иллюстрациями.",
+      "result": "Майская обложка занимает первую страницу выпуска. На ней видны месяц, название и вся сцена с поездом, а со второй страницы у текста свои поля."
     },
     "blocks": [
       {
@@ -17776,7 +17776,7 @@
           "text": "The title, month and picture share a left edge. Open the next file and the date is in exactly the same place.",
           "notes": [
             "The nose of the train breaks the left edge of the picture. The right margin stays clear.",
-            "The red body stands out against the pale background. I left space ahead of the cab and ran the rails diagonally across the bottom.",
+            "The red body stands out on white. The space in front of the cab gives the train room to move.",
             "The dark arches and rails converge on the right. The crop keeps both the cab on the left and the far end of the platform in view."
           ]
         },
@@ -17805,17 +17805,17 @@
         ],
         "notes": [
           "Нос поезда выходит за левую границу картинки. Справа остаётся белое поле.",
-          "Красный силуэт хорошо виден на светлом фоне. Перед кабиной я оставил воздух, а нижний край занял диагональю рельсов.",
+          "Красный корпус хорошо виден на белом фоне. Пустое поле перед кабиной даёт поезду место для движения.",
           "Тёмные арки и рельсы сходятся справа. Я оставил в кадре и кабину слева, и дальний конец платформы."
         ]
       },
       {
         "en": {
           "title": "Where does the train end?",
-          "text": "I tried two crops of the March illustration. Stopping the carriages at the margin makes the picture frame visible. Letting them reach the edge of the page suggests that the train continues beyond it."
+          "text": "Both March layouts use the same illustration. Stopping the carriages at the margin makes the picture frame visible. Letting them reach the edge of the page suggests that the train continues beyond it."
         },
         "title": "Где обрывается поезд",
-        "text": "В марте я попробовал два варианта с одной иллюстрацией. Если остановить вагоны на линии поля, видно границу рисунка. Если довести их до обреза листа, состав словно продолжается за страницей.",
+        "text": "На двух мартовских обложках одна иллюстрация. Если остановить вагоны на линии поля, видно границу рисунка. Если довести их до обреза листа, состав словно продолжается за страницей.",
         "type": "feature",
         "assets": [
           {
@@ -17830,6 +17830,16 @@
             "altEn": "March. Carriages reach the edge of the page"
           }
         ]
+      },
+      {
+        "type": "feature",
+        "title": "Обложка на весь лист",
+        "text": "У текста в дайджесте слева поле 30 мм, справа 15 мм. Если вставить обложку в строку, её ширина сократится до 165 мм. Я разместил обложку поверх полей первой страницы, сохранив отступы для статей.",
+        "en": {
+          "title": "A full-page cover",
+          "text": "In the digest, text starts 30 mm from the left and ends 15 mm from the right. An inline cover would be only 165 mm wide. I extended the artwork across the margins on the first page, keeping the text margins intact for the articles."
+        },
+        "assets": []
       }
     ],
     "coverWidth": 2400,
