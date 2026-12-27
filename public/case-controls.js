@@ -30,8 +30,15 @@ export function bindControls(root,on) {
     if(language)language.hash=target.id;
     reveal(target);
   });
+  // A slow image can delay pageshow until the reader is already pressing
+  // a link. A late correction must not move that link out from under them.
+  let interaction=0;
+  if(gallery)for(const type of ['pointerdown','keydown','wheel','touchstart']){
+    on(window,type,()=>{interaction++},{capture:true,passive:true});
+  }
   const restore=()=>{
     if(!root.isConnected)return;
+    const initial=interaction;
     const id=location.hash.startsWith(prefix)?location.hash.slice(prefix.length):'';
     const target=id&&document.getElementById(id);
     if(language)language.hash=target&&root.contains(target)?target.id:'';
@@ -50,16 +57,23 @@ export function bindControls(root,on) {
     // Once the page is shown, correct only links that are still behind the bar
     // or offscreen. Leave the reader's own scrolling alone.
     const align=()=>{
-      if(root.isConnected&&location.hash===prefix+id)gallery.scrollIntoView({block:'start',behavior:'instant'});
+      if(initial===interaction&&root.isConnected&&location.hash===prefix+id)gallery.scrollIntoView({block:'start',behavior:'instant'});
     };
-    requestAnimationFrame(align);
-    if(document.readyState!=='complete')on(window,'pageshow',event=>{
-      if(event.persisted)return;
+    // Chromium and WebKit may scroll to the inline tab at different points
+    // during parsing. Show its heading even while other assets are pending.
+    const recheck=event=>{
+      if(event?.persisted)return;
       requestAnimationFrame(()=>{
+        if(initial!==interaction||!root.isConnected)return;
         const rect=choice.getBoundingClientRect();
         if(rect.top<60||rect.bottom>innerHeight||gallery.getBoundingClientRect().top<0)align();
       });
-    },{once:true});
+    };
+    requestAnimationFrame(()=>{align();recheck()});
+    if(document.readyState!=='complete'){
+      on(window,'DOMContentLoaded',recheck,{once:true});
+      on(window,'pageshow',recheck,{once:true});
+    }
   };
   if(location.hash)restore();
   on(window,'hashchange',restore);

@@ -43,10 +43,12 @@
 .feed-composition,.feed-quality {scroll-margin-top:72px}
 .feed-modes {display:flex;align-items:center;gap:8px clamp(14px,2.1vw,38px);margin-top:16px}
 .feed-composition .feed-switch {margin:0}
-.feed-composition:not(:has([aria-pressed=true] #format-space)) label:has([data-rocket-trace]) {display:none}
+.feed-composition:not(:has([aria-pressed=true] :is(#format-space,#format-opzt))) label:has([data-rocket-trace]) {display:none}
 .feed-outline {display:none;pointer-events:none;position:absolute;inset:0;background:#f6fafdec;color:var(--accent)}
 .feed-composition:has([data-rocket-trace]:checked) .feed-outline {display:block}
 .feed-outline img,.feed-ruler {position:absolute;left:var(--train-left);width:var(--train-width);display:block}
+.feed-outline.feed-line-art {background:#123842f5;color:#fff}
+.feed-outline .feed-ruler {left:var(--rule-left);width:var(--rule-width)}
 .feed-outline img {height:auto;top:var(--train-top)}
 .feed-ruler {top:calc(var(--train-top) - 5%);transform:translateY(-100%);padding:0 0 4px;line-height:1.25;font-size:clamp(13px,1vw,17px);text-align:center;border-bottom:1px solid currentColor;font-variant-numeric:tabular-nums}
 .feed-ruler::before,.feed-ruler::after {content:"";position:absolute;bottom:-3px;height:7px;width:1px;background:currentColor}
@@ -407,4 +409,35 @@
 }
 @media(forced-colors:active){
  .feed-steps button[aria-pressed=true] {text-decoration:underline}
+}
+
+/* Train Driver’s Day. Both panes use the same picture window at desktop sizes. */
+.feed-cab {border-top:1px solid var(--line);padding-block:calc(var(--zone)*.8) var(--zone);scroll-margin-top:84px}
+.feed-cab .study-heading {display:grid;grid-template-columns:1fr .85fr;gap:var(--gap)}
+.feed-cab .study-heading p {margin:0}
+.cab-sizes {margin-top:clamp(16px,2.4vw,36px)}
+.cab-sizes .study-choices {gap:0 clamp(16px,2.2vw,40px);border-bottom:1px solid var(--line)}
+.cab-sizes .study-choices button {font-size:clamp(16px,1.26vw,21px)}
+.cab-sizes .study-panels {margin-top:clamp(16px,2vw,30px)}
+.cab-pair {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(20px,2.5vw,46px)}
+.cab-pair figcaption {display:flex;align-items:baseline;justify-content:space-between;font-size:clamp(15px,1.14vw,20px);gap:9px;margin-bottom:10px}
+.cab-pair figcaption span+span {font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cab-grid,.cab-layout {position:relative;display:grid;place-items:center;aspect-ratio:661/369}
+.cab-grid {background:linear-gradient(137deg,#00458d,#039ce1);isolation:isolate}
+.cab-grid img,.cab-grid svg {display:block;position:absolute;inset:0;width:100%;height:100%}
+.cab-grid::before {position:absolute;inset:0;content:"";background:linear-gradient(#fff2 1px,transparent 1px),linear-gradient(90deg,#fff2 1px,transparent 1px);background-size:6.25% 11.11%}
+.cab-grid .cab-cut {stroke-dasharray:10 6;filter:drop-shadow(0 1px 1.5px #152536)}
+.cab-layout {background:#e2ebf4}
+.cab-layout .study-image {width:100%}
+.cab-layout-post .study-image {width:69.175%}
+.cab-pair p {grid-column:1/-1;color:var(--type);font-size:clamp(17px,1.36vw,22px);max-width:76ch;text-wrap:pretty;line-height:1.45}
+@media (max-width:760px){
+ .feed-cab .study-heading,.cab-pair {grid-template-columns:minmax(0,1fr);gap:18px}
+ .cab-layout {aspect-ratio:auto}
+ .cab-layout-post .study-image {width:100%}
+ .cab-pair p {font-size:16px}
+}
+@media (max-width:380px){
+ .cab-sizes .study-choices {justify-content:space-between;gap:0 6px}
+ .cab-sizes .study-choices button {font-size:15px}
 }

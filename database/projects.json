@@ -5962,15 +5962,15 @@
         "context": "VNIIZhT · Social media and web",
         "summary": "How one news item fits the feed, Stories and the web. Explore Figma layouts, compare versions and assemble a post layer by layer.",
         "task": "An article header is 2.4 times as wide as a feed card, and a Story is vertical. How do you keep both the headline and the subject in view?",
-        "role": "I laid out posts, Stories, previews and article headers in Figma. I adjusted the size of the artwork and the line breaks for each format, using ChatGPT for some of the illustrations.",
-        "result": "I made three feed and web layouts for each of eight events. Three further examples show how I set the headlines. I also made separate feed and Story films for Moscow Transport Day."
+        "role": "I laid out posts, Stories, previews and article headers in Figma. I adjusted scale, cropping and line breaks for each format. I used ChatGPT and Gemini to help prepare some of the illustrations.",
+        "result": "I made eight sets of three layouts for the feed and website. Further examples show headline placement and how I cropped a single illustration for Train Driver’s Day. For Moscow Transport Day I made two films."
       },
       "title": "Графика для соцсетей",
       "context": "ВНИИЖТ · Соцсети и портал",
       "summary": "Как разместить одну новость в ленте, сторис и на портале. Макеты из Figma, сравнение версий и сборка поста по слоям.",
       "task": "Шапка статьи в 2,4 раза шире поста, а сторис вытянуты по вертикали. Как сохранить заголовок и главный объект при такой смене пропорций?",
-      "role": "В Figma я сверстал посты, сторис, превью и шапки статей. Для каждого формата менял масштаб рисунка и переносы строк. Часть иллюстраций сделал с помощью ChatGPT.",
-      "result": "Для восьми событий я сделал по три макета для ленты и портала. Ещё на трёх сюжетах показал, как меняется вёрстка заголовка. Для Дня московского транспорта собрал два ролика под разные форматы."
+      "role": "Я сверстал посты, сторис, превью и шапки статей в Figma. Подбирал масштаб и кадрирование, менял переносы строк. Часть иллюстраций подготовил с помощью ChatGPT и Gemini.",
+      "result": "Я собрал восемь серий по три макета для ленты и портала. Отдельно показал вёрстку заголовков и кадрирование одной иллюстрации для Дня машиниста. Для Дня московского транспорта сделал два ролика."
     },
     "blocks": [
       {
@@ -6162,11 +6162,12 @@
       {
         "type": "series",
         "title": "ОПЖТ",
-        "text": "В тесном кадре длинное название организации конкурирует с датой. Я поставил логотип над числом 19 и направил к нему рельсы. В широкой шапке сохранил эту пару, сдвинув её вправо вместе с поездом.",
+        "text": "На маленькой карточке полное название организации заняло бы целую строку. Я поместил логотип над числом 19 и подвёл к нему рельсы. В шапке уменьшил поезд относительно цифр, чтобы вся группа поместилась справа.",
         "en": {
           "title": "OPZhT",
-          "text": "The organisation’s full name competes with the anniversary number on a small card. I placed the logo above the 19 and led the tracks towards it. In the article header I moved the pair and the train to the right together.",
-          "compare": "How the train gains speed"
+          "text": "The full name of the association would take up a line on the card. I placed its logo above the 19 and led the tracks towards it. In the header I made the train smaller relative to the number so they would fit together on the right.",
+          "compare": "How the train gains speed",
+          "trace": "Turn on the outline to compare the width of the drawing with the layout."
         },
         "assets": [
           {
@@ -6183,11 +6184,17 @@
             "src": "/uploads/portfolio-2026/feed-industry-2.png",
             "alt": "Шапка · ОПЖТ",
             "altEn": "Article header · OPZhT"
+          },
+          {
+            "src": "/uploads/portfolio-2026/industry-contour.png",
+            "alt": "Контурная иллюстрация к 19-летию ОПЖТ",
+            "altEn": "Outline illustration for the 19th anniversary of OPZhT"
           }
         ],
         "anchor": "format-opzt",
         "compare": "Как придать поезду скорость",
-        "to": "opzt-in-motion"
+        "to": "opzt-in-motion",
+        "trace": "Включите контур, чтобы сравнить ширину рисунка с шириной макета."
       },
       {
         "type": "series",
@@ -6608,6 +6615,55 @@
             "src": "/uploads/portfolio-2026/board-transport-sample.png",
             "alt": "Поезд, автобус и самолёт на одном листе",
             "altEn": "Train, bus and plane on one sheet"
+          }
+        ]
+      },
+      {
+        "type": "driver",
+        "title": "Где обрезать пульт",
+        "text": "Чтобы было видно, как машинист ведёт поезд, я оставил в кадре его лицо, руки и приборы. Размер рисунка во всех трёх макетах один и тот же. Меняется только обрезка.",
+        "en": {
+          "title": "Where to crop the console",
+          "text": "The driver’s face, hands and instruments tell us what he is doing. I kept all three in view and changed the crop without resizing the illustration."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/driver-console.png",
+            "alt": "Машинист в кабине перед пультом с тремя экранами",
+            "altEn": "Train driver seated at the controls"
+          },
+          {
+            "src": "/uploads/portfolio-2026/driver-post.png",
+            "alt": "День машиниста. Карточка с поздравлением",
+            "altEn": "Train Driver’s Day greeting for the feed",
+            "title": "Карточка",
+            "note": "В карточке правый край отсекает 148 пикселей рисунка. Видны спидометр и рычаг, за который держится машинист.",
+            "en": {
+              "title": "Feed card",
+              "note": "The card trims 148 pixels on the right. You can still see the speedometer and the lever in the driver’s hand."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/driver-preview.png",
+            "alt": "День машиниста. Широкое превью с заголовком",
+            "altEn": "Train Driver’s Day preview with a headline",
+            "title": "Превью",
+            "note": "В превью пульт заканчивается посреди синего поля. Я скруглил край рисунка овальной маской. Дуга повторяет изгиб линий за креслом.",
+            "en": {
+              "title": "Preview",
+              "note": "In the preview the console ends in the middle of the blue field. I used an oval mask to soften the edge, echoing the curves behind the seat."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/driver-header.png",
+            "alt": "Шапка ко Дню машиниста. Свободное поле слева",
+            "altEn": "Train Driver’s Day article header with space on the left",
+            "title": "Шапка",
+            "note": "В шапке я сдвинул кабину к правому краю. За ним осталось 131 px рисунка, а слева появилось место для заголовка статьи.",
+            "en": {
+              "title": "Header",
+              "note": "For the article header I moved the cab to the right, cropping 131 pixels from that side. The clear space on the left can take a headline."
+            }
           }
         ]
       }

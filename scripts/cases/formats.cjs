@@ -1,14 +1,25 @@
 const {esc,urlFor}=require('../layout.cjs');
 
-// Measured from the separate 1177 x 256 drawing against the three 2x exports.
-// Column order: source width, placement X, placement Y, scale. The feed crop
-// is the middle 1368 pixels of the preview, starting at x = 732.
-const placements={
-  card:[1368,118.96,704.42,1.0027],
-  preview:[2832,778.70,749.92,1.1030],
-  header:[3330,1678.08,644.49,1.4074]
+// X, Y and width in Figma coordinates at the shared 552 px layout height.
+// The rocket was registered against the 2x exports. For the anniversary
+// the group translations and image boxes are available in the design file.
+const drawings={
+  'format-space':[[59.48,352.21,1177*1.0027/2],[389.35,374.96,1177*1.1030/2],[839.04,322.245,1177*1.4074/2]],
+  'format-opzt':[[-7.2026,205.8398,478],[283.0648,208.4492,618],[849.2905,205.582,571]]
 };
-placements.crop=[1368,placements.preview[1]-732,...placements.preview.slice(2)];
+const pct=x=>x.toFixed(5)+'%';
+function position(anchor,type){
+  const column=type==='card'?0:type==='header'?2:1;
+  const [offset,y,w]=drawings[anchor][column];
+  const width=type==='crop'?684:[684,1416,1665][column];
+  const x=type==='crop'?offset-(1416-684)/2:offset;
+  // Measure only the portion of the drawing inside the selected window.
+  const start=Math.max(0,x),end=Math.min(width,x+w);
+  const span=(end-start)/width*100;
+  const stats={'train-left':x*100/width,'train-top':y*100/552,'train-width':w*100/width,
+    'rule-left':start*100/width,'rule-width':span};
+  return {percent:Math.round(span),style:Object.entries(stats).map(([k,v])=>'--'+k+':'+pct(v)).join(';')};
+}
 
 module.exports=function formats(ctx,groups){
   const {p,lang,t,image}=ctx;
@@ -19,9 +30,9 @@ module.exports=function formats(ctx,groups){
     const caption=(type,w)=>`<figcaption><span>${type}</span><span>${w} × 552</span></figcaption>`;
     const tracing=type=>{
       if(!line)return '';
-      const [width,x,y,scale]=placements[type],span=1177*scale/width*100;
-      return `<span class="feed-outline" style="--train-left:${(100*x/width).toFixed(4)}%;--train-top:${(100*y/1104).toFixed(4)}%;--train-width:${span.toFixed(4)}%">
-        <span class="feed-ruler">${Math.round(span)}${t(' % ширины','% of width')}</span>
+      const {percent,style}=position(b.anchor,type);
+      return `<span class="feed-outline${b.anchor==='format-opzt'?' feed-line-art':''}" style="${style}">
+        <span class="feed-ruler">${percent}${t(' % ширины','% of width')}</span>
         ${image(line,false,'(max-width:680px) 90vw, 36vw','')}
       </span>`;
     };
@@ -41,7 +52,7 @@ module.exports=function formats(ctx,groups){
           ${caption(t('Шапка','Article header'),1665)}
           <div>${enlarge(header,false,'(max-width:680px) 92vw, 48vw')}${tracing('header')}</div>
         </figure>
-        <div class="feed-reading"><p>${esc(b.text)}</p>${standaloneLink}</div>
+        <div class="feed-reading"><p>${esc(b.text)}${b.trace?`<span class="feed-trace-note"> ${esc(b.trace)}</span>`:''}</p>${standaloneLink}</div>
       </div>`;
   },{kind:'feed-sizes',name:t('Событие','Event'),index:groups.findIndex(b=>b.anchor==='format-space')});
 };

@@ -55,6 +55,7 @@ module.exports=function feed(ctx){
     </section>
     ${require('./type-proof.cjs')(ctx,rules,blocks.find(b=>b.type==='adaptations'),toggle)}
     ${require('./professions.cjs')(ctx,routes,toggle)}
+    ${require('./driver.cjs')(ctx,blocks.find(b=>b.type==='driver'))}
     <section class="feed-vehicles">
       <div class="feed-notes">
         ${heading(transport)}
