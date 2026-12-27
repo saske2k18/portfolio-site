@@ -7,7 +7,7 @@ module.exports=function railway(ctx) {
   const [town,wide,station,card,transport,platform,steam]=blocks;
   const [film,trio,city]=wide.assets;
   const [grey,colour,setup,side]=station.assets;
-  const [landscape,portrait,layouts,train,final,study]=transport.assets;
+  const [landscape,portrait,layouts,train,passes]=transport.assets;
   const switches=(items,names)=>items.map((a,i)=>({a,name:names[i]}));
   const figure=(a,sizes='(max-width:760px) 90vw, 45vw')=>`<figure>${enlarge(a,false,sizes)}<figcaption>${esc(label(a))}</figcaption></figure>`;
   const townTabs=tabs(switches(town.assets,[t('Зима','Winter'),t('Лето','Summer'),t('День железнодорожника','Railway Workers’ Day')]),
@@ -16,12 +16,17 @@ module.exports=function railway(ctx) {
   const options=[t('Вся панорама','Full width'),t('Крупнее','Closer view')];
   const choice=tabs(switches([setup,side,card.assets[0]],[t('Сцена','Scene'),t('Свет','Lighting'),t('Ролик','Film')]),
     ({a},i)=>i===2?asset(a):figure(a),{name:card.title,kind:'rail-light',index:2});
-  const filmTab=(a,name)=>({name,art:frames(ctx,a,{
+  const player=frames(ctx,passes,{
     fps:30000/1001,count:180,start:142,duration:'0:06',cropLabel:t('Обрезка по центру 9:16','Centre crop to 9:16')
-  })});
+  });
+  const stops=[[45,t('Появление','Arrival')],[94,t('Знак ребром','Edge on')],[142,t('Оба поезда','Both trains')]];
+  const timeline=`<div class="rail-holds" role="group" aria-label="${t('Перейти к кадру','Jump to a frame')}">
+    ${stops.map(([frame,title])=>`<button type="button" data-rail-stop="${frame}"><span>${String(frame).padStart(3,'0')}</span>${title}</button>`).join('')}
+  </div>`;
   const studies=[
-    filmTab(final,t('Монтаж','Films')),
-    filmTab(study,t('Без текстур','Clay renders')),
+    {name:t('Монтаж','Films'),art:player+timeline},
+    {name:t('Без текстур','Clay renders'),share:0},
+    {name:t('Вместе','Together'),share:0},
     {name:t('Камеры','Cameras'),art:`<div class="rail-stills">${enlarge(landscape)}${enlarge(portrait)}</div>`},
     {name:t('Макеты','Artwork'),art:enlarge(layouts,false,'(max-width:850px) 96vw, 61vw')},
     {name:t('Модели','Models'),art:enlarge(train,false,'(max-width:850px) 96vw, 61vw')}
@@ -63,8 +68,11 @@ module.exports=function railway(ctx) {
     <section class="rail-last" id="moscow-railway">
       <div>
         ${heading(transport,t('06 / День московского транспорта · 2025','06 / Moscow Transport Day · 2025'))}
-        <p class="rail-note">${t('Я заново вывел обе сцены из Blender без текстур. Выберите кадр и переключитесь с монтажа на серые модели.','I re-rendered both scenes in Blender. Pick a frame and select “Clay renders” to see the models before compositing.')}</p>
-        <a class="rail-related" href="${urlFor(lang,{id:'social-graphics'})}#moscow-transport">${t('Москва в линиях · 2026','The Moscow skyline · 2026')} <span aria-hidden="true">↗</span></a>
+        <div class="rail-guide">
+          <p class="rail-note">${t('Я заново вывел обе сцены из Blender без текстур. На 94-м кадре знак повёрнут ребром. Включите «Вместе», чтобы сравнить монтаж сверху и серые модели снизу.','I re-rendered both scenes in Blender without textures. The symbol turns edge on at frame 94. Choose “Together” to see the edits above the clay renders.')}</p>
+          <button type="button" class="rail-poster" data-zoom="${esc(passes.src)}" data-alt="${esc(label(passes))}">${t('Увеличить кадр 142','Enlarge frame 142')} <span aria-hidden="true">↗</span></button>
+          <a class="rail-related" href="${urlFor(lang,{id:'social-graphics'})}#moscow-transport">${t('Москва в линиях · 2026','The Moscow skyline · 2026')} <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
       ${tabs(studies,({art})=>art,{name:transport.title,kind:'rail-layouts'})}
     </section>

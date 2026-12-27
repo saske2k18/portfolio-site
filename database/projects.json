@@ -10256,20 +10256,12 @@
             "altEn": "Rolling stock studies"
           },
           {
-            "src": "/uploads/portfolio-2026/rail-two-films.png",
-            "alt": "День московского транспорта. Версии для ленты и сторис",
-            "altEn": "Moscow Transport Day. Feed and Story edits",
-            "video": "/uploads/portfolio-2026/rail-two-films.mp4",
+            "src": "/uploads/portfolio-2026/rail-four-pass.png",
+            "alt": "День московского транспорта. Лента и сторис в монтаже и без текстур",
+            "altEn": "Moscow Transport Day. Feed and Story edits with matching clay renders",
+            "video": "/uploads/portfolio-2026/rail-four-pass.mp4",
             "width": 1350,
-            "height": 736
-          },
-          {
-            "src": "/uploads/portfolio-2026/rail-two-scenes.png",
-            "alt": "Обе сцены Blender без текстур",
-            "altEn": "Both Blender scenes without textures",
-            "video": "/uploads/portfolio-2026/rail-two-scenes.mp4",
-            "width": 1350,
-            "height": 736
+            "height": 1472
           }
         ],
         "type": "gallery"

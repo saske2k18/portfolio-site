@@ -34,6 +34,7 @@ for(const [width,path] of [[1440,'/projects/railway-scenes/'],[390,'/en/projects
     await expect.poll(()=>film.evaluate(v=>v.currentTime)).toBeGreaterThan(.6);
     await root.locator('.rail-reference summary').click();
     await expect(root.locator('.rail-reference img:visible')).toHaveCount(2);
+    await expect(root.locator('.rail-station > .study-compare')).toHaveCount(1);
     const slider=root.locator('.compare-stack').getByRole('slider');
     await slider.press('Home');
     await expect(slider).toHaveAttribute('aria-valuetext',/ 0%,/);
@@ -52,15 +53,23 @@ for(const [width,path] of [[1440,'/projects/railway-scenes/'],[390,'/en/projects
     const frame=view.locator('[data-frame]');
     const atFrame=async n=>{
       await expect(frame).toHaveText(String(n).padStart(3,'0'));
-      await expect.poll(()=>study.evaluate(v=>v.paused&&!v.seeking&&v.readyState>=2&&Math.min(180,1+Math.floor(v.currentTime*30000/1001)))).toBe(n);
+      await expect.poll(()=>study.evaluate(v=>v.paused&&!v.seeking&&v.readyState>=2&&Math.min(180,1+Math.floor(v.currentTime*30000/1001+1e-4)))).toBe(n);
     };
     await expect(frame).toHaveText('142');
-    await expect(study).toHaveAttribute('poster',/rail-two-films/);
+    await expect(group.locator('video')).toHaveCount(1);
+    await expect(study).toHaveAttribute('poster',/rail-four-pass/);
+    const filmRatio=()=>study.evaluate(v=>v.getBoundingClientRect().height/v.getBoundingClientRect().width);
+    await expect(study).toHaveCSS('object-position',/^50% 0(?:px|%)$/);
+    expect(await filmRatio()).toBeCloseTo(736/1350,2);
     await view.locator('.film-start').click();
     await expect.poll(()=>study.evaluate(v=>v.currentTime)).toBeGreaterThan(.25);
     await tabs.nth(1).click();
-    const stopped=await group.locator('video').first().evaluate(v=>v.paused&&Math.min(180,1+Math.floor(v.currentTime*30000/1001)));
-    await expect(study).toHaveAttribute('poster',/rail-two-scenes/);
+    await expect(study).toHaveCSS('object-position','50% 100%');
+    // Record the requested frame. A native decoder can briefly report the
+    // adjacent timestamp before the paused-seek correction completes.
+    // atFrame requires the label AND the paused video to reach this frame.
+    const stopped=Number(await stepper.inputValue());
+    expect(stopped).toBeGreaterThan(1);
     await atFrame(stopped);
     await stepper.press('End');
     await atFrame(180);
@@ -71,8 +80,11 @@ for(const [width,path] of [[1440,'/projects/railway-scenes/'],[390,'/en/projects
     await stepper.fill('47');
     await atFrame(47);
     await tabs.nth(2).click();
+    await atFrame(47);
+    expect(await filmRatio()).toBeCloseTo(1472/1350,2);
+    await tabs.nth(3).click();
     await expect(view.locator('img')).toHaveCount(2);
-    for(const i of [3,4]){
+    for(const i of [4,5]){
       await tabs.nth(i).click();
       await expect(view.locator('img')).toHaveCount(1);
     }
@@ -95,6 +107,32 @@ for(const [width,path] of [[1440,'/projects/railway-scenes/'],[390,'/en/projects
     await toggle.press('Space');
     await expect.poll(()=>study.evaluate(v=>v.paused&&!v.controls)).toBe(true);
     await expect(toggle).toBeFocused();
+    // A user pause should pin the same frame through an intervening still.
+    await expect.poll(()=>study.evaluate(v=>!v.seeking&&v.readyState>=2)).toBe(true);
+    const frozen=Number(await frame.textContent());
+    await atFrame(frozen);
+    await tabs.nth(3).click();
+    await tabs.nth(1).click();
+    await atFrame(frozen);
+    await tabs.first().click();
+    await atFrame(frozen);
+    for(const n of [45,94,142]){
+      await view.locator('[data-rail-stop="'+n+'"]').click();
+      await atFrame(n);
+      const time=await study.evaluate(v=>v.currentTime);
+      for(const i of [1,2,0]){
+        await tabs.nth(i).click();
+        await atFrame(n);
+        expect(await study.evaluate(v=>v.currentTime)).toBeCloseTo(time,4);
+      }
+    }
+    await root.locator('.rail-poster').click();
+    const still=page.locator('.folio-lightbox:visible img');
+    await expect(still).toHaveAttribute('src',/rail-four-pass/);
+    await still.evaluate(img=>img.decode());
+    expect(await still.evaluate(i=>[i.naturalWidth,i.naturalHeight])).toEqual([1350,1472]);
+    await page.keyboard.press('Escape');
+    await expect(root.locator('.rail-poster')).toBeFocused();
     await expect(root.locator('.rail-related')).toHaveAttribute('href',path.startsWith('/en/')?'/en/projects/social-graphics/#moscow-transport':'/projects/social-graphics/#moscow-transport');
     expect(errors).toEqual([]);
   });

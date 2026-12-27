@@ -355,34 +355,17 @@ export function bindControls(root,on) {
       if(active===1&&!reduced.matches)run();
     });
   }
-  // Match the edited and untextured renders even if a still is inspected in between.
+  // Both edits and their Blender passes occupy one frame. Changing the
+  // visible row never swaps a source or starts a second decoder.
   for(const group of root.querySelectorAll('.rail-layouts')){
-    const visible=()=>group.querySelector('[data-choice-panel]:not([hidden]) [data-frames]');
-    let reader=visible(),frame;
-    const crops=group.querySelectorAll('[data-rail-crop]');
-    for(const crop of crops)on(crop,'click',()=>{
-      const active=group.classList.toggle('is-cropped');
-      for(const button of crops)button.setAttribute('aria-pressed',String(active));
-    });
-    on(group,'selection',()=>{
-      const next=visible();
-      if(reader===next)return;
-      if(reader){
-        const video=reader.querySelector('video');
-        const input=reader.querySelector('input');
-        // The previous panel pauses just before this event. Read its final
-        // clock even if timeupdate has not yet caught up to the pause.
-        frame=video.currentTime>0&&!video.ended&&!video.seeking
-          ? Math.min(Number(input.max),1+Math.floor(video.currentTime*Number(reader.dataset.fps)+1e-4))
-          : input.valueAsNumber;
-      }
-      reader=next;
-      if(reader&&frame){
-        const input=reader.querySelector('input');
-        if(frame===input.valueAsNumber&&!reader.querySelector('video').readyState)return;
-        input.valueAsNumber=frame;
-        input.dispatchEvent(new Event('input'));
-      }
+    const movie=group.querySelector('video');
+    const input=group.querySelector('input');
+    const crop=group.querySelector('[data-rail-crop]');
+    on(crop,'click',()=>crop.setAttribute('aria-pressed',String(group.classList.toggle('is-cropped'))));
+    for(const stop of group.querySelectorAll('[data-rail-stop]'))on(stop,'click',()=>{
+      input.value=stop.dataset.railStop;
+      input.dispatchEvent(new Event('input'));
+      movie.scrollIntoView({block:'nearest',behavior:'instant'});
     });
   }
   for(const panel of root.querySelectorAll('.rail-projector')){
@@ -486,8 +469,10 @@ export function bindControls(root,on) {
     const index=delta ? (previous+delta+list.length)%list.length : Number(node.dataset.choice);
     for(const [i,button] of list.entries())button.setAttribute('aria-pressed',String(i===index));
     const panels=[...group.querySelectorAll('[data-choice-panel]')].filter(panel=>panel.closest('[data-options]')===group);
-    for(const [i,panel] of panels.entries()){
-      panel.hidden=index!==i;
+    // A group of views may share a single player and its playback state.
+    const shown=Number(list[index]?.dataset.sharedPanel??index);
+    for(const panel of panels){
+      panel.hidden=shown!==Number(panel.dataset.choicePanel);
       if(panel.hidden)panel.querySelectorAll('video').forEach(v=>v.pause());
     }
     const display=group.querySelector('[data-readout]');
@@ -680,7 +665,8 @@ function bindFrameReaders(root,on) {
     const project=steam?steamIndicator(steam):mugs?mugProjection(mugs):null;
     const needle=viewer.querySelector('[data-needle]');
     const path=needle?viewer.querySelector('polyline').points:null;
-    const position=bindPausedSeek(movie,on,fps);
+    const paired=viewer.closest('.rail-layouts');
+    const position=bindPausedSeek(movie,on,fps,paired ? .5 : undefined);
     // Some video decoders keep the previous picture when seeking close to
     // zero. Use the actual frame exported from this cut for editorial stops.
     // Only the requested still is fetched, and playback stays on the video.
@@ -738,12 +724,34 @@ function bindFrameReaders(root,on) {
     for(const step of viewer.querySelectorAll('[data-jump]'))on(step,'click',()=>select(Number(slider.value)+Number(step.dataset.jump)));
     if(project||viewer.dataset.degrees||viewer.hasAttribute('data-strip'))show(slider.value);
     const sync=()=>{if(position.active&&position.target===null&&!still&&!movie.seeking)show(1+Math.floor(movie.currentTime*fps+1e-4))};
-    if(project&&movie.requestVideoFrameCallback){
+    let presented=null;
+    if(paired){
+      // Capture the last frame sent for display in the same event as the tab
+      // switch. A pending manual seek always takes priority.
+      let running=false;
+      on(movie,'playing',()=>{running=true;sync()});
+      const pin=()=>{
+        if(!movie.paused)return;
+        if(running&&!movie.ended&&!movie.seeking&&position.target===null){
+          select(presented??(1+Math.floor(movie.currentTime*fps+1e-4)));
+        }else sync();
+        presented=null;
+        running=false;
+      };
+      on(paired,'selection',()=>{movie.pause();pin()});
+      on(movie,'pause',pin);
+      on(movie,'seeking',()=>{presented=null});
+      if(movie.requestVideoFrameCallback)on(movie,'timeupdate',()=>{if(presented===null)sync()});
+    }
+    if((project||paired)&&movie.requestVideoFrameCallback){
       let next=null;
       const paint=(_now,{mediaTime})=>{
         next=null;
         if(!movie.isConnected||movie.paused)return;
-        if(position.target===null&&!movie.seeking)show(1+Math.round(mediaTime*fps));
+        if(position.target===null&&!movie.seeking){
+          presented=1+Math.round(mediaTime*fps);
+          show(presented);
+        }
         next=movie.requestVideoFrameCallback(paint);
       };
       on(movie,'playing',()=>{if(next===null)next=movie.requestVideoFrameCallback(paint)});

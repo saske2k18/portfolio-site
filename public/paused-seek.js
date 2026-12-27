@@ -1,7 +1,7 @@
 // Jump while paused, even if a tap arrives before the media metadata.
 // Some native decoders under load report a point several frames ahead.
 // Wait for the decoder to settle before retrying. A new gesture wins.
-export function bindPausedSeek(movie,on,fps=0){
+export function bindPausedSeek(movie,on,fps=0,frameOffset=.1){
   // A preloaded video may emit timeupdate and ended without ever having
   // played. Its clock must not move the controls off the authored poster.
   let active=false,target=null,remaining=0,timer;
@@ -11,7 +11,7 @@ export function bindPausedSeek(movie,on,fps=0){
   };
   const seek=()=>{
     if(target===null||movie.readyState<1)return;
-    const time=fps?(Math.floor(target*fps)+.1)/fps:target;
+    const time=fps?(Math.floor(target*fps)+frameOffset)/fps:target;
     movie.currentTime=Math.max(0,Math.min(time,movie.duration-.005));
   };
   const move=time=>{

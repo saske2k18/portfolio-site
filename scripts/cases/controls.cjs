@@ -11,13 +11,15 @@ function controls({p,asset,image,t,label}) {
   const heading=(b,kicker='')=>`<header class="study-heading">${kicker?`<span class="study-index">${esc(kicker)}</span>`:''}<h2>${esc(b.title)}</h2><p>${esc(b.text)}</p></header>`;
   const tabs=(items,render,options={})=>{
     const {index=0,kind='',name='',loop=false}=options;
-    const nav=items.map((it,i)=>`<button type="button" data-choice="${i}" aria-pressed="${i===index}">${it.tab||esc(it.name)}</button>`).join('');
+    // Alternate views may use the same video panel without changing its source.
+    const activePanel=items[index].share??index;
+    const nav=items.map((it,i)=>`<button type="button" data-choice="${i}"${it.share==null?'':` data-shared-panel="${it.share}"`} aria-pressed="${i===index}">${it.tab||esc(it.name)}</button>`).join('');
     const step=(direction,icon)=>`<button type="button" data-shift="${direction}" aria-label="${direction<0?t('Назад','Previous'):t('Вперёд','Next')}">${icon}</button>`;
     return `<div class="study-choice ${kind}" data-options>
       <div class="study-choices" role="group" aria-label="${esc(name)}">${nav}</div>
 ${loop?`      <div class="study-paging">${step(-1,'←')}<span data-readout>${num(index+1)} / ${num(items.length)}</span>${step(1,'→')}</div>`:''}
       <div class="study-panels" aria-live="polite">${options.backdrop||''}
-        ${items.map((it,i)=>`<div class="study-panel" data-choice-panel="${i}"${i===index?'':' hidden'}>${render(it,i)}</div>`).join('\n')}
+        ${items.map((it,i)=>it.share!=null?'':`<div class="study-panel" data-choice-panel="${i}"${i===activePanel?'':' hidden'}>${render(it,i)}</div>`).join('\n')}
       </div>
     </div>`;
   };

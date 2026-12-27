@@ -21440,20 +21440,12 @@
             "altEn": "Rolling stock studies"
           },
           {
-            "src": "/media/0e980b5b59ec-rail-two-films.webp",
-            "alt": "День московского транспорта. Версии для ленты и сторис",
-            "altEn": "Moscow Transport Day. Feed and Story edits",
-            "video": "/media/a9dffbaa9a55-rail-two-films.mp4",
+            "src": "/media/b9b8d93bb822-rail-four-pass.webp",
+            "alt": "День московского транспорта. Лента и сторис в монтаже и без текстур",
+            "altEn": "Moscow Transport Day. Feed and Story edits with matching clay renders",
+            "video": "/media/92e41fdab9f4-rail-four-pass.mp4",
             "width": 1350,
-            "height": 736
-          },
-          {
-            "src": "/media/172d4a3169df-rail-two-scenes.webp",
-            "alt": "Обе сцены Blender без текстур",
-            "altEn": "Both Blender scenes without textures",
-            "video": "/media/cacf471cc149-rail-two-scenes.mp4",
-            "width": 1350,
-            "height": 736
+            "height": 1472
           }
         ],
         "type": "gallery"
@@ -22196,30 +22188,16 @@
           }
         ]
       },
-      "/media/0e980b5b59ec-rail-two-films.webp": {
+      "/media/b9b8d93bb822-rail-four-pass.webp": {
         "width": 1350,
-        "height": 736,
+        "height": 1472,
         "variants": [
           {
-            "url": "/media/0e980b5b59ec-rail-two-films-w480.webp",
+            "url": "/media/b9b8d93bb822-rail-four-pass-w480.webp",
             "width": 480
           },
           {
-            "url": "/media/0e980b5b59ec-rail-two-films-w960.webp",
-            "width": 960
-          }
-        ]
-      },
-      "/media/172d4a3169df-rail-two-scenes.webp": {
-        "width": 1350,
-        "height": 736,
-        "variants": [
-          {
-            "url": "/media/172d4a3169df-rail-two-scenes-w480.webp",
-            "width": 480
-          },
-          {
-            "url": "/media/172d4a3169df-rail-two-scenes-w960.webp",
+            "url": "/media/b9b8d93bb822-rail-four-pass-w960.webp",
             "width": 960
           }
         ]

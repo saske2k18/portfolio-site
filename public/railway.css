@@ -55,10 +55,23 @@
 .rail-card .study-panel figure {width:100%}
 .rail-card .study-panel figure button {background:#cad7e4}
 .rail-card .study-panel video {aspect-ratio:1;background:#7fadcb}
-.rail-last {border-block:1px solid var(--line);margin-inline:var(--out);padding-inline:var(--margin);background:#fff;scroll-margin-top:76px}
+.rail-last {align-items:start;border-block:1px solid var(--line);margin-inline:var(--out);padding-inline:var(--margin);background:#fff;scroll-margin-top:76px}
 .railway :is(.rail-related,.rail-chapter) {display:inline-block;font-size:16px;line-height:1.45;color:var(--spot);text-decoration:underline;text-underline-offset:4px;padding-block:12px;margin-top:8px;text-wrap:balance}
 .railway :is(.rail-related,.rail-chapter):hover {color:var(--type)}
-.rail-layouts .study-choices {gap:0 clamp(13px,1.56vw,30px)}
+.rail-layouts .study-choices {gap:0 clamp(12px,1.35vw,25px)}
+.rail-layouts .film-launch {aspect-ratio:1350/736}
+.rail-layouts video {scroll-margin-top:80px}
+.rail-layouts .film-launch video:not(:fullscreen) {width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.rail-layouts:has([data-choice="1"][aria-pressed=true]) video:not(:fullscreen) {object-position:50% 100%}
+.rail-layouts:has([data-choice="2"][aria-pressed=true]) .film-launch {aspect-ratio:1350/1472}
+.rail-layouts:has([data-choice="2"][aria-pressed=true]) .film-launch::before {content:"";position:absolute;inset:50% 0 auto;border-top:1px solid #fff;pointer-events:none}
+.rail-poster {display:block;text-align:left;color:var(--spot);font-size:16px;min-height:44px;text-decoration:underline;text-underline-offset:4px;margin-top:12px}
+.rail-poster:hover {color:var(--type)}
+.rail-last .rail-related {margin:0}
+.rail-holds {display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.5vw,25px);background:white;padding-top:9px}
+.rail-holds button {display:flex;align-items:baseline;gap:6px 12px;flex-wrap:wrap;min-height:46px;padding:12px 0 6px;text-align:left;border-top:1px solid var(--line);font-size:15px;line-height:1.24}
+.rail-holds button:hover {color:var(--spot);border-color:currentColor}
+.rail-holds span {color:var(--spot);font:14px/1.3 var(--font-mono)}
 .rail-layouts .study-panel {aspect-ratio:1.76/1;display:grid;align-items:center;background:#e8eef3;grid-template-columns:minmax(0,1fr)}
 .rail-layouts .study-panel:has(.frame-reader) {background:transparent;aspect-ratio:auto}
 .rail-layouts .frame-reader {background:var(--sheet)}
@@ -78,7 +91,11 @@
   .railway :is(.rail-town,.rail-film) .study-heading p {margin-top:16px}
   .railway .study-heading h2 {max-width:22ch}
   .rail-card header,.rail-card .study-choice {grid-area:auto}
+  .rail-last>div:first-child {display:contents}
+  .rail-last .rail-guide {grid-row:3}
   .railway .rail-note {margin-top:14px}
+  .rail-last .rail-note {margin-top:0}
+  .rail-layouts .study-panels {margin-top:16px}
   .rail-card .study-panel {max-width:620px}
   .railway .study-heading p,.railway .rail-note {max-width:57ch}
   .rail-card .study-panel {aspect-ratio:auto}
@@ -100,13 +117,13 @@
   .rail-station,.rail-card {margin-inline:var(--out)}
   .rail-station>div:first-child,.rail-card .study-heading,.rail-light .study-choices {padding-inline:var(--margin)}
   .rail-layouts .study-panels {margin-inline:var(--out)}
-  .rail-layouts .frame-scrub,.rail-layouts figcaption,.rail-light figcaption,.rail-station .compare-links {padding-inline:var(--margin)}
+  .rail-layouts .frame-scrub,.rail-layouts figcaption,.rail-layouts .rail-holds,.rail-light figcaption,.rail-station .compare-links {padding-inline:var(--margin)}
   .rail-station .compare-links button {font-size:14px;line-height:1.4}
 }
-@media (max-width:450px) {
-  .rail-layouts .study-choices {display:grid;grid-template-columns:repeat(6,1fr);gap:0}
-  .rail-layouts .study-choices [data-choice] {grid-column:span 2;text-align:center}
-  .rail-layouts .study-choices [data-choice]:nth-child(-n+2) {grid-column:span 3}
+@media (max-width:590px),(min-width:851px) and (max-width:1110px) {
+  .rail-layouts .study-choices {display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .rail-layouts .study-choices [data-choice] {text-align:center}
+  .rail-holds button {flex-direction:column;justify-content:flex-start;font-size:14px}
 }
 @media (max-width:370px) {
   .railway .rail-seasons [data-choice],.railway .rail-layouts [data-choice] {font-size:14px}
