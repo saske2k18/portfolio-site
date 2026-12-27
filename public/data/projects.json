@@ -476,22 +476,10 @@
             "altEn": "The 2026–2027 cover with a raised mark against a blue background"
           },
           {
-            "src": "/media/60cd53117622-cover-flat.webp",
-            "alt": "Печать на обложке при боковом свете",
-            "altEn": "Printed cover in raking light",
-            "video": "/media/14eaf4fa4cf1-cover-flat.mp4"
-          },
-          {
-            "src": "/media/db3341778e96-cover-gloss.webp",
-            "alt": "Блик на рамке и шестнадцати квадратах",
-            "altEn": "A reflection on the border and sixteen squares",
-            "video": "/media/6b2b63811951-cover-gloss.mp4"
-          },
-          {
-            "src": "/media/78b4326c2e24-cover-relief.webp",
-            "alt": "Лак и тиснение при перемещении источника света",
-            "altEn": "Spot varnish and relief under a moving light",
-            "video": "/media/cfcfbf52e5cb-cover-relief.mp4"
+            "src": "/media/5122948919cb-cover-finishes.webp",
+            "alt": "Один ракурс обложки в трёх вариантах отделки под движущимся светом",
+            "altEn": "The same cover with three finishes under a moving light",
+            "video": "/media/cf4c61f413de-cover-finishes.mp4"
           }
         ]
       },
@@ -1312,44 +1300,16 @@
           }
         ]
       },
-      "/media/60cd53117622-cover-flat.webp": {
-        "width": 1440,
-        "height": 960,
+      "/media/5122948919cb-cover-finishes.webp": {
+        "width": 1200,
+        "height": 2400,
         "variants": [
           {
-            "url": "/media/60cd53117622-cover-flat-w480.webp",
+            "url": "/media/5122948919cb-cover-finishes-w480.webp",
             "width": 480
           },
           {
-            "url": "/media/60cd53117622-cover-flat-w960.webp",
-            "width": 960
-          }
-        ]
-      },
-      "/media/db3341778e96-cover-gloss.webp": {
-        "width": 1440,
-        "height": 960,
-        "variants": [
-          {
-            "url": "/media/db3341778e96-cover-gloss-w480.webp",
-            "width": 480
-          },
-          {
-            "url": "/media/db3341778e96-cover-gloss-w960.webp",
-            "width": 960
-          }
-        ]
-      },
-      "/media/78b4326c2e24-cover-relief.webp": {
-        "width": 1440,
-        "height": 960,
-        "variants": [
-          {
-            "url": "/media/78b4326c2e24-cover-relief-w480.webp",
-            "width": 480
-          },
-          {
-            "url": "/media/78b4326c2e24-cover-relief-w960.webp",
+            "url": "/media/5122948919cb-cover-finishes-w960.webp",
             "width": 960
           }
         ]

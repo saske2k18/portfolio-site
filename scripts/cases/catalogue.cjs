@@ -76,8 +76,9 @@ module.exports=function catalogue(ctx) {
     </div>`;
   },{name:editions.title,kind:'vcat-proofs'});
   const papers=[t('Печать','Print'),t('С лаком','With varnish'),t('С лаком и тиснением','Varnish and embossing')];
-  const layers=tabs(papers.map((name,i)=>({name,film:finish.assets[i+1]})),({film})=>
-    frames(ctx,film,{fps:24,count:72,start:34,name:t('Положение света','Light position'),duration:'0:03'}),
+  // All three renders use the same camera and light at every frame.
+  const layers=tabs(papers.map((name,i)=>i?{name,share:0}:{name}),()=>
+    frames(ctx,finish.assets[1],{fps:24,count:72,start:34,name:t('Положение света','Light position'),duration:'0:03'}),
     {kind:'vcat-finishes',name:t('Отделка обложки','Cover finishing'),index:2});
   const cover=mockups.find(m=>m.id==='cover');
   const mock=m=>entries.find(s=>s.id===m.slideId);
@@ -181,7 +182,7 @@ module.exports=function catalogue(ctx) {
      ${enlarge(finish.assets[0],false,'(max-width:750px) 88vw, 32vw')}
      <figcaption>
       <strong>${t('Обложка 210 × 230 мм, корешок 20 мм','Cover 210 × 230 mm, spine 20 mm')}</strong>
-      ${t('Перемещайте свет ползунком и переключайте отделку. Это 3D-макет по контурам для типографии. Для наглядности я увеличил высоту рельефа.','Drag the light across the cover and switch finishes. I built this 3D mockup from the print separations and exaggerated the relief to make it easier to see.')}
+      ${t('Остановите свет над квадратами и переключите отделку. Угол света останется тем же. В 3D-макете по печатным контурам я увеличил высоту рельефа, чтобы его было видно на экране.','Stop the light over the squares and switch finishes. The angle stays the same. I built this 3D mockup from the print separations and exaggerated the relief for the screen.')}
      </figcaption>
     </figure>
    </div>

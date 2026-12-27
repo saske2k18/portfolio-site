@@ -21,17 +21,35 @@ for(const [width,path] of [[1440,'/projects/'+slug+'/'],[320,'/projects/'+slug+'
     };
     await film.locator('[data-jump="1"]').click();
     await check(35);
-    const files=new Set();
+    // Change the visible third of one film without switching decoders or
+    // seeking away from the chosen light position.
+    await expect(set.locator('video')).toHaveCount(1);
+    const original=await movie.elementHandle();
+    const offsets=new Set();
     for(const i of [1,0,2]){
+      const pausedAt=await movie.evaluate(v=>v.currentTime);
       await tabs.nth(i).click();
       await check(35);
-      files.add(await movie.getAttribute('src'));
+      await expect(tabs.nth(i)).toHaveAttribute('aria-pressed','true');
+      expect(await movie.evaluate((v,source)=>v===source,original)).toBe(true);
+      expect(Math.abs(await movie.evaluate(v=>v.currentTime)-pausedAt)).toBeLessThan(1/24);
+      await expect(movie).toHaveCSS('object-fit','cover');
+      await expect(movie).toHaveCSS('object-position','50% '+i*50+'%');
+      const box=await movie.boundingBox();
+      expect(Math.abs(box.width/box.height-1.5)).toBeLessThan(.01);
+      offsets.add(await movie.evaluate(v=>getComputedStyle(v).objectPosition));
       await film.locator('.film-start').click();
       await expect.poll(()=>movie.evaluate(v=>!v.paused&&v.currentTime>1.5)).toEqual(true);
       await slider.fill('35');
       await check(35);
     }
-    expect(files.size).toEqual(3);
+    expect(offsets.size).toEqual(3);
+    await film.locator('.film-start').click();
+    await expect.poll(()=>movie.evaluate(v=>!v.paused)).toBe(true);
+    await tabs.last().press('ArrowRight');
+    await expect(tabs.first()).toHaveAttribute('aria-pressed','true');
+    await expect(movie).toHaveCSS('object-position','50% 0%');
+    await expect.poll(()=>movie.evaluate(v=>!v.paused)).toBe(true);
     await slider.press('End');
     await check(72);
     await slider.press('Home');

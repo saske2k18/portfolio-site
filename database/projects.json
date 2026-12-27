@@ -282,22 +282,10 @@
             "altEn": "The 2026–2027 cover with a raised mark against a blue background"
           },
           {
-            "src": "/uploads/portfolio-2026/cover-flat.png",
-            "alt": "Печать на обложке при боковом свете",
-            "altEn": "Printed cover in raking light",
-            "video": "/uploads/portfolio-2026/cover-flat.mp4"
-          },
-          {
-            "src": "/uploads/portfolio-2026/cover-gloss.png",
-            "alt": "Блик на рамке и шестнадцати квадратах",
-            "altEn": "A reflection on the border and sixteen squares",
-            "video": "/uploads/portfolio-2026/cover-gloss.mp4"
-          },
-          {
-            "src": "/uploads/portfolio-2026/cover-relief.png",
-            "alt": "Лак и тиснение при перемещении источника света",
-            "altEn": "Spot varnish and relief under a moving light",
-            "video": "/uploads/portfolio-2026/cover-relief.mp4"
+            "src": "/uploads/portfolio-2026/cover-finishes.png",
+            "alt": "Один ракурс обложки в трёх вариантах отделки под движущимся светом",
+            "altEn": "The same cover with three finishes under a moving light",
+            "video": "/uploads/portfolio-2026/cover-finishes.mp4"
           }
         ]
       },
