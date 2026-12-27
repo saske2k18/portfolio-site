@@ -25,7 +25,7 @@ module.exports=function campus(ctx) {
   const catalogue=urlFor(lang,{id:'vniizht-services-catalog'});
   return `<article class="campus">
     ${brief}
-    <section class="campus-town" data-options aria-label="${esc(map.title)}">
+    <section class="campus-town" id="campus-map" data-options aria-label="${esc(map.title)}">
       <div class="campus-map" role="group" aria-label="${esc(map.text)}">
         <div class="campus-city">${image(town,true,'100vw')}</div>
         <div class="campus-train">${image(train,true,'100vw','')}</div>

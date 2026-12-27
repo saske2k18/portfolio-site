@@ -122,6 +122,15 @@ export function bindControls(root,on) {
     on(input,'input',sync);
     sync();
   }
+  for(const card of root.querySelectorAll('[data-post-turn]')){
+    on(card,'click',()=>{
+      const reverse=card.getAttribute('aria-pressed')!=='true';
+      card.setAttribute('aria-pressed',String(reverse));
+      const sides=card.querySelectorAll('img');
+      sides[0].setAttribute('aria-hidden',String(reverse));
+      sides[1].setAttribute('aria-hidden',String(!reverse));
+    });
+  }
   for(const flow of root.querySelectorAll('[data-feed-cues]')){
     const track=flow.querySelector('.frame-scrub input');
     const cues=[...flow.querySelectorAll('[data-sign-frame]')];

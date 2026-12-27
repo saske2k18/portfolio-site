@@ -31,6 +31,7 @@
 .motion-toolbar button:hover {text-decoration:underline;text-underline-offset:5px}
 .motion-count {white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--muted)}
 .motion-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,4vw,60px) clamp(22px,2.1vw,48px)}
+.motion-entry .motion-march {display:inline-flex;align-items:center;min-height:44px;color:var(--spot);font-size:16px;text-decoration:underline;text-underline-offset:5px}
 .motion-entry h3 {margin-top:22px;font-size:clamp(22px,1.8vw,33px);letter-spacing:-.03em;line-height:1.12}
 .motion-entry p {margin-top:10px;font-size:16px;line-height:1.48;color:var(--muted);max-width:44ch}
 .motion-stage {display:grid;position:relative;place-items:center;aspect-ratio:1.24;background:#e6e8ed}

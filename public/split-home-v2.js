@@ -63,6 +63,13 @@ export function renderSplitHome() {
     for(const item of [...slides,...tiles]){
       item.hidden=chosen!=='all'&&!item.dataset.groups.split(' ').includes(chosen);
       if(!item.hidden)count++;
+      if(item.hasAttribute('data-spread')){
+        const wide=item.dataset.spread.split(' ').includes(chosen);
+        item.toggleAttribute('data-wide',wide);
+        const source=item.querySelector('picture source');
+        const media=wide?'(min-width:651px)':'not all';
+        if(source&&source.media!==media)source.media=media;
+      }
     }
     active=-1;
     visible=slides.filter(s=>!s.hidden);

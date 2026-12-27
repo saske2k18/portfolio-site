@@ -29,6 +29,8 @@ module.exports = function home(lang) {
     </a>
     <div class="split-preview-caption"><span>${esc(local(p.editorial,lang).context)}</span><a class="mobile-arrow" ${attrs(p)}>${t('Смотреть','Open')} ↗</a></div>
   </section>`).join('\n');
+  // Compose full rows per filter. The first render shows the unfiltered archive.
+  const rowAttrs=p=>p.archiveWide?` data-spread="${p.archiveWide.join(' ')}"${p.archiveWide.includes('all')?' data-wide':''}`:'';
   function tileImage(p) {
     const src=p.archiveImage||p.coverImage;
     const {width,height}=p.imageMetadata[src];
@@ -38,9 +40,9 @@ module.exports = function home(lang) {
     if(!p.archivePanorama)return thumbnail;
     const wide=p.imageMetadata[p.archivePanorama];
     const sources=[...wide.variants.filter(v=>v.width<wide.width),{width:wide.width,url:p.archivePanorama}];
-    return `<picture><source media="(min-width:651px)" sizes="min(90vw,1640px)" width="${wide.width}" height="${wide.height}" srcset="${sources.map(v=>esc(v.url)+' '+v.width+'w').join(', ')}">${thumbnail}</picture>`;
+    return `<picture><source media="${p.archiveWide?.includes('all')?'(min-width:651px)':'not all'}" sizes="min(90vw,1640px)" width="${wide.width}" height="${wide.height}" srcset="${sources.map(v=>esc(v.url)+' '+v.width+'w').join(', ')}">${thumbnail}</picture>`;
   }
-  const archive = items.map(p=>`<article class="work-tile" data-groups="${group(p)}" id="work-${p.id}">
+  const archive = items.map(p=>`<article class="work-tile"${rowAttrs(p)} data-groups="${group(p)}" id="work-${p.id}">
     <a ${attrs(p)}>
       <div class="work-cover">${tileImage(p)}</div>
       <div class="work-label"><h3>${title(p)}</h3><span aria-hidden="true">↗</span></div>

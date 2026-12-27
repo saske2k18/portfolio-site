@@ -75,7 +75,8 @@ module.exports=function occasions(ctx) {
           <span aria-hidden="true">▶　${Math.round(m.duration)} ${unit}</span>
         </button>
       </div>
-      <h3>${esc(m.title)}</h3><p>${esc(m.description)}</p>
+      <h3>${esc(m.title)}</h3><p>${esc(m.description)}</p>${i===17?`
+      <a class="motion-march" href="${urlFor(lang,{id:'spring-greetings'})}#spring-motion">${t('Сравнить три формата','Compare three formats')} ↗</a>`:''}
     </article>`;
   }
   return `<article class="motion-page">

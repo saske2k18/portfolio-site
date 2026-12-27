@@ -1,5 +1,6 @@
 const {projects,esc,num,versioned,urlFor,local,category,author,head,img}=require('./layout.cjs');
 const templates={
+  'spring-greetings':require('./cases/spring.cjs'),
   'railway-innovations':require('./cases/digest.cjs'),
   'social-graphics':require('./cases/feed.cjs'),
   'shcherbinka-facade':require('./cases/facade.cjs'),

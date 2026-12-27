@@ -5800,6 +5800,249 @@
     "template": "moscow"
   },
   {
+    "id": "spring-greetings",
+    "title": "Открытки к 8 Марта",
+    "category": "print",
+    "date": "2026",
+    "client": "АО «ВНИИЖТ»",
+    "description": "Три открытки, весеннее оформление портала и поздравление для трёх экранов.",
+    "coverImage": "/uploads/portfolio-2026/spring-mail.png",
+    "secondary": [
+      "motion"
+    ],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Spring greetings",
+        "context": "VNIIZHT Railway Research Institute",
+        "summary": "Three postcards, spring artwork for the institute’s portal and a greeting in three screen formats.",
+        "task": "I designed an International Women’s Day greeting for VNIIZHT to send by post, share on social media and show on screens in the building.",
+        "role": "I laid out the cards in Illustrator and Figma, decorated the square on the institute’s 3D map and animated the greeting in After Effects.",
+        "result": "I prepared three double-sided cards and two print sheets, plus a series of banners, two versions of the mark and three film formats."
+      },
+      "title": "Открытки к 8 Марта",
+      "context": "АО «ВНИИЖТ»",
+      "summary": "Три открытки, весеннее оформление портала и поздравление для трёх экранов.",
+      "task": "Для ВНИИЖТ я придумал, как перенести бумажную открытку к 8 Марта в ленту, на сайт и на вертикальный экран в здании.",
+      "role": "Я разработал макеты в Illustrator и Figma, оформил площадь на 3D-карте института и собрал анимацию в After Effects.",
+      "result": "Подготовил три двусторонние открытки и два листа для печати. Для экрана сделал серию баннеров, два варианта знака и три формата ролика."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "March 2026",
+          "text": "Postcard visualisation in Blender."
+        },
+        "title": "Март 2026",
+        "text": "Визуализация открыток в Blender.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/spring-mail.png",
+            "alt": "Открытки, конверт и бумажные цветы. Визуализация в Blender",
+            "altEn": "Postcards, an envelope and paper flowers. A Blender visualisation"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Three ways to draw an eight",
+          "text": "Flowers could easily fill the two openings that make the eight recognisable. I tried three ways of placing the petals in relation to the outline.",
+          "notes": [
+            "I moved the tulips to the edges. This leaves room for a large blue eight in the middle and a single line of type across the top.",
+            "Here the flowers sit inside the numeral. The dark silhouette and two open counters keep the eight legible between the petals.",
+            "The wreath follows the curves of the eight. Pale petals cross its outline in just a few places so both loops stay visible."
+          ],
+          "reverse": "The three cards share a back. I put the addresses diagonally opposite one another, leaving room for a stamp at the top right and a postcode at the bottom left."
+        },
+        "title": "Три способа собрать восьмёрку",
+        "text": "Если лепестки закроют оба просвета, восьмёрку будет трудно узнать. Я сделал три рисунка и в каждом по-разному расположил цветы относительно контура.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/spring-card-tulip.png",
+            "alt": "Синяя восьмёрка и красные тюльпаны",
+            "altEn": "Blue eight and red tulips"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-card-blue.png",
+            "alt": "Мелкие цветы внутри цифры на розовом фоне",
+            "altEn": "Small flowers inside the numeral on a pink background"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-card-wreath.png",
+            "alt": "Красная восьмёрка в венке",
+            "altEn": "Red eight with a floral wreath"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-back.png",
+            "alt": "Оборот открытки с пустыми полями для адресов, индексов и марки",
+            "altEn": "Back of the postcard with blank address, postcode and stamp fields"
+          }
+        ],
+        "notes": [
+          "Я раздвинул тюльпаны к краям. Между ними остаётся крупная синяя цифра, а сверху помещается поздравление в одну строку.",
+          "Здесь цветы заполняют саму цифру. Чтобы восьмёрка не распалась на отдельные пятна, я оставил тёмный силуэт и чистые просветы.",
+          "Венок повторяет изгибы восьмёрки. Светлые лепестки перекрывают её контур лишь в нескольких местах, поэтому обе петли хорошо видны."
+        ],
+        "reverse": "Для всех трёх открыток я сделал один оборот. Адреса разместил по диагонали, оставив вверху справа место для марки, а внизу слева для индекса."
+      },
+      {
+        "en": {
+          "title": "Four to a sheet",
+          "text": "An A4 sheet holds four portrait cards. Turning the design upright meant breaking the single line of type in two.",
+          "notes": [
+            "The tulips rise from the bottom edge, so I put the heading at the top.",
+            "The wreath takes up the top of the card. The two lines below it balance the red eight."
+          ]
+        },
+        "title": "Четыре на листе",
+        "text": "На листе А4 помещаются четыре вертикальные открытки. После поворота формата длинное поздравление пришлось разбить на две строки.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/spring-sheet-tulip.png",
+            "alt": "Печатный лист с тюльпанами. Поздравление над цифрой",
+            "altEn": "Tulip print sheet. The greeting sits above the eight"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-sheet-wreath.png",
+            "alt": "Печатный лист с венком. Поздравление под цифрой",
+            "altEn": "Wreath print sheet. The greeting sits below the eight"
+          }
+        ],
+        "notes": [
+          "Тюльпаны растут от нижнего края. Для заголовка я оставил верхнюю часть карточки.",
+          "Венок занял верхнюю часть карточки. Две строки под ним уравновешивают красную цифру."
+        ]
+      },
+      {
+        "en": {
+          "title": "Making room for the date",
+          "text": "In the feed, flowers grow in from the edges. In the wide preview, they sit under the greeting in the centre. Each news story has a different headline, so I kept the left half of the header clear for type.",
+          "notes": [
+            "In the preview I kept the sprig in place. The tulip moves 179 pixels to the right to make room for the eight.",
+            "In the header I opened up space on the other side. The sprig with four flowers moves 140 pixels to the left."
+          ]
+        },
+        "title": "Место для даты",
+        "text": "Для ленты я разнёс цветы к краям. На широком превью собрал их в центре, под поздравлением. А в шапке новости текст каждый раз свой, поэтому я оставил для него свободное поле слева.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/spring-square.png",
+            "alt": "Карточка для ленты с надписью в две строки",
+            "altEn": "The feed card with a two-line title"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-wide.png",
+            "alt": "Широкое превью с поздравлением и цветами в центре",
+            "altEn": "Wide preview with the greeting and flowers in the centre"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-congrats.png",
+            "alt": "Превью без восьмёрки. Ветка слева от тюльпанов",
+            "altEn": "Preview without the eight. A sprig to the left of the tulips"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-news.png",
+            "alt": "Превью с восьмёркой между веткой и тюльпаном",
+            "altEn": "Preview with the eight between the sprig and a tulip"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-header.png",
+            "alt": "Шапка без цифры. Цветы в правой трети",
+            "altEn": "Header without the eight. Flowers in the right third"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-newswide.png",
+            "alt": "Шапка с цифрой. Ветка смещена влево",
+            "altEn": "Header with the eight. The sprig moves to the left"
+          }
+        ],
+        "notes": [
+          "В превью я оставил ветку на месте. Чтобы поставить восьмёрку, сдвинул один тюльпан на 179 пикселей вправо.",
+          "В шапке я освободил место с другой стороны. Здесь ветка с четырьмя цветками уходит влево на 140 пикселей."
+        ]
+      },
+      {
+        "en": {
+          "title": "When the flowers appear",
+          "text": "The greeting appears first. Then the eight comes into view, followed by the flowers. The words stay still while the illustration moves."
+        },
+        "title": "Когда появляются цветы",
+        "text": "В начале я оставил только текст. Затем появляется восьмёрка, следом раскрываются цветы. Заголовок остаётся на месте, пока меняется рисунок.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/spring-hold-162.png",
+            "alt": "Три версии рядом. Слева лента и широкий экран, справа вертикальный ролик",
+            "altEn": "Feed and widescreen edits on the left, vertical film on the right",
+            "width": 1670,
+            "height": 1280,
+            "video": "/uploads/portfolio-2026/spring-triptych.mp4",
+            "stills": {
+              "26": "/uploads/portfolio-2026/spring-hold-26.png",
+              "68": "/uploads/portfolio-2026/spring-hold-68.png",
+              "162": "/uploads/portfolio-2026/spring-hold-162.png"
+            }
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Flowers around the mark",
+          "text": "The institute’s name still needs to read in a small square. I arranged the flowers around the mark and put the eight in the top cell."
+        },
+        "title": "Цветы вокруг знака",
+        "text": "В квадратном аватаре главным должно остаться название института. Цветы я собрал вокруг знака, а восьмёрку поставил в верхнюю ячейку.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/spring-avatar-b.png",
+            "alt": "Праздничный вариант знака с бутонами и листьями",
+            "altEn": "Seasonal mark with red buds and dark leaves"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-avatar-a.png",
+            "alt": "Праздничный вариант знака с разноцветными цветами",
+            "altEn": "Seasonal mark with mixed flowers"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "An eight in place of the tree",
+          "text": "For the VK cover I replaced the tree in the square with a three-dimensional eight. I arranged flower beds around it in an arc and put the greeting on the façade to the left."
+        },
+        "title": "Восьмёрка вместо ёлки",
+        "text": "В панораме для ВКонтакте я заменил ёлку в центре площади на объёмную восьмёрку. Вокруг неё расставил клумбы по дуге, а поздравление перенёс на фасад слева.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/spring-winter.png",
+            "alt": "Основа баннера с ёлкой на площади",
+            "altEn": "Base scene with a tree in the square"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-vk.png",
+            "alt": "Оформление для ВКонтакте с восьмёркой на площади",
+            "altEn": "VK cover with a sculptural eight in the square"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-campus.png",
+            "alt": "Версия для сайта с поздравлением на правом здании",
+            "altEn": "Website version with the greeting on the building to the right"
+          }
+        ]
+      }
+    ],
+    "archivePanorama": "/uploads/portfolio-2026/spring-newswide.png",
+    "archiveWide": [
+      "motion"
+    ]
+  },
+  {
     "id": "particles-and-orbits",
     "title": "Частицы и орбиты",
     "category": "motion",
@@ -6668,7 +6911,10 @@
         ]
       }
     ],
-    "archiveImage": "/uploads/portfolio-2026/feed-transport-2.png"
+    "archiveImage": "/uploads/portfolio-2026/feed-transport-2.png",
+    "archiveWide": [
+      "all"
+    ]
   },
   {
     "id": "social-motion-collection",
@@ -10483,7 +10729,11 @@
       }
     ],
     "archiveImage": "/uploads/social-motion/railway.jpg",
-    "archivePanorama": "/uploads/portfolio-2026/rail-platform-banner.png"
+    "archivePanorama": "/uploads/portfolio-2026/rail-platform-banner.png",
+    "archiveWide": [
+      "all",
+      "3d"
+    ]
   },
   {
     "id": "discount-finder",

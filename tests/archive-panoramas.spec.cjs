@@ -25,8 +25,11 @@ for(const [width,base] of [[390,''],[651,'/en'],[1280,'']]){
         }
         return {headers,rows:[...rows.values()]};
       });
-      const expected=width<=650?null:({all:'railway-scenes',print:'social-graphics','3d':'railway-scenes'})[category];
-      expect(info.headers).toEqual(expected?[{id:'work-'+expected,onSky:true}]:[]);
+      const headers={all:['social-graphics','railway-scenes'],motion:['spring-greetings'],'3d':['railway-scenes']};
+      const expected=width>650&&headers[category]||[];
+      expect(info.headers).toEqual(expected.map(id=>({id:'work-'+id,onSky:true})));
+      const source=page.locator('#work-spring-greetings source');
+      await expect(source).toHaveAttribute('media',category==='motion'?'(min-width:651px)':'not all');
       if(width>650)expect(info.rows.filter(n=>n===1)).toHaveLength(info.headers.length);
       else expect(info.rows.every(n=>n===1)).toBe(true);
     }
