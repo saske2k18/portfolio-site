@@ -20313,7 +20313,7 @@
     "date": "2024",
     "client": "Учебный проект · МИЭТ",
     "description": "Путь от книги с загадкой до ключа в трёхмерном квесте от первого лица.",
-    "coverImage": "/media/df905c832e13-encounter-11.webp",
+    "coverImage": "/media/270e2e126426-last-room.webp",
     "secondary": [
       "ui-ux"
     ],
@@ -20550,43 +20550,43 @@
         ]
       }
     ],
-    "coverWidth": 1664,
-    "coverHeight": 936,
+    "coverWidth": 1920,
+    "coverHeight": 1080,
     "coverVariants": [
       {
-        "url": "/media/df905c832e13-encounter-11-w480.webp",
+        "url": "/media/270e2e126426-last-room-w480.webp",
         "width": 480,
         "height": 270
       },
       {
-        "url": "/media/df905c832e13-encounter-11-w960.webp",
+        "url": "/media/270e2e126426-last-room-w960.webp",
         "width": 960,
         "height": 540
       },
       {
-        "url": "/media/df905c832e13-encounter-11-w1600.webp",
+        "url": "/media/270e2e126426-last-room-w1600.webp",
         "width": 1600,
         "height": 900
       }
     ],
-    "ogImage": "/media/df905c832e13-encounter-11-og.webp",
+    "ogImage": "/media/270e2e126426-last-room-og.webp",
     "imageMetadata": {
-      "/media/df905c832e13-encounter-11.webp": {
-        "width": 1664,
-        "height": 936,
+      "/media/270e2e126426-last-room.webp": {
+        "width": 1920,
+        "height": 1080,
         "variants": [
           {
-            "url": "/media/df905c832e13-encounter-11-w480.webp",
+            "url": "/media/270e2e126426-last-room-w480.webp",
             "width": 480,
             "height": 270
           },
           {
-            "url": "/media/df905c832e13-encounter-11-w960.webp",
+            "url": "/media/270e2e126426-last-room-w960.webp",
             "width": 960,
             "height": 540
           },
           {
-            "url": "/media/df905c832e13-encounter-11-w1600.webp",
+            "url": "/media/270e2e126426-last-room-w1600.webp",
             "width": 1600,
             "height": 900
           }
@@ -20870,19 +20870,19 @@
           }
         ]
       },
-      "/media/df905c832e13-encounter-11-w480.webp": {
+      "/media/270e2e126426-last-room-w480.webp": {
         "width": 480,
         "height": 270
       },
-      "/media/df905c832e13-encounter-11-w960.webp": {
+      "/media/270e2e126426-last-room-w960.webp": {
         "width": 960,
         "height": 540
       },
-      "/media/df905c832e13-encounter-11-w1600.webp": {
+      "/media/270e2e126426-last-room-w1600.webp": {
         "width": 1600,
         "height": 900
       },
-      "/media/df905c832e13-encounter-11-og.webp": {
+      "/media/270e2e126426-last-room-og.webp": {
         "width": 1200,
         "height": 630
       }
@@ -22355,7 +22355,7 @@
     "date": "2026",
     "client": "Собственный проект · Telegram",
     "description": "Как показать условия скидки до того, как человек скопирует код.",
-    "coverImage": "/media/15a3c849c5d5-coupon-mark.webp",
+    "coverImage": "/media/66517792d130-code-coupon.webp",
     "secondary": [
       "print"
     ],
@@ -22365,16 +22365,16 @@
         "title": "Promo Code Finder",
         "summary": "Showing the conditions of an offer before someone copies a code.",
         "context": "Personal project · Telegram",
-        "task": "A first-order discount is useless to a returning shopper. I put three questions before the list of codes. Which shop, how much and is this your first order?",
-        "role": "I designed the matching flow and store directory, developed the channel’s visual identity and built post templates. I used image generation for the avatar and banner.",
-        "result": "The project includes 21 store templates, the channel identity and the mini app interface. Screenshots show historical examples. The store determines the actual discount."
+        "task": "A shopper might copy a code and only find out at checkout that it’s for first orders. I put the eligibility questions before the list of codes in the mini app.",
+        "role": "I designed the matching flow around the shop, basket value and order type. I also built the directory and designed the channel identity.",
+        "result": "I made the mini app interface, the channel identity and 21 post templates. The screenshots show offers at the time of capture. The shop confirms the actual discount."
       },
       "title": "Поиск промокодов",
       "summary": "Как показать условия скидки до того, как человек скопирует код.",
       "context": "Собственный проект · Telegram",
-      "task": "Скидка на первый заказ бесполезна постоянному покупателю. В мини-приложении я поставил перед списком промокодов три вопроса. В каком магазине покупаете, на какую сумму и заказываете ли впервые?",
-      "role": "Я разработал интерфейс подбора и каталог магазинов, оформил канал и собрал шаблоны для публикаций. Для аватара и баннера использовал генерацию изображений.",
-      "result": "В проект вошли 21 шаблон для магазинов, оформление канала и интерфейс мини-приложения. На снимках остались примеры на момент записи. Итоговую скидку определяет магазин."
+      "task": "Покупатель может скопировать код и только на кассе узнать, что скидка для новых клиентов. В мини-приложении я вынес условия перед списком промокодов.",
+      "role": "Я спроектировал подбор по магазину, сумме и типу заказа, собрал каталог и оформил канал.",
+      "result": "Я собрал интерфейс мини-приложения, оформление канала и 21 шаблон для публикаций. Условия на снимках относятся к моменту записи. Скидку подтверждает магазин."
     },
     "blocks": [
       {
@@ -22592,37 +22592,68 @@
             "altEn": "Order results after a code has been copied"
           }
         ]
-      }
-    ],
-    "coverWidth": 1250,
-    "coverHeight": 1250,
-    "coverVariants": [
-      {
-        "url": "/media/15a3c849c5d5-coupon-mark-w480.webp",
-        "width": 480,
-        "height": 480
       },
       {
-        "url": "/media/15a3c849c5d5-coupon-mark-w960.webp",
-        "width": 960,
-        "height": 960
-      }
-    ],
-    "ogImage": "/media/15a3c849c5d5-coupon-mark-og.webp",
-    "imageMetadata": {
-      "/media/15a3c849c5d5-coupon-mark.webp": {
-        "width": 1250,
-        "height": 1250,
-        "variants": [
+        "type": "feature",
+        "title": "Что останется в кадре",
+        "text": "Я растянул купон на всю ширину обложки. Линии отрыва оставил по краям, а название и знак собрал в центре. При ширине 1546 пикселей название видно целиком. При 1280 рамка уже заходит на первую букву.",
+        "assets": [
           {
-            "url": "/media/15a3c849c5d5-coupon-mark-w480.webp",
-            "width": 480,
-            "height": 480
+            "src": "/media/0830d6ca287d-code-banner.webp",
+            "alt": "Обложка канала Promokod_sal с названием и знаком в центре",
+            "altEn": "Promokod_sal channel cover with the name and mark in the centre"
           },
           {
-            "url": "/media/15a3c849c5d5-coupon-mark-w960.webp",
+            "src": "/media/66517792d130-code-coupon.webp",
+            "alt": "Экран мини-приложения и стопка купонов. Визуализация в Blender",
+            "altEn": "The mini app screen and a stack of coupons. Blender visualisation"
+          }
+        ],
+        "en": {
+          "title": "What stays in frame",
+          "text": "I stretched the ticket across the cover, kept the perforations near the edges and grouped the name and mark in the centre. Both fit in a 1546 px crop. At 1280 px the first letter starts to disappear."
+        }
+      }
+    ],
+    "coverWidth": 2400,
+    "coverHeight": 1500,
+    "coverVariants": [
+      {
+        "url": "/media/66517792d130-code-coupon-w480.webp",
+        "width": 480,
+        "height": 300
+      },
+      {
+        "url": "/media/66517792d130-code-coupon-w960.webp",
+        "width": 960,
+        "height": 600
+      },
+      {
+        "url": "/media/66517792d130-code-coupon-w1600.webp",
+        "width": 1600,
+        "height": 1000
+      }
+    ],
+    "ogImage": "/media/66517792d130-code-coupon-og.webp",
+    "imageMetadata": {
+      "/media/66517792d130-code-coupon.webp": {
+        "width": 2400,
+        "height": 1500,
+        "variants": [
+          {
+            "url": "/media/66517792d130-code-coupon-w480.webp",
+            "width": 480,
+            "height": 300
+          },
+          {
+            "url": "/media/66517792d130-code-coupon-w960.webp",
             "width": 960,
-            "height": 960
+            "height": 600
+          },
+          {
+            "url": "/media/66517792d130-code-coupon-w1600.webp",
+            "width": 1600,
+            "height": 1000
           }
         ]
       },
@@ -22675,6 +22706,20 @@
         "width": 374,
         "height": 846,
         "variants": []
+      },
+      "/media/15a3c849c5d5-coupon-mark.webp": {
+        "width": 1250,
+        "height": 1250,
+        "variants": [
+          {
+            "url": "/media/15a3c849c5d5-coupon-mark-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/15a3c849c5d5-coupon-mark-w960.webp",
+            "width": 960
+          }
+        ]
       },
       "/media/bc529a7b15ab-promo.webp": {
         "width": 1536,
@@ -22994,15 +23039,37 @@
           }
         ]
       },
-      "/media/15a3c849c5d5-coupon-mark-w480.webp": {
+      "/media/0830d6ca287d-code-banner.webp": {
+        "width": 2400,
+        "height": 1350,
+        "variants": [
+          {
+            "url": "/media/0830d6ca287d-code-banner-w480.webp",
+            "width": 480
+          },
+          {
+            "url": "/media/0830d6ca287d-code-banner-w960.webp",
+            "width": 960
+          },
+          {
+            "url": "/media/0830d6ca287d-code-banner-w1600.webp",
+            "width": 1600
+          }
+        ]
+      },
+      "/media/66517792d130-code-coupon-w480.webp": {
         "width": 480,
-        "height": 480
+        "height": 300
       },
-      "/media/15a3c849c5d5-coupon-mark-w960.webp": {
+      "/media/66517792d130-code-coupon-w960.webp": {
         "width": 960,
-        "height": 960
+        "height": 600
       },
-      "/media/15a3c849c5d5-coupon-mark-og.webp": {
+      "/media/66517792d130-code-coupon-w1600.webp": {
+        "width": 1600,
+        "height": 1000
+      },
+      "/media/66517792d130-code-coupon-og.webp": {
         "width": 1200,
         "height": 630
       }

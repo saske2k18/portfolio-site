@@ -2,11 +2,15 @@
 .offers {--deep:#103c2d;--lime:#d8ef9a;--space:clamp(54px,7vw,125px);--gap:clamp(26px,4.4vw,82px);--out:calc(-1 * var(--margin))}
 .offers-head,.offers-example,.offer-id,.offers-posts,.offers-dark,.offers-copy {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:center}
 .offers-head,.offer-id,.offers-dark {margin-inline:var(--out);padding:var(--space) var(--margin);background:var(--deep);color:#fffefa;--type:#fffefa;--spot:var(--lime);--muted:#e0eade}
-.offers-head {grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);padding-block:clamp(52px,6.6vw,114px)}
-.offers-head h1 {font-size:clamp(58px,6.75vw,121px);font-weight:750;line-height:.96;letter-spacing:-.07em;margin:28px 0 34px}
+.offers-head {grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);padding-block:clamp(44px,5.6vw,100px)}
+.offers :is(.offers-example,.offer-window) {scroll-margin-top:68px}
+.offers .offer-try {display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-top:18px;border-bottom:1px solid;color:var(--lime)}
+.offer-try:hover {border-color:transparent}
+.offer-desk figcaption,.offer-window figcaption {margin-top:10px;font-size:14px;line-height:1.55;color:var(--muted)}
+.offer-desk figcaption {text-align:right}
+.offer-desk img {mask-image:linear-gradient(to right,transparent,#000 11%,#000 92%,transparent),linear-gradient(transparent,#000 6%,#000 93%,transparent);mask-composite:intersect}
+.offers-head h1 {font-size:clamp(42px,5.98vw,99px);font-weight:700;line-height:.96;letter-spacing:-.065em;margin:22px 0 30px}
 .offers .study-heading h2 {font-weight:650;letter-spacing:-.055em}
-.offer-icon img {display:block;width:100%;height:auto;clip-path:circle(49% at center)}
-.offer-icon {mask-image:radial-gradient(closest-side,#000 76%,transparent 100%)}
 .offers-example,.offers-posts,.offers-copy,.offers-app {padding-block:var(--space)}
 .offers-example {grid-template-columns:minmax(0,1fr) minmax(0,1.45fr)}
 .offers .offer-note {font-size:14px;color:var(--muted);max-width:45ch;margin-top:22px}
@@ -36,6 +40,20 @@
 .offer-sizes {display:flex;gap:clamp(12px,2vw,38px);align-items:end;margin-top:34px}
 .offer-sizes figure {display:grid;align-items:center;justify-items:center;gap:10px;font-size:13px;font-variant-numeric:tabular-nums}
 .offer-sizes img {display:block;width:var(--diameter);height:auto;aspect-ratio:1;border-radius:50%;box-shadow:0 0 0 1px #fff4}
+.offer-window {--ticket-width:1546;display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.26fr);gap:var(--gap);align-items:start;padding-block:var(--space);border-bottom:1px solid var(--line)}
+.offer-window-size,.offer-cuts {display:flex;align-items:center;justify-content:space-between;font-variant-numeric:tabular-nums}
+.offer-window-size {margin-top:30px;font-size:16px}
+.offer-window-size output {font-weight:600}
+.offer-window input {display:block;width:100%;height:44px;cursor:ew-resize;accent-color:var(--spot);margin:3px 0}
+.offer-cuts button {display:block;min-height:44px;font-size:15px;line-height:1.3;border-bottom:2px solid transparent}
+.offer-cuts button:hover,.offer-cuts [aria-pressed=true] {border-bottom-color:currentColor;color:var(--spot)}
+.offer-window .offer-note {font-size:16px;margin-top:16px;min-height:3.2em;text-wrap:pretty}
+.offer-id .offer-note {margin-top:16px}
+.offer-banner {position:relative;overflow:clip;isolation:isolate}
+.offer-banner .study-image:focus-visible {outline-offset:-6px;outline-color:var(--lime)}
+.offer-banner>span {position:absolute;pointer-events:none;top:calc(50800% / 1440);height:calc(42400% / 1440);width:calc(100% * var(--ticket-width) / 2560);left:50%;transform:translateX(-50%);box-shadow:0 0 0 1px #fff,0 0 0 200vmax #03191384}
+.offer-strip {position:relative;overflow:clip;aspect-ratio:var(--ticket-width)/424;margin-top:20px}
+.offer-strip img {display:block;position:absolute;top:50%;left:50%;width:calc(256000% / var(--ticket-width));max-width:none;height:auto;transform:translate(-50%,-50%)}
 .offers-posts {grid-template-columns:minmax(0,.88fr) minmax(0,1.8fr);align-items:start}
 .offer-template {display:grid;grid-template-columns:1fr;min-width:0;gap:22px}
 .offer-template .study-panels {grid-row:1;margin:0}
@@ -55,9 +73,10 @@
  .offers-head,.offer-id,.offers-posts,.offers-copy,.offers-app .study-heading {grid-template-columns:minmax(0,1fr)}
  .offers-copy .study-image:last-child {grid-area:auto}
  .offers-head h1 {font-size:clamp(40px,10.6vw,84px)}
- .offers-head {position:relative}
- .offers-head h1 {max-width:78%}
- .offer-icon {position:absolute;width:25%;right:3%;top:10%}
+ .offer-window {grid-template-columns:minmax(0,1fr);gap:22px}
+ .offer-window .offer-note {min-height:3.2em}
+ .offers-head .folio-brief {max-width:57ch}
+ .offer-desk figcaption {text-align:left}
  .offers-app .study-heading p {margin-top:16px}
 }
 @media(max-width:600px) {
@@ -66,7 +85,8 @@
  .offer-fields {mask:none}
  .offer-screens {grid-template-columns:1fr;justify-items:center}
  .offer-screens .study-image:last-child,.offers-dark>.study-image {width:min(86%,370px);justify-self:center}
- .offers-head h1 {font-size:clamp(33px,10vw,62px)}
- .offer-icon {width:23%;top:16%;right:1%}
+ .offers-head h1 {font-size:clamp(38px,12.25vw,64px)}
+ .offer-window-size {margin-top:20px}
+ .offer-strip {margin-top:12px}
  .offer-sizes img {max-width:30vw}
 }

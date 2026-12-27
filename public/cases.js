@@ -34,7 +34,7 @@ export function mountCase(root) {
   on(root,'play',e=>root.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()}),{capture:true});
   setDefaultCaptions(root);
   bindControls(root,on);
-  if(root.querySelector('[data-offer]'))bindOffer(root.querySelector('[data-offer]'),on,en);
+  if(root.querySelector('[data-offer]'))bindOffer(root,on,en);
   if(root.querySelector('.motion-page'))bindMotion(root,on,en);
   if(root.querySelector('.castle-route'))bindCastle(root,on,en);
   const disposeReader=root.querySelector('.vcat')?bindCatalog(root.querySelector('.vcat')):null;

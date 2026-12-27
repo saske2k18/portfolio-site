@@ -73,7 +73,8 @@ a {text-decoration:none}
 #work-ancient-gods .work-cover {background:#080808}
 #work-ancient-gods img,#work-discount-finder img {object-fit:contain}
 #work-discount-finder .work-cover {background:#103c2d}
-#work-discount-finder .work-cover img {object-fit:contain;mask-image:radial-gradient(ellipse 32% 58%,#000 68%,transparent 100%)}
+/* Keep the door and the engraved wheel in frame as the player approaches. */
+#work-castle-puzzle .work-cover img {scale:1.425;object-position:49% 50%}
 .work-label {margin-top:20px}
 .work-label h3 {font-size:clamp(24px,2.3vw,40px);font-weight:500;line-height:1.14;letter-spacing:-.045em}
 .work-tile p {margin-top:9px}

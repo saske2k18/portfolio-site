@@ -9697,7 +9697,7 @@
     "date": "2024",
     "client": "Учебный проект · МИЭТ",
     "description": "Путь от книги с загадкой до ключа в трёхмерном квесте от первого лица.",
-    "coverImage": "/uploads/portfolio-2026/encounter-11.png",
+    "coverImage": "/uploads/portfolio-2026/last-room.png",
     "secondary": [
       "ui-ux"
     ],
@@ -10742,7 +10742,7 @@
     "date": "2026",
     "client": "Собственный проект · Telegram",
     "description": "Как показать условия скидки до того, как человек скопирует код.",
-    "coverImage": "/uploads/portfolio-2026/coupon-mark.png",
+    "coverImage": "/uploads/portfolio-2026/code-coupon.png",
     "secondary": [
       "print"
     ],
@@ -10752,16 +10752,16 @@
         "title": "Promo Code Finder",
         "summary": "Showing the conditions of an offer before someone copies a code.",
         "context": "Personal project · Telegram",
-        "task": "A first-order discount is useless to a returning shopper. I put three questions before the list of codes. Which shop, how much and is this your first order?",
-        "role": "I designed the matching flow and store directory, developed the channel’s visual identity and built post templates. I used image generation for the avatar and banner.",
-        "result": "The project includes 21 store templates, the channel identity and the mini app interface. Screenshots show historical examples. The store determines the actual discount."
+        "task": "A shopper might copy a code and only find out at checkout that it’s for first orders. I put the eligibility questions before the list of codes in the mini app.",
+        "role": "I designed the matching flow around the shop, basket value and order type. I also built the directory and designed the channel identity.",
+        "result": "I made the mini app interface, the channel identity and 21 post templates. The screenshots show offers at the time of capture. The shop confirms the actual discount."
       },
       "title": "Поиск промокодов",
       "summary": "Как показать условия скидки до того, как человек скопирует код.",
       "context": "Собственный проект · Telegram",
-      "task": "Скидка на первый заказ бесполезна постоянному покупателю. В мини-приложении я поставил перед списком промокодов три вопроса. В каком магазине покупаете, на какую сумму и заказываете ли впервые?",
-      "role": "Я разработал интерфейс подбора и каталог магазинов, оформил канал и собрал шаблоны для публикаций. Для аватара и баннера использовал генерацию изображений.",
-      "result": "В проект вошли 21 шаблон для магазинов, оформление канала и интерфейс мини-приложения. На снимках остались примеры на момент записи. Итоговую скидку определяет магазин."
+      "task": "Покупатель может скопировать код и только на кассе узнать, что скидка для новых клиентов. В мини-приложении я вынес условия перед списком промокодов.",
+      "role": "Я спроектировал подбор по магазину, сумме и типу заказа, собрал каталог и оформил канал.",
+      "result": "Я собрал интерфейс мини-приложения, оформление канала и 21 шаблон для публикаций. Условия на снимках относятся к моменту записи. Скидку подтверждает магазин."
     },
     "blocks": [
       {
@@ -10979,6 +10979,27 @@
             "altEn": "Order results after a code has been copied"
           }
         ]
+      },
+      {
+        "type": "feature",
+        "title": "Что останется в кадре",
+        "text": "Я растянул купон на всю ширину обложки. Линии отрыва оставил по краям, а название и знак собрал в центре. При ширине 1546 пикселей название видно целиком. При 1280 рамка уже заходит на первую букву.",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/code-banner.jpg",
+            "alt": "Обложка канала Promokod_sal с названием и знаком в центре",
+            "altEn": "Promokod_sal channel cover with the name and mark in the centre"
+          },
+          {
+            "src": "/uploads/portfolio-2026/code-coupon.png",
+            "alt": "Экран мини-приложения и стопка купонов. Визуализация в Blender",
+            "altEn": "The mini app screen and a stack of coupons. Blender visualisation"
+          }
+        ],
+        "en": {
+          "title": "What stays in frame",
+          "text": "I stretched the ticket across the cover, kept the perforations near the edges and grouped the name and mark in the centre. Both fit in a 1546 px crop. At 1280 px the first letter starts to disappear."
+        }
       }
     ]
   },
