@@ -3,7 +3,9 @@ const {expect}=require('@playwright/test');
 // Check the picture a reader actually sees. A paused decoder may still be
 // showing the preceding frame even when its native currentTime is correct.
 module.exports=async function checkFilmStop(scope,n,stem,zoom=false){
-  const suffix=stem==='transit'&&n===115?'-transit-split.webp':'-still-'+stem+'-'+String(n).padStart(3,'0')+'.webp';
+  let suffix='-still-'+stem+'-'+String(n).padStart(3,'0')+'.webp';
+  if(stem==='transit'&&n===115)suffix='-transit-split.webp';
+  if(stem==='loco')suffix='-loco-stop-'+n+'.webp';
   const picture=scope.locator('.frame-still');
   const movie=scope.locator('video');
   const open=scope.locator('.frame-open');

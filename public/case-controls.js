@@ -589,6 +589,35 @@ function bindScrubPlayback(movie,play,scrub,on){
   update();
 }
 
+// Camera projection and two motion curves from the 117-frame Blender pass.
+// The video and the graph advance together, even between timeupdate events.
+function steamIndicator(stage){
+  const needle=stage.querySelector('.steam-needle');
+  const curves=[...stage.querySelectorAll('polyline')].map(curve=>curve.points);
+  const dots=needle.querySelectorAll('circle');
+  const wheel=stage.querySelector('[data-wheel]');
+  const [line,centre,rim]=wheel.querySelector('g').children;
+  const coordinates=wheel.dataset.wheel.split('|');
+  return frame=>{
+    const i=frame-1;
+    const x=curves[0].getItem(i).x;
+    needle.setAttribute('transform','translate('+x+',0)');
+    curves.forEach((curve,n)=>dots[n].setAttribute('cy',curve.getItem(i).y));
+    const point=coordinates[i];
+    wheel.style.visibility=point?'visible':'hidden';
+    if(!point)return;
+    const [cx,cy,px,py]=point.split(' ');
+    centre.setAttribute('cx',cx);
+    centre.setAttribute('cy',cy);
+    rim.setAttribute('cx',px);
+    rim.setAttribute('cy',py);
+    line.setAttribute('x1',cx);
+    line.setAttribute('y1',cy);
+    line.setAttribute('x2',px);
+    line.setAttribute('y2',py);
+  };
+}
+
 function bindFrameReaders(root,on) {
   for(const viewer of root.querySelectorAll('[data-frames]')){
     const movie=viewer.querySelector('video');
@@ -596,6 +625,8 @@ function bindFrameReaders(root,on) {
     const display=viewer.querySelector('[data-frame]');
     const fps=Number(viewer.dataset.fps);
     const count=Number(slider.max);
+    const steam=viewer.closest('.steam-demo');
+    const project=steam?steamIndicator(steam):null;
     const needle=viewer.querySelector('[data-needle]');
     const path=needle?viewer.querySelector('polyline').points:null;
     const position=bindPausedSeek(movie,on,fps);
@@ -637,6 +668,7 @@ function bindFrameReaders(root,on) {
         display.textContent=(Number(slider.value)-1)*Number(viewer.dataset.degrees)+'°';
         slider.setAttribute('aria-valuetext',display.textContent);
       }else display.textContent=slider.value.padStart(3,'0');
+      if(project)project(slider.valueAsNumber);
       if(viewer.hasAttribute('data-strip'))viewer.style.setProperty('--pos',((Number(slider.value)-1)/(count-1)*100)+'%');
       if(needle){
         const point=path.getItem(Number(slider.value)-1);
@@ -653,9 +685,23 @@ function bindFrameReaders(root,on) {
     on(slider,'input',()=>select(Number(slider.value)));
     for(const cue of viewer.querySelectorAll('[data-frame-to]'))on(cue,'click',()=>select(Number(cue.dataset.frameTo)));
     for(const step of viewer.querySelectorAll('[data-jump]'))on(step,'click',()=>select(Number(slider.value)+Number(step.dataset.jump)));
-    if(viewer.dataset.degrees||viewer.hasAttribute('data-strip'))show(slider.value);
+    if(project||viewer.dataset.degrees||viewer.hasAttribute('data-strip'))show(slider.value);
     const sync=()=>{if(position.active&&position.target===null&&!still&&!movie.seeking)show(1+Math.floor(movie.currentTime*fps+1e-4))};
-    on(movie,'timeupdate',sync);
+    if(project&&movie.requestVideoFrameCallback){
+      let next=null;
+      const paint=(_now,{mediaTime})=>{
+        next=null;
+        if(!movie.isConnected||movie.paused)return;
+        if(position.target===null&&!movie.seeking)show(1+Math.round(mediaTime*fps));
+        next=movie.requestVideoFrameCallback(paint);
+      };
+      on(movie,'playing',()=>{if(next===null)next=movie.requestVideoFrameCallback(paint)});
+      on(movie,'pause',()=>{
+        if(next!==null)movie.cancelVideoFrameCallback(next);
+        next=null;
+        sync();
+      });
+    }else on(movie,'timeupdate',sync);
     on(movie,'seeked',sync);
     on(movie,'ended',sync);
   }

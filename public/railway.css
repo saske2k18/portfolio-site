@@ -174,3 +174,83 @@
 @media(forced-colors:active){
  .platform-toggle input:checked+span {text-decoration:underline}
 }
+
+/* Steam Locomotive Day. The graph follows the camera pass on the right. */
+.rail-steam {padding-block:var(--space);scroll-margin-top:84px}
+.steam-demo {display:grid;grid-template-areas:"intro movie" "study movie";grid-template-columns:minmax(0,.9fr) minmax(0,1.08fr);align-items:start;gap:clamp(18px,2.4vw,36px) var(--gut)}
+.steam-demo>.study-heading {grid-area:intro}
+.steam-demo .study-heading h2 {max-width:15ch}
+.steam-screen {grid-area:movie}
+.steam-control {grid-area:study}
+.steam-screen .film-launch {background:#e5eff9;isolation:isolate}
+.steam-screen .film-launch video {aspect-ratio:57/46}
+.steam-screen .steam-wheel {display:none;pointer-events:none;position:absolute;inset:0;width:100%;height:100%;overflow:hidden}
+.steam-screen:has([data-wheel-mark]:checked) .steam-wheel {display:block}
+.steam-wheel g {stroke:#0f263c;stroke-width:9;fill:#ffd570;filter:drop-shadow(0 0 4px #fff)}
+.steam-wheel line {stroke:#ffe493;stroke-width:15}
+.steam-wheel circle:first-of-type {fill:white}
+.railway .steam-screen figcaption {margin:0;font:14px/1.3 var(--font-mono);font-variant-numeric:tabular-nums;gap:8px;align-items:center}
+.steam-switch,.steam-versions label {width:fit-content;min-height:44px;display:flex;align-items:center;gap:10px;font-size:clamp(16px,1.15vw,20px);line-height:1.35;cursor:pointer}
+.steam-switch {margin-top:12px}
+.steam-switch input,.steam-versions input {width:19px;height:19px;accent-color:var(--spot);cursor:pointer;flex:none}
+.steam-versions label:has(input:checked) {color:var(--spot)}
+.steam-versions label:hover,.steam-switch:hover {text-decoration:underline;text-underline-offset:4px}
+.steam-axis {display:flex;gap:4px clamp(15px,2vw,34px);flex-wrap:wrap;font-size:clamp(15px,1.14vw,20px);line-height:1.4}
+.steam-lift {color:#185378}
+.steam-ride {color:var(--spot)}
+.steam-axis span {display:flex;gap:8px;align-items:center}
+.steam-axis span:before {content:"";width:20px;border-top:3px solid currentColor}
+.steam-axis .steam-lift:before {border-top-style:dashed}
+.steam-plot {margin-top:14px}
+.steam-plot svg {display:block;width:100%;height:auto;overflow:visible}
+.steam-plot polyline {fill:none;stroke:currentColor;stroke-width:3}
+.steam-plot polyline.steam-lift {stroke-dasharray:6 5}
+.steam-grid {stroke:#c0cbd2;stroke-width:1}
+.steam-needle path {stroke:var(--type);stroke-width:1.5}
+.steam-needle circle {fill:currentColor;stroke:var(--sheet);stroke-width:1.5}
+.steam-needle .steam-lift {r:8px}
+.steam-plot>div {display:grid;grid-template-columns:calc(156 / 464 * 100% - 1.5ch) calc(160 / 464 * 100%) 1fr 3ch;justify-items:start;margin-top:3px;font:14px/1.4 var(--font-mono);color:var(--muted)}
+.steam-plot>div span:last-child {justify-self:end}
+.steam-motion p {margin-top:14px;max-width:52ch;color:var(--muted);font-size:clamp(15px,1.1vw,20px);line-height:1.5;text-wrap:pretty}
+.steam-stops {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:clamp(18px,2.1vw,38px)}
+.steam-stops button {display:flex;flex-direction:column;align-items:start;gap:6px;min-height:54px;padding:12px 0 8px;text-align:left;border-top:1px solid var(--line);font-size:clamp(16px,1.2vw,22px);line-height:1.2}
+.steam-stops span {font:14px/1.25 var(--font-mono)}
+.steam-stops button[aria-current] {border-top:2px solid currentColor;padding-top:11px}
+.steam-stops button:is(:hover,[aria-current]) {color:var(--spot)}
+.railway .steam-credit {margin-top:clamp(17px,2.4vw,36px);max-width:80ch;color:var(--muted);font-size:clamp(16px,1.16vw,20px);line-height:1.46;text-wrap:pretty}
+.steam-design {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.26fr);gap:var(--gut);margin-top:calc(.75 * var(--space));border-top:1px solid var(--line);padding-top:calc(.65 * var(--space))}
+.steam-post h3 {max-width:16ch;font-size:clamp(28px,2.7vw,52px);line-height:1.04;letter-spacing:-.04em}
+.steam-versions {display:flex;gap:0 clamp(16px,2vw,32px);flex-wrap:wrap;margin:15px 0}
+.steam-post:not(:has([value="type"]:checked)) figure:last-child,.steam-post:has([value="type"]:checked) figure:first-of-type {display:none}
+.steam-design figcaption {display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 0 11px;font-size:clamp(16px,1.15vw,20px)}
+.steam-design figcaption strong {font-weight:500;color:var(--type)}
+.steam-design figcaption span {font:14px var(--font-mono);white-space:nowrap}
+.steam-wide figure+figure {margin-top:clamp(28px,3vw,54px)}
+.steam-design figure p {font-size:clamp(16px,1.22vw,22px);line-height:1.46;margin-top:14px;text-wrap:pretty;max-width:56ch}
+@media (max-width:1030px){
+ .steam-demo {grid-template-areas:"intro intro" "study movie"}
+ .steam-demo>.study-heading {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.08fr);column-gap:var(--gut)}
+ .steam-demo .study-heading span {grid-column:1/-1}
+ .steam-demo .study-heading p {margin:0}
+}
+@media (max-width:780px){
+ .steam-demo,.steam-demo>.study-heading,.steam-design {grid-template-columns:minmax(0,1fr)}
+ .steam-demo {grid-template-areas:"intro" "movie" "study";gap:20px}
+ .steam-demo .study-heading p {margin-top:16px}
+ .steam-design {gap:30px}
+ .steam-post h3 {max-width:24ch}
+ .steam-wide figure+figure {margin-top:30px}
+}
+@media (max-width:450px){
+ .steam-axis {font-size:14px;column-gap:10px}
+ .steam-axis span {gap:6px}
+ .steam-axis span:before {width:14px}
+ .steam-stops {gap:7px}
+ .steam-stops button {font-size:15px}
+ .steam-versions {gap:0 13px}
+ .steam-versions label {font-size:15px;gap:6px}
+}
+@media (forced-colors:active){
+ .steam-stops button[aria-current] {outline:1px solid Highlight}
+ .steam-plot svg,.steam-wheel {forced-color-adjust:none}
+}

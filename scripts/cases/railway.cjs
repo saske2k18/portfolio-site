@@ -4,7 +4,7 @@ const frames=require('./frames.cjs');
 module.exports=function railway(ctx) {
   const {blocks,t,asset,label,intro,lang,p}=ctx;
   const {tabs,heading,enlarge,compare}=require('./controls.cjs')(ctx);
-  const [town,wide,station,card,transport,platform]=blocks;
+  const [town,wide,station,card,transport,platform,steam]=blocks;
   const [film,trio,city]=wide.assets;
   const [grey,colour,setup,side]=station.assets;
   const [landscape,portrait,layouts,train,final,study]=transport.assets;
@@ -68,5 +68,6 @@ module.exports=function railway(ctx) {
       </div>
       ${tabs(studies,({art})=>art,{name:transport.title,kind:'rail-layouts'})}
     </section>
+    ${require('./locomotive.cjs')(ctx,steam)}
   </article>`;
 };
