@@ -55,6 +55,17 @@ for(const [width,path] of [[1440,'/projects/railway-scenes/'],[390,'/en/projects
       await expect(frame).toHaveText(String(n).padStart(3,'0'));
       await expect.poll(()=>study.evaluate(v=>v.paused&&!v.seeking&&v.readyState>=2&&Math.min(180,1+Math.floor(v.currentTime*30000/1001+1e-4)))).toBe(n);
     };
+    const enlarge=root.locator('.rail-poster');
+    const exact=async n=>{
+      const still=group.locator('.frame-still');
+      const number=String(n).padStart(3,'0');
+      await expect(still).toBeVisible();
+      await expect(still).toHaveAttribute('src',n===142?/rail-four-pass\.webp$/:new RegExp('rail-cut-'+number+'\\.webp$'));
+      await expect(still).toHaveCSS('object-position',await study.evaluate(v=>getComputedStyle(v).objectPosition));
+      await expect(enlarge).toHaveAttribute('data-zoom',await still.getAttribute('src'));
+      await expect(enlarge.locator('[data-frame-link]')).toHaveText(number);
+    };
+    await expect(group.locator('.frame-still')).toHaveCount(0);
     await expect(frame).toHaveText('142');
     await expect(group.locator('video')).toHaveCount(1);
     await expect(study).toHaveAttribute('poster',/rail-four-pass/);
@@ -100,10 +111,16 @@ for(const [width,path] of [[1440,'/projects/railway-scenes/'],[390,'/en/projects
     await view.locator('[data-rail-crop]').press('Space');
     await expect(group).not.toHaveClass(/is-cropped/);
     await atFrame(95);
+    await exact(95);
+    await enlarge.click();
+    await expect(page.locator('.folio-lightbox img')).toHaveAttribute('src',/rail-cut-095\.webp$/);
+    await page.keyboard.press('Escape');
+    await expect(enlarge).toBeFocused();
     await expect(study).toHaveJSProperty('controls',false);
     const toggle=view.locator('.frame-scrub .film-start');
     await toggle.press('Enter');
     await expect.poll(()=>study.evaluate(v=>!v.paused&&v.controls&&v.currentTime>3.32)).toBe(true);
+    await expect(group.locator('.frame-still')).toHaveCount(0);
     await toggle.press('Space');
     await expect.poll(()=>study.evaluate(v=>v.paused&&!v.controls)).toBe(true);
     await expect(toggle).toBeFocused();
@@ -123,6 +140,7 @@ for(const [width,path] of [[1440,'/projects/railway-scenes/'],[390,'/en/projects
       for(const i of [1,2,0]){
         await tabs.nth(i).click();
         await atFrame(n);
+        await exact(n);
         expect(await study.evaluate(v=>v.currentTime)).toBeCloseTo(time,4);
       }
     }
@@ -137,3 +155,50 @@ for(const [width,path] of [[1440,'/projects/railway-scenes/'],[390,'/en/projects
     expect(errors).toEqual([]);
   });
 }
+
+test('A paused decoder can overshoot repeatedly without moving the chosen frame',async({page})=>{
+  await page.goto('/projects/railway-scenes/#moscow-railway');
+  const group=page.locator('.rail-layouts');
+  const movie=group.locator('video');
+  const track=group.getByRole('slider');
+  // Simulate the late timestamp from a busy decoder. The real file and
+  // timestamp are checked separately in the three layout tests above.
+  await movie.evaluate(el=>{
+    const fps=30000/1001;
+    let time=0;
+    el.attempts=[];
+    el.late=3;
+    Object.defineProperties(el,{
+      readyState:{get:()=>4},
+      duration:{get:()=>180/fps},
+      currentTime:{
+        get:()=>time,
+        set:t=>{
+          el.attempts.push(1+Math.floor(t*fps));
+          time=t+(el.late>0?1/fps:0);
+          el.late--;
+          queueMicrotask(()=>el.dispatchEvent(new Event('seeked')));
+        }
+      }
+    });
+  });
+  await track.fill('61');
+  await expect.poll(()=>movie.evaluate(v=>v.attempts.length)).toBe(4);
+  await expect(track).toHaveValue('61');
+  await expect(group.locator('[data-frame]')).toHaveText('061');
+  // Issue two gestures in the same event loop turn. A pending correction
+  // for the first one must not land after the second one.
+  await page.clock.install();
+  await group.evaluate(async root=>{
+    root.querySelector('video').late=1;
+    const input=root.querySelector('input');
+    for(const frame of [37,125]){
+      input.value=frame;
+      input.dispatchEvent(new Event('input'));
+      await Promise.resolve();
+    }
+  });
+  await page.clock.fastForward(1000);
+  await expect(track).toHaveValue('125');
+  expect(await movie.evaluate(v=>v.attempts)).toEqual([61,61,61,61,37,125]);
+});

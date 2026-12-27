@@ -61,11 +61,11 @@
 .rail-layouts .study-choices {gap:0 clamp(12px,1.35vw,25px)}
 .rail-layouts .film-launch {aspect-ratio:1350/736}
 .rail-layouts video {scroll-margin-top:80px}
-.rail-layouts .film-launch video:not(:fullscreen) {width:100%;height:100%;object-fit:cover;object-position:50% 0}
-.rail-layouts:has([data-choice="1"][aria-pressed=true]) video:not(:fullscreen) {object-position:50% 100%}
+.rail-layouts .film-launch :is(video:not(:fullscreen),.frame-still) {width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.rail-layouts:has([data-choice="1"][aria-pressed=true]) :is(video:not(:fullscreen),.frame-still) {object-position:50% 100%}
 .rail-layouts:has([data-choice="2"][aria-pressed=true]) .film-launch {aspect-ratio:1350/1472}
 .rail-layouts:has([data-choice="2"][aria-pressed=true]) .film-launch::before {content:"";position:absolute;inset:50% 0 auto;border-top:1px solid #fff;pointer-events:none}
-.rail-poster {display:block;text-align:left;color:var(--spot);font-size:16px;min-height:44px;text-decoration:underline;text-underline-offset:4px;margin-top:12px}
+.rail-poster {font-variant-numeric:tabular-nums;display:block;text-align:left;color:var(--spot);font-size:16px;min-height:44px;text-decoration:underline;text-underline-offset:4px;margin-top:12px}
 .rail-poster:hover {color:var(--type)}
 .rail-last .rail-related {margin:0}
 .rail-holds {display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(8px,1.5vw,25px);background:white;padding-top:9px}

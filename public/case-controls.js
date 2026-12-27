@@ -666,20 +666,27 @@ function bindFrameReaders(root,on) {
     const needle=viewer.querySelector('[data-needle]');
     const path=needle?viewer.querySelector('polyline').points:null;
     const paired=viewer.closest('.rail-layouts');
-    const position=bindPausedSeek(movie,on,fps,paired ? .5 : undefined);
+    const sequence=paired?.querySelector('[data-rail-frames]').dataset.railFrames.split(' ');
+    const poster=paired?.closest('.rail-last').querySelector('.rail-poster');
+    const posterNumber=poster?.querySelector('[data-frame-link]');
+    const posterAlt=poster?.dataset.alt;
+    const position=bindPausedSeek(movie,on,fps,paired ? .27 : undefined);
     // Some video decoders keep the previous picture when seeking close to
     // zero. Use the actual frame exported from this cut for editorial stops.
     // Only the requested still is fetched, and playback stays on the video.
     const stills=viewer.dataset.stills?JSON.parse(viewer.dataset.stills):null;
     const enlarge=viewer.querySelector('.frame-open');
     const label=viewer.querySelector('[data-frame-name]');
-    let still;
-    const hold=url=>{
+    let still,fetchTimer;
+    const hold=(url,delay=0)=>{
+      clearTimeout(fetchTimer);
       still?.remove();
       still=null;
-      label.hidden=false;
-      enlarge.hidden=true;
-      delete enlarge.dataset.zoom;
+      if(enlarge){
+        label.hidden=false;
+        enlarge.hidden=true;
+        delete enlarge.dataset.zoom;
+      }
       if(!url)return;
       const img=new Image();
       img.className='frame-still';
@@ -688,6 +695,7 @@ function bindFrameReaders(root,on) {
       img.onload=()=>{
         if(img!==still)return;
         img.hidden=false;
+        if(!enlarge)return;
         label.hidden=true;
         enlarge.hidden=false;
         enlarge.dataset.zoom=url;
@@ -695,16 +703,28 @@ function bindFrameReaders(root,on) {
       };
       img.onerror=()=>{if(still===img)hold()};
       still=img;
-      movie.after(img);
-      img.src=url;
+      // While dragging, the native preview follows the pointer. Only fetch
+      // the full-resolution comparison once the reader stops on a frame.
+      const load=()=>{
+        if(img!==still||!movie.isConnected)return;
+        movie.after(img);
+        img.src=url;
+      };
+      if(delay)fetchTimer=setTimeout(load,delay);
+      else load();
     };
-    if(stills)on(movie,'play',()=>hold());
+    if(stills||sequence)on(movie,'play',()=>hold());
     const show=index=>{
       slider.value=String(Math.max(1,Math.min(index,count)));
       if(viewer.dataset.degrees){
         display.textContent=(Number(slider.value)-1)*Number(viewer.dataset.degrees)+'°';
         slider.setAttribute('aria-valuetext',display.textContent);
       }else display.textContent=slider.value.padStart(3,'0');
+      if(poster){
+        poster.dataset.zoom=sequence[slider.valueAsNumber-1];
+        poster.dataset.alt=posterAlt+' · '+display.textContent+' / '+count;
+        posterNumber.textContent=display.textContent;
+      }
       if(project)project(slider.valueAsNumber);
       if(viewer.hasAttribute('data-strip'))viewer.style.setProperty('--pos',((Number(slider.value)-1)/(count-1)*100)+'%');
       if(needle){
@@ -717,12 +737,13 @@ function bindFrameReaders(root,on) {
     const select=index=>{
       show(index);
       if(stills)hold(stills[slider.value]);
+      else if(sequence)hold(sequence[slider.valueAsNumber-1],110);
       position.move((slider.valueAsNumber-.5)/fps);
     };
     on(slider,'input',()=>select(Number(slider.value)));
     for(const cue of viewer.querySelectorAll('[data-frame-to]'))on(cue,'click',()=>select(Number(cue.dataset.frameTo)));
     for(const step of viewer.querySelectorAll('[data-jump]'))on(step,'click',()=>select(Number(slider.value)+Number(step.dataset.jump)));
-    if(project||viewer.dataset.degrees||viewer.hasAttribute('data-strip'))show(slider.value);
+    if(project||sequence||viewer.dataset.degrees||viewer.hasAttribute('data-strip'))show(slider.value);
     const sync=()=>{if(position.active&&position.target===null&&!still&&!movie.seeking)show(1+Math.floor(movie.currentTime*fps+1e-4))};
     let presented=null;
     if(paired){
@@ -738,6 +759,7 @@ function bindFrameReaders(root,on) {
         presented=null;
         running=false;
       };
+      on(poster,'click',()=>{movie.pause();pin()});
       on(paired,'selection',()=>{movie.pause();pin()});
       on(movie,'pause',pin);
       on(movie,'seeking',()=>{presented=null});
