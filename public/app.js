@@ -31,6 +31,11 @@ function show(dialog, opener){
   dialog.scrollTop=0;
   dialog.querySelector('[data-close]')?.focus({preventScroll:true});
 }
+// The sticky title also has an opener, but off-screen titles are inert.
+// A shared project link should always lead back to the real cover.
+function coverLink(id) {
+  return document.getElementById('work-' + id)?.querySelector(':scope > a[data-open]');
+}
 function hide(dialog) {
   pending?.abort();
   dispose?.();
@@ -39,16 +44,21 @@ function hide(dialog) {
   dialog.close();
   if(dialog===project)body.replaceChildren();
   for(const el of [document.documentElement,document.body])el.classList.remove('modal-open');
-  const returnTo=trigger?.getClientRects().length ? trigger : (toggle.offsetWidth?toggle:q('.logo'));
-  if (dialog === project && returnPosition) {
-    // WebKit can scroll to the old fragment even when the image that opened
-    // this case is several rows further down the grid.
-    if (returnPosition.width === innerWidth) {
+  let returnTo = trigger;
+  if (dialog === project) {
+    // After Back, WebKit can scroll to #archive instead of the selected row.
+    // A pasted link has no previous position. Resizing can also move the
+    // opener into a hidden desktop or mobile layout.
+    if (returnPosition?.width === innerWidth && returnPosition.height === innerHeight) {
       window.scrollTo({top: returnPosition.y, behavior: 'instant'});
     } else {
+      returnTo = coverLink(trigger.dataset.open);
       returnTo?.scrollIntoView({block: 'center', behavior: 'instant'});
     }
     returnPosition = null;
+  }
+  if (!returnTo?.getClientRects().length || returnTo.closest('[inert]')) {
+    returnTo = toggle.offsetWidth ? toggle : q('.logo');
   }
   returnTo?.focus({preventScroll:true});
   update();
@@ -123,7 +133,7 @@ async function open(anchor, push) {
     const [module]=await Promise.all([import('./cases.js'),loadStyle(doc.querySelector('link[rel=stylesheet]').href,signal)]);
     if(signal.aborted)return;
     if (push) {
-      const position = {y: scrollY, width: innerWidth};
+      const position = {y: scrollY, width: innerWidth, height: innerHeight};
       history.pushState({portfolioDialog:true, position}, '', '#project/' + anchor.dataset.open);
     }
     returnPosition = history.state?.portfolioDialog ? history.state.position : null;
@@ -136,12 +146,16 @@ async function open(anchor, push) {
 }
 function hashChanged(){
   goingBack = false;
-  let id;
-  try{id=decodeURIComponent(location.hash.match(/^#project\/([^/]+)(?:\/[\w-]+)?$/)?.[1]||'')}catch{return}
-  const link=[...q('#portfolio-grid').querySelectorAll('[data-open]')].find(a=>a.dataset.open===id&&a.getClientRects().length)||
-    [...q('#portfolio-grid').querySelectorAll('[data-open]')].find(a=>a.dataset.open===id);
+  const match=location.hash.match(/^#project\/([^/]+)(?:\/([\w-]+))?$/);
+  let link;
+  try { if (match) link = coverLink(decodeURIComponent(match[1])); } catch {}
   if(!link){if(project.open)hide(project);pending?.abort();return}
-  if(!link.hasAttribute('data-dialog-link')){location.replace(link.href);return}
+  if (!link.hasAttribute('data-dialog-link') || link.closest('[hidden]')) {
+    const url = new URL(link.href);
+    if (match[2]) url.hash = match[2];
+    location.replace(url.href);
+    return;
+  }
   if(project.open)hide(project);
   open(link,false);
 }
