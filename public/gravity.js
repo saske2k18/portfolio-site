@@ -1,12 +1,10 @@
-// Draw each profile from the back to the front. The data are a sparse sample
-// of the project's greyscale height map. Only the vertical scale is adjustable.
-export function bindGravity(root,on) {
+// Draw profiles sampled from the original terrain as the image enters the page.
+export function bindGravity(root,on){
   for(const canvas of root.querySelectorAll('[data-terrain]')){
     const context=canvas.getContext('2d');
-    const height=canvas.parentElement.querySelector('input');
+    if(!context)continue;
     const rows=JSON.parse(canvas.dataset.terrain).map(row=>Array.from(row,c=>c.charCodeAt(0)-63));
-    const paint=()=>{
-      const gain=Number(height.value)/100;
+    const paint=gain=>{
       context.clearRect(0,0,canvas.width,canvas.height);
       context.lineJoin='round';
       context.lineWidth=1.65;
@@ -29,15 +27,22 @@ export function bindGravity(root,on) {
         context.fill();
       }
     };
-    on(height,'input',paint);
-    paint();
-  }
-  for(const button of root.querySelectorAll('[data-align-pair]')){
-    on(button,'click',()=>{
-      for(const range of button.closest('.orbit-pair').querySelectorAll('[data-frames] input')){
-        range.value=button.dataset.alignPair;
-        range.dispatchEvent(new Event('input'));
-      }
-    });
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+    paint(.8);
+    if(reduced.matches||!('IntersectionObserver' in window))continue;
+    const observer=new IntersectionObserver(([entry])=>{
+      if(!entry.isIntersecting)return;
+      observer.disconnect();
+      const start=performance.now();
+      const rise=time=>{
+        if(!canvas.isConnected)return;
+        const phase=reduced.matches?1:Math.max(0,Math.min(1,(time-start)/1100));
+        paint(.8*(1-Math.pow(1-phase,3)));
+        if(phase<1)requestAnimationFrame(rise);
+      };
+      requestAnimationFrame(rise);
+    },{threshold:.18});
+    observer.observe(canvas);
+    on(root,'case:dispose',()=>observer.disconnect());
   }
 }

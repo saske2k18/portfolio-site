@@ -5,7 +5,7 @@ body {margin:0;background:#f7f7f2;color:var(--ink);font:17px/1.5 Arial,Helvetica
 button,a {font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
 a {text-decoration:none}
 button {border:1px solid currentColor;background:transparent;min-height:44px;border-radius:26px;padding:8px 20px;white-space:nowrap}
-a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid currentColor;outline-offset:4px}
+a:focus-visible,button:focus-visible {outline:3px solid currentColor;outline-offset:4px}
 figure,p,h1,h2,h3 {margin:0}
 img,video {display:block;width:100%;height:auto}
 [hidden] {display:none!important}
@@ -13,7 +13,7 @@ nav,nav div,footer>div,.hero-caption,.watch-playback {display:flex;align-items:c
 nav {padding:12px var(--gutter);font-size:15px;border-bottom:1px solid #ccd0c7}
 nav a,footer div a {display:inline-flex;align-items:center;min-height:44px}
 nav span {color:var(--sage)}
-nav a:hover,footer div a:hover,summary:hover {text-decoration:underline;text-underline-offset:5px}
+nav a:hover,footer div a:hover {text-decoration:underline;text-underline-offset:5px}
 .pad {padding:clamp(64px,6.5vw,112px) var(--gutter)}
 .eyebrow {font-size:15px;line-height:1.5;margin-bottom:24px;color:var(--sage)}
 h1,h2,h3 {font-weight:500;line-height:1.04;letter-spacing:-.05em;text-wrap:balance}
@@ -51,20 +51,17 @@ figcaption b {display:block;font-size:22px;font-weight:500;letter-spacing:-.025e
 .hero-caption button,.watch-playback button {font-size:15px}
 .library {grid-template-columns:1fr 1.17fr}
 .two-screens {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,40px)}
-.two-screens figure,.scenario>figure,.results img {justify-self:center;width:100%;max-width:min(100%,32svh);text-align:center}
+.two-screens figure,.scenario-views figure,.results img {justify-self:center;width:100%;max-width:min(100%,32svh);text-align:center}
 .two-screens img,.scenario img,.results img {border-radius:min(2.5vw,34px);outline:1px solid #1e332612}
 .scenario {grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);background-color:#e0e6da}
-.scenario>figure {max-width:min(100%,40svh,440px)}
+.scenario-views figure {max-width:min(100%,40svh,440px)}
 .logic {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;list-style:none;margin:34px 0 0}
 .logic li {display:flex;flex-direction:column;gap:6px;position:relative;border-top:1px solid var(--rule);padding:16px 16px 16px 0}
 .logic li:first-child,.logic li:nth-child(2) {grid-column:span 2}
 .logic li:last-child {padding-left:24px;border-left:1px solid var(--rule)}
 .logic span {font-size:15px;color:var(--sage)}
 .logic strong {font-weight:500;line-height:1.3;font-size:clamp(20px,1.6vw,27px);letter-spacing:-.018em}
-summary {cursor:pointer;padding-block:16px;border-top:1px solid var(--rule)}
-details>div {display:flex;align-items:center;gap:24px}
-details img {width:44%;border-radius:16px}
-details p {font-size:17px}
+.scenario-views {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,34px)}
 .test {padding-bottom:0}
 .test-choices {display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
 .test-choices button[aria-pressed=true] {background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -126,7 +123,8 @@ footer>div a:last-child {text-align:right}
   .device-canvas {height:clamp(370px,65svh,620px)}
   .two-screens figure {max-width:270px}
   .two-screens img {border-radius:6% / 3%}
-  .scenario figure {order:2;max-width:min(86%,335px)}
+  .scenario-views {order:2}
+  .scenario figure {max-width:320px}
   .scenario img,.results img {border-radius:22px}
   .logic {margin-top:24px}
   .logic li:last-child {padding-left:14px}
@@ -146,7 +144,6 @@ footer>div a:last-child {text-align:right}
   .watch-stage .device-canvas {height:clamp(330px,52svh,550px)}
   .watch-caption .screen-status {margin-top:24px}
   .watch-caption h3 {min-height:2.08em}
-  details>div {gap:14px}
   .test-choices {gap:8px}
   .test-choices button {padding-inline:16px}
   footer>div {margin-top:36px;font-size:15px}
@@ -166,3 +163,69 @@ footer>div a:last-child {text-align:right}
 .recognition li+li {margin-top:10px}
 .recognition a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px;margin-top:12px}
 @media(max-width:820px) {.recognition {grid-template-columns:1fr}}
+
+/* Desktop reading height */
+/* Keep each explanation beside the screens it describes. Only the opening shares space with the navigation. */
+@media(min-width:960px) {
+  :root {
+    --unit:min(1vw,1.66svh);
+    --gutter:max(calc(5.7 * var(--unit)),(100% - min(1500px,180svh))/2);
+    --gap:clamp(32px,calc(5.5 * var(--unit)),108px);
+    --nav-height:69px;
+  }
+  .pad {padding-block:5.5svh}
+  :is(.library,.scenario,.modes,.device,.watch-section) {min-height:min(100svh,1100px);align-content:center}
+  .watch-section {display:grid}
+  .eyebrow {margin-bottom:2.4svh}
+  h1 {font-size:clamp(53px,calc(7 * var(--unit)),124px)}
+  h2 {font-size:clamp(37px,calc(4.2 * var(--unit)),68px)}
+  h3 {font-size:clamp(27px,calc(2.4 * var(--unit)),40px)}
+  p,.hero-about p {font-size:clamp(17px,calc(1.48 * var(--unit)),24px);margin-top:2.5svh;line-height:1.45}
+  .hero {min-height:calc(100svh - var(--nav-height));padding-block:4svh}
+  .hero-about {padding:0}
+  .hero-about .role {font-size:clamp(16px,calc(1.25 * var(--unit)),20px)}
+  .try {margin-top:3svh;font-size:clamp(16px,calc(1.23 * var(--unit)),20px)}
+  .hero-caption {margin-top:1.4svh}
+  .hero .device-canvas {height:clamp(280px,calc(88svh - var(--nav-height) - 65px),825px)}
+  .watch-stage .device-canvas {height:min(78svh,780px)}
+  .library,.scenario {grid-template-columns:1fr 1.08fr}
+  .scenario-views {gap:calc(2 * var(--unit))}
+  .scenario-views figure {max-width:min(100%,36svh,440px)}
+  .scenario img,.two-screens img,.results img {border-radius:min(3.6svh,32px)}
+  .logic {margin-top:3svh}
+  .logic li {padding-block:2svh}
+  .logic li:first-child,.logic li:nth-child(2) {grid-column:auto}
+  .logic li:nth-child(2) {padding-left:24px;border-left:1px solid var(--rule)}
+  .logic strong {font-size:clamp(19px,calc(1.55 * var(--unit)),26px)}
+  .results figure {grid-template-columns:1.2fr 1fr}
+  .results img {max-width:min(100%,38svh,426px)}
+  .test {padding-bottom:0}
+  .walkthrough video {max-width:139svh;aspect-ratio:16/9;margin:auto}
+  .walkthrough figcaption {text-align:center}
+  .modes {display:grid;grid-template-columns:1fr 2.3fr;gap:calc(3.66 * var(--unit));align-items:center}
+  .modes .section-head {display:block;margin:0}
+  .modes p {margin-top:2.5svh}
+  .phone-line {gap:calc(2.2 * var(--unit))}
+  .phone-line figcaption {margin:0 0 2.5svh;line-height:1.32}
+  .phone-line .phone {width:min(100%,31svh,389px)}
+  .device-whole .phone {width:min(100%,38svh,460px)}
+  .device {grid-template-columns:1fr 1.24fr}
+  .crop {max-width:74svh;margin-top:3svh}
+  .key {font-size:clamp(16px,calc(1.2 * var(--unit)),20px)}
+  .watch-caption .screen-status {margin-top:4svh}
+  .watch-caption h3 {margin-top:2.4svh}
+  .watch-playback {margin-top:3svh}
+  #watch-description {min-height:4.4em}
+}
+@media(min-width:960px) and (max-height:720px) {
+  :root {--nav-height:57px}
+  nav {padding-block:6px}
+  .try {padding-block:10px}
+  .hero-about .role,#isolation {margin-top:2svh}
+  .hero-about .eyebrow {margin-bottom:1.8svh}
+  #isolation {max-width:58ch;line-height:1.35}
+  .phone-line figcaption {font-size:15px}
+  .phone-line figcaption b {font-size:20px}
+  .crop {max-width:63svh}
+  .walkthrough video {max-width:132svh}
+}

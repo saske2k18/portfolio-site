@@ -6,6 +6,7 @@ module.exports=function broadcast(ctx) {
   const {t,blocks,e,p,title,label,image}=ctx;
   const {heading,enlarge,tabs}=controls(ctx);
   const [id,sign,air,ball,antenna,live,guide,glass]=blocks;
+  id.assets[0]={...id.assets[0],src:id.cues.at(-1).src};
   const [names,next,limits,...weights]=air.assets;
   const parts=[t('Ведущая','Presenter'),t('Далее в эфире','Up next'),t('Возраст','Age rating')];
   const uses=[
@@ -30,14 +31,16 @@ module.exports=function broadcast(ctx) {
   },{kind:'otr-inputs',name:controlRoom});
   const footage=live.assets.map((a,i)=>({name:[t('Матч','Match'),t('Прогноз погоды','Forecast')][i],a}));
   return `<article class="otr">
-    <header class="otr-intro">
-      <div><p class="story-label">${esc(e.context)} · ${esc(p.date)}</p><h1>${title}</h1></div>
-      <div class="folio-brief"><p>${esc(e.task)}</p><p>${esc(e.role)}</p></div>
-    </header>
-    <section class="otr-room" aria-label="${t('Эфирная аппаратная','Production control room')}">
-      <div class="otr-wall" aria-hidden="true">${image({src:p.studio,alt:'',altEn:''},true,'(max-width:860px) 185vw, 100vw')}</div>
-      ${studio}
-    </section>
+    <div class="folio-opening">
+      <header class="otr-intro">
+        <div><p class="story-label">${esc(e.context)} · ${esc(p.date)}</p><h1>${title}</h1></div>
+        <div class="folio-brief"><p>${esc(e.task)}</p><p>${esc(e.role)}</p></div>
+      </header>
+      <section class="otr-room" aria-label="${t('Эфирная аппаратная','Production control room')}">
+        <div class="otr-wall" aria-hidden="true">${image({src:p.studio,alt:'',altEn:''},true,'(max-width:860px) 185vw, 100vw')}</div>
+        ${studio}
+      </section>
+    </div>
     <section class="otr-section otr-symbol">
       ${heading(sign)}
       <div class="otr-logos">${sign.assets.map(a=>`<figure>${enlarge(a)}<figcaption>${esc(label(a))}</figcaption></figure>`).join('')}</div>

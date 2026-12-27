@@ -8,6 +8,15 @@ const publicDir = path.join(__dirname, 'public');
 
 app.disable('x-powered-by');
 app.use(compression());
+const aliases = require('./src/project-aliases.json');
+for (const lang of ['/', '/en/']) {
+  for (const [slug, parent] of Object.entries(aliases)) {
+    const route = `${lang}projects/${slug}`;
+    app.get([route,route+'/index.html'], (_request,response) => {
+      response.redirect(308, `${lang}projects/${parent}/#${slug}`);
+    });
+  }
+}
 app.use(express.static(publicDir, {
   etag: true,
   maxAge: process.env.NODE_ENV === 'production' ? '1h' : 0,

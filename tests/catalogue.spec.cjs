@@ -23,13 +23,11 @@ for(const [width,path] of [[1440,'/projects/'+slug+'/'],[390,'/en/#project/'+slu
       await key.click();
       await expect(read('field')).toHaveAttribute('data-field',await key.getAttribute('data-field-key'));
     }
-    const sw=root.getByRole('switch');
-    await sw.check();
-    await expect(root.locator('.vcat-rhythm .vcat-flat')).toHaveCount(3);
-    const lines=()=>root.locator('.vcat-rhythm .vcat-flat').evaluateAll(list=>list.map(b=>getComputedStyle(b,'::after').borderLeftStyle));
-    expect(await lines()).toEqual(['dashed','dashed','dashed']);
-    await sw.press('Space');
-    expect(await lines()).toEqual(['none','none','none']);
+    const guides=root.locator('.vcat-rhythm .vcat-flat');
+    await expect(guides).toHaveCount(3);
+    await expect(root.getByRole('switch')).toHaveCount(0);
+    // The fold mark belongs on one annotated example. Two remain clean.
+    expect(await guides.evaluateAll(list=>list.map(b=>getComputedStyle(b,'::after').borderLeftStyle))).toEqual(['dashed','none','none']);
     const dialog=root.locator('dialog');
     await read('scene').first().click();
     await expect(dialog).toBeVisible();

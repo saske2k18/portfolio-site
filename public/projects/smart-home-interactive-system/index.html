@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Умный дом","description":"Как собрать сценарий отопления и проверить обе ветки, пока устройства отключены.","url":"https://shcherbinin.vercel.app/projects/smart-home-interactive-system/","image":"https://shcherbinin.vercel.app/media/32a4b2d6e796-logic-og.webp","inLanguage":"ru","creator":{"@type":"Person","@id":"https://shcherbinin.vercel.app/#person","name":"Даниил Щербинин","url":"https://shcherbinin.vercel.app/","sameAs":["https://t.me/Saske_2k18"],"jobTitle":"Мультимедийный дизайнер и арт-директор"},"genre":"Интерфейсы"}</script>
-<link rel="stylesheet" href="/projects/smart-home-interactive-system/concept.css?v=71085c72eda9">
+<link rel="stylesheet" href="/projects/smart-home-interactive-system/concept.css?v=105ab807362c">
 <noscript><style>.device-fallback{opacity:1}.loading,#motion,#watch-motion,.test-choices{display:none}</style></noscript>
 </head>
 <body>
@@ -60,19 +60,19 @@
   </div>
  </section>
  <section id="scenario" class="scenario pad">
-  <figure><img src="/media/106ba2cad411-demo-02-editor.webp" width="579" height="1206" loading="lazy" alt="В нодовом редакторе блок температуры делит схему на две ветки"><figcaption>«Я вернулся» · декабрь 2026</figcaption></figure>
+  <div class="scenario-views">
+    <figure><img src="/media/106ba2cad411-demo-02-editor.webp" width="579" height="1206" loading="lazy" alt="В нодовом редакторе блок температуры делит схему на две ветки"><figcaption>Сценарий «Я вернулся»</figcaption></figure>
+    <figure><img src="/media/abe24a239aa8-demo-03-parameter.webp" width="579" height="1206" loading="lazy" alt="Панель настройки блока со значением 24"><figcaption>Температура пола · 24 °C</figcaption></figure>
+  </div>
   <div>
    <h2>Когда включать отопление</h2>
-   <p>Фраза «Я вернулся» запускает проверку. Дальше всё зависит от температуры в квартире. В нодовом редакторе я развёл ответы «Да» и «Нет» по разным выходам одного блока. По линии от условия легко проследить, какие команды уйдут на каждое устройство.</p>
+   <p>Фраза «Я вернулся» запускает проверку. От блока температуры в редакторе идут две линии. По ним видно, когда включится обогрев. Если нажать на блок тёплого пола, поверх схемы откроется настройка температуры.</p>
    <ol class="logic">
     <li><span>Событие</span><strong>«Я вернулся»</strong></li>
-    <li><span>Условие</span><strong>Температура ниже 20 °C?</strong></li>
-    <li><span>Да</span><strong>Тёплый пол 24 °C и отопление 22 °C</strong></li>
+    <li><span>Условие</span><strong>Температура ниже 20 °C?</strong></li>
+    <li><span>Да</span><strong>Тёплый пол 24 °C и отопление 22 °C</strong></li>
     <li><span>Нет</span><strong>В тесте нет команд</strong></li>
    </ol>
-   <details><summary>Как изменить температуру пола</summary>
-    <div><img src="/media/abe24a239aa8-demo-03-parameter.webp" width="579" height="1206" loading="lazy" alt="Панель настройки блока со значением 24"><p>Касание блока открывает его параметры поверх схемы. Соседние связи остаются видны, пока меняешь число.</p></div>
-   </details>
   </div>
  </section>
  <section class="test pad" id="test">
@@ -81,16 +81,16 @@
    <h2>Проверка до запуска</h2>
    <p>Я отделил проверку от применения. В тесте человек вводит фразу и температуру вручную. Журнал раскрывает ход проверки, даже если ни одно устройство не должно включиться.</p>
    <div class="test-choices" role="group" aria-label="Снимки результатов">
-    <button type="button" aria-pressed="true" aria-controls="cold">19 °C</button>
-    <button type="button" aria-pressed="false" aria-controls="warm">22 °C</button>
+    <button type="button" aria-pressed="true" aria-controls="cold">19 °C</button>
+    <button type="button" aria-pressed="false" aria-controls="warm">22 °C</button>
     <button type="button" aria-pressed="false" aria-controls="log">Журнал</button>
    </div>
    <small>Снимки из демо. Для своего теста откройте прототип.</small>
   </div>
   <div class="results" aria-live="polite">
-   <figure id="cold"><img src="/media/05b076e71291-demo-04-test-result.webp" width="579" height="1206" loading="lazy" alt="При 19 °C выполнено условие запуска обогрева"><figcaption><b>19 °C · четыре команды</b> Для каждого из двух устройств задана температура и команда включения.</figcaption></figure>
-   <figure id="warm"><img src="/media/81ece6ef167d-demo-test-warm.webp" width="579" height="1206" loading="lazy" alt="При 22 °C проверка прошла без действий"><figcaption><b>22 °C · нет команд</b> В квартире уже тепло. Проверка прошла успешно, пропуск действий здесь ожидаем.</figcaption></figure>
-   <figure id="log"><img src="/media/1a9f3b0a82a8-demo-05-test-log.webp" width="579" height="1206" loading="lazy" alt="Пять шагов проверки при температуре 19 °C"><figcaption><b>От фразы до команды</b> В журнале видно, какое условие сработало и какие значения получили пол и отопление.</figcaption></figure>
+   <figure id="cold"><img src="/media/05b076e71291-demo-04-test-result.webp" width="579" height="1206" loading="lazy" alt="При 19 °C выполнено условие запуска обогрева"><figcaption><b>19 °C · четыре команды</b> Для каждого из двух устройств задана температура и команда включения.</figcaption></figure>
+   <figure id="warm"><img src="/media/81ece6ef167d-demo-test-warm.webp" width="579" height="1206" loading="lazy" alt="При 22 °C проверка прошла без действий"><figcaption><b>22 °C · нет команд</b> В квартире уже тепло. Проверка прошла успешно, пропуск действий здесь ожидаем.</figcaption></figure>
+   <figure id="log"><img src="/media/1a9f3b0a82a8-demo-05-test-log.webp" width="579" height="1206" loading="lazy" alt="Пять шагов проверки при температуре 19 °C"><figcaption><b>От фразы до команды</b> В журнале видно, какое условие сработало и какие значения получили пол и отопление.</figcaption></figure>
   </div>
  </section>
  <figure class="walkthrough pad">
@@ -114,7 +114,7 @@
   <div class="device-detail">
    <h2>Что видно до нагрева</h2>
    <p>У чайника важно увидеть, сколько воды внутри. Я поставил уровень рядом с регулятором. В центре дуги крупно показана цель, под ней — текущая температура.</p>
-   <div class="crop"><img loading="lazy" src="/projects/smart-home-interactive-system/screens/1170/kettle.webp" srcset="/projects/smart-home-interactive-system/screens/540/kettle.webp 540w, /projects/smart-home-interactive-system/screens/780/kettle.webp 780w, /projects/smart-home-interactive-system/screens/1170/kettle.webp 1170w" sizes="(max-width: 800px) 89vw, min(42vw, 690px)" alt="Уровень воды 35 %, цель 60 °C и расписание в нижней части экрана"></div>
+   <div class="crop"><img loading="lazy" width="1170" height="2550" src="/projects/smart-home-interactive-system/screens/1170/kettle.webp" srcset="/projects/smart-home-interactive-system/screens/540/kettle.webp 540w, /projects/smart-home-interactive-system/screens/780/kettle.webp 780w, /projects/smart-home-interactive-system/screens/1170/kettle.webp 1170w" sizes="(max-width: 800px) 89vw, min(42vw, 690px)" alt="Уровень воды 35 %, цель 60 °C и расписание в нижней части экрана"></div>
    <p class="key">Тёмно-зелёные панели группируют показания, персиковый выделяет значения, фиолетовая кнопка сохраняет настройку.</p>
   </div>
  </section>

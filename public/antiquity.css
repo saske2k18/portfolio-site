@@ -1,76 +1,66 @@
-.case-root[data-project="ancient-gods"] .antiquity {--gold:#e4c28a;--hair:#a78a535f}
-.antiquity :is(h1,h2) {font-family:Georgia,'Times New Roman',serif;color:#f6e1bb;font-weight:400;letter-spacing:-.043em;line-height:1}
-.antiquity .folio-intro h1 {font-size:clamp(50px,5.6vw,96px);max-width:14ch}
-.antiquity .folio-intro {padding-bottom:0}
-.antiquity>section {position:relative;padding-block:clamp(48px,7vw,120px)}
-.antiquity>section+section {border-top:1px solid var(--hair)}
-.antiquity>section+section::before {content:'';position:absolute;top:-6px;left:calc(50% - 6px);width:10px;height:10px;transform:rotate(45deg);background:var(--sheet);border:1px solid var(--gold)}
-.antiquity .study-index,.deck-row small {font-size:14px;letter-spacing:.075em;font-weight:400;text-transform:uppercase;color:var(--gold)}
-.deck-hand,.deck-face {display:grid;grid-template-columns:1.55fr 1fr;align-items:center;gap:6%}
-.deck-face {grid-template-columns:1fr 1.65fr}
-.deck-fan {position:relative;aspect-ratio:1.59;isolation:isolate;margin:3% 0}
-.deck-fan::before {content:'';position:absolute;inset:2% 2%;background:radial-gradient(closest-side,#60401f70,transparent);border:1px solid var(--hair);border-radius:100%;outline:1px solid var(--hair);outline-offset:10px}
-.deck-fan>div {position:absolute;left:34%;top:5%;width:32%;transform-origin:50% 130%;transform:rotate(calc(var(--splay) * var(--arc,13deg)));transition:transform .32s ease}
-.deck-fan img,.deck-row img {border-radius:5%;box-shadow:0 12px 26px #07040380}
-.deck-fan img {outline:.75px solid #c2966170}
-/* A touch dialog can retain :focus-visible after dismissal. Raising that
-   card would leave the next one covered on a compact screen. */
-@media (pointer:fine) and (min-width:761px) {
- .deck-fan>div:has(:focus-visible) {z-index:1}
+.case-root[data-project="ancient-gods"] {--sheet:#191514;--type:#fff2d5;--spot:#e5ba7c}
+.antique-hand {display:grid;grid-template-columns:1fr 1.16fr;align-items:center;gap:6vw;padding-block:clamp(54px,9vw,162px);background:radial-gradient(ellipse at 74% 60%,#59402a77,transparent 58%),linear-gradient(125deg,#211710,#191514)}
+.antique-hand p:first-child,.antique .chapter>span {font-size:clamp(12px,1vw,17px);color:var(--spot);text-transform:uppercase;letter-spacing:.078em}
+.antique-hand h1,.antique .chapter h2,.antique h3 {font:425 clamp(46px,5.25vw,90px)/1.07 var(--serif);letter-spacing:-.055em}
+.antique-hand h1 {margin:.31em 0 .45em}
+.antique-hand h1+p,.antique-edge>p {font-size:clamp(17px,1.35vw,22px);line-height:1.55;max-width:37ch}
+.antique-fan {position:relative;aspect-ratio:1.58;isolation:isolate;margin:3% 0}
+.antique-fan::before {content:'';position:absolute;inset:2% 2%;background:radial-gradient(closest-side,#60401f70,transparent);border:1px solid #e8bc7540;border-radius:100%;outline:1px solid #e8bc7540;outline-offset:10px}
+.antique-fan>div {position:absolute;left:34%;top:5%;width:32%;transform-origin:50% 130%;transform:rotate(calc(var(--splay) * 13deg));transition:transform .32s ease}
+/* Each card's focus target follows the uncovered edge. The whole visible face is tappable. */
+.antique-fan>div:not(:last-child) .plate {width:40%}
+.antique-fan>div:not(:last-child) .plate img {width:250%;max-width:none}
+.antique-fan img,.antique-suit img {border-radius:5%;box-shadow:0 12px 26px #07040380;outline:.75px solid #c2966170}
+.antique-fan>div:has(:focus-visible),.antique-fan>div:hover {z-index:1;transform:rotate(calc(var(--splay) * 13deg)) translateY(-13%)}
+.antique section {margin-top:var(--pad)}
+.antique .chapter h2 {font-size:clamp(32px,3.8vw,64px);line-height:1.16}
+.antique-edge,.antique-rome,.antique-atlas>div:first-child {display:grid;grid-template-columns:1fr 1fr;gap:8vw;align-items:center}
+.antique-edge>p {justify-self:end;color:var(--spot)}
+.antique-rome {grid-template-columns:1.25fr 1fr;background:#e6d6bd;color:#36291c;--spot:#7e4620;padding-block:calc(var(--pad)*.65)}
+.antique-rome .plate {filter:drop-shadow(0 11px 22px #24140f33)}
+.antique-rome .plate img {rotate:-4deg}
+.antique-full {color:var(--spot);justify-self:end;min-height:44px;text-decoration:underline;text-underline-offset:6px}
+.antique-suit {display:grid;grid-template-columns:1.62fr repeat(4,1fr);gap:var(--gap);align-items:start;border-top:1px solid #e0b8805c;padding-top:3vw;margin-top:clamp(38px,5vw,82px)}
+.antique h3 {font-size:clamp(24px,2.7vw,46px);color:var(--spot);margin-bottom:.55em}
+.antique-suit p,.antique-values p {font-size:clamp(15px,1.17vw,19px);line-height:1.5}
+.antique-suit figcaption {font-size:clamp(14px,1.1vw,18px);line-height:1.32;margin-top:19px}
+.antique-suit figcaption span {font-size:13px;color:var(--spot);display:block;margin-bottom:5px}
+.antique-suit img {transition:transform .27s}
+.antique-suit .plate:is(:hover,:focus-visible) img {transform:translateY(-8px)}
+.antique-values {display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);margin-top:var(--pad);background:#241e1a;border-block:1px solid #e0b8805c;padding:4vw}
+.antique-values h3 {font-size:clamp(22px,2.1vw,36px)}
+.antique-table .cue-player {margin-top:38px}
+@media (max-width:959px) {
+  .antique-suit {grid-template-columns:repeat(4,1fr)}
+  .antique-suit>div {grid-column:span 4;max-width:48ch}
+  .antique-values {grid-template-columns:1fr 1fr;gap:30px}
 }
-@media (pointer:fine) and (min-width:761px) and (prefers-reduced-motion:no-preference) {
- .deck-fan>div:has(:focus-visible) {transform:rotate(calc(var(--splay) * var(--lift,15deg))) translateY(-11%)}
+@media (max-width:850px) {
+  .antique-hand,.antique-edge,.antique-rome,.antique-atlas>div:first-child {display:flex;flex-direction:column;align-items:stretch;gap:18px}
+  .antique-hand h1 {font-size:9.75vw}
+  .antique-fan {margin:28px 1vw 0}
+  .antique-fan>div {left:33%;width:34%;transform-origin:50% 150%}
+  .antique-rome {flex-direction:column-reverse;gap:30px}
+  .antique-rome .plate {max-width:91%;margin:auto}
+  .antique-full {align-self:start}
+  .antique-suit {grid-template-columns:repeat(2,1fr);row-gap:24px;padding-top:30px}
+  .antique-suit>div {grid-column:span 2}
+  .antique-values {grid-template-columns:1fr;padding:30px 20px}
 }
-@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
- .deck-fan>div:hover {transform:rotate(calc(var(--splay) * var(--lift,15deg))) translateY(-11%)}
-}
-.antiquity .deck-fan .study-image {border-radius:5%}
-.deck-fan .study-image span {display:none}
-.deck-face .study-image {overflow:hidden;mix-blend-mode:lighten}
-.deck-top {display:flex;align-items:end;justify-content:space-between;gap:24px}
-.deck-index .deck-list {display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.32em;color:var(--gold)}
-.deck-index .deck-groups {margin-top:42px}
-.deck-groups .study-choices {display:grid;grid-template-columns:repeat(8,1fr);gap:0;align-items:stretch}
-.deck-groups .study-choices [data-choice] {border-block:1px solid var(--hair);text-align:center;min-height:52px;font-size:clamp(16px,1.65vw,24px);font-family:Georgia,serif}
-.deck-groups .study-choices [data-choice="5"] {position:relative}
-.deck-groups .study-choices [data-choice="4"] {border-left:1px solid var(--hair)}
-.deck-groups .study-choices [aria-pressed=true] {color:var(--sheet);background:var(--gold)}
-.deck-row {display:grid;grid-template-columns:repeat(4,1fr);gap:2vw;text-align:center;padding:14px 0 30px}
-.deck-row figure {min-width:0}
-.deck-row figcaption {position:relative;font-size:clamp(18px,1.8vw,32px);line-height:1.16;font-family:Georgia,serif;text-wrap:balance}
-.deck-row small {display:block;margin:20px auto 8px;font-family:var(--font-body)}
-.deck-row+p {max-width:64ch;text-align:center;margin:auto;color:var(--muted)}
-.deck-game .study-heading {display:grid;grid-template-columns:1fr 1fr;gap:0 6%;margin-bottom:44px}
-.deck-game .study-index {grid-column:1/-1}
-.deck-game .study-heading p {margin-top:0}
-@media(min-width:761px) and (prefers-reduced-motion:no-preference) {
- .deck-row .study-image {transition:transform .3s ease}
- .deck-row .study-image:hover {transform:translateY(-8px)}
-}
-@media(max-width:940px) {
- .deck-groups .study-choices {grid-template-columns:repeat(4,1fr)}
- .deck-groups .study-choices [data-choice] {border:0;border-bottom:1px solid var(--hair)}
- .deck-groups .study-choices [data-choice="4"] {border-left:0}
- .antiquity .folio-intro h1 {font-size:clamp(36px,6.1vw,56px)}
- .deck-row small {font-size:12px}
-}
-@media(max-width:760px) {
- .antiquity .folio-intro h1 {font-size:clamp(36px,9vw,66px)}
- .antiquity .folio-intro {padding-top:36px}
- .antiquity .deck-hand {padding-top:28px}
- .deck-hand,.deck-face,.deck-game .study-heading {display:flex;flex-direction:column;gap:32px}
- .deck-game .study-heading {gap:0;margin-bottom:32px}
- .deck-game .study-heading p {margin-top:16px}
- .deck-fan {width:100%;max-width:500px}
- .deck-fan>div {left:36%;width:28%;--arc:8deg;--lift:10deg;translate:calc(var(--splay) * 32%) 0}
- .deck-top {display:block}
- .deck-index .deck-list {margin-top:12px}
- .deck-index .deck-groups {margin-top:20px}
- .deck-groups .study-choices [data-choice] {font-size:clamp(15px,4vw,20px)}
- .deck-row {grid-template-columns:1fr 1fr;gap:24px 16px;padding-top:0}
- .deck-row small {margin-top:12px}
- .deck-row figcaption {font-size:clamp(16px,4.7vw,22px)}
-}
-@media(prefers-reduced-motion:reduce) {
- .deck-fan>div {transition:none}
+
+/* Desktop reading height */
+@media (min-width:960px) {
+  .antique-hand {min-height:var(--opening);padding-block:var(--pad)}
+  .antique-hand h1 {font-size:clamp(42px,calc(5.1 * var(--unit)),87px)}
+  .antique .chapter h2 {font-size:clamp(28px,calc(3.35 * var(--unit)),58px)}
+  .antique-atlas>div:first-child {grid-template-columns:1fr max-content;gap:4%}
+  .antique-atlas .chapter {display:grid;grid-template-columns:.94fr 1.15fr;max-width:none;gap:0 var(--gap)}
+  .antique-atlas .chapter span {grid-column:span 2}
+  .antique-atlas .chapter p {margin:0}
+  .antique-suit {margin-top:5svh;padding-top:4svh}
+  .antique-atlas>div:first-child+.antique-suit {margin-top:2.5svh;padding-top:2.5svh}
+  .antique-suit .plate img {object-fit:contain;max-height:calc(var(--frame)*.62)}
+  .antique-atlas>div:first-child+.antique-suit .plate img {max-height:calc(var(--frame)*.46)}
+  .antique-suit figcaption {margin-top:1.75svh;text-align:center}
+  .antique-values {padding:calc(4 * var(--unit))}
 }

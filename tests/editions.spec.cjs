@@ -8,7 +8,7 @@ for(const [width,path] of [[1440,'/projects/'+slug+'/'],[320,'/projects/'+slug+'
     await page.goto(path,{waitUntil:'domcontentloaded'});
     const root=page.locator('.vcat-editions:visible');
     await expect(root).toBeVisible();
-    if(!path.startsWith('/en/'))await root.locator('summary').click();
+    await expect(root.locator('h2')).toBeVisible();
     const pairs=root.locator('[data-choice]');
     const labels=root.locator('.vcat-pair:visible [data-proof-lang]');
     const spread=root.locator('[data-proof-page]:visible');
@@ -50,8 +50,8 @@ for(const [width,path] of [[1440,'/projects/'+slug+'/'],[320,'/projects/'+slug+'
     await pairs.first().click();
     await expect(labels.last()).toHaveAttribute('aria-pressed','true');
     expect(pages.size).toEqual(8);
-    await root.locator('summary').click();
-    await expect(spread).toHaveCount(0);
+    await expect(spread).toHaveCount(1);
+    await expect(root.locator('summary')).toHaveCount(0);
     expect(issues).toEqual([]);
   });
 }

@@ -1,104 +1,159 @@
-const {local,esc,num,urlFor}=require('../layout.cjs');
-const sequence=require('./sequence.cjs');
-const frames=require('./frames.cjs');
-
+const {local} = require('../layout.cjs');
+const edition = require('./edition.cjs');
 module.exports=function occasions(ctx) {
-  const {p,e,lang,t,title,blocks,image,brief}=ctx;
-  const {heading,tabs}=require('./controls.cjs')(ctx);
-  const films=p.motion.entries.map(m=>local(m,lang));
-  const picks=blocks.filter(b=>b.type==='film');
-  const groups=['all',...new Set(films.map(m=>m.group))];
-  const unit=t('с','s');
-  const name=t('Выберите момент','Choose a moment');
-  function passes(b,movie) {
-    const {plot,plotTitle,sample}=b;
-    const values=plot.filter(v=>v!==null);
-    const lo=Math.min(...values),hi=Math.max(...values);
-    const points=plot.map((value,i)=>value===null?'':i+','+(54-48*(value-lo)/(hi-lo)).toFixed(2)).join(' ');
-    const labels=[t('Монтаж','Final edit'),t('3D-слой','3D pass')];
-    return `<div class="motion-layers" data-fps="${30000/1001}" data-curve="${esc(JSON.stringify(plot))}">
-      <div class="motion-versions" role="group" aria-label="${t('Стадия работы','Production stage')}">
-        ${labels.map((v,i)=>`<button type="button" data-cue-cut="${i}" aria-pressed="${i===0}">${v}</button>`).join('')}
+  const {p,e,t,lang,blocks,asset}=ctx;
+  const {art,cover,head,spread,zoom,role,B,esc,num,link}=edition(ctx);
+  const a=k=>B(k).assets;
+  const groups=['profession','railway','calendar'];
+  const movies=p.motion.entries.map((m,i)=>({...local(m,lang),i}));
+  const film=m=>`<figure id="film-${m.i}" class="dispatch-film" data-group="${m.group}">
+      <a href="${esc(m.url)}" data-film data-width="${m.width}" data-height="${m.height}" aria-label="${t('Смотреть','Play')} · ${esc(m.title)}">
+        ${art({src:m.poster},'(max-width:780px) '+(m.group!=='calendar'&&movies.find(x=>x.group===m.group)===m?'90vw':'45vw')+', '+(m.group==='calendar'?'(max-width:1060px) 30vw, 22vw':'30vw'),false,'')}
+        <span aria-hidden="true">${num(Math.round(m.duration))} ${t('с','s')}</span>
+      </a>
+      <figcaption>${esc(m.title)}</figcaption>
+    </figure>`;
+  const reel=asset({video:e.demo,src:a('social-graphics')[0].src,alt:'Нарезка поздравительных роликов ВНИИЖТ',altEn:'A reel of animated greetings for VNIIZhT',width:1280,height:720});
+  const names=[
+    ['social-graphics',t('Посты и баннеры','Posts and banners')],
+    ['railway-portraits',t('Портреты учёных','Portraits')],
+    ['in-motion',t('Анимация','Animation')],
+    ['figma-frames',t('Из открытки в ролик','From card to film')],
+    ['films',t('Все 30 роликов','All 30 films')]
+  ];
+  const formats=blocks.filter(b=>b.type==='series');
+  const poster=b=>`<section class="press-design" id="${b.anchor}" data-gallery>
+    <div>${zoom(b.assets[0],'(max-width:780px) 44vw, 23vw')}<div>${zoom(b.assets[1],'(max-width:780px) 44vw, 23vw')}${zoom(b.assets[2],'(max-width:780px) 44vw, 23vw')}</div></div>
+    <div><h3>${esc(b.title)}</h3><p>${esc(b.text)}</p></div>
+  </section>`;
+  const portrait=k=>`<figure>${asset(a(k)[0])}<figcaption><h3>${esc(B(k).title)}</h3><p>${esc(B(k).text)}</p></figcaption></figure>`;
+  const story=k=>`<div class="dispatch-trace" data-gallery>${head(B(k))}<div>${spread(B(k).cues,22)}</div></div>`;
+  // Pair the actual cards with the three milestones of the corresponding film.
+  const proof=asset=>{
+    const item=local(asset,lang);
+    const stills=item.marks.map(([frame,caption])=>{
+      const alt=caption+' · '+t('кадр ','frame ')+frame;
+      return {src:item.stills[frame],alt,altEn:alt,frame,caption};
+    });
+    const opener=item.alternative||asset;
+    return `<section class="dispatch-take" id="${item.anchor}" data-gallery>
+      <div class="dispatch-label">
+        <h3>${esc(item.caption)}</h3>
+        <p>${esc(item.alternative?t('В движении Земля ненадолго закрывает пятёрку. В финале я развёл их по высоте, чтобы «65» снова читалось целиком.','The Earth briefly covers the 5. At the end I move it up to make the full number legible again.'):item.note)}</p>
+        <a class="cross-link" href="#film-${item.film}">${t('Ролик целиком','Full film')} · ${num(Math.round(movies[item.film].duration))} ${t('с','s')} ↓</a>
       </div>
-      <div class="motion-original film-launch" data-duration="0:15">${ctx.asset(movie)}</div>
-      <div class="motion-source film-launch" data-duration="0:15" hidden>${ctx.asset(b.assets[0])}</div>
-      <div class="motion-trace">
-        <div class="motion-readout"><span>${esc(plotTitle)}</span><span><b data-angle>${Math.round(plot[sample-1])}°</b> · <span data-pos>${sample}</span> / ${plot.length}</span></div>
-        <div class="motion-curve" style="--cursor:${100*(sample-1)/(plot.length-1)}%">
-          <svg viewBox="0 0 ${plot.length-1} 60" aria-hidden="true" preserveAspectRatio="none">
-            <polyline fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke" points="${points}"/>
-          </svg>
-          <input type="range" min="1" max="${plot.length}" value="${sample}" data-cue-track aria-label="${esc(plotTitle)} · ${t('Кадр','Frame')}">
+      <div class="dispatch-negative">
+        <figure>${zoom(opener,18)}<figcaption>${t('Открытка','Still design')}</figcaption></figure>
+        ${spread(stills,18,f=>`<b>${String(f.frame).padStart(3,'0')}</b> ${esc(f.caption)}`)}
+      </div>
+    </section>`;
+  };
+  const quality=a('quality-motion');
+  const iconPairs=[[5,1],[3,4],[2,6]];
+  const circle=`<section class="dispatch-globe bleed inset" id="quality-in-motion" data-cue-player>
+    <div>${asset(quality[0])}</div>
+    <div>
+      ${head(B('quality-motion'),t('Всемирный день качества','World Quality Day'))}
+      <div class="dispatch-signs" role="group" aria-label="${t('Появление знаков','Icon entrances')}">
+        ${[30,39,54].map((frame,i)=>{
+          const icons=iconPairs[i].map(index=>quality[index]);
+          const label=icons.map(ctx.label).join(', ');
+          return `<button type="button" aria-pressed="false" aria-label="${t('Кадр','Frame')} ${frame} · ${esc(label)}" data-cue="${(frame-.5)*1001/30000}">
+           <span>${icons.map(x=>art(x,9,false,'')).join('')}</span>
+           <b>${t('Кадр','Frame')} ${frame}</b>
+          </button>`;
+        }).join('')}
+      </div>
+    </div>
+  </section>`;
+  return `<article class="editorial dispatch">
+    <header class="dispatch-start">
+      <div class="dispatch-line"><span>${esc(e.context)}</span><span>${esc(p.date)}</span></div>
+      <h1>${t('По случаю','Mark the occasion')}</h1>
+      <div class="dispatch-splash">
+        <div>${cover(58,t('Серия праздничных карточек и портрет учёного','Greeting cards and a scientist’s portrait'))}</div>
+        <div class="dispatch-context">${role()}
+          <nav aria-label="${t('В этом выпуске','In this issue')}">${names.map(([id,n])=>`<a href="#${id}">${n}</a>`).join('')}</nav>
         </div>
       </div>
-    </div>`;
-  }
-  function feature(b,i){
-    const m=films[b.film];
-    const a={src:b.plot?b.assets[1].src:m.poster,video:m.url,width:m.width,height:m.height,alt:m.title,altEn:m.title};
-    return `<section class="motion-feature" style="--film-ratio:${m.width}/${m.height}">
-      <div>
-        <span class="motion-num">${num(i+1)} / ${num(picks.length)}</span>
-        ${heading(b,m.title)}
-        ${b.plot?`<p class="motion-method">${esc(b.plotNote)} ${t('Переключите слой, чтобы сравнить один и тот же кадр.','Switch layers to compare the same frame.')}</p>`:''}
-      </div>
-      ${sequence(ctx,a,b.cues,{name,content:b.plot?passes(b,a):undefined})}
-    </section>`;
-  }
-  function formats() {
-    const set=blocks.find(b=>b.type==='layouts');
-    const choices=set.assets.map(a=>({name:local(a,lang).short,clip:local(a,lang)}));
-    const control=t('Рамка обрезки 9:16','9:16 crop frame');
-    return `<section class="motion-formats">
-      ${heading(set,t('Пост, экран и сторис','Feed, display and Stories'))}
-      <button class="motion-crop" aria-pressed="false" type="button">${control}</button>
-      ${tabs(choices,({clip:a})=>{
-        const wide=a.wide;
-        const full=wide+a.portrait+24;
-        const name=wide===1024?t('Экран','Display'):t('Пост','Feed');
-        const read=frames(ctx,a,{fps:a.count===450?30000/1001:30,count:a.count,start:a.start,name:name+' / '+t('Сторис','Stories'),duration:a.count===450?'0:15':'0:10'});
-        return `<div class="motion-duet" style="--post:${100*wide/full}%;--narrow:${100*a.portrait/wide}%">
-            ${read}
-            <div class="motion-compare-note"><p>${esc(a.note)}</p>
-              <button type="button" data-zoom="${esc(a.src)}" data-alt="${esc(a.note)}">${t('Рассмотреть рядом','Enlarge the comparison')} ↗</button>
-            </div>
-          </div>`;
-      },{kind:'motion-pairs',name:t('Сравнить форматы','Compare formats')})}
-    </section>`;
-  }
-  function clip(m,i) {
-    const a={src:m.poster,alt:m.title,altEn:m.title};
-    return `<article class="motion-entry" data-group="${m.group}"${i>=6?' hidden':''}>
-      <div class="motion-stage">
-        <button type="button" class="motion-play" data-url="${esc(m.url)}" data-label="${esc(m.title)}" aria-label="${t('Смотреть','Play')} · ${esc(m.title)}">
-          ${image(a,false,'(max-width:680px) 90vw,(max-width:950px) 42vw,29vw')}
-          <span aria-hidden="true">▶　${Math.round(m.duration)} ${unit}</span>
-        </button>
-      </div>
-      <h3>${esc(m.title)}</h3><p>${esc(m.description)}</p>${i===17?`
-      <a class="motion-march" href="${urlFor(lang,{id:'spring-greetings'})}#spring-motion">${t('Сравнить три формата','Compare three formats')} ↗</a>`:''}
-    </article>`;
-  }
-  return `<article class="motion-page">
-    ${brief}
-    <details class="motion-reel">
-      <summary>${t('Первые шесть роликов за 30 секунд','The first six animations in 30 seconds')}<span aria-hidden="true"></span></summary>
-      <video src="${esc(e.demo)}" controls preload="none" loading="lazy" playsinline aria-label="${t('Монтаж фрагментов','Preview reel')}" width="1280" height="720" poster="${esc(films[0].poster)}"></video>
-    </details>
-    <div class="motion-picks">${picks.map(feature).join('')}</div>
-    ${formats()}
-    ${require('./artboards.cjs')(ctx,blocks.find(b=>b.type==='artboards'),films)}
-    <section class="motion-collection">
-      <h2 class="study-title">${t('Вся серия','Full collection')}</h2>
-      <div class="motion-toolbar">
-        <div class="motion-filters" role="group" aria-label="${t('Темы роликов','Themes')}">
-         ${groups.map((g,i)=>`<button type="button" data-motion-filter="${g}" aria-pressed="${i===0}">${i===0?t('Все','All'):esc(films.find(m=>m.group===g).label)}</button>`).join('')}
+    </header>
+    <section class="dispatch-post" id="social-graphics">
+      <section class="chapter-opening">
+        <header><h2>${t('Графика для соцсетей','Social graphics')}</h2><p>${t('Восемь сюжетов для ленты и сайта. У каждого есть карточка, широкое превью и шапка статьи со свободным полем под текст.','Eight stories for the feed and website. Each has a post, a wide preview and an article header with space for a headline.')}</p></header>
+        <div class="dispatch-layouts">${formats.slice(0,2).map(poster).join('')}</div>
+      </section>
+      <div class="dispatch-layouts">${formats.slice(2).map(poster).join('')}</div>
+      <section class="dispatch-linework" id="transport-layers" data-gallery>
+        <div>
+          ${zoom(a('space')[3],42)}
+          ${zoom(a('industry')[3],28)}
         </div>
-        <span role="status" class="motion-count">6 / ${films.length}</span>
-      </div>
-      <div class="motion-grid">${films.map(clip).join('')}</div>
-      <button type="button" class="motion-more">${t('Ещё ролики','More videos')} ↓</button>
+        <div>
+          ${head(B('type'),t('Исходные рисунки','Source illustrations'))}
+          ${zoom(a('type')[0],40)}
+        </div>
+      </section>
+      <section class="dispatch-drive" id="driver" data-gallery>
+        ${zoom(a('driver-crop')[0],45)}<div>${head(B('driver-crop'))}${spread(a('driver-crop').slice(1),36)}</div>
+      </section>
+      <section class="dispatch-workplace" id="workplace" data-gallery>
+        <p>${t('Шапка для новости о рабочем пространстве. В ленте заголовок уже стоит над столами, на сайте он приходит из текста статьи.','A news header about the new workspace. The feed preview carries its own title, while the website takes the headline from the article.')}</p>
+        ${spread(a('promos'),34)}
+      </section>
+      <section class="dispatch-type" id="news" data-gallery>
+        <h3>${t('Заголовок в одну, две и три строки','One, two and three lines')}</h3>
+        <div>${spread(a('lettering').slice(0,9),28)}</div>
+        <p>${t('Отступ до красной черты во всех трёх постах — 55 пикселей. Её высоту я подгонял под число строк.','The red line sits 55 pixels from the edge of each post. I varied its height to match the number of lines.')}</p>
+      </section>
     </section>
-    <a class="feed-films" href="${urlFor(lang,{id:'social-graphics'})}">${t('Графика для соцсетей · от карточки до шапки портала','Social graphics · from feed card to article header')} ↗</a>
+    <section id="railway-portraits" class="dispatch-portraits bleed inset">
+      <section class="chapter-opening">
+        <header><div><span>${t('Волшебники стальных магистралей','Wizards of the Railways')}</span>
+         <h2>${t('Портреты учёных','Portraits of scientists')}</h2></div>
+         <p>${t('Три заставки по 15 секунд. В каждой я соединяю портрет героя с его работой через схему путей, архивную фотографию или фрагмент карты.','Three 15-second openers. In each, a track diagram, an archive photograph or part of a map links the scientist’s face to their work.')}</p></header>
+        <div class="portraits-film">${['railway-portraits','album','atlas'].map(portrait).join('')}</div>
+      </section>
+      <section class="portrait-press">
+        ${head(B('headers'))}
+        <div class="portraits-headers" data-gallery>${spread(a('headers'),45)}</div>
+      </section>
+    </section>
+    <section id="in-motion" class="dispatch-motion">
+      <header><h2>${t('Из ленты в сторис','From feed to Stories')}</h2>
+      <p>${t('Слева исходный макет, справа вертикальный. Для каждого формата я заново ставил объекты в кадре и подбирал траекторию движения.','Each pair shows the feed layout on the left and the vertical version on the right. I repositioned the objects and adjusted their motion for each format.')}</p></header>
+      <div class="dispatch-paper" data-gallery>
+        <div>${zoom(a('lettering')[1],25)}${zoom(a('lettering')[9],19)}</div>
+        <div>${zoom(a('lettering')[2],25)}${zoom(a('lettering')[10],19)}</div>
+      </div>
+      <div class="dispatch-pairs">${a('stories').map(x=>{
+        const item=local(x,lang);
+        return `<figure>${asset(x)}<figcaption><h3>${esc(item.short)}</h3><p>${esc(item.note)}</p></figcaption></figure>`
+      }).join('')}</div>
+      <section class="dispatch-layers" id="transport-film" data-gallery>
+        <div>${head(B('transport-film'))}${asset(a('transport-film')[3])}</div>
+        <div>${spread(a('transport-film').slice(0,3),28)}</div>
+      </section>
+      <section class="dispatch-contact" id="figma-frames">
+        <div class="dispatch-orbit" data-gallery>
+          ${zoom(a('posters')[0],25)}
+          <div>${head({title:t('Два неба для одного космонавта','Two skies for the same astronaut'),text:t('В первом варианте Земля заполняет правую половину открытки. К юбилею я поднял её выше и освободил место для цифр.','In the first design the Earth fills the right half of the card. I moved it up for the anniversary to make room for the number.')})}</div>
+          ${zoom(a('posters')[0].alternative,25)}
+        </div>
+        <header><h2>${esc(B('posters').title)}</h2><p>${t('Пять примеров из Figma и After Effects. Сначала идёт статичная карточка, за ней три кадра, на которых меняется композиция.','Five studies from Figma and After Effects. Each row starts with a still design and follows three points in the animation.')}</p></header>
+        ${a('posters').map(proof).join('')}
+      </section>
+      ${circle}
+      <div class="dispatch-traces">${['train','welding','invention'].map(story).join('')}</div>
+      <div class="dispatch-separate" data-gallery>${['sound','lamp'].map(k=>`<section>${head(B(k))}<div>${spread(a(k),26)}</div></section>`).join('')}</div>
+    </section>
+    <section class="dispatch-cinema bleed inset" id="films">
+      <header><div><h2>${t('30 роликов','30 short films')}</h2>
+        <p>${t('В тридцатисекундной нарезке собраны фрагменты серии. Ниже можно посмотреть каждый ролик целиком.','The 30-second reel brings together highlights. Every film is available in full below.')}</p>
+        <nav aria-label="${t('Темы','Subjects')}">${groups.map(g=>`<a href="#films-${g}">${esc(movies.find(m=>m.group===g).label)}</a>`).join('')}</nav>
+      </div>${reel}</header>
+      ${groups.map(g=>`<section id="films-${g}" class="dispatch-pool"><h3>${esc(movies.find(m=>m.group===g).label)}</h3>
+        <div>${movies.filter(m=>m.group===g).map(film).join('')}</div></section>`).join('')}
+    </section>
+    <div class="dispatch-foot">${link('railway-dictionary',t('Железнодорожный словарь','Railway Dictionary'))}${link('railway-scenes',t('Железная дорога в миниатюре','Railway in Miniature'))}</div>
   </article>`;
 };

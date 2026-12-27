@@ -16,7 +16,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Солнечная система","description":"От орбит планет к строению Земли. Два варианта учебного интерфейса.","url":"https://shcherbinin.vercel.app/projects/solar-system/","image":"https://shcherbinin.vercel.app/media/c8f92b81306d-planet-sun-og.webp","inLanguage":"ru","creator":{"@type":"Person","@id":"https://shcherbinin.vercel.app/#person","name":"Даниил Щербинин","url":"https://shcherbinin.vercel.app/","sameAs":["https://t.me/Saske_2k18"],"jobTitle":"Мультимедийный дизайнер и арт-директор"},"genre":"Интерфейсы"}</script>
-<link rel="stylesheet" href="/assets/case-solar.css?v=f997ffa804d6">
+<link rel="stylesheet" href="/assets/case-solar.css?v=9a87708826ad">
+<link rel="preload" href="/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" media="(max-width:760px)" href="/fonts/literata-420.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body class="folio-page">
 <div class="case-root" data-project="solar-system">
@@ -26,84 +28,31 @@
  <a href="/en/projects/solar-system/" lang="en">English</a>
 </header>
 <main class="folio-content">
- <article class="sun-case">
-    <header class="sun-intro">
-      <div class="sun-sky"><img src="/media/c8f92b81306d-planet-sun.webp" srcset="/media/c8f92b81306d-planet-sun-w480.webp 480w, /media/c8f92b81306d-planet-sun-w960.webp 960w, /media/c8f92b81306d-planet-sun-w1600.webp 1600w, /media/c8f92b81306d-planet-sun.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="auto" fetchpriority="high"></div>
-      <div class="sun-title"><p class="story-label">Учебный проект · МИЭТ · 2023–2024</p><h1>Солнечная система</h1></div>
-      <div class="folio-brief"><p>На общем плане Земля почти теряется рядом с Солнцем. Для учебного проекта я разделил поиск планеты, наблюдение за её полем и изучение недр на три масштаба.</p><p>Я разработал интерфейс сайта и учебного приложения, подготовил 3D-сцены и анимировал переходы между видами.</p></div>
+ <article class="solar editorial">
+    <header class="solar-system bleed inset">
+      <img src="/media/c8f92b81306d-planet-sun.webp" srcset="/media/c8f92b81306d-planet-sun-w480.webp 480w, /media/c8f92b81306d-planet-sun-w736.webp 736w, /media/c8f92b81306d-planet-sun-w960.webp 960w, /media/c8f92b81306d-planet-sun-w1600.webp 1600w, /media/c8f92b81306d-planet-sun.webp 1920w" sizes="100vw" alt="" width="1920" height="1080" decoding="auto" fetchpriority="high">
+      <div>
+        <p>Учебный проект · МИЭТ · 2023–2024</p>
+        <h1>Солнечная система</h1>
+      </div>
+      <a href="#earth-inside">Земля в разрезе ↓</a>
     </header>
-    <section class="sun-modes">
-      <header class="study-heading"><span class="study-index">01 / Навигация</span><h2>Сколько места отдать Земле</h2><p>Чтобы выбрать планету, достаточно её положения среди соседей. Для чтения характеристик я приблизил Землю и отвёл правую часть экрана под числа. Поле и зону показываю отдельно, иначе стрелки легли бы поверх текста.</p></header>
-      <div class="study-choice " data-options>
-      <div class="study-choices" role="group" aria-label="Режимы приложения"><button type="button" data-choice="0" aria-pressed="true">Обзор</button><button type="button" data-choice="1" aria-pressed="false">Земля</button><button type="button" data-choice="2" aria-pressed="false">Магнитное поле</button><button type="button" data-choice="3" aria-pressed="false">Обитаемая зона</button></div>
-
-      <div class="study-panels" aria-live="polite">
-        <div class="study-panel" data-choice-panel="0"><figure><button class="study-image" data-zoom="/media/43d084321a34-study-22.webp" type="button" aria-label="Рассмотреть · Обзор системы с подписями в нижнем углу"><img src="/media/43d084321a34-study-22.webp" srcset="/media/43d084321a34-study-22-w480.webp 480w, /media/43d084321a34-study-22-w960.webp 960w, /media/43d084321a34-study-22-w1600.webp 1600w, /media/43d084321a34-study-22.webp 1916w" sizes="(max-width: 930px) 90vw,63vw" alt="Обзор системы с подписями в нижнем углу" width="1916" height="1079" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><figcaption>Выбрать планету и сменить масштаб.</figcaption></figure></div>
-<div class="study-panel" data-choice-panel="1" hidden><figure><button class="study-image" data-zoom="/media/14692060eddd-orbit.webp" type="button" aria-label="Рассмотреть · Карточка Земли справа от модели"><img src="/media/14692060eddd-orbit.webp" srcset="/media/14692060eddd-orbit-w480.webp 480w, /media/14692060eddd-orbit-w960.webp 960w, /media/14692060eddd-orbit.webp 1440w" sizes="(max-width: 930px) 90vw,63vw" alt="Карточка Земли справа от модели" width="1440" height="810" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><figcaption>Сопоставить модель с числами в колонке.</figcaption></figure></div>
-<div class="study-panel" data-choice-panel="2" hidden><figure><button class="study-image" data-zoom="/media/91f1d20ecf98-study-23.webp" type="button" aria-label="Рассмотреть · Стрелки магнитного поля вокруг Земли"><img src="/media/91f1d20ecf98-study-23.webp" srcset="/media/91f1d20ecf98-study-23-w480.webp 480w, /media/91f1d20ecf98-study-23-w960.webp 960w, /media/91f1d20ecf98-study-23-w1600.webp 1600w, /media/91f1d20ecf98-study-23.webp 1918w" sizes="(max-width: 930px) 90vw,63vw" alt="Стрелки магнитного поля вокруг Земли" width="1918" height="1076" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><figcaption>Проследить направление стрелок от полюсов.</figcaption></figure></div>
-<div class="study-panel" data-choice-panel="3" hidden><figure><button class="study-image" data-zoom="/media/60edb24e40c6-study-24.webp" type="button" aria-label="Рассмотреть · Полупрозрачное кольцо вокруг Солнца"><img src="/media/60edb24e40c6-study-24.webp" srcset="/media/60edb24e40c6-study-24-w480.webp 480w, /media/60edb24e40c6-study-24-w960.webp 960w, /media/60edb24e40c6-study-24-w1600.webp 1600w, /media/60edb24e40c6-study-24.webp 1918w" sizes="(max-width: 930px) 90vw,63vw" alt="Полупрозрачное кольцо вокруг Солнца" width="1918" height="1079" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><figcaption>Сравнить положение орбит с границами зелёной области.</figcaption></figure></div>
-      </div>
-    </div>
+    <section class="sun-modes" data-gallery>
+      <div class="sun-start"><p>На общем плане Земля почти теряется рядом с Солнцем. Для учебного проекта я разделил поиск планеты, наблюдение за её полем и изучение недр на три масштаба.</p><p>Я разработал интерфейс сайта и учебного приложения, подготовил 3D-сцены и анимировал переходы между видами.</p></div>
+      <div class="chapter"><span>Планета на экране</span><h2>Сколько места отдать Земле</h2><p>Чтобы выбрать планету, достаточно её положения среди соседей. Для чтения характеристик я приблизил Землю и отвёл правую часть экрана под числа. Поле и зону показываю отдельно, иначе стрелки легли бы поверх текста.</p></div>
+      <div><figure><button type="button" class="plate" data-zoom="/media/43d084321a34-study-22.webp" aria-label="Увеличить · Обзор системы с подписями в нижнем углу"><img src="/media/43d084321a34-study-22.webp" srcset="/media/43d084321a34-study-22-w480.webp 480w, /media/43d084321a34-study-22-w960.webp 960w, /media/43d084321a34-study-22-w1600.webp 1600w, /media/43d084321a34-study-22.webp 1916w" sizes="(max-width: 730px) 94vw, 46vw" alt="Обзор системы с подписями в нижнем углу" width="1916" height="1079" decoding="async" loading="lazy"></button><figcaption><strong>Обзор</strong>Выбрать планету и сменить масштаб.</figcaption></figure><figure><button type="button" class="plate" data-zoom="/media/14692060eddd-orbit.webp" aria-label="Увеличить · Карточка Земли справа от модели"><img src="/media/14692060eddd-orbit.webp" srcset="/media/14692060eddd-orbit-w480.webp 480w, /media/14692060eddd-orbit-w960.webp 960w, /media/14692060eddd-orbit.webp 1440w" sizes="(max-width: 730px) 94vw, 46vw" alt="Карточка Земли справа от модели" width="1440" height="810" decoding="async" loading="lazy"></button><figcaption><strong>Земля</strong>Сопоставить модель с числами в колонке.</figcaption></figure><figure><button type="button" class="plate" data-zoom="/media/91f1d20ecf98-study-23.webp" aria-label="Увеличить · Стрелки магнитного поля вокруг Земли"><img src="/media/91f1d20ecf98-study-23.webp" srcset="/media/91f1d20ecf98-study-23-w480.webp 480w, /media/91f1d20ecf98-study-23-w960.webp 960w, /media/91f1d20ecf98-study-23-w1600.webp 1600w, /media/91f1d20ecf98-study-23.webp 1918w" sizes="(max-width: 730px) 94vw, 46vw" alt="Стрелки магнитного поля вокруг Земли" width="1918" height="1076" decoding="async" loading="lazy"></button><figcaption><strong>Магнитное поле</strong>Проследить направление стрелок от полюсов.</figcaption></figure><figure><button type="button" class="plate" data-zoom="/media/60edb24e40c6-study-24.webp" aria-label="Увеличить · Полупрозрачное кольцо вокруг Солнца"><img src="/media/60edb24e40c6-study-24.webp" srcset="/media/60edb24e40c6-study-24-w480.webp 480w, /media/60edb24e40c6-study-24-w960.webp 960w, /media/60edb24e40c6-study-24-w1600.webp 1600w, /media/60edb24e40c6-study-24.webp 1918w" sizes="(max-width: 730px) 94vw, 46vw" alt="Полупрозрачное кольцо вокруг Солнца" width="1918" height="1079" decoding="async" loading="lazy"></button><figcaption><strong>Обитаемая зона</strong>Сравнить положение орбит с границами зелёной области.</figcaption></figure></div>
     </section>
-    <section class="sun-menu">
-      <header class="study-heading"><span class="study-index">02 / Эскизы интерфейса</span><h2>Куда убрать меню</h2><p>Сначала я поставил названия планет в один ряд снизу. Для восьми пунктов понадобилась почти вся ширина. Попробовал вынести их в правый список, а в записи оставил раскрывающееся меню наверху. Так центр открыт даже во время выбора.</p></header>
-      <div><figure><button class="study-image" data-zoom="/media/e9f70c54f6b3-planet-ui-1.webp" type="button" aria-label="Рассмотреть · Горизонтальный список"><img src="/media/e9f70c54f6b3-planet-ui-1.webp" srcset="/media/e9f70c54f6b3-planet-ui-1-w480.webp 480w, /media/e9f70c54f6b3-planet-ui-1-w960.webp 960w, /media/e9f70c54f6b3-planet-ui-1.webp 1520w" sizes="(max-width: 660px) 88vw,30vw" alt="Горизонтальный список" width="1520" height="856" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><figcaption><span>01</span>Горизонтальный список</figcaption></figure><figure><button class="study-image" data-zoom="/media/0d68a027ff5f-planet-ui-3.webp" type="button" aria-label="Рассмотреть · Меню у правого края"><img src="/media/0d68a027ff5f-planet-ui-3.webp" srcset="/media/0d68a027ff5f-planet-ui-3-w480.webp 480w, /media/0d68a027ff5f-planet-ui-3-w960.webp 960w, /media/0d68a027ff5f-planet-ui-3.webp 1520w" sizes="(max-width: 660px) 88vw,30vw" alt="Меню у правого края" width="1520" height="856" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><figcaption><span>02</span>Меню у правого края</figcaption></figure><figure><button class="study-image" data-zoom="/media/561d78151693-planet-menu.webp" type="button" aria-label="Рассмотреть · Выпадающее меню в записи"><img src="/media/561d78151693-planet-menu.webp" srcset="/media/561d78151693-planet-menu-w480.webp 480w, /media/561d78151693-planet-menu-w960.webp 960w, /media/561d78151693-planet-menu.webp 1600w" sizes="(max-width: 660px) 88vw,30vw" alt="Выпадающее меню в записи" width="1600" height="900" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><figcaption><span>03</span>Выпадающее меню в записи</figcaption></figure></div>
+    <section class="sun-menu" data-gallery>
+      <div class="chapter"><span>Навигация</span><h2>Куда убрать меню</h2><p>Сначала я поставил названия планет в один ряд снизу. Для восьми пунктов понадобилась почти вся ширина. Попробовал вынести их в правый список, а в записи оставил раскрывающееся меню наверху. Так центр открыт даже во время выбора.</p></div>
+      <div><figure><button type="button" class="plate" data-zoom="/media/e9f70c54f6b3-planet-ui-1.webp" aria-label="Увеличить · Горизонтальный список"><img src="/media/e9f70c54f6b3-planet-ui-1.webp" srcset="/media/e9f70c54f6b3-planet-ui-1-w480.webp 480w, /media/e9f70c54f6b3-planet-ui-1-w960.webp 960w, /media/e9f70c54f6b3-planet-ui-1.webp 1520w" sizes="(max-width: 730px) 94vw, 32vw" alt="Горизонтальный список" width="1520" height="856" decoding="async" loading="lazy"></button><figcaption>Горизонтальный список</figcaption></figure><figure><button type="button" class="plate" data-zoom="/media/0d68a027ff5f-planet-ui-3.webp" aria-label="Увеличить · Меню у правого края"><img src="/media/0d68a027ff5f-planet-ui-3.webp" srcset="/media/0d68a027ff5f-planet-ui-3-w480.webp 480w, /media/0d68a027ff5f-planet-ui-3-w960.webp 960w, /media/0d68a027ff5f-planet-ui-3.webp 1520w" sizes="(max-width: 730px) 94vw, 32vw" alt="Меню у правого края" width="1520" height="856" decoding="async" loading="lazy"></button><figcaption>Меню у правого края</figcaption></figure><figure><button type="button" class="plate" data-zoom="/media/561d78151693-planet-menu.webp" aria-label="Увеличить · Выпадающее меню в записи"><img src="/media/561d78151693-planet-menu.webp" srcset="/media/561d78151693-planet-menu-w480.webp 480w, /media/561d78151693-planet-menu-w960.webp 960w, /media/561d78151693-planet-menu.webp 1600w" sizes="(max-width: 730px) 94vw, 32vw" alt="Выпадающее меню в записи" width="1600" height="900" decoding="async" loading="lazy"></button><figcaption>Выпадающее меню в записи</figcaption></figure></div>
     </section>
-    <section class="sun-layers">
-      <header class="study-heading"><span class="study-index">03 / Интерактивная схема</span><h2>Что видно под корой</h2><p>У тонкой коры нет места для развёрнутого пояснения. Поэтому я разнёс рисунок и текст, провёл от каждого слоя линию, а подписи выстроил в порядке от центра к поверхности.</p></header>
-      <div class="study-choice " data-options>
-      <div class="study-choices" role="group" aria-label="Слои Земли"><button type="button" data-choice="0" aria-pressed="true"><span>01</span>Внутреннее ядро</button><button type="button" data-choice="1" aria-pressed="false"><span>02</span>Внешнее ядро</button><button type="button" data-choice="2" aria-pressed="false"><span>03</span>Мантия</button><button type="button" data-choice="3" aria-pressed="false"><span>04</span>Земная кора</button></div>
-
-      <div class="study-panels" aria-live="polite">
-        <div class="study-panel" data-choice-panel="0"><div class="sun-step">
-        <button class="sun-globe" data-zoom="/media/940636c25cfb-planet-layers.webp" data-alt="Разрез Земли с четырьмя выносками" type="button" aria-label="Показать экран целиком">
-          <img src="/media/940636c25cfb-planet-layers.webp" srcset="/media/940636c25cfb-planet-layers-w480.webp 480w, /media/940636c25cfb-planet-layers-w960.webp 960w, /media/940636c25cfb-planet-layers-w1600.webp 1600w, /media/940636c25cfb-planet-layers.webp 1920w" sizes="(max-width: 900px) 176vw, 91vw" alt="Разрез Земли с четырьмя выносками" width="1920" height="1080" decoding="async" loading="lazy">
-          <svg aria-hidden="true" viewBox="0 0 350 335" fill="none" stroke="#fff" stroke-width="1.7">
-            <circle cx="187" cy="160" r="11"/><circle cx="187" cy="160" r="3" fill="white"/>
-          </svg>
-          <span>Весь экран ↗</span>
-        </button>
-        <div><h3>Внутреннее ядро</h3><p>Самый маленький участок я выделил самым светлым жёлтым. Линия к нему уходит вверх, мимо соседних подписей.</p></div>
-      </div></div>
-<div class="study-panel" data-choice-panel="1" hidden><div class="sun-step">
-        <button class="sun-globe" data-zoom="/media/940636c25cfb-planet-layers.webp" data-alt="Разрез Земли с четырьмя выносками" type="button" aria-label="Показать экран целиком">
-          <img src="/media/940636c25cfb-planet-layers.webp" srcset="/media/940636c25cfb-planet-layers-w480.webp 480w, /media/940636c25cfb-planet-layers-w960.webp 960w, /media/940636c25cfb-planet-layers-w1600.webp 1600w, /media/940636c25cfb-planet-layers.webp 1920w" sizes="(max-width: 900px) 176vw, 91vw" alt="Разрез Земли с четырьмя выносками" width="1920" height="1080" decoding="async" loading="lazy">
-          <svg aria-hidden="true" viewBox="0 0 350 335" fill="none" stroke="#fff" stroke-width="1.7">
-            <circle cx="204" cy="130" r="11"/><circle cx="204" cy="130" r="3" fill="white"/>
-          </svg>
-          <span>Весь экран ↗</span>
-        </button>
-        <div><h3>Внешнее ядро</h3><p>Тёмный красный пояс отделяет жёлтую середину от мантии. Для указателя я оставил свободный участок между ними.</p></div>
-      </div></div>
-<div class="study-panel" data-choice-panel="2" hidden><div class="sun-step">
-        <button class="sun-globe" data-zoom="/media/940636c25cfb-planet-layers.webp" data-alt="Разрез Земли с четырьмя выносками" type="button" aria-label="Показать экран целиком">
-          <img src="/media/940636c25cfb-planet-layers.webp" srcset="/media/940636c25cfb-planet-layers-w480.webp 480w, /media/940636c25cfb-planet-layers-w960.webp 960w, /media/940636c25cfb-planet-layers-w1600.webp 1600w, /media/940636c25cfb-planet-layers.webp 1920w" sizes="(max-width: 900px) 176vw, 91vw" alt="Разрез Земли с четырьмя выносками" width="1920" height="1080" decoding="async" loading="lazy">
-          <svg aria-hidden="true" viewBox="0 0 350 335" fill="none" stroke="#fff" stroke-width="1.7">
-            <circle cx="237" cy="94" r="11"/><circle cx="237" cy="94" r="3" fill="white"/>
-          </svg>
-          <span>Весь экран ↗</span>
-        </button>
-        <div><h3>Мантия</h3><p>У мантии самая широкая грань на срезе. Оранжевый цвет и зернистый рисунок продолжаются до самого края слоя.</p></div>
-      </div></div>
-<div class="study-panel" data-choice-panel="3" hidden><div class="sun-step">
-        <button class="sun-globe" data-zoom="/media/940636c25cfb-planet-layers.webp" data-alt="Разрез Земли с четырьмя выносками" type="button" aria-label="Показать экран целиком">
-          <img src="/media/940636c25cfb-planet-layers.webp" srcset="/media/940636c25cfb-planet-layers-w480.webp 480w, /media/940636c25cfb-planet-layers-w960.webp 960w, /media/940636c25cfb-planet-layers-w1600.webp 1600w, /media/940636c25cfb-planet-layers.webp 1920w" sizes="(max-width: 900px) 176vw, 91vw" alt="Разрез Земли с четырьмя выносками" width="1920" height="1080" decoding="async" loading="lazy">
-          <svg aria-hidden="true" viewBox="0 0 350 335" fill="none" stroke="#fff" stroke-width="1.7">
-            <circle cx="313" cy="152" r="11"/><circle cx="313" cy="152" r="3" fill="white"/>
-          </svg>
-          <span>Весь экран ↗</span>
-        </button>
-        <div><h3>Земная кора</h3><p>Линия к тонкой оболочке идёт вдоль нижней части рисунка. Саму подпись я вынес за пределы шара.</p></div>
-      </div></div>
-      </div>
-    </div>
-    </section>
-    <section class="sun-web"><header class="study-heading"><span class="study-index">04 / Веб-макет</span><h2>Земля на сайте</h2><p>В раннем веб-макете я собрал характеристики и короткие факты в одну колонку. По мере прокрутки справа меняется текст, а слева остаётся та же планета. Так можно сверяться с изображением в процессе чтения.</p></header><video src="/media/f3b47a844398-cross-section.mp4" controls preload="none" loading="lazy" playsinline poster="/media/021015c25572-site-earth.webp" aria-label="Фрагмент прототипа сайта о планетах" width="1600" height="900"></video></section>
-    <section class="sun-film"><header class="study-heading"><span class="study-index">Запись приложения · 37 с</span><h2>Один экран, разные режимы</h2><p>При смене режима в левом нижнем углу остаются три ориентира. По ним видно, какой вид открыт, что выбрано и какая функция включена.</p></header><div class="cue-player " data-cue-player>
-    <video src="/media/878d1fe225a7-orbit.mp4" controls preload="none" loading="lazy" playsinline poster="/media/14692060eddd-orbit.webp" aria-label="Выбор Земли, магнитное поле и зона вокруг Солнца" width="1440" height="810"></video>
+    <section class="sun-reel cue-spread">
+    <div class="chapter"><span>Приложение / 37 с</span><h2>Один экран, разные режимы</h2><p>При смене режима в левом нижнем углу остаются три ориентира. По ним видно, какой вид открыт, что выбрано и какая функция включена.</p></div>
+    <div class="cue-player " data-cue-player>
+    <div class="film-launch" data-duration="0:37"><video src="/media/878d1fe225a7-orbit.mp4" controls preload="none" loading="lazy" playsinline poster="/media/14692060eddd-orbit.webp" aria-label="Выбор Земли, магнитное поле и зона вокруг Солнца" width="1440" height="810"></video></div>
     <div class="cue-rack">
-      <span class="cue-prompt">Остановить на экране</span>
-      <div class="cue-list" role="group" style="--clips:4" aria-label="Остановить на экране">
+      <span class="cue-prompt">Ключевые экраны</span>
+      <div class="cue-list" role="group" style="--clips:4" aria-label="Ключевые экраны">
         <button type="button" class="cue-mark" data-cue="9" aria-pressed="false">
           <img src="/media/1fbc74e6a5b2-space-mark-1.webp" srcset="/media/1fbc74e6a5b2-space-mark-1-w480.webp 480w, /media/1fbc74e6a5b2-space-mark-1.webp 796w" sizes="(max-width: 700px) 36vw, 18vw" alt="Обзор" width="796" height="448" decoding="async" loading="lazy">
           <span><b>00:09.0</b>Обзор</span></button><button type="button" class="cue-mark" data-cue="14.4" aria-pressed="false">
@@ -115,12 +64,41 @@
           <span><b>00:34.8</b>Обитаемая зона</span></button>
       </div>
     </div>
-  </div></section>
-    <section class="sun-film"><header class="study-heading"><span class="study-index">Анимация · 41 с</span><h2>Как заглянуть внутрь</h2><p>В демонстрации слои появляются по очереди. Затем модель рассыпается на фрагменты. Кнопки повтора и паузы я оставил внизу, чтобы движение можно было посмотреть ещё раз, не закрывая объект.</p></header><div class="cue-player " data-cue-player>
-    <video src="/media/0b0ce8f9d146-slicing.mp4" controls preload="none" loading="lazy" playsinline poster="/media/ea790e2d5da3-slicing.webp" aria-label="Раскрытие слоёв Земли и анимация разлёта" width="1600" height="900"></video>
+  </div>
+  </section>
+    <section class="sun-cutaway bleed inset" id="earth-inside">
+      <div class="chapter"><span>Интерактивная схема</span><h2>Что видно под корой</h2><p>У тонкой коры нет места для развёрнутого пояснения. Поэтому я разнёс рисунок и текст, провёл от каждого слоя линию, а подписи выстроил в порядке от центра к поверхности.</p></div>
+      <div class="sun-picker" data-options>
+        <div class="sun-globe">
+          <img src="/media/940636c25cfb-planet-layers.webp" srcset="/media/940636c25cfb-planet-layers-w480.webp 480w, /media/940636c25cfb-planet-layers-w960.webp 960w, /media/940636c25cfb-planet-layers-w1600.webp 1600w, /media/940636c25cfb-planet-layers.webp 1920w" sizes="(max-width: 860px) 174vw, 91vw" alt="Разрез Земли с четырьмя выносками" width="1920" height="1080" decoding="async" loading="lazy">
+          <svg viewBox="0 0 350 335" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true" data-choice-panel="0">
+            <circle cx="187" cy="160" r="11"/><circle cx="187" cy="160" r="3" fill="white"/>
+          </svg><svg viewBox="0 0 350 335" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true" data-choice-panel="1" hidden>
+            <circle cx="204" cy="130" r="11"/><circle cx="204" cy="130" r="3" fill="white"/>
+          </svg><svg viewBox="0 0 350 335" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true" data-choice-panel="2" hidden>
+            <circle cx="237" cy="94" r="11"/><circle cx="237" cy="94" r="3" fill="white"/>
+          </svg><svg viewBox="0 0 350 335" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true" data-choice-panel="3" hidden>
+            <circle cx="313" cy="152" r="11"/><circle cx="313" cy="152" r="3" fill="white"/>
+          </svg>
+        </div>
+        <div>
+          <div class="sun-layers" role="group" aria-label="Слои Земли">
+            <button type="button" aria-pressed="true" data-choice="0"><span>01</span>Внутреннее ядро</button><button type="button" aria-pressed="false" data-choice="1"><span>02</span>Внешнее ядро</button><button type="button" aria-pressed="false" data-choice="2"><span>03</span>Мантия</button><button type="button" aria-pressed="false" data-choice="3"><span>04</span>Земная кора</button>
+          </div>
+          <div class="sun-notes" aria-live="polite">
+            <p data-choice-panel="0">Самый маленький участок я выделил самым светлым жёлтым. Линия к нему уходит вверх, мимо соседних подписей.</p><p data-choice-panel="1" hidden>Тёмный красный пояс отделяет жёлтую середину от мантии. Для указателя я оставил свободный участок между ними.</p><p data-choice-panel="2" hidden>У мантии самая широкая грань на срезе. Оранжевый цвет и зернистый рисунок продолжаются до самого края слоя.</p><p data-choice-panel="3" hidden>Линия к тонкой оболочке идёт вдоль нижней части рисунка. Саму подпись я вынес за пределы шара.</p>
+          </div>
+          <button type="button" class="sun-large" data-zoom="/media/940636c25cfb-planet-layers.webp" data-alt="Разрез Земли с четырьмя выносками">Весь экран приложения ↗</button>
+        </div>
+      </div>
+    </section>
+    <section class="sun-reel cue-spread">
+    <div class="chapter"><span>Анимация / 41 с</span><h2>Как заглянуть внутрь</h2><p>В демонстрации слои появляются по очереди. Затем модель рассыпается на фрагменты. Кнопки повтора и паузы я оставил внизу, чтобы движение можно было посмотреть ещё раз, не закрывая объект.</p></div>
+    <div class="cue-player " data-cue-player>
+    <div class="film-launch" data-duration="0:41"><video src="/media/0b0ce8f9d146-slicing.mp4" controls preload="none" loading="lazy" playsinline poster="/media/ea790e2d5da3-slicing.webp" aria-label="Раскрытие слоёв Земли и анимация разлёта" width="1600" height="900"></video></div>
     <div class="cue-rack">
-      <span class="cue-prompt">Остановить на экране</span>
-      <div class="cue-list" role="group" style="--clips:4" aria-label="Остановить на экране">
+      <span class="cue-prompt">Ключевые экраны</span>
+      <div class="cue-list" role="group" style="--clips:4" aria-label="Ключевые экраны">
         <button type="button" class="cue-mark" data-cue="1.5" aria-pressed="false">
           <img src="/media/52e868afc93e-slicing-mark-1.webp" srcset="/media/52e868afc93e-slicing-mark-1-w480.webp 480w, /media/52e868afc93e-slicing-mark-1.webp 796w" sizes="(max-width: 700px) 36vw, 18vw" alt="Поверхность" width="796" height="448" decoding="async" loading="lazy">
           <span><b>00:01.5</b>Поверхность</span></button><button type="button" class="cue-mark" data-cue="8.55" aria-pressed="false">
@@ -132,7 +110,9 @@
           <span><b>00:39.3</b>Подписи</span></button>
       </div>
     </div>
-  </div></section>
+  </div>
+  </section>
+    <section class="sun-web"><div class="chapter"><span>Веб-макет</span><h2>Земля на сайте</h2><p>В раннем веб-макете я собрал характеристики и короткие факты в одну колонку. По мере прокрутки справа меняется текст, а слева остаётся та же планета. Так можно сверяться с изображением в процессе чтения.</p></div><video src="/media/f3b47a844398-cross-section.mp4" controls preload="none" loading="lazy" playsinline poster="/media/021015c25572-site-earth.webp" aria-label="Фрагмент прототипа сайта о планетах" width="1600" height="900"></video></section>
   </article>
  <footer class="case-ending"><p>Для сайта и приложения я подготовил макеты и видеодемонстрации. Интерактивный разрез на этой странице повторяет логику учебного экрана. Размеры и расстояния на схеме условные.</p>
   <nav aria-label="Другие проекты">
@@ -142,10 +122,10 @@
  </footer>
 </main>
 <dialog class="folio-lightbox" aria-label="Просмотр изображения">
- <div><button type="button" data-scale>Увеличить +</button><button type="button" data-dismiss>Закрыть ×</button></div>
+ <div><span class="zoom-index" aria-live="polite"></span><button type="button" data-scale>Увеличить +</button><button type="button" data-dismiss>Закрыть ×</button></div>
  <div class="zoom-canvas"><img alt=""></div>
  <p></p>
 </dialog>
 </div>
-<script type="module" src="/assets/story.js?v=3a197350290f"></script>
+<script type="module" src="/assets/story.js?v=d9491a2faa1f"></script>
 </body></html>

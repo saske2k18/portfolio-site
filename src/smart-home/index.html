@@ -47,19 +47,19 @@
   </div>
  </section>
  <section id="scenario" class="scenario pad">
-  <figure><img src="{{graph}}" width="579" height="1206" loading="lazy" alt="{{В нодовом редакторе блок температуры делит схему на две ветки|The temperature node splits the routine into two branches}}"><figcaption>{{«Я вернулся» · декабрь 2026|I’m home · December 2026}}</figcaption></figure>
+  <div class="scenario-views">
+    <figure><img src="{{graph}}" width="579" height="1206" loading="lazy" alt="{{В нодовом редакторе блок температуры делит схему на две ветки|The temperature node splits the routine into two branches}}"><figcaption>{{Сценарий «Я вернулся»|“I’m home” routine}}</figcaption></figure>
+    <figure><img src="{{parameter}}" width="579" height="1206" loading="lazy" alt="{{Панель настройки блока со значением 24|Settings panel with the value 24}}"><figcaption>{{Температура пола · 24 °C|Floor heating · 24 °C}}</figcaption></figure>
+  </div>
   <div>
    <h2>{{Когда включать отопление|When should heating come on?}}</h2>
-   <p>{{Фраза «Я вернулся» запускает проверку. Дальше всё зависит от температуры в квартире. В нодовом редакторе я развёл ответы «Да» и «Нет» по разным выходам одного блока. По линии от условия легко проследить, какие команды уйдут на каждое устройство.|“I’m home” starts the check. What happens next depends on the room temperature. I gave the condition node separate Yes and No outputs so each connecting line can be traced to a specific command.}}</p>
+   <p>{{Фраза «Я вернулся» запускает проверку. От блока температуры в редакторе идут две линии. По ним видно, когда включится обогрев. Если нажать на блок тёплого пола, поверх схемы откроется настройка температуры.|“I’m home” triggers a check. Two lines leave the temperature node and show when the heating will come on. Tapping the floor heating node opens its settings over the graph.}}</p>
    <ol class="logic">
     <li><span>{{Событие|Trigger}}</span><strong>{{«Я вернулся»|“I’m home”}}</strong></li>
-    <li><span>{{Условие|Condition}}</span><strong>{{Температура ниже 20 °C?|Is it below 20 °C?}}</strong></li>
-    <li><span>{{Да|Yes}}</span><strong>{{Тёплый пол 24 °C и отопление 22 °C|Floor at 24 °C and heating at 22 °C}}</strong></li>
+    <li><span>{{Условие|Condition}}</span><strong>{{Температура ниже 20 °C?|Is it below 20 °C?}}</strong></li>
+    <li><span>{{Да|Yes}}</span><strong>{{Тёплый пол 24 °C и отопление 22 °C|Floor at 24 °C and heating at 22 °C}}</strong></li>
     <li><span>{{Нет|No}}</span><strong>{{В тесте нет команд|No commands in the test}}</strong></li>
    </ol>
-   <details><summary>{{Как изменить температуру пола|Changing the floor temperature}}</summary>
-    <div><img src="{{parameter}}" width="579" height="1206" loading="lazy" alt="{{Панель настройки блока со значением 24|Settings panel with the value 24}}"><p>{{Касание блока открывает его параметры поверх схемы. Соседние связи остаются видны, пока меняешь число.|Tapping a node opens its settings over the graph. The surrounding connections stay visible while the value changes.}}</p></div>
-   </details>
   </div>
  </section>
  <section class="test pad" id="test">
@@ -68,16 +68,16 @@
    <h2>{{Проверка до запуска|Testing before activation}}</h2>
    <p>{{Я отделил проверку от применения. В тесте человек вводит фразу и температуру вручную. Журнал раскрывает ход проверки, даже если ни одно устройство не должно включиться.|I separated testing from activation. The user enters a phrase and a temperature by hand. The log shows how the condition was evaluated, even when nothing should turn on.}}</p>
    <div class="test-choices" role="group" aria-label="{{Снимки результатов|Test screenshots}}">
-    <button type="button" aria-pressed="true" aria-controls="cold">19 °C</button>
-    <button type="button" aria-pressed="false" aria-controls="warm">22 °C</button>
+    <button type="button" aria-pressed="true" aria-controls="cold">19 °C</button>
+    <button type="button" aria-pressed="false" aria-controls="warm">22 °C</button>
     <button type="button" aria-pressed="false" aria-controls="log">{{Журнал|Log}}</button>
    </div>
    <small>{{Снимки из демо. Для своего теста откройте прототип.|Captured in the demo. To run your own test, open the prototype.}}</small>
   </div>
   <div class="results" aria-live="polite">
-   <figure id="cold"><img src="{{cold}}" width="579" height="1206" loading="lazy" alt="{{При 19 °C выполнено условие запуска обогрева|At 19 °C the condition is true}}"><figcaption><b>{{19 °C · четыре команды|19 °C · four commands}}</b> {{Для каждого из двух устройств задана температура и команда включения.|Each of the two devices receives a target temperature and a power command.}}</figcaption></figure>
-   <figure id="warm"><img src="{{warm}}" width="579" height="1206" loading="lazy" alt="{{При 22 °C проверка прошла без действий|At 22 °C the test finishes without actions}}"><figcaption><b>{{22 °C · нет команд|22 °C · no commands}}</b> {{В квартире уже тепло. Проверка прошла успешно, пропуск действий здесь ожидаем.|The room is already warm. The check passes and the routine skips both devices as intended.}}</figcaption></figure>
-   <figure id="log"><img src="{{log}}" width="579" height="1206" loading="lazy" alt="{{Пять шагов проверки при температуре 19 °C|Five steps in the 19 °C test}}"><figcaption><b>{{От фразы до команды|From trigger to command}}</b> {{В журнале видно, какое условие сработало и какие значения получили пол и отопление.|The log shows which condition passed and the values assigned to floor and space heating.}}</figcaption></figure>
+   <figure id="cold"><img src="{{cold}}" width="579" height="1206" loading="lazy" alt="{{При 19 °C выполнено условие запуска обогрева|At 19 °C the condition is true}}"><figcaption><b>{{19 °C · четыре команды|19 °C · four commands}}</b> {{Для каждого из двух устройств задана температура и команда включения.|Each of the two devices receives a target temperature and a power command.}}</figcaption></figure>
+   <figure id="warm"><img src="{{warm}}" width="579" height="1206" loading="lazy" alt="{{При 22 °C проверка прошла без действий|At 22 °C the test finishes without actions}}"><figcaption><b>{{22 °C · нет команд|22 °C · no commands}}</b> {{В квартире уже тепло. Проверка прошла успешно, пропуск действий здесь ожидаем.|The room is already warm. The check passes and the routine skips both devices as intended.}}</figcaption></figure>
+   <figure id="log"><img src="{{log}}" width="579" height="1206" loading="lazy" alt="{{Пять шагов проверки при температуре 19 °C|Five steps in the 19 °C test}}"><figcaption><b>{{От фразы до команды|From trigger to command}}</b> {{В журнале видно, какое условие сработало и какие значения получили пол и отопление.|The log shows which condition passed and the values assigned to floor and space heating.}}</figcaption></figure>
   </div>
  </section>
  <figure class="walkthrough pad">
@@ -101,7 +101,7 @@
   <div class="device-detail">
    <h2>{{Что видно до нагрева|Before the kettle heats up}}</h2>
    <p>{{У чайника важно увидеть, сколько воды внутри. Я поставил уровень рядом с регулятором. В центре дуги крупно показана цель, под ней — текущая температура.|The amount of water matters before heating. I placed the level next to the dial. The large value is the target, with the current reading immediately below.}}</p>
-   <div class="crop"><img loading="lazy" {{kettleDetail}} alt="{{Уровень воды 35 %, цель 60 °C и расписание в нижней части экрана|35% water level, 60 °C target and operating schedule}}"></div>
+   <div class="crop"><img loading="lazy" width="1170" height="2550" {{kettleDetail}} alt="{{Уровень воды 35 %, цель 60 °C и расписание в нижней части экрана|35% water level, 60 °C target and operating schedule}}"></div>
    <p class="key">{{Тёмно-зелёные панели группируют показания, персиковый выделяет значения, фиолетовая кнопка сохраняет настройку.|Dark green panels group readings, peach highlights values and a purple button saves the setting.}}</p>
   </div>
  </section>

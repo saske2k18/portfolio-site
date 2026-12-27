@@ -27,7 +27,6 @@ export function bindCatalog(container) {
   const revealEditions=()=>{
     if(location.hash!=='#vcat-editions')return;
     const block=find('#vcat-editions');
-    block.open=true;
     block.querySelector('[data-choice]:last-child').click();
     block.scrollIntoView({block:'start'});
   };
@@ -179,15 +178,6 @@ export function bindCatalog(container) {
     finishTurn();
     reader.dataset.mode=button.dataset.mode;
     all('button[data-mode]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-  }));
-  all('a[data-jump]').forEach(button=>on(button,'click',(event)=>{
-    event.preventDefault();
-    const section=find(`#${button.dataset.jump}`);
-    if (!section) return;
-    section.setAttribute('tabindex', '-1');
-    section.focus({preventScroll:true});
-    const target=section.querySelector('.vcat-desk')||section;
-    target.scrollIntoView({block:'start',behavior:reduce.matches?'instant':'smooth'});
   }));
   on(find('[data-page-picker]'),'change',event=>select(Number(event.target.value)));
   on(find('[data-dialog-close]'),'click',()=>dialog.close());

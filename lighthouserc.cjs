@@ -1,7 +1,8 @@
-const PORT = 3000;
+// Use the same port as server.js so an open review of a different checkout is never measured.
+const PORT = Number(process.env.PORT || 3000);
+if (!Number.isInteger(PORT) || PORT < 1 || PORT > 65535) throw new Error('Invalid PORT');
 const BASE_URL = `http://127.0.0.1:${PORT}`;
-// CI uses the deliberately uncompressed local Express server. These are
-// regression budgets; the production target remains LCP <= 2500 ms / score >= 0.90.
+// Keep mobile performance budgets identical for local and CI checks.
 const LCP_BUDGET_MS = 2500;
 const TBT_BUDGET_MS = 200;
 const CLS_BUDGET = 0.1;

@@ -16,6 +16,9 @@ const requiredFiles = [
   'favicon.ico',
   'robots.txt',
   'sitemap.xml',
+  'en/index.html',
+  'en/selected-works.pdf',
+  'selected-works.pdf',
   'og-image.webp'
 ];
 const errors = [];
@@ -46,6 +49,7 @@ if (!fs.existsSync(projectsFile)) {
   if (!Array.isArray(projects) || projects.length === 0) {
     errors.push('Project data must be a non-empty array.');
   } else {
+    require('./check-pages.cjs')(projects, publicDir, errors);
     projects.forEach((project, index) => {
       for (const key of ['id', 'title', 'category']) {
         if (typeof project[key] !== 'string' || !project[key].trim()) {
@@ -56,15 +60,6 @@ if (!fs.existsSync(projectsFile)) {
       ids.add(project.id);
       if (!Number.isFinite(project.coverWidth) || !Number.isFinite(project.coverHeight)) {
         errors.push(`Project ${project.id} is missing numeric cover dimensions.`);
-      }
-      const staticPage = path.join(publicDir, 'projects', project.id, 'index.html');
-      if (!fs.existsSync(staticPage)) {
-        errors.push(`Missing static project page: projects/${project.id}/index.html`);
-      } else {
-        const pageHtml = fs.readFileSync(staticPage, 'utf8');
-        if (!pageHtml.includes('application/ld+json')) errors.push(`Static project page is missing JSON-LD: ${project.id}`);
-        if (!pageHtml.includes('<h1>')) errors.push(`Static project page is missing H1: ${project.id}`);
-        if (!pageHtml.includes('rel="canonical"')) errors.push(`Static project page is missing canonical URL: ${project.id}`);
       }
     });
   }

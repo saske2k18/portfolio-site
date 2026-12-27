@@ -1,36 +1,34 @@
-const {esc,num}=require('../layout.cjs');
-
-module.exports=function dictionary(ctx) {
-  const {brief,blocks,t,asset,label}=ctx;
-  const {heading,enlarge,tabs}=require('./controls.cjs')(ctx);
-  const items=blocks.slice(0,-2).map(b=>({name:b.title,b}));
+module.exports = function dictionary(ctx) {
+  const {t,blocks,asset,title,label}=ctx;
+  const {esc,num,art,cover,head,zoom,credit,role,link}=require('./edition.cjs')(ctx);
+  const items=blocks.slice(0,-2);
   const [story,formats]=blocks.slice(-2);
-  const deck=tabs(items,({b},i)=>{
+  const deck=items.map((b,i)=>{
     const [clue,answer,film]=b.assets;
-    return `<section class="lex-card" aria-label="${esc(b.title)}">
+    return `<section class="lex-card" id="word-${i+1}" aria-label="${esc(b.title)}" data-gallery>
       <div class="lex-screen">
-        <div data-face="question">${enlarge(clue,i===0)}</div>
-        <div data-face="answer" hidden>${enlarge(answer)}</div>
+        <div data-face="question">${zoom(clue,40)}</div>
+        <div data-face="answer" hidden>${zoom(answer,40)}</div>
         <div data-face="film" hidden>${asset(film)}</div>
       </div>
       <div class="lex-copy">
-        <p class="lex-count">${t('Выпуск','Episode')} ${num(i+1)} / ${num(items.length)}</p>
+        <p class="lex-count">${num(i+1)} &nbsp; / &nbsp; ${esc(b.title)}</p>
         <h2>${esc(label(clue))}</h2>
-        <p class="lex-solution" hidden>${esc(b.text)}</p>
+        <p class="lex-solution" id="answer-${i+1}" aria-live="polite" hidden>${esc(b.text)}</p>
         <div class="lex-options">
-          <button type="button" class="lex-reveal" aria-expanded="false">
+          <button type="button" class="lex-reveal" aria-expanded="false" aria-controls="answer-${i+1}">
             <span>${t('Открыть ответ','Reveal answer')}</span>
-            <span hidden>${t('Вернуть вопрос','Show question')}</span>
+            <span hidden>${t('К загадке','Back to the clue')}</span>
           </button>
           <button type="button" class="lex-play">${t('Смотреть','Play film')} · 0:${film.seconds}</button>
         </div>
       </div>
     </section>`;
-  },{kind:'lex-terms',name:t('Слова из выпусков','Episode index'),loop:true});
+  }).join('');
   const times=['04.18','05.49','06.50','09.30'];
   const steps=[t('Загадка','Clue'),t('Смена масштаба','Scale change'),t('Новый ракурс','New angle'),t('Определение','Definition')];
   const stills=story.assets.map((a,i)=>`<figure>
-    ${enlarge(a,false,'(max-width:760px) 46vw, 23vw')}
+    ${zoom(a,23)}
     <figcaption><span>${t(times[i].replace('.',','),times[i])} ${t('с','s')}</span>${steps[i]}</figcaption></figure>`).join('');
   const cuts=formats.assets.slice(0,2).map((a,i)=>{
     const frame=formats.assets[i+2];
@@ -41,18 +39,29 @@ module.exports=function dictionary(ctx) {
       </figcaption>
     </figure>`;
   }).join('');
-  return `<article class="lexicon">
-    ${brief}
+  return `<article class="lexicon editorial">
+    <div class="folio-opening">
+      <header class="lex-front">
+        <div>
+          <p>${credit()}</p>
+          <h1>${title}</h1>
+          ${role()}
+        </div>
+        ${cover(42)}
+      </header>
+      <nav class="lex-register" aria-label="${t('Указатель слов','Word index')}">
+        ${items.map((b,i)=>`<a href="#word-${i+1}"><b>${num(i+1)}</b> ${esc(b.title)}</a>`).join('')}
+      </nav>
+    </div>
     ${deck}
-    <section class="lex-edit">
-      ${heading(story,t('Монтаж · «Крокодил»','Editing · Crocodile'))}
-      <div class="lex-strip">${stills}</div>
-      <p class="lex-credit">${t('Для этой пары я взял иллюстрации из Leonardo. На одинаковом белом круге легче сравнить очертания животного и машины.','For this pair I used illustrations from Leonardo. The same white circle frames each silhouette so the animal and machine are easy to compare.')}</p>
+    <section class="lex-timing bleed inset" data-gallery>
+      ${head(story,t('Внутри выпуска / Крокодил','Inside the episode / Crocodile'))}
+      <div>${stills}</div>
     </section>
-    <section class="lex-remount">
-      ${heading(formats,t('Адаптация · «Крокодил»','Alternate cuts · Crocodile'))}
-      <div class="lex-cuts">${cuts}</div>
+    <section class="lex-ratio" data-gallery>
+      ${head(formats)}
+      <div>${cuts}</div>
+      ${link('social-motion-collection',t('Другие ролики для ВНИИЖТ','More VNIIZHT films'),'films')}
     </section>
   </article>`;
 };
-

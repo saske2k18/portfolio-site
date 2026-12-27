@@ -2,10 +2,11 @@ const themes = {
   'smart-home-interactive-system':['#182920','#f0efdc','#d5dba1'],
   'gothic-architecture-interactive-app':['#232320','#eee9df','#d8b780'],
   'vniizht-services-catalog':['#f5f4f0','#142d40','#006887'],
-  'hrenovium':['#e6eaf0','#162636','#3f5980'],
-  'signal-home':['#381e15','#fff2dd','#ffb686'],
+  'hrenovium':['#181220','#f9e9ee','#ffc3a5'],
+  'stone':['#e6ebdf','#182d26','#325747'],
+  'vniizht-website':['#f5f0e9','#191820','#a22229'],
   'otr-rebrand':['#e9e6f4','#211744','#62398e'],
-  'social-motion-collection':['#ecebe3','#292c25','#963f31']
+
 };
 const paper = ['#f2f0e9','#24251f','#a34732'];
 const format = n => String(n).padStart(2,'0');
@@ -73,7 +74,10 @@ export function renderSplitHome() {
     }
     active=-1;
     visible=slides.filter(s=>!s.hidden);
-    steps.forEach((b,i)=>{b.hidden=slides[i].hidden});
+    steps.forEach((b,i)=>{
+      b.hidden=slides[i].hidden;
+      if(!b.hidden)b.querySelector('span').textContent=format(visible.indexOf(slides[i])+1);
+    });
     section.hidden=!visible.length;
     archive.hidden=count===visible.length;
     archive.querySelector('[data-archive-count]').textContent=format(count-visible.length);

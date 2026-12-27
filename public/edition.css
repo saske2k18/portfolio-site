@@ -1,0 +1,122 @@
+/* Media and reading conventions shared by the standalone page and the home dialog. */
+.case-root {
+  container-type:inline-size;
+  --gap:clamp(16px,2.1vw,38px);
+  --pad:clamp(56px,8.2vw,146px);
+  --serif:'Literata', Georgia, serif;
+  --display:'Unbounded','Onest',sans-serif;
+  --narrow:'Oswald','Arial Narrow',sans-serif;
+  --plain:'Golos Text','Golos fallback',Arial,sans-serif;
+  --hand:'Neucha',cursive;
+}
+/* A mobile title only needs one cut of each display face. Keep the
+   variable families on wide layouts and in the multi-weight poster series. */
+@media (max-width:760px) {
+  @font-face {
+    font-family:'Literata Mobile';
+    src:url(/fonts/literata-420.woff2) format('woff2');
+    font-weight:350 500;
+    font-display:swap;
+  }
+  @font-face {
+    font-family:'Unbounded Mobile';
+    src:url(/fonts/unbounded-450.woff2) format('woff2');
+    font-weight:400 500;
+    font-display:swap;
+  }
+  @font-face {
+    font-family:'Unbounded Mobile';
+    src:url(/fonts/unbounded-580.woff2) format('woff2');
+    font-weight:501 620;
+    font-display:swap;
+  }
+  .case-root:not([data-project="social-motion-collection"]) {
+    --serif:'Literata Mobile', Georgia, serif;
+    --display:'Unbounded Mobile','Onest',sans-serif;
+  }
+  .case-root:is([data-project="vniizht-merchandise"],[data-project="particles-and-orbits"]) {
+    --plain:var(--font-body);
+  }
+}
+.case-root .folio-content {--edge:max(var(--margin),calc((100cqw - 1750px)/2 + var(--margin)));overflow-wrap:anywhere}
+.case-root .mobile-art {display:contents}
+/* A source element must never occupy a cell in a project grid. */
+.case-root picture>source {display:none}
+.case-root .bleed {margin-inline:calc(-1 * var(--edge))}
+.case-root .inset {padding-inline:var(--edge)}
+.case-root .folio-bar {z-index:15;border:0;box-shadow:0 1px var(--line);font-size:14px;letter-spacing:-.012em}
+.case-root .folio-bar a {transition:opacity .2s}
+.case-root .folio-author {font-weight:620}
+.case-root .folio-content :where(img, video) {max-width:100%}
+.case-root .folio-content :where(section,header,aside,figure,article,div,nav) {min-width:0}
+.case-root .folio-content [id] {scroll-margin-top:80px}
+.case-root .folio-content :where(h1,h2,h3) {text-wrap:balance}
+.case-root .folio-content p {text-wrap:pretty}
+.case-root .plate {cursor:zoom-in;display:block;width:100%;isolation:isolate;position:relative;text-align:inherit;line-height:0}
+.case-root .plate img,.case-root .editorial :where(img,video) {width:100%;height:auto;display:block}
+.case-root .editorial video {background:#0b0c0f;object-fit:contain;max-height:88svh}
+.case-root .editorial :where(figcaption) {font-size:clamp(13px,1vw,16px);line-height:1.45;margin-top:12px}
+.case-root .chapter {max-width:54ch}
+.case-root .chapter h2 {font-size:clamp(32px,3.8vw,68px);line-height:1.08;letter-spacing:-.05em}
+.case-root .chapter>span {display:block;font-size:14px;line-height:1.25;color:var(--spot);margin-bottom:20px}
+.case-root .chapter>p {font-size:clamp(16px,1.28vw,21px);line-height:1.5;margin-top:1.05em;letter-spacing:-.012em}
+.case-root .cross-link {display:inline-flex;align-items:center;min-height:44px;gap:.45em;font-size:15px;text-decoration:underline;text-underline-offset:5px}
+.case-root .cross-link:hover {text-decoration-thickness:2px}
+.case-root .case-ending {margin-block-start:var(--pad)}
+.case-root .case-ending>p {max-width:46ch}
+.case-root .case-ending nav a {text-wrap:pretty}
+.case-root .folio-lightbox {padding:10px clamp(14px,3vw,34px) 20px;background:#0d0e10;color:#fff}
+.case-root .folio-lightbox>div:first-child {gap:clamp(16px,2.8vw,48px)}
+.case-root .folio-lightbox .zoom-index {font-variant-numeric:tabular-nums;margin-right:auto;color:#cdced3}
+.case-root .folio-lightbox p {margin-inline:auto;max-width:95ch;text-wrap:pretty;line-height:1.36}
+.case-root .folio-lightbox .zoom-canvas img {max-width:none;touch-action:pan-y pinch-zoom}
+.case-root .folio-lightbox.is-large .zoom-canvas img {touch-action:auto}
+@media (max-width:730px) {
+  .case-root .folio-content [id] {scroll-margin-top:64px}
+  .case-root .folio-lightbox {font-size:14px}
+  .case-root .folio-lightbox>div:first-child {flex-wrap:wrap;gap:4px 14px}
+  .case-root .folio-lightbox p {font-size:13px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .case-root :where(*,*::before,*::after) {animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}
+}
+
+/* Desktop reading height */
+/* Reserve the sticky bar, anchor offset and a little space below the caption.
+   Limit the measure on low, wide laptops without scaling the text or the UI. */
+@media (min-width:960px) {
+  .case-root {
+    --bar-height:68px;
+    --view:calc(100svh - var(--bar-height));
+    --opening:min(var(--view),92vw);
+    --unit:min(1vw,1.58svh);
+    --frame:calc(100svh - 102px);
+    --span:min(1750px,204svh);
+    --gap:clamp(16px,calc(2.1 * var(--unit)),38px);
+    --pad:clamp(50px,calc(7.5 * var(--unit)),132px);
+    --margin:clamp(30px,calc(6 * var(--unit)),110px);
+  }
+  .case-root .folio-content {
+    max-width:var(--span);
+    --edge:max(var(--margin),calc((100cqw - var(--span))/2 + var(--margin)));
+  }
+  .folio-opening {
+    min-height:var(--opening);
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    align-content:center;
+  }
+  .case-root .chapter h2 {font-size:clamp(30px,calc(3.65 * var(--unit)),63px)}
+  .case-root .chapter>span {margin-bottom:clamp(10px,2svh,20px)}
+  .case-root .chapter>p {font-size:clamp(16px,calc(1.28 * var(--unit)),21px);line-height:1.46;margin-top:.85em}
+  .case-root .editorial video {max-height:var(--frame)}
+  .case-root .folio-intro,.case-root .case-ending {padding-block:clamp(42px,8svh,88px)}
+  .case-root .folio-intro h1 {font-size:clamp(46px,calc(6.6 * var(--unit)),112px)}
+  .case-root .folio-brief p:first-child {font-size:clamp(20px,calc(1.7 * var(--unit)),30px)}
+}
+@media (min-width:960px) and (max-height:720px) {
+  .case-root {--bar-height:58px}
+  .case-root .folio-bar {padding-block:7px}
+  .case-root .folio-content [id] {scroll-margin-top:70px}
+  .case-root .editorial :where(figcaption) {font-size:13px;margin-top:8px}
+}

@@ -6,7 +6,7 @@ for(const [id,length] of [['signal-home','00:12'],['vdnkh-night','00:48']]){
     for(const [width,path] of [[1440,'/projects/'+id+'/'],[390,'/en/#project/'+id]]){
       await page.setViewportSize({width,height:844});
       await page.goto(path,{waitUntil:'domcontentloaded'});
-      const panel=page.locator('.film-launch');
+      const panel=page.locator('.cue-player .film-launch');
       const movie=panel.locator('video');
       const play=panel.locator('.film-start');
       await expect(play).toHaveAccessibleName(new RegExp(length));
@@ -26,8 +26,7 @@ for(const [id,length] of [['signal-home','00:12'],['vdnkh-night','00:48']]){
 }
 
 for(const [id,selector,duration] of [
-  ['railway-dictionary','.lex-cuts figure:first-child','0:11'],
-  ['exhibition-design','.expo-phone','00:10']
+  ['railway-dictionary','.lex-ratio figure:first-child','0:11']
 ]){
   test('Portrait play label and duration stay together on the '+id+' poster',async({page})=>{
     for(const prefix of ['','/en']){
@@ -55,7 +54,6 @@ for(const [id,selector,duration] of [
         });
         expect(label.lines,'Lines at '+width).toBe(1);
         expect(label.space,'Right inset at '+width).toBeGreaterThan(7.5);
-        if(id==='exhibition-design')expect(label.start,'Vertical mark at '+width).toBeGreaterThan(.13);
         expect(label.width).toBeLessThanOrEqual(1);
         expect(label.height).toBeGreaterThan(44);
       }

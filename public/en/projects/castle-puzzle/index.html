@@ -12,11 +12,13 @@
 <meta property="og:title" content="Castle Puzzle — Daniil Shcherbinin">
 <meta property="og:description" content="Following clues from a book to a key in a first-person puzzle game.">
 <meta property="og:url" content="https://shcherbinin.vercel.app/en/projects/castle-puzzle/">
-<meta property="og:image" content="https://shcherbinin.vercel.app/media/270e2e126426-last-room-og.webp">
+<meta property="og:image" content="https://shcherbinin.vercel.app/media/91b620d33f65-castle-atelier-og.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Castle Puzzle","description":"Following clues from a book to a key in a first-person puzzle game.","url":"https://shcherbinin.vercel.app/en/projects/castle-puzzle/","image":"https://shcherbinin.vercel.app/media/270e2e126426-last-room-og.webp","inLanguage":"en","creator":{"@type":"Person","@id":"https://shcherbinin.vercel.app/#person","name":"Daniil Shcherbinin","url":"https://shcherbinin.vercel.app/en/","sameAs":["https://t.me/Saske_2k18"],"jobTitle":"Multimedia designer and art director"},"genre":"3D"}</script>
-<link rel="stylesheet" href="/assets/case-castle.css?v=c349e7e243d7">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Castle Puzzle","description":"Following clues from a book to a key in a first-person puzzle game.","url":"https://shcherbinin.vercel.app/en/projects/castle-puzzle/","image":"https://shcherbinin.vercel.app/media/91b620d33f65-castle-atelier-og.webp","inLanguage":"en","creator":{"@type":"Person","@id":"https://shcherbinin.vercel.app/#person","name":"Daniil Shcherbinin","url":"https://shcherbinin.vercel.app/en/","sameAs":["https://t.me/Saske_2k18"],"jobTitle":"Multimedia designer and art director"},"genre":"3D"}</script>
+<link rel="stylesheet" href="/assets/case-castle.css?v=ab73eedbe3df">
+<link rel="preload" href="/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" media="(max-width:760px)" href="/fonts/literata-420.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body class="folio-page">
 <div class="case-root" data-project="castle-puzzle">
@@ -27,38 +29,46 @@
 </header>
 <main class="folio-content">
  <article class="castle">
-   <header class="castle-head">
-    <div><p class="story-label">Course project · MIET · 2024</p><h1>Castle Puzzle</h1></div>
-    <div class="folio-brief"><p>The player is locked inside four rooms. How do you help them notice a key or a fragment in low light while keeping the pleasure of the search?</p><p>I laid out the level in Unreal Engine, assembled the rooms and built the prompts, assembly puzzle and final door lock.</p></div>
+   <header class="castle-head bleed inset">
+    <div class="castle-cover"><img src="/media/91b620d33f65-castle-atelier.webp" srcset="/media/91b620d33f65-castle-atelier-w480.webp 480w, /media/91b620d33f65-castle-atelier-w736.webp 736w, /media/91b620d33f65-castle-atelier-w960.webp 960w, /media/91b620d33f65-castle-atelier-w1600.webp 1600w, /media/91b620d33f65-castle-atelier.webp 2000w" sizes="(max-width:760px) 100vw, 72vw" alt="Key and cipher rings over a map of the castle" width="2000" height="1250" decoding="auto" fetchpriority="high"></div>
+    <div class="castle-name">
+      <p>Course project · MIET · 2024</p>
+      <h1>Castle Puzzle</h1>
+      <a href="#lock">Try the puzzle ↓</a>
+    </div>
    </header>
+   <div class="castle-prologue"><p>The player is locked inside four rooms. How do you help them notice a key or a fragment in low light while keeping the pleasure of the search?</p><p>I laid out the level in Unreal Engine, assembled the rooms and built the prompts, assembly puzzle and final door lock.</p></div>
    <div data-options class="castle-route">
     <div class="castle-legend">
-      <header class="study-heading"><h2>From bedroom to exit</h2><p>Each room has a landmark visible from the doorway. Follow the route on the map and open the rooms to look inside.</p></header>
+      <header class="study-heading"><h2>From bedroom to exit</h2><p>The player starts beside the bed on the right, crosses the library and the parlour, and reaches the last door. Select a room on the model to look inside.</p></header>
       <div class="study-choices" role="group" aria-label="Castle rooms">
-        <button type="button" aria-pressed="true" data-choice="0"><span>4</span>Bedroom</button><button type="button" aria-pressed="false" data-choice="1"><span>3</span>Library</button><button type="button" aria-pressed="false" data-choice="2"><span>2</span>Drawing room</button><button type="button" aria-pressed="false" data-choice="3"><span>1</span>Entrance hall</button>
+        <button type="button" aria-pressed="true" data-choice="0"><span>1</span>Bedroom</button><button type="button" aria-pressed="false" data-choice="1"><span>2</span>Library</button><button type="button" aria-pressed="false" data-choice="2"><span>3</span>Drawing room</button><button type="button" aria-pressed="false" data-choice="3"><span>4</span>Entrance hall</button>
       </div>
     </div>
     <div class="castle-plan">
-      <img src="/media/f3599d543978-castle-map.webp" srcset="/media/f3599d543978-castle-map-w480.webp 480w, /media/f3599d543978-castle-map-w960.webp 960w, /media/f3599d543978-castle-map-w1600.webp 1600w, /media/f3599d543978-castle-map.webp 2160w" sizes="(max-width: 930px) 90vw, 56vw" alt="Floor plan, from the bedroom on the right to the exit on the left" width="2160" height="1028" decoding="auto" fetchpriority="high">
-      <button type="button" class="castle-pin" style="left:91%;top:67.4%" data-place="0" aria-label="Bedroom" aria-pressed="true">4</button><button type="button" class="castle-pin" style="left:71.1%;top:52.3%" data-place="1" aria-label="Library" aria-pressed="false">3</button><button type="button" class="castle-pin" style="left:46.6%;top:51.3%" data-place="2" aria-label="Drawing room" aria-pressed="false">2</button><button type="button" class="castle-pin" style="left:17.6%;top:48.6%" data-place="3" aria-label="Entrance hall" aria-pressed="false">1</button>
+      <button type="button" class="plate" data-zoom="/media/280d3281a2de-castle-cutaway.webp" aria-label="Enlarge · Cutaway of the level, from the bedroom on the right to the library, parlour and entrance hall on the left."><img src="/media/280d3281a2de-castle-cutaway.webp" srcset="/media/280d3281a2de-castle-cutaway-w480.webp 480w, /media/280d3281a2de-castle-cutaway-w736.webp 736w, /media/280d3281a2de-castle-cutaway-w960.webp 960w, /media/280d3281a2de-castle-cutaway-w1600.webp 1600w, /media/280d3281a2de-castle-cutaway.webp 2400w" sizes="(max-width: 930px) 90vw, 43vw" alt="Cutaway of the level, from the bedroom on the right to the library, parlour and entrance hall on the left." width="2400" height="1200" decoding="async" loading="lazy"></button>
+      <svg class="castle-trail" aria-hidden="true" viewBox="0 0 1000 500">
+        <path d="M864 340V267Q864 257 854 257H585L580 240H443L373 233H206" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+      </svg>
+      <button type="button" class="castle-pin" style="left:86.4%;top:68%" data-place="0" aria-label="Bedroom" aria-pressed="true">1</button><button type="button" class="castle-pin" style="left:70%;top:51.4%" data-place="1" aria-label="Library" aria-pressed="false">2</button><button type="button" class="castle-pin" style="left:43.8%;top:48%" data-place="2" aria-label="Drawing room" aria-pressed="false">3</button><button type="button" class="castle-pin" style="left:20.6%;top:46.6%" data-place="3" aria-label="Entrance hall" aria-pressed="false">4</button>
     </div>
     <div class="castle-rooms" aria-live="polite">
-      <div class="castle-room" data-choice-panel="0">
-       <button class="study-image" data-zoom="/media/f29c97fd2a7d-study-38.webp" type="button" aria-label="Enlarge · Canopy bed"><img src="/media/f29c97fd2a7d-study-38.webp" srcset="/media/f29c97fd2a7d-study-38-w480.webp 480w, /media/f29c97fd2a7d-study-38-w960.webp 960w, /media/f29c97fd2a7d-study-38-w1600.webp 1600w, /media/f29c97fd2a7d-study-38.webp 1919w" sizes="(max-width: 760px) 90vw, 70vw" alt="Canopy bed" width="1919" height="1042" decoding="auto" fetchpriority="high"><span aria-hidden="true">↗</span></button>
+      <div class="castle-room" data-gallery data-choice-panel="0">
+       <button class="study-image" data-zoom="/media/f29c97fd2a7d-study-38.webp" type="button" aria-label="Enlarge · Canopy bed"><img src="/media/f29c97fd2a7d-study-38.webp" srcset="/media/f29c97fd2a7d-study-38-w480.webp 480w, /media/f29c97fd2a7d-study-38-w736.webp 736w, /media/f29c97fd2a7d-study-38-w960.webp 960w, /media/f29c97fd2a7d-study-38-w1600.webp 1600w, /media/f29c97fd2a7d-study-38.webp 1919w" sizes="(max-width: 760px) 90vw, 70vw" alt="Canopy bed" width="1919" height="1042" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
        <div><h3>Bedroom</h3><p>The player sees a four-poster bed and a candle. The first white note stands out on the table just beyond the pool of light.</p><button class="study-image" data-zoom="/media/049bd08786b1-encounter-4.webp" type="button" aria-label="Enlarge · A key in the chest by the window"><img src="/media/049bd08786b1-encounter-4.webp" srcset="/media/049bd08786b1-encounter-4-w480.webp 480w, /media/049bd08786b1-encounter-4-w960.webp 960w, /media/049bd08786b1-encounter-4.webp 1120w" sizes="(max-width: 760px) 90vw, 70vw" alt="A key in the chest by the window" width="1120" height="630" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-      </div><div class="castle-room" data-choice-panel="1" hidden>
+      </div><div class="castle-room" data-gallery data-choice-panel="1" hidden>
        <button class="study-image" data-zoom="/media/ac7c0bdbcc31-study-39.webp" type="button" aria-label="Enlarge · Library shelves"><img src="/media/ac7c0bdbcc31-study-39.webp" srcset="/media/ac7c0bdbcc31-study-39-w480.webp 480w, /media/ac7c0bdbcc31-study-39-w960.webp 960w, /media/ac7c0bdbcc31-study-39-w1600.webp 1600w, /media/ac7c0bdbcc31-study-39.webp 1919w" sizes="(max-width: 760px) 90vw, 70vw" alt="Library shelves" width="1919" height="1031" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
        <div><h3>Library</h3><p>There are dozens of books. I left the one that matters open on the desk beside the drawers so the player needn’t try them all.</p><button class="study-image" data-zoom="/media/0d7e61efdc9d-encounter-5.webp" type="button" aria-label="Enlarge · A clue in the book"><img src="/media/0d7e61efdc9d-encounter-5.webp" srcset="/media/0d7e61efdc9d-encounter-5-w480.webp 480w, /media/0d7e61efdc9d-encounter-5-w960.webp 960w, /media/0d7e61efdc9d-encounter-5.webp 1664w" sizes="(max-width: 760px) 90vw, 70vw" alt="A clue in the book" width="1664" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-      </div><div class="castle-room" data-choice-panel="2" hidden>
+      </div><div class="castle-room" data-gallery data-choice-panel="2" hidden>
        <button class="study-image" data-zoom="/media/13118cab7894-study-40.webp" type="button" aria-label="Enlarge · Sitting room with a central table"><img src="/media/13118cab7894-study-40.webp" srcset="/media/13118cab7894-study-40-w480.webp 480w, /media/13118cab7894-study-40-w960.webp 960w, /media/13118cab7894-study-40-w1600.webp 1600w, /media/13118cab7894-study-40.webp 1917w" sizes="(max-width: 760px) 90vw, 70vw" alt="Sitting room with a central table" width="1917" height="1034" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
        <div><h3>Drawing room</h3><p>The round table leads the player along the walls. A white fragment sits on the sill and an empty stand waits near the fireplace.</p><button class="study-image" data-zoom="/media/c1cf69c48d3d-encounter-8.webp" type="button" aria-label="Enlarge · The missing piece at the window"><img src="/media/c1cf69c48d3d-encounter-8.webp" srcset="/media/c1cf69c48d3d-encounter-8-w480.webp 480w, /media/c1cf69c48d3d-encounter-8-w960.webp 960w, /media/c1cf69c48d3d-encounter-8.webp 1120w" sizes="(max-width: 760px) 90vw, 70vw" alt="The missing piece at the window" width="1120" height="630" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-      </div><div class="castle-room" data-choice-panel="3" hidden>
+      </div><div class="castle-room" data-gallery data-choice-panel="3" hidden>
        <button class="study-image" data-zoom="/media/e40c77cdf3ec-study-41.webp" type="button" aria-label="Enlarge · Chest in the entrance hall"><img src="/media/e40c77cdf3ec-study-41.webp" srcset="/media/e40c77cdf3ec-study-41-w480.webp 480w, /media/e40c77cdf3ec-study-41-w960.webp 960w, /media/e40c77cdf3ec-study-41-w1600.webp 1600w, /media/e40c77cdf3ec-study-41.webp 1913w" sizes="(max-width: 760px) 90vw, 70vw" alt="Chest in the entrance hall" width="1913" height="1036" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
        <div><h3>Entrance hall</h3><p>The final door is visible past the armour. A disc with white symbols on the wall leads the eye from the door to the mechanism.</p><button class="study-image" data-zoom="/media/2c63421a8608-encounter-10.webp" type="button" aria-label="Enlarge · The lock beside the door"><img src="/media/2c63421a8608-encounter-10.webp" srcset="/media/2c63421a8608-encounter-10-w480.webp 480w, /media/2c63421a8608-encounter-10-w960.webp 960w, /media/2c63421a8608-encounter-10.webp 1120w" sizes="(max-width: 760px) 90vw, 70vw" alt="The lock beside the door" width="1120" height="630" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
       </div>
     </div>
    </div>
-   <section class="castle-clip"><header class="study-heading"><span class="study-index">Walkthrough / 01</span><h2>Reading without losing your place</h2><p>At a distance the note is a white rectangle. Up close, a Read prompt appears. When the book opens I soften the room but keep the edges of the desk visible to help the player resume searching.</p></header>
+   <section class="castle-clip cue-spread"><header class="study-heading"><span class="study-index">Walkthrough / 01</span><h2>Reading without losing your place</h2><p>At a distance the note is a white rectangle. Up close, a Read prompt appears. When the book opens I soften the room but keep the edges of the desk visible to help the player resume searching.</p></header>
     <div class="cue-player " data-cue-player>
     <video src="/media/a53d5b1609f9-book.mp4" controls preload="none" loading="lazy" playsinline poster="/media/409819e826d2-book.webp" aria-label="Reading in the bedroom" width="1440" height="810"><track kind="captions" src="/captions/castle-book-en.vtt" srclang="en" label="English" default><track kind="captions" src="/captions/castle-book-ru.vtt" srclang="ru" label="Русский"></video>
     <div class="cue-rack">
@@ -73,7 +83,7 @@
           <span><b>00:11.0</b>Back to the desk</span></button>
       </div>
     </div>
-  </div></section><section class="castle-clip"><header class="study-heading"><span class="study-index">Walkthrough / 02</span><h2>Putting the pieces together</h2><p>A fine outline appears only when the player aims at a fragment. After the last piece the room itself changes. A figurine appears on the stand and a chime confirms the assembly.</p></header>
+  </div></section><section class="castle-clip cue-spread"><header class="study-heading"><span class="study-index">Walkthrough / 02</span><h2>Putting the pieces together</h2><p>A fine outline appears only when the player aims at a fragment. After the last piece the room itself changes. A figurine appears on the stand and a chime confirms the assembly.</p></header>
     <div class="cue-player " data-cue-player>
     <video src="/media/dadb8cb98466-key.mp4" controls preload="none" loading="lazy" playsinline poster="/media/f6f69d855dda-key.webp" aria-label="Assembling the figurine by the fireplace" width="1280" height="720"><track kind="captions" src="/captions/castle-figure-en.vtt" srclang="en" label="English" default><track kind="captions" src="/captions/castle-figure-ru.vtt" srclang="ru" label="Русский"></video>
     <div class="cue-rack">
@@ -89,7 +99,7 @@
       </div>
     </div>
   </div></section>
-   <aside class="castle-lock" data-lock>
+   <section class="castle-lock" id="lock" data-lock>
   <div class="lock-face">
     <svg viewBox="-150 -150 300 300" fill="none" stroke="#f4d8a4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
      <circle r="132" stroke-width=".85"/>
@@ -108,16 +118,16 @@
   </g>
      <circle r="33" stroke-width=".8"/><path class="latch" d="M-9 0V-7A9 9 0 0 1 9 -7V0"/><rect x="-13" width="26" height="19" rx="3"/><path d="M0 7V12"/>
     </svg>
+    <button type="button" class="lock-dial" data-rotate="0" aria-label="Turn the outer ring"></button><button type="button" class="lock-dial" data-rotate="1" aria-label="Turn the inner ring"></button>
   </div>
   <div class="lock-instructions">
     <span class="study-index">Simplified demonstration for this case study</span>
-    <h3>Line up the key</h3>
-    <p>Turn the rings until the round head and teeth of the key meet below the top marker. The game uses a different set of symbols.</p>
-    <div class="lock-controls"><span>Outer ring</span><button type="button" aria-label="Outer ring · Left" data-rotate="0" data-amount="-1">↶</button><button type="button" aria-label="Outer ring · Right" data-rotate="0" data-amount="1">↷</button></div><div class="lock-controls"><span>Inner ring</span><button type="button" aria-label="Inner ring · Left" data-rotate="1" data-amount="-1">↶</button><button type="button" aria-label="Inner ring · Right" data-rotate="1" data-amount="1">↷</button></div>
+    <h2>Line up the key</h2>
+    <p>Tap the rings to line up the bow and the teeth of the key under the top marker. The game uses a different set of symbols.</p>
     <div class="lock-response"><span data-state role="status">Locked</span><button type="button" data-reset>Reset</button></div>
   </div>
-</aside>
-   <section class="castle-clip"><header class="study-heading"><span class="study-index">Walkthrough / 03</span><h2>The final door</h2><p>I kept the dial dark and its marks bright. Turning a ring immediately changes its alignment with the next one. When the symbols line up, the bolt clicks.</p></header>
+</section>
+   <section class="castle-clip cue-spread"><header class="study-heading"><span class="study-index">Walkthrough / 03</span><h2>The final door</h2><p>I kept the dial dark and its marks bright. Turning a ring immediately changes its alignment with the next one. When the symbols line up, the bolt clicks.</p></header>
     <div class="cue-player " data-cue-player>
     <video src="/media/eeaca9fa5c6a-dial.mp4" controls preload="none" loading="lazy" playsinline poster="/media/c767d50fc24d-dial.webp" aria-label="Rotating the rings and unlocking the exit" width="1600" height="900"><track kind="captions" src="/captions/castle-dial-en.vtt" srclang="en" label="English" default><track kind="captions" src="/captions/castle-dial-ru.vtt" srclang="ru" label="Русский"></video>
     <div class="cue-rack">
@@ -134,7 +144,7 @@
     </div>
   </div></section>
   </article>
- <footer class="case-ending"><p>The playable prototype takes the player from the first note in the bedroom to the last door. The room navigator and simplified puzzle here illustrate its mechanics.</p>
+ <footer class="case-ending"><p>The playable prototype takes the player from the first note in the bedroom to the last door. For this case study I cut away the ceiling in Blender to show the route and simplified the lock mechanism.</p>
   <nav aria-label="Other projects">
    <a rel="prev" href="/en/projects/ancient-gods/" aria-label="Previous project, Gods of Ancient Civilisations"><span aria-hidden="true">←</span><span class="case-name">Gods of Ancient Civilisations</span></a>
    <a rel="next" href="/en/projects/proton/" aria-label="Next project, Proton Plant"><span class="case-name">Proton Plant</span><span aria-hidden="true">→</span></a>
@@ -142,10 +152,10 @@
  </footer>
 </main>
 <dialog class="folio-lightbox" aria-label="Image viewer">
- <div><button type="button" data-scale>Zoom in +</button><button type="button" data-dismiss>Close ×</button></div>
+ <div><span class="zoom-index" aria-live="polite"></span><button type="button" data-scale>Zoom in +</button><button type="button" data-dismiss>Close ×</button></div>
  <div class="zoom-canvas"><img alt=""></div>
  <p></p>
 </dialog>
 </div>
-<script type="module" src="/assets/story.js?v=3a197350290f"></script>
+<script type="module" src="/assets/story.js?v=d9491a2faa1f"></script>
 </body></html>

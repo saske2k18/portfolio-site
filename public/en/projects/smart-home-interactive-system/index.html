@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Smart Home","description":"Building a heating routine and checking both branches before connecting a device.","url":"https://shcherbinin.vercel.app/en/projects/smart-home-interactive-system/","image":"https://shcherbinin.vercel.app/media/32a4b2d6e796-logic-og.webp","inLanguage":"en","creator":{"@type":"Person","@id":"https://shcherbinin.vercel.app/#person","name":"Daniil Shcherbinin","url":"https://shcherbinin.vercel.app/en/","sameAs":["https://t.me/Saske_2k18"],"jobTitle":"Multimedia designer and art director"},"genre":"Interfaces"}</script>
-<link rel="stylesheet" href="/projects/smart-home-interactive-system/concept.css?v=71085c72eda9">
+<link rel="stylesheet" href="/projects/smart-home-interactive-system/concept.css?v=105ab807362c">
 <noscript><style>.device-fallback{opacity:1}.loading,#motion,#watch-motion,.test-choices{display:none}</style></noscript>
 </head>
 <body>
@@ -60,19 +60,19 @@
   </div>
  </section>
  <section id="scenario" class="scenario pad">
-  <figure><img src="/media/106ba2cad411-demo-02-editor.webp" width="579" height="1206" loading="lazy" alt="The temperature node splits the routine into two branches"><figcaption>I’m home · December 2026</figcaption></figure>
+  <div class="scenario-views">
+    <figure><img src="/media/106ba2cad411-demo-02-editor.webp" width="579" height="1206" loading="lazy" alt="The temperature node splits the routine into two branches"><figcaption>“I’m home” routine</figcaption></figure>
+    <figure><img src="/media/abe24a239aa8-demo-03-parameter.webp" width="579" height="1206" loading="lazy" alt="Settings panel with the value 24"><figcaption>Floor heating · 24 °C</figcaption></figure>
+  </div>
   <div>
    <h2>When should heating come on?</h2>
-   <p>“I’m home” starts the check. What happens next depends on the room temperature. I gave the condition node separate Yes and No outputs so each connecting line can be traced to a specific command.</p>
+   <p>“I’m home” triggers a check. Two lines leave the temperature node and show when the heating will come on. Tapping the floor heating node opens its settings over the graph.</p>
    <ol class="logic">
     <li><span>Trigger</span><strong>“I’m home”</strong></li>
-    <li><span>Condition</span><strong>Is it below 20 °C?</strong></li>
-    <li><span>Yes</span><strong>Floor at 24 °C and heating at 22 °C</strong></li>
+    <li><span>Condition</span><strong>Is it below 20 °C?</strong></li>
+    <li><span>Yes</span><strong>Floor at 24 °C and heating at 22 °C</strong></li>
     <li><span>No</span><strong>No commands in the test</strong></li>
    </ol>
-   <details><summary>Changing the floor temperature</summary>
-    <div><img src="/media/abe24a239aa8-demo-03-parameter.webp" width="579" height="1206" loading="lazy" alt="Settings panel with the value 24"><p>Tapping a node opens its settings over the graph. The surrounding connections stay visible while the value changes.</p></div>
-   </details>
   </div>
  </section>
  <section class="test pad" id="test">
@@ -81,16 +81,16 @@
    <h2>Testing before activation</h2>
    <p>I separated testing from activation. The user enters a phrase and a temperature by hand. The log shows how the condition was evaluated, even when nothing should turn on.</p>
    <div class="test-choices" role="group" aria-label="Test screenshots">
-    <button type="button" aria-pressed="true" aria-controls="cold">19 °C</button>
-    <button type="button" aria-pressed="false" aria-controls="warm">22 °C</button>
+    <button type="button" aria-pressed="true" aria-controls="cold">19 °C</button>
+    <button type="button" aria-pressed="false" aria-controls="warm">22 °C</button>
     <button type="button" aria-pressed="false" aria-controls="log">Log</button>
    </div>
    <small>Captured in the demo. To run your own test, open the prototype.</small>
   </div>
   <div class="results" aria-live="polite">
-   <figure id="cold"><img src="/media/05b076e71291-demo-04-test-result.webp" width="579" height="1206" loading="lazy" alt="At 19 °C the condition is true"><figcaption><b>19 °C · four commands</b> Each of the two devices receives a target temperature and a power command.</figcaption></figure>
-   <figure id="warm"><img src="/media/81ece6ef167d-demo-test-warm.webp" width="579" height="1206" loading="lazy" alt="At 22 °C the test finishes without actions"><figcaption><b>22 °C · no commands</b> The room is already warm. The check passes and the routine skips both devices as intended.</figcaption></figure>
-   <figure id="log"><img src="/media/1a9f3b0a82a8-demo-05-test-log.webp" width="579" height="1206" loading="lazy" alt="Five steps in the 19 °C test"><figcaption><b>From trigger to command</b> The log shows which condition passed and the values assigned to floor and space heating.</figcaption></figure>
+   <figure id="cold"><img src="/media/05b076e71291-demo-04-test-result.webp" width="579" height="1206" loading="lazy" alt="At 19 °C the condition is true"><figcaption><b>19 °C · four commands</b> Each of the two devices receives a target temperature and a power command.</figcaption></figure>
+   <figure id="warm"><img src="/media/81ece6ef167d-demo-test-warm.webp" width="579" height="1206" loading="lazy" alt="At 22 °C the test finishes without actions"><figcaption><b>22 °C · no commands</b> The room is already warm. The check passes and the routine skips both devices as intended.</figcaption></figure>
+   <figure id="log"><img src="/media/1a9f3b0a82a8-demo-05-test-log.webp" width="579" height="1206" loading="lazy" alt="Five steps in the 19 °C test"><figcaption><b>From trigger to command</b> The log shows which condition passed and the values assigned to floor and space heating.</figcaption></figure>
   </div>
  </section>
  <figure class="walkthrough pad">
@@ -114,7 +114,7 @@
   <div class="device-detail">
    <h2>Before the kettle heats up</h2>
    <p>The amount of water matters before heating. I placed the level next to the dial. The large value is the target, with the current reading immediately below.</p>
-   <div class="crop"><img loading="lazy" src="/projects/smart-home-interactive-system/screens/1170/kettle.webp" srcset="/projects/smart-home-interactive-system/screens/540/kettle.webp 540w, /projects/smart-home-interactive-system/screens/780/kettle.webp 780w, /projects/smart-home-interactive-system/screens/1170/kettle.webp 1170w" sizes="(max-width: 800px) 89vw, min(42vw, 690px)" alt="35% water level, 60 °C target and operating schedule"></div>
+   <div class="crop"><img loading="lazy" width="1170" height="2550" src="/projects/smart-home-interactive-system/screens/1170/kettle.webp" srcset="/projects/smart-home-interactive-system/screens/540/kettle.webp 540w, /projects/smart-home-interactive-system/screens/780/kettle.webp 780w, /projects/smart-home-interactive-system/screens/1170/kettle.webp 1170w" sizes="(max-width: 800px) 89vw, min(42vw, 690px)" alt="35% water level, 60 °C target and operating schedule"></div>
    <p class="key">Dark green panels group readings, peach highlights values and a purple button saves the setting.</p>
   </div>
  </section>

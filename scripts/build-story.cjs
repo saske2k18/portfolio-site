@@ -1,4 +1,4 @@
-const {projects,esc,num,versioned,urlFor,local,category,author,head,img}=require('./layout.cjs');
+const {projects,esc,num,versioned,urlFor,local,category,author,head,img,mobileSource}=require('./layout.cjs');
 const layouts = require('./case-layouts.cjs');
 module.exports=function buildCase(lang,p,index) {
   const en=lang==='en';
@@ -15,7 +15,11 @@ module.exports=function buildCase(lang,p,index) {
   };
   const other=en?'ru':'en';
   const label=a=>en?a.altEn:a.alt;
-  const image=(a,eager=false,sizes='(max-width: 760px) 90vw, 56vw',alt=label(a))=>img(p,a.src,alt,sizes,eager);
+  const image=(a,eager=false,sizes='(max-width: 760px) 90vw, 56vw',alt=label(a))=>{
+    const fallback=img(p,a.src,alt,sizes,eager);
+    const source=eager && mobileSource(p,a.src,sizes);
+    return source ? `<picture class="mobile-art">${source}${fallback}</picture>` : fallback;
+  };
   function asset(a,eager=false) {
     const alt=esc(label(a));
     const dim=p.imageMetadata[a.src];
@@ -68,7 +72,7 @@ module.exports=function buildCase(lang,p,index) {
  </footer>
 </main>
 <dialog class="folio-lightbox" aria-label="${t('Просмотр изображения','Image viewer')}">
- <div><button type="button" data-scale>${t('Увеличить','Zoom in')} +</button><button type="button" data-dismiss>${t('Закрыть','Close')} ×</button></div>
+ <div><span class="zoom-index" aria-live="polite"></span><button type="button" data-scale>${t('Увеличить','Zoom in')} +</button><button type="button" data-dismiss>${t('Закрыть','Close')} ×</button></div>
  <div class="zoom-canvas"><img alt=""></div>
  <p></p>
 </dialog>

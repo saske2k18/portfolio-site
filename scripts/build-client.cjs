@@ -15,19 +15,19 @@ async function main() {
   });
   for (const name of ['home', 'case-route']) {
     await esbuild.build({ absWorkingDir: root, entryPoints: [`public/${name}.css`],
-      outfile: `public/assets/${name}.css`, bundle: true, minify: true });
+      outfile: `public/assets/${name}.css`, bundle: true, external: ['/fonts/*'], minify: true });
   }
-  // Keep the original cascade. Each standalone page and dialog only needs
+  // Set common type and spacing first, then apply the project's art direction. Each standalone page and dialog only needs
   // its own art direction and the common layout and controls.
   const css = new Set(Object.values(layouts).map(layout => layout.css));
   const folder = path.join(root, 'public');
   await Promise.all([...css].map(name => esbuild.build({
     stdin: {
-      contents: `@import "./${name}.css"; @import "./case-route.css";`,
+      contents: `@import "./case-route.css"; @import "./${name}.css";`,
       resolveDir: folder, loader: 'css'
     },
     outfile: path.join(folder, 'assets', 'case-' + name + '.css'),
-    bundle: true, minify: true,
+    bundle: true, external: ['/fonts/*'], minify: true,
   })));
   console.log('Built split client and critical styles.');
 }

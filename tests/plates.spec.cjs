@@ -22,7 +22,7 @@ for(const width of [320,390])test('All five overlapping cards can be tapped at '
   const page=await browser.newPage({viewport:{width,height:844},hasTouch:true,reducedMotion:'reduce'});
   await page.goto('/projects/ancient-gods/');
   await page.evaluate(()=>document.fonts.ready);
-  const fan=page.locator('.deck-fan');
+  const fan=page.locator('.antique-fan');
   const cards=fan.locator('button');
   await expect(cards).toHaveCount(5);
   for(const card of await cards.all()){

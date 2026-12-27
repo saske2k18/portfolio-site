@@ -1,65 +1,54 @@
-const {esc,urlFor}=require('../layout.cjs');
-module.exports=function winter(ctx) {
-  const {t,lang,intro,blocks,image,label}=ctx;
-  const {enlarge,tabs,heading}=require('./controls.cjs')(ctx);
-  const [city,series,letter,seal,quiz,globe]=blocks;
-  const trims=[t('Ленты','Ribbons'),t('Венки','Wreaths'),t('Снежинки','Snowflakes')];
-  const colours=[t('Вечер','Dusk'),t('Тепло','Warmth'),t('Иней','Frost')];
-  const link=id=>urlFor(lang,{id});
-  const variants=(names,b)=>names.map((name,i)=>({name,i,desc:esc(b.notes[i])}));
-  const autumn=city.assets[3],winter=city.assets.slice(0,3);
-  const enlarged=(a,name)=>`<button type="button" data-zoom="${esc(a.src)}" data-alt="${esc(name)}">${esc(name)} ↗</button>`;
-  const map=tabs(variants(trims,city),({i,desc})=>`
-    <div class="study-compare" style="--split:21%">
-      <div class="compare-stack">
-        ${image(winter[i],i===0,'100vw')}${image(autumn,i===0,'100vw')}
-        <span class="compare-handle" aria-hidden="true"><i>↔</i></span>
-        <input type="range" min="0" max="100" step="1" value="21" aria-label="${t('Сравнить осеннюю и зимнюю карту','Compare autumn and winter maps')}">
-      </div>
-      <div class="compare-links">
-        ${enlarged(autumn,t('Осень','Autumn'))}${enlarged(winter[i],t('Зима','Winter')+' · '+trims[i].toLocaleLowerCase())}
-      </div>
-    </div><p class="frost-caption">${desc}</p>`,{kind:'frost-panorama',name:t('Украшения на площади','Decorations in the square')});
-  const art=(a,kind,sizes)=>`<figure class="frost-${kind}"><div>${enlarge(a,false,sizes)}<i aria-hidden="true"></i></div></figure>`;
-  const scenes=variants(colours,series).map(it=>({...it,tab:`<span aria-hidden="true"></span>${it.name}`}));
-  const display=tabs(scenes,({i,desc})=>`
-    <div class="frost-print">
-      ${art(series.assets[i],'post','(max-width:740px) 80vw,38vw')}
-      <div>${art(series.assets[i+3],'wide','(max-width:740px) 92vw,50vw')}${art(series.assets[i+6],'wide','(max-width:740px) 92vw,50vw')}</div>
-    </div>
-    <p class="frost-caption">${desc}</p>
-    <section class="frost-headers">
-      ${heading(letter,t('Заголовок письма и поздравление партнёрам','Email header and partner greeting'))}
-      <div class="frost-bands">
-        <figure><div>${enlarge(letter.assets[i],false,'(max-width:740px) 92vw,52vw')}<i aria-hidden="true"></i></div><figcaption>${esc(label(letter.assets[i]))}</figcaption></figure>
-        <figure>${enlarge(letter.assets[i+3],false,'(max-width:740px) 92vw,44vw')}<figcaption>${esc(label(letter.assets[i+3]))}</figcaption></figure>
-      </div>
-    </section>
-    <section class="frost-sign">
+module.exports = function winter(ctx){
+  const {t,title,e,blocks}=ctx;
+  const {A,head,art,zoom,spread,credit,esc,link}=require('./edition.cjs')(ctx);
+  const [town,cards,mail,brand,quiz,globe]=blocks;
+  const crystal=`<svg viewBox="-50 -50 100 100" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.4" aria-hidden="true">${Array.from({length:6},(_,i)=>`<path transform="rotate(${i*60})" d="M0 0V-46 M-10-37L0-27L10-37 M-8-24L0-16L8-24 M0-12L10.4-6"/>`).join('')}</svg>`;
+  const sets=t(['Полночь','Тёплый свет','Иней'],['Midnight','Warm light','Frost']);
+  const card=(name,i)=>`<section class="december-suite bleed inset" data-gallery>
+    <div><h3>${name}</h3><p>${esc(cards.notes[i])}</p></div>
+    ${zoom(A(1,i),41)}
+    <div class="december-wide">${zoom(A(1,3+i),47)}${zoom(A(1,6+i),47)}</div>
+  </section>`;
+  return `<article class="december editorial">
+    <header class="december-stamp bleed inset">
       <div>
-        ${heading(seal,t('Сезонная версия','Seasonal mark'))}
-        <a href="${link('exhibition-design')}">${t('Посмотреть анимацию исходного знака','See the original animated mark')} ↗</a>
+        <p>${credit()}</p>
+        <h1>${title}</h1>
+        <p>${esc(e.task)}</p>
       </div>
-      <div class="frost-emblems">
-        <figure>${enlarge(seal.assets[0],false,'(max-width:760px) 36vw,22vw')}<figcaption>${t('Экранный знак','Screen mark')}</figcaption></figure>
-        <figure>${enlarge(seal.assets[i+1],false,'(max-width:760px) 48vw,25vw')}<figcaption>${esc(label(seal.assets[i+1]))}</figcaption></figure>
-      </div>
-    </section>`,{kind:'frost-family',name:t('Цветовая серия','Colour direction')});
-  return `<article class="frost">
-    ${intro(`<a class="quiz-link" href="#winter-quiz">${t('К новогодней викторине','Jump to the New Year quiz')} ↓</a>`)}
-    <section class="frost-city">
-      ${map}
-      ${heading(city,t('Сайт института','Institute website'))}
-      <a href="${link('vniizht-website')}">${t('Как работает карта сайта','Explore the interactive map')} ↗</a>
+      <figure>${art(A(4),45,true)}${crystal}</figure>
+    </header>
+    <section class="december-view" data-gallery>
+      <div class="december-split">${head(town)}<p>${esc(e.role)}</p></div>
+      <div class="december-map">${spread([A(0,3),...town.assets.slice(0,3)],46,(_,i)=>i?esc(town.notes[i-1]):t('Осенняя карта. В центре кольца ещё работает фонтан.','The autumn map with the fountain in the middle of the loop.'))}</div>
+      ${link('vniizht-website',t('Карта на сайте института','The interactive map on the institute website'))}
     </section>
-    <section class="frost-system">
-      ${heading(series,t('Три серии / Пост и анонсы','Three series / Post and announcements'))}
-      <div class="frost-palette">
-        <button type="button" class="frost-guide" aria-label="${t('Поля текста','Text areas')}" aria-pressed="false">${t('Поля','Text')}<span>${t('текста','areas')}</span></button>
-        ${display}
-      </div>
+    <section class="december-post">
+      ${head(cards,t('Три цветовые серии','Three colour series'))}
+      ${sets.map(card).join('')}
     </section>
-    ${require('./winter-globe.cjs')(ctx,globe)}
-    ${require('./winter-quiz.cjs')(ctx,quiz)}
+    <section class="december-email" data-gallery>
+      ${head(mail)}
+      <div>${[0,1,2].map(i=>`<figure>${zoom(A(2,i),33)}${zoom(A(2,i+3),33)}<figcaption>${sets[i]}</figcaption></figure>`).join('')}</div>
+    </section>
+    <section class="december-sign" data-gallery>
+      ${head(brand)}
+      <div>${spread(brand.assets,21)}</div>
+    </section>
+    <section id="winter-quiz" class="december-quiz bleed inset" data-gallery>
+      <div>${crystal}${head(quiz,t('Новогодняя викторина','New Year quiz'))}</div>
+      <div class="december-riddles">
+        ${quiz.notes.map((note,i)=>`<figure>${zoom(A(4,i+3),30)}${zoom(A(4,i),30)}<figcaption>${esc(note)}</figcaption></figure>`).join('')}
+      </div>
+      <h3>${t('Ещё пять вопросов','Five more questions')}</h3>
+      <div class="december-extra">${spread(quiz.assets.slice(6,11),29)}</div>
+      <h3>${t('Два варианта рамки','Two border designs')}</h3>
+      <div class="december-borders">${spread(quiz.assets.slice(11),36)}</div>
+    </section>
+    <section id="winter-globe" class="december-globe" data-gallery>
+      ${head(globe,t('Снежный шар','Snow globe'))}
+      <div>${spread(globe.assets,51)}</div>
+      ${link('spring-greetings',t('Весенняя серия к 8 Марта','Spring greetings in March'))}
+    </section>
   </article>`;
 };

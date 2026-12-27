@@ -18,9 +18,14 @@ export function bindCastle(root,on,en) {
     const result=en?['Locked','Outer ring aligned','Inner ring aligned','Door unlocked']:['Закрыто','Внешнее кольцо на месте','Внутреннее кольцо на месте','Дверь открыта'];
     lock.querySelector('[data-state]').textContent=result[Number(correct[0])+2*Number(correct[1])];
   }
-  for(const arrow of lock.querySelectorAll('[data-rotate]'))on(arrow,'click',()=>{
-    positions[Number(arrow.dataset.rotate)]+=Number(arrow.dataset.amount);
-    update();
-  });
+  for(const dial of lock.querySelectorAll('[data-rotate]')){
+    const turn=amount=>{ positions[Number(dial.dataset.rotate)]+=amount;update() };
+    on(dial,'click',()=>turn(1));
+    on(dial,'keydown',event=>{
+      if(!['ArrowLeft','ArrowRight'].includes(event.key))return;
+      event.preventDefault();
+      turn(event.key==='ArrowRight'?1:-1);
+    });
+  }
   on(lock.querySelector('[data-reset]'),'click',()=>{positions=[-2,3];update()});
 }

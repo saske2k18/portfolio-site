@@ -12,11 +12,13 @@
 <meta property="og:title" content="Тайна замка — Даниил Щербинин">
 <meta property="og:description" content="Путь от книги с загадкой до ключа в трёхмерном квесте от первого лица.">
 <meta property="og:url" content="https://shcherbinin.vercel.app/projects/castle-puzzle/">
-<meta property="og:image" content="https://shcherbinin.vercel.app/media/270e2e126426-last-room-og.webp">
+<meta property="og:image" content="https://shcherbinin.vercel.app/media/91b620d33f65-castle-atelier-og.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Тайна замка","description":"Путь от книги с загадкой до ключа в трёхмерном квесте от первого лица.","url":"https://shcherbinin.vercel.app/projects/castle-puzzle/","image":"https://shcherbinin.vercel.app/media/270e2e126426-last-room-og.webp","inLanguage":"ru","creator":{"@type":"Person","@id":"https://shcherbinin.vercel.app/#person","name":"Даниил Щербинин","url":"https://shcherbinin.vercel.app/","sameAs":["https://t.me/Saske_2k18"],"jobTitle":"Мультимедийный дизайнер и арт-директор"},"genre":"3D"}</script>
-<link rel="stylesheet" href="/assets/case-castle.css?v=c349e7e243d7">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Тайна замка","description":"Путь от книги с загадкой до ключа в трёхмерном квесте от первого лица.","url":"https://shcherbinin.vercel.app/projects/castle-puzzle/","image":"https://shcherbinin.vercel.app/media/91b620d33f65-castle-atelier-og.webp","inLanguage":"ru","creator":{"@type":"Person","@id":"https://shcherbinin.vercel.app/#person","name":"Даниил Щербинин","url":"https://shcherbinin.vercel.app/","sameAs":["https://t.me/Saske_2k18"],"jobTitle":"Мультимедийный дизайнер и арт-директор"},"genre":"3D"}</script>
+<link rel="stylesheet" href="/assets/case-castle.css?v=ab73eedbe3df">
+<link rel="preload" href="/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" media="(max-width:760px)" href="/fonts/literata-420.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body class="folio-page">
 <div class="case-root" data-project="castle-puzzle">
@@ -27,38 +29,46 @@
 </header>
 <main class="folio-content">
  <article class="castle">
-   <header class="castle-head">
-    <div><p class="story-label">Учебный проект · МИЭТ · 2024</p><h1>Тайна замка</h1></div>
-    <div class="folio-brief"><p>Игрок заперт в четырёх комнатах. Как помочь ему заметить ключ или осколок в полумраке, сохранив удовольствие от поиска?</p><p>Я спланировал уровень в Unreal Engine, собрал интерьеры и настроил подсказки, сборку предметов и замок у выхода.</p></div>
+   <header class="castle-head bleed inset">
+    <div class="castle-cover"><img src="/media/91b620d33f65-castle-atelier.webp" srcset="/media/91b620d33f65-castle-atelier-w480.webp 480w, /media/91b620d33f65-castle-atelier-w736.webp 736w, /media/91b620d33f65-castle-atelier-w960.webp 960w, /media/91b620d33f65-castle-atelier-w1600.webp 1600w, /media/91b620d33f65-castle-atelier.webp 2000w" sizes="(max-width:760px) 100vw, 72vw" alt="Ключ и диск с символами на плане замка" width="2000" height="1250" decoding="auto" fetchpriority="high"></div>
+    <div class="castle-name">
+      <p>Учебный проект · МИЭТ · 2024</p>
+      <h1>Тайна замка</h1>
+      <a href="#lock">К головоломке ↓</a>
+    </div>
    </header>
+   <div class="castle-prologue"><p>Игрок заперт в четырёх комнатах. Как помочь ему заметить ключ или осколок в полумраке, сохранив удовольствие от поиска?</p><p>Я спланировал уровень в Unreal Engine, собрал интерьеры и настроил подсказки, сборку предметов и замок у выхода.</p></div>
    <div data-options class="castle-route">
     <div class="castle-legend">
-      <header class="study-heading"><h2>От спальни к выходу</h2><p>В каждой комнате есть ориентир, который виден ещё от двери. На плане можно проследить маршрут игрока и открыть каждую комнату.</p></header>
+      <header class="study-heading"><h2>От спальни к выходу</h2><p>Путь начинается у кровати справа. Через библиотеку и гостиную игрок попадает к последней двери. На макете можно открыть каждую комнату.</p></header>
       <div class="study-choices" role="group" aria-label="Комнаты замка">
-        <button type="button" aria-pressed="true" data-choice="0"><span>4</span>Спальня</button><button type="button" aria-pressed="false" data-choice="1"><span>3</span>Библиотека</button><button type="button" aria-pressed="false" data-choice="2"><span>2</span>Гостиная</button><button type="button" aria-pressed="false" data-choice="3"><span>1</span>Прихожая</button>
+        <button type="button" aria-pressed="true" data-choice="0"><span>1</span>Спальня</button><button type="button" aria-pressed="false" data-choice="1"><span>2</span>Библиотека</button><button type="button" aria-pressed="false" data-choice="2"><span>3</span>Гостиная</button><button type="button" aria-pressed="false" data-choice="3"><span>4</span>Прихожая</button>
       </div>
     </div>
     <div class="castle-plan">
-      <img src="/media/f3599d543978-castle-map.webp" srcset="/media/f3599d543978-castle-map-w480.webp 480w, /media/f3599d543978-castle-map-w960.webp 960w, /media/f3599d543978-castle-map-w1600.webp 1600w, /media/f3599d543978-castle-map.webp 2160w" sizes="(max-width: 930px) 90vw, 56vw" alt="Вид уровня сверху, от спальни справа к выходу слева" width="2160" height="1028" decoding="auto" fetchpriority="high">
-      <button type="button" class="castle-pin" style="left:91%;top:67.4%" data-place="0" aria-label="Спальня" aria-pressed="true">4</button><button type="button" class="castle-pin" style="left:71.1%;top:52.3%" data-place="1" aria-label="Библиотека" aria-pressed="false">3</button><button type="button" class="castle-pin" style="left:46.6%;top:51.3%" data-place="2" aria-label="Гостиная" aria-pressed="false">2</button><button type="button" class="castle-pin" style="left:17.6%;top:48.6%" data-place="3" aria-label="Прихожая" aria-pressed="false">1</button>
+      <button type="button" class="plate" data-zoom="/media/280d3281a2de-castle-cutaway.webp" aria-label="Увеличить · Макет уровня без потолка. Справа налево — спальня, библиотека, гостиная и прихожая."><img src="/media/280d3281a2de-castle-cutaway.webp" srcset="/media/280d3281a2de-castle-cutaway-w480.webp 480w, /media/280d3281a2de-castle-cutaway-w736.webp 736w, /media/280d3281a2de-castle-cutaway-w960.webp 960w, /media/280d3281a2de-castle-cutaway-w1600.webp 1600w, /media/280d3281a2de-castle-cutaway.webp 2400w" sizes="(max-width: 930px) 90vw, 43vw" alt="Макет уровня без потолка. Справа налево — спальня, библиотека, гостиная и прихожая." width="2400" height="1200" decoding="async" loading="lazy"></button>
+      <svg class="castle-trail" aria-hidden="true" viewBox="0 0 1000 500">
+        <path d="M864 340V267Q864 257 854 257H585L580 240H443L373 233H206" fill="none" stroke="currentColor" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round"/>
+      </svg>
+      <button type="button" class="castle-pin" style="left:86.4%;top:68%" data-place="0" aria-label="Спальня" aria-pressed="true">1</button><button type="button" class="castle-pin" style="left:70%;top:51.4%" data-place="1" aria-label="Библиотека" aria-pressed="false">2</button><button type="button" class="castle-pin" style="left:43.8%;top:48%" data-place="2" aria-label="Гостиная" aria-pressed="false">3</button><button type="button" class="castle-pin" style="left:20.6%;top:46.6%" data-place="3" aria-label="Прихожая" aria-pressed="false">4</button>
     </div>
     <div class="castle-rooms" aria-live="polite">
-      <div class="castle-room" data-choice-panel="0">
-       <button class="study-image" data-zoom="/media/f29c97fd2a7d-study-38.webp" type="button" aria-label="Рассмотреть · Спальня с пологом"><img src="/media/f29c97fd2a7d-study-38.webp" srcset="/media/f29c97fd2a7d-study-38-w480.webp 480w, /media/f29c97fd2a7d-study-38-w960.webp 960w, /media/f29c97fd2a7d-study-38-w1600.webp 1600w, /media/f29c97fd2a7d-study-38.webp 1919w" sizes="(max-width: 760px) 90vw, 70vw" alt="Спальня с пологом" width="1919" height="1042" decoding="auto" fetchpriority="high"><span aria-hidden="true">↗</span></button>
+      <div class="castle-room" data-gallery data-choice-panel="0">
+       <button class="study-image" data-zoom="/media/f29c97fd2a7d-study-38.webp" type="button" aria-label="Рассмотреть · Спальня с пологом"><img src="/media/f29c97fd2a7d-study-38.webp" srcset="/media/f29c97fd2a7d-study-38-w480.webp 480w, /media/f29c97fd2a7d-study-38-w736.webp 736w, /media/f29c97fd2a7d-study-38-w960.webp 960w, /media/f29c97fd2a7d-study-38-w1600.webp 1600w, /media/f29c97fd2a7d-study-38.webp 1919w" sizes="(max-width: 760px) 90vw, 70vw" alt="Спальня с пологом" width="1919" height="1042" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
        <div><h3>Спальня</h3><p>Сперва игрок видит кровать с пологом и свечу. За тёплым пятном света на столе белеет первая записка.</p><button class="study-image" data-zoom="/media/049bd08786b1-encounter-4.webp" type="button" aria-label="Рассмотреть · Ключ в сундуке у окна"><img src="/media/049bd08786b1-encounter-4.webp" srcset="/media/049bd08786b1-encounter-4-w480.webp 480w, /media/049bd08786b1-encounter-4-w960.webp 960w, /media/049bd08786b1-encounter-4.webp 1120w" sizes="(max-width: 760px) 90vw, 70vw" alt="Ключ в сундуке у окна" width="1120" height="630" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-      </div><div class="castle-room" data-choice-panel="1" hidden>
+      </div><div class="castle-room" data-gallery data-choice-panel="1" hidden>
        <button class="study-image" data-zoom="/media/ac7c0bdbcc31-study-39.webp" type="button" aria-label="Рассмотреть · Книжный шкаф в библиотеке"><img src="/media/ac7c0bdbcc31-study-39.webp" srcset="/media/ac7c0bdbcc31-study-39-w480.webp 480w, /media/ac7c0bdbcc31-study-39-w960.webp 960w, /media/ac7c0bdbcc31-study-39-w1600.webp 1600w, /media/ac7c0bdbcc31-study-39.webp 1919w" sizes="(max-width: 760px) 90vw, 70vw" alt="Книжный шкаф в библиотеке" width="1919" height="1031" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
        <div><h3>Библиотека</h3><p>Книг здесь десятки. Чтобы не пришлось проверять каждую, я оставил нужную раскрытой на столе, рядом с ящиками.</p><button class="study-image" data-zoom="/media/0d7e61efdc9d-encounter-5.webp" type="button" aria-label="Рассмотреть · Подсказка в книге"><img src="/media/0d7e61efdc9d-encounter-5.webp" srcset="/media/0d7e61efdc9d-encounter-5-w480.webp 480w, /media/0d7e61efdc9d-encounter-5-w960.webp 960w, /media/0d7e61efdc9d-encounter-5.webp 1664w" sizes="(max-width: 760px) 90vw, 70vw" alt="Подсказка в книге" width="1664" height="936" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-      </div><div class="castle-room" data-choice-panel="2" hidden>
+      </div><div class="castle-room" data-gallery data-choice-panel="2" hidden>
        <button class="study-image" data-zoom="/media/13118cab7894-study-40.webp" type="button" aria-label="Рассмотреть · Гостиная со столом в центре"><img src="/media/13118cab7894-study-40.webp" srcset="/media/13118cab7894-study-40-w480.webp 480w, /media/13118cab7894-study-40-w960.webp 960w, /media/13118cab7894-study-40-w1600.webp 1600w, /media/13118cab7894-study-40.webp 1917w" sizes="(max-width: 760px) 90vw, 70vw" alt="Гостиная со столом в центре" width="1917" height="1034" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
        <div><h3>Гостиная</h3><p>Круглый стол задаёт путь вдоль стен. На подоконнике виден белый фрагмент, у камина ждёт пустая подставка.</p><button class="study-image" data-zoom="/media/c1cf69c48d3d-encounter-8.webp" type="button" aria-label="Рассмотреть · Нужный фрагмент у окна"><img src="/media/c1cf69c48d3d-encounter-8.webp" srcset="/media/c1cf69c48d3d-encounter-8-w480.webp 480w, /media/c1cf69c48d3d-encounter-8-w960.webp 960w, /media/c1cf69c48d3d-encounter-8.webp 1120w" sizes="(max-width: 760px) 90vw, 70vw" alt="Нужный фрагмент у окна" width="1120" height="630" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
-      </div><div class="castle-room" data-choice-panel="3" hidden>
+      </div><div class="castle-room" data-gallery data-choice-panel="3" hidden>
        <button class="study-image" data-zoom="/media/e40c77cdf3ec-study-41.webp" type="button" aria-label="Рассмотреть · Прихожая с сундуком"><img src="/media/e40c77cdf3ec-study-41.webp" srcset="/media/e40c77cdf3ec-study-41-w480.webp 480w, /media/e40c77cdf3ec-study-41-w960.webp 960w, /media/e40c77cdf3ec-study-41-w1600.webp 1600w, /media/e40c77cdf3ec-study-41.webp 1913w" sizes="(max-width: 760px) 90vw, 70vw" alt="Прихожая с сундуком" width="1913" height="1036" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
        <div><h3>Прихожая</h3><p>За доспехами видна последняя дверь. На соседней стене я оставил круг с белыми символами, чтобы взгляд со створок сместился на механизм.</p><button class="study-image" data-zoom="/media/2c63421a8608-encounter-10.webp" type="button" aria-label="Рассмотреть · Круглый механизм рядом с дверью"><img src="/media/2c63421a8608-encounter-10.webp" srcset="/media/2c63421a8608-encounter-10-w480.webp 480w, /media/2c63421a8608-encounter-10-w960.webp 960w, /media/2c63421a8608-encounter-10.webp 1120w" sizes="(max-width: 760px) 90vw, 70vw" alt="Круглый механизм рядом с дверью" width="1120" height="630" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button></div>
       </div>
     </div>
    </div>
-   <section class="castle-clip"><header class="study-heading"><span class="study-index">Прохождение / 01</span><h2>Читать, не теряя место</h2><p>На расстоянии записка выглядит как белый прямоугольник. Вблизи появляется команда «Прочесть». При открытии книги я приглушил комнату, но оставил края стола за страницами. Так проще вернуться к поиску.</p></header>
+   <section class="castle-clip cue-spread"><header class="study-heading"><span class="study-index">Прохождение / 01</span><h2>Читать, не теряя место</h2><p>На расстоянии записка выглядит как белый прямоугольник. Вблизи появляется команда «Прочесть». При открытии книги я приглушил комнату, но оставил края стола за страницами. Так проще вернуться к поиску.</p></header>
     <div class="cue-player " data-cue-player>
     <video src="/media/a53d5b1609f9-book.mp4" controls preload="none" loading="lazy" playsinline poster="/media/409819e826d2-book.webp" aria-label="Взаимодействие с книгой в спальне" width="1440" height="810"><track kind="captions" src="/captions/castle-book-ru.vtt" srclang="ru" label="Русский"><track kind="captions" src="/captions/castle-book-en.vtt" srclang="en" label="English"></video>
     <div class="cue-rack">
@@ -73,7 +83,7 @@
           <span><b>00:11.0</b>Назад к столу</span></button>
       </div>
     </div>
-  </div></section><section class="castle-clip"><header class="study-heading"><span class="study-index">Прохождение / 02</span><h2>Из осколков в целое</h2><p>Тонкий контур возникает, только когда игрок наводит взгляд на осколок. С последним фрагментом меняется и сама комната. На подставке появляется статуэтка, а звуковой сигнал подтверждает сборку.</p></header>
+  </div></section><section class="castle-clip cue-spread"><header class="study-heading"><span class="study-index">Прохождение / 02</span><h2>Из осколков в целое</h2><p>Тонкий контур возникает, только когда игрок наводит взгляд на осколок. С последним фрагментом меняется и сама комната. На подставке появляется статуэтка, а звуковой сигнал подтверждает сборку.</p></header>
     <div class="cue-player " data-cue-player>
     <video src="/media/dadb8cb98466-key.mp4" controls preload="none" loading="lazy" playsinline poster="/media/f6f69d855dda-key.webp" aria-label="Сборка фигурки у камина" width="1280" height="720"><track kind="captions" src="/captions/castle-figure-ru.vtt" srclang="ru" label="Русский"><track kind="captions" src="/captions/castle-figure-en.vtt" srclang="en" label="English"></video>
     <div class="cue-rack">
@@ -89,7 +99,7 @@
       </div>
     </div>
   </div></section>
-   <aside class="castle-lock" data-lock>
+   <section class="castle-lock" id="lock" data-lock>
   <div class="lock-face">
     <svg viewBox="-150 -150 300 300" fill="none" stroke="#f4d8a4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
      <circle r="132" stroke-width=".85"/>
@@ -108,16 +118,16 @@
   </g>
      <circle r="33" stroke-width=".8"/><path class="latch" d="M-9 0V-7A9 9 0 0 1 9 -7V0"/><rect x="-13" width="26" height="19" rx="3"/><path d="M0 7V12"/>
     </svg>
+    <button type="button" class="lock-dial" data-rotate="0" aria-label="Повернуть внешнее кольцо"></button><button type="button" class="lock-dial" data-rotate="1" aria-label="Повернуть внутреннее кольцо"></button>
   </div>
   <div class="lock-instructions">
     <span class="study-index">Упрощённая схема для портфолио</span>
-    <h3>Соберите ключ</h3>
-    <p>Поверните кольца так, чтобы круглая головка и зубцы ключа сошлись под верхней меткой. В игре на дисках другие символы.</p>
-    <div class="lock-controls"><span>Внешнее кольцо</span><button type="button" aria-label="Внешнее кольцо · Влево" data-rotate="0" data-amount="-1">↶</button><button type="button" aria-label="Внешнее кольцо · Вправо" data-rotate="0" data-amount="1">↷</button></div><div class="lock-controls"><span>Внутреннее кольцо</span><button type="button" aria-label="Внутреннее кольцо · Влево" data-rotate="1" data-amount="-1">↶</button><button type="button" aria-label="Внутреннее кольцо · Вправо" data-rotate="1" data-amount="1">↷</button></div>
+    <h2>Соберите ключ</h2>
+    <p>Нажимайте прямо на кольца. Совместите головку ключа с зубцами под верхней меткой. В игре на дисках другие символы.</p>
     <div class="lock-response"><span data-state role="status">Закрыто</span><button type="button" data-reset>Сбросить</button></div>
   </div>
-</aside>
-   <section class="castle-clip"><header class="study-heading"><span class="study-index">Прохождение / 03</span><h2>Последняя дверь</h2><p>На тёмном круге я оставил только светлые знаки и деления. Вращение одного кольца сразу меняет совпадения с соседними. После верного поворота щёлкает засов.</p></header>
+</section>
+   <section class="castle-clip cue-spread"><header class="study-heading"><span class="study-index">Прохождение / 03</span><h2>Последняя дверь</h2><p>На тёмном круге я оставил только светлые знаки и деления. Вращение одного кольца сразу меняет совпадения с соседними. После верного поворота щёлкает засов.</p></header>
     <div class="cue-player " data-cue-player>
     <video src="/media/eeaca9fa5c6a-dial.mp4" controls preload="none" loading="lazy" playsinline poster="/media/c767d50fc24d-dial.webp" aria-label="Поворот колец и открытие выхода" width="1600" height="900"><track kind="captions" src="/captions/castle-dial-ru.vtt" srclang="ru" label="Русский"><track kind="captions" src="/captions/castle-dial-en.vtt" srclang="en" label="English"></video>
     <div class="cue-rack">
@@ -134,7 +144,7 @@
     </div>
   </div></section>
   </article>
- <footer class="case-ending"><p>В игровом прототипе можно пройти путь от записки в спальне до открытия последней двери. План и упрощённую головоломку на этой странице я подготовил для разбора механик.</p>
+ <footer class="case-ending"><p>В прототипе можно пройти весь квест от записки в спальне до открытия последней двери. Для портфолио я снял потолок со сцены в Blender, чтобы показать маршрут, и упростил механизм замка.</p>
   <nav aria-label="Другие проекты">
    <a rel="prev" href="/projects/ancient-gods/" aria-label="Предыдущий проект, Боги древних цивилизаций"><span aria-hidden="true">←</span><span class="case-name">Боги древних цивилизаций</span></a>
    <a rel="next" href="/projects/proton/" aria-label="Следующий проект, Завод «Протон»"><span class="case-name">Завод «Протон»</span><span aria-hidden="true">→</span></a>
@@ -142,10 +152,10 @@
  </footer>
 </main>
 <dialog class="folio-lightbox" aria-label="Просмотр изображения">
- <div><button type="button" data-scale>Увеличить +</button><button type="button" data-dismiss>Закрыть ×</button></div>
+ <div><span class="zoom-index" aria-live="polite"></span><button type="button" data-scale>Увеличить +</button><button type="button" data-dismiss>Закрыть ×</button></div>
  <div class="zoom-canvas"><img alt=""></div>
  <p></p>
 </dialog>
 </div>
-<script type="module" src="/assets/story.js?v=3a197350290f"></script>
+<script type="module" src="/assets/story.js?v=d9491a2faa1f"></script>
 </body></html>

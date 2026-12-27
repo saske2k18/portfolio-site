@@ -25,11 +25,11 @@ for(const [width,base] of [[390,''],[651,'/en'],[1280,'']]){
         }
         return {headers,rows:[...rows.values()]};
       });
-      const headers={all:['railway-scenes','social-graphics'],motion:['spring-greetings'],'3d':['railway-scenes']};
+      const headers={all:['railway-scenes'],'3d':['railway-scenes']};
       const expected=width>650&&headers[category]||[];
       expect(info.headers).toEqual(expected.map(id=>({id:'work-'+id,onSky:true})));
-      const source=page.locator('#work-spring-greetings source');
-      await expect(source).toHaveAttribute('media',category==='motion'?'(min-width:651px)':'not all');
+      const source=page.locator('#work-railway-scenes source');
+      await expect(source).toHaveAttribute('media',headers[category]?'(min-width:651px)':'not all');
       if(width>650)expect(info.rows.filter(n=>n===1)).toHaveLength(info.headers.length);
       else expect(info.rows.every(n=>n===1)).toBe(true);
     }
@@ -38,17 +38,17 @@ for(const [width,base] of [[390,''],[651,'/en'],[1280,'']]){
     const allTiles=archive.locator('article:not([hidden])');
     await expect(allTiles.nth(4)).toHaveAttribute('id','work-railway-scenes');
     await expect(allTiles.nth(5)).toHaveAttribute('id','work-spring-greetings');
-    await expect(allTiles.nth(15)).toHaveAttribute('id','work-social-graphics');
+    await expect(allTiles.nth(14)).toHaveAttribute('id','work-social-motion-collection');
     const card=page.locator('#work-railway-scenes');
     await card.scrollIntoViewIfNeeded();
     const thumbnail=card.locator('img');
     // Firefox queues the lazy request after scrolling a filtered tile into view.
     await expect.poll(()=>thumbnail.evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
     const actual=await thumbnail.evaluate(async img=>{await img.decode();return img.currentSrc});
-    expect(actual).toContain(width>650?'rail-platform-banner':'railway');
-    const issue=page.locator('#work-railway-innovations a');
+    expect(actual).toContain(width>650?'rail-platform-banner':'rail-platform');
+    const issue=page.locator('#work-vniizht-merchandise a');
     await issue.click();
-    await expect(page.locator('#project-modal [data-project="railway-innovations"]')).toBeVisible();
+    await expect(page.locator('#project-modal [data-project="vniizht-merchandise"]')).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(issue).toBeFocused();
   });

@@ -1,9 +1,6 @@
-const {esc,num}=require('../layout.cjs');
-const sequence=require('./sequence.cjs');
-
-module.exports=function solar(ctx) {
-  const {p,e,t,title,blocks,label,asset,image}=ctx;
-  const {heading,enlarge,tabs}=require('./controls.cjs')(ctx);
+module.exports = function solar(ctx){
+  const {title,blocks,t,label,e}=ctx;
+  const {esc,num,head,art,cover,film,zoom,spread,credit,A}=require('./edition.cjs')(ctx);
   const [modes,menu,planet,app,slice,site]=blocks;
   const directions=[
     t('Выбрать планету и сменить масштаб.','Pick a planet and change the scale.'),
@@ -17,37 +14,51 @@ module.exports=function solar(ctx) {
     [204,162,t('Внешнее ядро','Outer core'),t('Тёмный красный пояс отделяет жёлтую середину от мантии. Для указателя я оставил свободный участок между ними.','A dark red band separates the yellow centre from the mantle. A gap between them gives the pointer a clear target.')],
     [237,126,t('Мантия','Mantle'),t('У мантии самая широкая грань на срезе. Оранжевый цвет и зернистый рисунок продолжаются до самого края слоя.','The mantle takes up the widest face of the cutaway. The orange grain runs all the way to its outer edge.')],
     [313,184,t('Земная кора','Crust'),t('Линия к тонкой оболочке идёт вдоль нижней части рисунка. Саму подпись я вынес за пределы шара.','The line to the thin shell follows the lower part of the drawing. Its label sits outside the globe.')]
-  ].map(([x,y,name,note],i)=>({x,y,name,note,tab:`<span>${num(i+1)}</span>${esc(name)}`}));
-  const film=(b,n)=>`<section class="sun-film">${heading(b,n)}${sequence(ctx,b.assets[0],b.cues,{name:t('Остановить на экране','Pause on a screen')})}</section>`;
-  return `<article class="sun-case">
-    <header class="sun-intro">
-      <div class="sun-sky">${image({src:p.coverImage,alt:'',altEn:''},true,'100vw')}</div>
-      <div class="sun-title"><p class="story-label">${esc(e.context)} · ${p.date}</p><h1>${title}</h1></div>
-      <div class="folio-brief"><p>${esc(e.task)}</p><p>${esc(e.role)}</p></div>
+  ];
+  const record=(b,tag,duration)=>`<section class="sun-reel cue-spread">
+    ${head(b,tag)}
+    ${require('./sequence.cjs')(ctx,b.assets[0],b.cues,{duration,name:t('Ключевые экраны','Key screens')})}
+  </section>`;
+  return `<article class="solar editorial">
+    <header class="solar-system bleed inset">
+      ${cover('100vw')}
+      <div>
+        <p>${credit()}</p>
+        <h1>${title}</h1>
+      </div>
+      <a href="#earth-inside">${t('Земля в разрезе','Earth in section')} ↓</a>
     </header>
-    <section class="sun-modes">
-      ${heading(modes,t('01 / Навигация','01 / Navigation'))}
-      ${tabs(modes.assets.map((a,i)=>({name:label(app.cues[i]),a})),({a},i)=>`<figure>${enlarge(a,false,'(max-width: 930px) 90vw,63vw')}<figcaption>${directions[i]}</figcaption></figure>`,{name:t('Режимы приложения','App modes')})}
+    <section class="sun-modes" data-gallery>
+      <div class="sun-start"><p>${esc(e.task)}</p><p>${esc(e.role)}</p></div>
+      ${head(modes,t('Планета на экране','Planet view'))}
+      <div>${spread(modes.assets,46,(a,i)=>`<strong>${esc(label(app.cues[i]))}</strong>${directions[i]}`)}</div>
     </section>
-    <section class="sun-menu">
-      ${heading(menu,t('02 / Эскизы интерфейса','02 / Interface studies'))}
-      <div>${menu.assets.map((a,i)=>`<figure>${enlarge(a,false,'(max-width: 660px) 88vw,30vw')}<figcaption><span>${num(i+1)}</span>${esc(label(a))}</figcaption></figure>`).join('')}</div>
+    <section class="sun-menu" data-gallery>
+      ${head(menu,t('Навигация','Navigation'))}
+      <div>${spread(menu.assets,32,true)}</div>
     </section>
-    <section class="sun-layers">
-      ${heading(planet,t('03 / Интерактивная схема','03 / Interactive diagram'))}
-      ${tabs(layers,({x,y,name,note})=>`<div class="sun-step">
-        <button class="sun-globe" data-zoom="${esc(layer.src)}" data-alt="${esc(label(layer))}" type="button" aria-label="${t('Показать экран целиком','View full screen')}">
-          ${image(layer,false,'(max-width: 900px) 176vw, 91vw')}
-          <svg aria-hidden="true" viewBox="0 0 350 335" fill="none" stroke="#fff" stroke-width="1.7">
+    ${record(app,t('Приложение / 37 с','App / 37 s'),'0:37')}
+    <section class="sun-cutaway bleed inset" id="earth-inside">
+      ${head(planet,t('Интерактивная схема','Interactive diagram'))}
+      <div class="sun-picker" data-options>
+        <div class="sun-globe">
+          ${art(layer,'(max-width: 860px) 174vw, 91vw')}
+          ${layers.map(([x,y,name],i)=>`<svg viewBox="0 0 350 335" fill="none" stroke="#fff" stroke-width="1.7" aria-hidden="true" data-choice-panel="${i}"${i?' hidden':''}>
             <circle cx="${x}" cy="${y-32}" r="11"/><circle cx="${x}" cy="${y-32}" r="3" fill="white"/>
-          </svg>
-          <span>${t('Весь экран','Full screen')} ↗</span>
-        </button>
-        <div><h3>${esc(name)}</h3><p>${esc(note)}</p></div>
-      </div>`,{name:t('Слои Земли','Earth layers')})}
+          </svg>`).join('')}
+        </div>
+        <div>
+          <div class="sun-layers" role="group" aria-label="${t('Слои Земли','Earth layers')}">
+            ${layers.map(([x,y,name],i)=>`<button type="button" aria-pressed="${i===0}" data-choice="${i}"><span>${num(i+1)}</span>${esc(name)}</button>`).join('')}
+          </div>
+          <div class="sun-notes" aria-live="polite">
+            ${layers.map(([x,y,name,note],i)=>`<p data-choice-panel="${i}"${i?' hidden':''}>${esc(note)}</p>`).join('')}
+          </div>
+          <button type="button" class="sun-large" data-zoom="${esc(layer.src)}" data-alt="${esc(label(layer))}">${t('Весь экран приложения','Full app screen')} ↗</button>
+        </div>
+      </div>
     </section>
-    <section class="sun-web">${heading(site,t('04 / Веб-макет','04 / Site design'))}${asset(site.assets[0])}</section>
-    ${film(app,t('Запись приложения · 37 с','App walkthrough · 37 s'))}
-    ${film(slice,t('Анимация · 41 с','Animation · 41 s'))}
+    ${record(slice,t('Анимация / 41 с','Animation / 41 s'),'0:41')}
+    <section class="sun-web">${head(site,t('Веб-макет','Site design'))}${ctx.asset(A(5))}</section>
   </article>`;
 };

@@ -8,8 +8,8 @@ for(const width of [390,768,1366,1920])test('Approved Smart Home layout at '+wid
  await page.locator('#watch').scrollIntoViewIfNeeded();
  await expect(page.locator('.device-canvas.ready')).toHaveCount(2,{timeout:12000});
  for(const selector of ['#motion','#watch-motion'])await expect(page.locator(selector)).toHaveAttribute('aria-pressed','false');
- await page.locator('#scenario summary').click();
- await expect(page.locator('#scenario details p')).toBeVisible();
+ await expect(page.locator('#scenario .scenario-views figure')).toHaveCount(2);
+ await expect(page.locator('#scenario .scenario-views figure').last()).toContainText('24 °C');
  expect(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)).toBeLessThanOrEqual(1);
  if(width>=1000)for(const selector of ['.hero','#modes','#device','#scenario','#watch']){
   const size=await page.locator(selector).evaluate(e=>({height:e.clientHeight,overflow:e.scrollHeight-e.clientHeight}));
@@ -88,7 +88,7 @@ for(const width of [390,1366])test('Smart Home reserves the screen layout before
     await request.continue();
   });
   const scene=page.locator('#scenario');
-  const metrics=()=>page.evaluate(()=>['.two-screens figure','#scenario>figure','#scenario summary','#test'].map(sel=>{
+  const metrics=()=>page.evaluate(()=>['.two-screens figure','#scenario figure:first-child','#scenario figure:last-child','#test'].map(sel=>{
     const rect=document.querySelector(sel).getBoundingClientRect();
     return [rect.top+scrollY,rect.width,rect.height];
   }));
@@ -98,10 +98,10 @@ for(const width of [390,1366])test('Smart Home reserves the screen layout before
     await scene.scrollIntoViewIfNeeded();
     await page.evaluate(()=>Promise.all([...document.fonts].filter(font=>font.status==='loading').map(font=>font.loaded)));
     await scene.evaluate(el=>el.querySelector('img').loading='eager');
-    expect(await scene.locator('figure img').evaluate(img=>img.naturalWidth)).toBe(0);
+    expect(await scene.locator('figure img').first().evaluate(img=>img.naturalWidth)).toBe(0);
     before=await metrics();
   }finally{release()}
-  await page.locator('.two-screens img,#scenario>figure img').evaluateAll(imgs=>Promise.all(imgs.map(img=>{
+  await page.locator('.two-screens img,#scenario figure img').evaluateAll(imgs=>Promise.all(imgs.map(img=>{
     img.loading='eager';
     return img.decode();
   })));
@@ -109,6 +109,6 @@ for(const width of [390,1366])test('Smart Home reserves the screen layout before
   for(let i=0;i<before.length;i++){
     for(let j=0;j<3;j++)expect(Math.abs(after[i][j]-before[i][j])).toBeLessThan(1.5);
   }
-  await scene.locator('summary').click();
-  await expect(scene.locator('details p')).toBeVisible();
+  await expect(scene.locator('figure img')).toHaveCount(2);
+  await expect(scene.locator('figure img').last()).toBeVisible();
 });

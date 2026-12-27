@@ -12,39 +12,19 @@
 .study-choices [aria-pressed=true] {border-bottom-color:currentColor;color:var(--spot)}
 .study-choices button:hover {color:var(--type)}
 .study-panels {margin-top:28px}
-.study-paging {display:flex;align-items:center;gap:20px;font-variant-numeric:tabular-nums;font-size:15px}
-.study-paging button {display:block;width:46px;height:46px;border:1px solid var(--line);border-radius:100%;font-size:23px}
-.study-paging button:hover {background:var(--type);color:var(--sheet)}
-.study-compare {display:grid;gap:12px;min-width:0}
-.compare-stack {display:grid;position:relative;isolation:isolate;overflow:hidden}
-.compare-stack img {display:block;grid-area:1/1;width:100%;min-width:0;height:auto;pointer-events:none}
-.compare-stack > :is(img,picture):nth-child(2) {clip-path:inset(0 calc(100% - var(--split)) 0 0)}
-.compare-stack input {appearance:none;margin:0;position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
-.compare-stack input::-webkit-slider-thumb {appearance:none;width:1px;height:54px}
-.compare-stack input::-moz-range-thumb {width:1px;height:54px}
-.compare-stack:has(input:focus-visible) {outline:3px solid var(--spot);outline-offset:6px}
-.compare-handle {position:absolute;inset:0 auto 0 var(--split);width:2px;transform:translateX(-1px);background:white;box-shadow:0 0 8px #0006;pointer-events:none}
-.compare-handle i {position:absolute;top:50%;left:50%;display:grid;place-items:center;width:50px;height:50px;transform:translate(-50%,-50%);border-radius:50%;font:24px/1 Arial;background:white;color:#101722;box-shadow:0 2px 6px #0003}
-.compare-links {display:flex;justify-content:space-between;gap:16px}
-.compare-links button {min-height:44px;text-align:left;font-size:15px}
-.compare-links button:last-child {text-align:right}
-.compare-links button:hover {text-decoration:underline;text-underline-offset:5px}
 @media (max-width:760px) {
  .study-heading p {margin-top:14px}
  .study-index {margin-bottom:14px;font-size:14px}
  .study-panels {margin-top:20px}
  .study-choices {gap:4px 18px}
  .study-choices [data-choice] {font-size:15px}
- .compare-handle i {width:40px;height:40px}
 }
 @media(hover:none) {
  .study-image>span {opacity:1;width:30px;height:30px;bottom:6px;right:6px;font-size:17px}
 }
 
-
 .film-launch {position:relative}
 .film-launch .film-start {position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-start;background:linear-gradient(transparent 62%,#08070aab);color:white;gap:14px;font-size:clamp(16px,1.4vw,25px);font-variant-numeric:tabular-nums;line-height:48px;padding:clamp(16px,2.1vw,41px) clamp(18px,2.7vw,46px)}
-.signal-screen .film-launch .film-start {padding-inline:var(--margin)}
 .film-launch .film-start::before {content:'';flex:none;width:48px;height:48px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%2313141c' d='M7 3 21 12 7 21Z'/%3E%3C/svg%3E") center/20px no-repeat}
 .film-launch .film-start:hover::before {background-color:var(--spot)}
 .film-launch .film-start:focus-visible {outline-offset:-5px}
@@ -54,7 +34,7 @@
 }
 .cue-player {min-width:0}
 /* A vertical cut can be narrow even on a wide desktop beside the main film. */
-:is(.lex-cuts figure:first-child,.expo-phone) .film-launch {container:portrait-film / inline-size}
+.lex-ratio figure:first-child .film-launch {container:portrait-film / inline-size}
 @container portrait-film (max-width:380px) {
   .film-launch .film-start {
     padding:14px;gap:10px;font-size:16px;line-height:40px;
@@ -83,27 +63,49 @@
  .cue-mark img {opacity:1}
 }
 
-.frame-reader {min-width:0}
-.frame-reader video {display:block;width:100%;height:auto}
-.frame-reader .frame-still {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
-.frame-reader .frame-still[hidden],.frame-reader .frame-open[hidden],.frame-reader [data-frame-name][hidden] {display:none}
-.frame-reader[data-stills] .frame-scrub {padding-bottom:16px}
-.frame-reader[data-stills] figcaption {min-height:28px}
-.frame-reader [data-frame-name] {display:inline-flex;align-items:center;min-height:28px}
-.frame-reader .frame-open {font:inherit;color:inherit;min-height:44px;margin-block:-8px;text-decoration:underline;text-underline-offset:.2em}
-.frame-reader .frame-open:hover {text-decoration-thickness:2px}
-.frame-scrub {display:flex;align-items:center;gap:12px;padding:12px 0}
-.frame-scrub input {display:block;flex:1;min-width:32px;height:40px;margin:0;accent-color:var(--spot);cursor:ew-resize}
-.frame-scrub button {padding:0;width:44px;height:44px;font-size:23px;border:1px solid var(--line);border-radius:100%}
-.frame-scrub button:hover {color:var(--sheet);background:var(--type)}
-.frame-reader .frame-scrub .film-start {display:grid;place-items:center;flex:0 0 44px;background:var(--type);color:var(--sheet);font-size:0;padding:0;gap:0;line-height:0;border:0}
-.frame-reader .frame-scrub .film-start::before {content:'';grid-area:1/1;background:currentColor;width:16px;height:16px;clip-path:polygon(18% 0,100% 50%,18% 100%)}
-.frame-reader .frame-scrub .film-start.is-playing::before {clip-path:polygon(12% 0,38% 0,38% 100%,62% 100%,62% 0,88% 0,88% 100%,12% 100%)}
-.frame-reader .frame-scrub .film-start:hover {color:var(--type);background:var(--sheet);box-shadow:inset 0 0 0 2px var(--type)}
-.frame-reader .film-launch video:not([controls]) {cursor:pointer}
-@media (max-width:480px){.frame-reader .frame-scrub {gap:8px}}
-.frame-reader figcaption {display:flex;align-items:baseline;justify-content:space-between;gap:20px;font-size:14px;color:var(--muted)}
-.frame-reader figcaption>span+span {white-space:nowrap;line-height:1;font-family:var(--font-mono)}
-
-.case-root .feed-films {display:inline-flex;align-items:center;min-height:48px;line-height:1.34;font-size:clamp(20px,1.9vw,32px);letter-spacing:-.032em;color:var(--spot);margin-bottom:40px;text-wrap:balance}
-.case-root .feed-films:hover {text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+/* Desktop reading height */
+/* Vertical frame list next to a film. The full frame remains visible during a seek. */
+@media(min-width:960px) {
+  .case-root .cue-player.cue-stack {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) clamp(166px,calc(15 * var(--unit)),230px);
+    gap:clamp(14px,calc(1.7 * var(--unit)),32px);
+    align-items:center;
+  }
+  .case-root .cue-stack .cue-rack {padding:0}
+  .case-root .cue-stack .cue-prompt {line-height:1.32}
+  .case-root .cue-stack .cue-list {grid-template-columns:1fr;gap:1.8svh}
+  .case-root .cue-stack .cue-mark {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.14fr);
+    gap:9px;
+    align-items:center;
+    font-size:clamp(13px,calc(1.05 * var(--unit)),17px);
+  }
+  .case-root .cue-stack .cue-mark>span {padding-top:4px;line-height:1.24;font-size:inherit}
+  .case-root .cue-stack .cue-mark img {max-height:calc(var(--frame) * .23);object-fit:contain}
+  .case-root .cue-stack .film-launch {width:100%;margin-inline:auto}
+}
+/* Screenings with commentary. Budget the film, stills, timecodes and labels as a single unit. */
+@media(min-width:960px) {
+  .case-root .cue-spread {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.72fr);
+    gap:clamp(28px,calc(5 * var(--unit)),94px);
+    align-items:center;
+  }
+  .case-root .cue-spread .chapter {display:block}
+  .case-root .cue-spread .chapter h2 {font-size:clamp(28px,calc(3.2 * var(--unit)),52px)}
+  .case-root .cue-spread .cue-player {
+    --still:clamp(58px,11svh,128px);
+    width:100%;
+    max-width:calc((var(--frame) - var(--still) - 109px) * 1.77);
+    margin:0 auto;
+  }
+  .case-root .cue-spread video {display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+  .case-root .cue-spread .cue-prompt {line-height:1.26;margin-bottom:9px}
+  .case-root .cue-spread .cue-mark>span {padding-top:6px;line-height:1.24}
+  .case-root .cue-spread .cue-list {gap:clamp(10px,calc(1.3 * var(--unit)),24px)}
+  .case-root .cue-spread .cue-mark img {height:var(--still);object-fit:contain;object-position:0 50%}
+  .case-root .cue-spread .cue-mark b {margin-bottom:2px}
+}

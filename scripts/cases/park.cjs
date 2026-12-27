@@ -1,26 +1,33 @@
-const {esc,num}=require('../layout.cjs');
-const sequence=require('./sequence.cjs');
-module.exports=function park(ctx){
-  const {p,e,t,title,blocks,label}=ctx;
-  const {enlarge,tabs,heading,compare}=require('./controls.cjs')(ctx);
-  const [cut,...rest]=blocks;
-  const layers=rest.pop();
+module.exports = function park(ctx) {
+  const {t,title,blocks,e,en}=ctx;
+  const {head,esc,zoom,spread,credit,num,A}=require('./edition.cjs')(ctx);
+  const [cut,...shots]=blocks;
+  const layers=shots.pop();
   const markers=['00:00','00:12','00:18','00:42','00:48'];
-  const shots=rest.map((s,i)=>({...s,tab:`<span>${markers[i]}</span>${esc(label(cut.cues[i]))}`}));
-  return `<article class="park">
-    <header class="park-brief">
-      <div><p class="story-label">${esc(e.context)} · ${p.date}</p><h1>${title}</h1></div>
-      <div class="folio-brief"><p>${esc(e.task)}</p><p>${esc(e.role)}</p></div>
+  const scene=(s,i)=>`<section class="night-fx" data-gallery>
+    <div><p>${num(i+1)} &nbsp; ${esc(s.tag.split('|')[+en])}</p><time>${markers[i]} — ${markers[i+1]}</time></div>
+    ${head(s)}
+    <div class="night-pair">${spread(s.assets,45,true)}</div>
+  </section>`;
+  return `<article class="night editorial">
+    <header class="night-premiere bleed inset">
+      <div>
+        <p>${credit()}</p>
+        <h1>${title}</h1>
+        <p>${esc(e.task)}</p>
+        <a href="#first-contact">${t('К фильму','Watch the film')} · 00:48 ↓</a>
+      </div>
+      <figure>${zoom(A(1,1),50,true)}</figure>
     </header>
-    <div class="park-cut">${sequence(ctx,cut.assets[0],cut.cues,{name:t('Остановить фильм на эффекте','Pause on an effect'),duration:'00:48'})}</div>
-    <section class="park-wipe">
-      <h2 class="study-title">${t('Что было в кадре','What the camera saw')}</h2>
-      <p>${t('Выберите сцену и сдвиньте границу, чтобы увидеть исходную съёмку.','Choose a scene and move the divider to reveal the original footage.')}</p>
-      ${tabs(shots,(shot,i)=>`<div class="park-shot">${compare(...shot.assets,esc(label(cut.cues[i])),35)}${heading(shot,markers[i]+' — '+markers[i+1])}</div>`,{name:t('Сцены','Scenes')})}
+    <section class="night-film cue-spread" id="first-contact">
+      <div><p>${esc(e.role)}</p><p>${t('Фильм со звуком','Film with sound')}</p></div>
+      ${require('./sequence.cjs')(ctx,A(0),cut.cues,{name:cut.title,duration:'00:48'})}
     </section>
-    <section class="park-layers">
-      ${heading(layers,t('Похищение · 00:14.6','Abduction · 00:14.6'))}
-      <div>${layers.assets.map((a,i)=>`<figure>${enlarge(a,false,'(max-width:660px) 90vw,29vw')}<figcaption><span>${num(i+1)}</span>${esc(label(a))}</figcaption></figure>`).join('')}</div>
+    ${shots.slice(0,2).map(scene).join('')}
+    <section class="night-stack bleed inset" data-gallery>
+      ${head(layers,t('Похищение · 00:14,6','Abduction · 00:14.6'))}
+      <div>${spread(layers.assets,30,true)}</div>
     </section>
+    ${shots.slice(2).map((s,i)=>scene(s,i+2)).join('')}
   </article>`;
 };

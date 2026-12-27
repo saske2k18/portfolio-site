@@ -16,7 +16,9 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Project Cobra","description":"От сгенерированной формы до персонажа, которому можно задать позу и движение языка.","url":"https://shcherbinin.vercel.app/projects/project-cobra-3d-pipeline/","image":"https://shcherbinin.vercel.app/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-og.webp","inLanguage":"ru","creator":{"@type":"Person","@id":"https://shcherbinin.vercel.app/#person","name":"Даниил Щербинин","url":"https://shcherbinin.vercel.app/","sameAs":["https://t.me/Saske_2k18"],"jobTitle":"Мультимедийный дизайнер и арт-директор"},"genre":"3D"}</script>
-<link rel="stylesheet" href="/assets/case-cobra.css?v=27bf21baa0fb">
+<link rel="stylesheet" href="/assets/case-cobra.css?v=1f1a2f9b4905">
+<link rel="preload" href="/fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" media="(max-width:760px)" href="/fonts/literata-420.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body class="folio-page">
 <div class="case-root" data-project="project-cobra-3d-pipeline">
@@ -26,47 +28,63 @@
  <a href="/en/projects/project-cobra-3d-pipeline/" lang="en">English</a>
 </header>
 <main class="folio-content">
- <article class="cobra-case">
-    <header class="folio-intro">
-  <div><p class="story-label">Авторский проект · Blender · 2026</p><h1>Project Cobra</h1></div>
-  <div class="folio-brief"><p>У кобры уже был узнаваемый силуэт. Но для анимации требовалось повернуть голову и согнуть шею так, чтобы капюшон сохранял форму, а движение постепенно переходило в хвост.</p><p>Начальную форму сгенерировал с помощью ИИ. Я заново построил сетку, перенёс материалы, собрал скелет в Blender и анимировал персонажа.</p></div>
- </header>
-    <div class="cobra-cover"><button class="study-image" data-zoom="/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде.webp" type="button" aria-label="Рассмотреть · Отдельный рендер в лесном окружении"><img src="/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде.webp" srcset="/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w480.webp 480w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w736.webp 736w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w960.webp 960w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w1600.webp 1600w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде.webp 2400w" sizes="100vw" alt="Отдельный рендер в лесном окружении" width="2400" height="1343" decoding="auto" fetchpriority="high"><span aria-hidden="true">↗</span></button></div>
-    <section class="cobra-feature cobra-geometry">
+ <article class="cobra-case editorial">
+    <header class="cobra-forest bleed inset">
+      <picture class="mobile-art"><source media="(max-width:760px)" type="image/avif" width="2400" height="1343" sizes="100vw" srcset="/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w480.avif 480w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w736.avif 736w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w960.avif 960w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w1280.avif 1280w"><img src="/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде.webp" srcset="/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w480.webp 480w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w736.webp 736w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w960.webp 960w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w1600.webp 1600w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде.webp 2400w" sizes="100vw" alt="Отдельный рендер в лесном окружении" width="2400" height="1343" decoding="auto" fetchpriority="high"></picture>
       <div>
-        <header class="study-heading"><span class="study-index">01 / Сетка</span><h2>Где должна гнуться шея</h2><p>У исходной модели было 579 124 вершины. Для движения важнее было, где проходят ряды полигонов. Я провёл их поперёк тела и продолжил на капюшоне. На рабочей сетке осталось 4 547 вершин.</p></header>
-        <p class="cobra-caption">Сдвиньте линию. Я заново отрендерил обе модели в одном ракурсе.</p>
+        <p>Авторский проект · Blender · 2026</p>
+        <h1>Project <i>Cobra</i></h1>
+        <a href="#cobra-motion">Анимация &nbsp; 00:12 &nbsp; ↓</a>
       </div>
-      <div class="study-compare" style="--split:40%">
-    <div class="compare-stack">
-      <img src="/media/df973d5d387e-cobra-quads.webp" srcset="/media/df973d5d387e-cobra-quads-w480.webp 480w, /media/df973d5d387e-cobra-quads-w960.webp 960w, /media/df973d5d387e-cobra-quads-w1600.webp 1600w, /media/df973d5d387e-cobra-quads.webp 1920w" sizes="(max-width: 760px) 90vw, 56vw" alt="После ретопологии" width="1920" height="1280" decoding="async" loading="lazy"><img src="/media/b4eac542b891-cobra-dense.webp" srcset="/media/b4eac542b891-cobra-dense-w480.webp 480w, /media/b4eac542b891-cobra-dense-w960.webp 960w, /media/b4eac542b891-cobra-dense-w1600.webp 1600w, /media/b4eac542b891-cobra-dense.webp 1920w" sizes="(max-width: 760px) 90vw, 56vw" alt="Исходная форма" width="1920" height="1280" decoding="async" loading="lazy">
-      <span class="compare-handle" aria-hidden="true"><i>↔</i></span>
-      <input type="range" min="0" max="100" step="1" value="40" aria-label="Сравнить сетки">
+    </header>
+    <section class="cobra-story">
+      <div><p>У кобры уже был узнаваемый силуэт. Но для анимации требовалось повернуть голову и согнуть шею так, чтобы капюшон сохранял форму, а движение постепенно переходило в хвост.</p><p>Начальную форму сгенерировал с помощью ИИ. Я заново построил сетку, перенёс материалы, собрал скелет в Blender и анимировал персонажа.</p></div>
+      <dl>
+        <div><dt>Исходная сетка</dt><dd>579 124 <span>вершины</span></dd></div>
+        <div><dt>Рабочая сетка</dt><dd>4 547 <span>вершин</span></dd></div>
+        <div><dt>Скелет</dt><dd>22 <span>кости</span></dd></div>
+      </dl>
+    </section>
+    <section id="cobra-motion" class="cue-spread">
+      <div class="cobra-take"><div class="chapter"><span>Анимация</span><h2>Проверка в движении</h2><p>В ролике я оставил фон нейтральным. По внешнему контуру видно, как от головы к хвосту меняется линия тела.</p></div>
+        <a href="/media/6f7c6b451cff-итоговая-анимация.mp4" target="_blank" rel="noopener">Открыть в 1080p ↗</a>
+      </div>
+      <div class="cue-player " data-cue-player>
+    <div class="film-launch" data-duration="0:12"><video src="/media/71fd8419bed1-project-cobra-3d-pipeline-720p.mp4" controls preload="none" loading="lazy" playsinline poster="/media/8b048bf100ba-итоговыи-рендер.webp" aria-label="Анимация кобры на тёмном фоне" width="1915" height="1072"></video></div>
+    <div class="cue-rack">
+      <span class="cue-prompt">Положение тела</span>
+      <div class="cue-list" role="group" style="--clips:4" aria-label="Положение тела">
+        <button type="button" class="cue-mark" data-cue="0.36" aria-pressed="false">
+          <img src="/media/3515f5438330-cobra-cut-1.webp" srcset="/media/3515f5438330-cobra-cut-1-w480.webp 480w, /media/3515f5438330-cobra-cut-1.webp 760w" sizes="(max-width: 700px) 36vw, 18vw" alt="Подъём" width="760" height="428" decoding="async" loading="lazy">
+          <span><b>00:00.4</b>Подъём</span></button><button type="button" class="cue-mark" data-cue="5.04" aria-pressed="false">
+          <img src="/media/0573c716a3db-cobra-cut-2.webp" srcset="/media/0573c716a3db-cobra-cut-2-w480.webp 480w, /media/0573c716a3db-cobra-cut-2.webp 760w" sizes="(max-width: 700px) 36vw, 18vw" alt="Вытяжение" width="760" height="428" decoding="async" loading="lazy">
+          <span><b>00:05.0</b>Вытяжение</span></button><button type="button" class="cue-mark" data-cue="6.6" aria-pressed="false">
+          <img src="/media/1c55acb96473-cobra-cut-3.webp" srcset="/media/1c55acb96473-cobra-cut-3-w480.webp 480w, /media/1c55acb96473-cobra-cut-3.webp 760w" sizes="(max-width: 700px) 36vw, 18vw" alt="Петля" width="760" height="428" decoding="async" loading="lazy">
+          <span><b>00:06.6</b>Петля</span></button><button type="button" class="cue-mark" data-cue="8.64" aria-pressed="false">
+          <img src="/media/6b73335b66d3-cobra-cut-4.webp" srcset="/media/6b73335b66d3-cobra-cut-4-w480.webp 480w, /media/6b73335b66d3-cobra-cut-4.webp 760w" sizes="(max-width: 700px) 36vw, 18vw" alt="Изгиб" width="760" height="428" decoding="async" loading="lazy">
+          <span><b>00:08.6</b>Изгиб</span></button>
+      </div>
     </div>
-    <div class="compare-links"><button type="button" data-zoom="/media/b4eac542b891-cobra-dense.webp" data-alt="Исходная форма">Исходная форма ↗</button><button type="button" data-zoom="/media/df973d5d387e-cobra-quads.webp" data-alt="После ретопологии">После ретопологии ↗</button></div>
   </div>
     </section>
-    <section class="cobra-process">
-      <header class="study-heading"><span class="study-index">02 / Материал</span><h2>Как вернуть рисунок чешуи</h2><p>После перестройки геометрии рисунок нужно было заново привязать к поверхности. Я разметил швы для UV-развёртки и перенёс цвет и рельеф на отдельные карты. Узор остаётся на коже, а мелкие выступы реагируют на свет без моделирования каждой чешуйки.</p></header>
-      <div class="cobra-maps"><figure><button class="study-image" data-zoom="/media/d0bad7b71d42-cobra-reproject.webp" type="button" aria-label="Рассмотреть · Материал на новой сетке"><img src="/media/d0bad7b71d42-cobra-reproject.webp" srcset="/media/d0bad7b71d42-cobra-reproject-w480.webp 480w, /media/d0bad7b71d42-cobra-reproject-w960.webp 960w, /media/d0bad7b71d42-cobra-reproject-w1600.webp 1600w, /media/d0bad7b71d42-cobra-reproject.webp 1920w" sizes="(max-width:760px) 90vw, 37vw" alt="Материал на новой сетке" width="1920" height="1280" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><figcaption>Материал на новой сетке</figcaption></figure><div><figure><button class="study-image" data-zoom="/media/ebcbc85000d5-3-текстура-цвета.webp" type="button" aria-label="Рассмотреть · Карта цвета с отдельными участками кожи"><img src="/media/ebcbc85000d5-3-текстура-цвета.webp" srcset="/media/ebcbc85000d5-3-текстура-цвета-w480.webp 480w, /media/ebcbc85000d5-3-текстура-цвета.webp 811w" sizes="(max-width:760px) 90vw, 37vw" alt="Карта цвета с отдельными участками кожи" width="811" height="811" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><figcaption>Карта цвета с отдельными участками кожи</figcaption></figure><figure><button class="study-image" data-zoom="/media/40290691c2ac-3-текстура-нормалеи.webp" type="button" aria-label="Рассмотреть · Карта нормалей передаёт рельеф чешуи"><img src="/media/40290691c2ac-3-текстура-нормалеи.webp" srcset="/media/40290691c2ac-3-текстура-нормалеи-w480.webp 480w, /media/40290691c2ac-3-текстура-нормалеи.webp 1023w" sizes="(max-width:760px) 90vw, 37vw" alt="Карта нормалей передаёт рельеф чешуи" width="1023" height="952" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><figcaption>Карта нормалей передаёт рельеф чешуи</figcaption></figure></div></div>
-      <details>
-       <summary>Этапы работы в редакторе</summary>
-       <div class="cobra-workshop"><figure><button class="study-image" data-zoom="/media/7f2acfc6569b-cobra-source.webp" type="button" aria-label="Рассмотреть · Стартовая форма из генератора"><img src="/media/7f2acfc6569b-cobra-source.webp" srcset="/media/7f2acfc6569b-cobra-source-w480.webp 480w, /media/7f2acfc6569b-cobra-source-w960.webp 960w, /media/7f2acfc6569b-cobra-source.webp 1496w" sizes="(max-width:760px) 90vw, 37vw" alt="Стартовая форма из генератора" width="1496" height="854" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><figcaption>Стартовая форма из генератора</figcaption></figure><figure><button class="study-image" data-zoom="/media/dd91b0afea02-2-ремеш-и-разрезы.webp" type="button" aria-label="Рассмотреть · Новая сетка и красные линии швов в Blender"><img src="/media/dd91b0afea02-2-ремеш-и-разрезы.webp" srcset="/media/dd91b0afea02-2-ремеш-и-разрезы-w480.webp 480w, /media/dd91b0afea02-2-ремеш-и-разрезы-w960.webp 960w, /media/dd91b0afea02-2-ремеш-и-разрезы.webp 1609w" sizes="(max-width:760px) 90vw, 37vw" alt="Новая сетка и красные линии швов в Blender" width="1609" height="982" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><figcaption>Новая сетка и красные линии швов в Blender</figcaption></figure><figure><button class="study-image" data-zoom="/media/b3adaebf018e-3-перезапекание-текстур.webp" type="button" aria-label="Рассмотреть · Перенос текстуры на тело и капюшон"><img src="/media/b3adaebf018e-3-перезапекание-текстур.webp" srcset="/media/b3adaebf018e-3-перезапекание-текстур-w480.webp 480w, /media/b3adaebf018e-3-перезапекание-текстур-w960.webp 960w, /media/b3adaebf018e-3-перезапекание-текстур.webp 1607w" sizes="(max-width:760px) 90vw, 37vw" alt="Перенос текстуры на тело и капюшон" width="1607" height="979" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><figcaption>Перенос текстуры на тело и капюшон</figcaption></figure><figure><button class="study-image" data-zoom="/media/2af6482ca02e-4-риг.webp" type="button" aria-label="Рассмотреть · Скелет с ответвлениями в капюшоне и цепочкой вдоль тела"><img src="/media/2af6482ca02e-4-риг.webp" srcset="/media/2af6482ca02e-4-риг-w480.webp 480w, /media/2af6482ca02e-4-риг-w960.webp 960w, /media/2af6482ca02e-4-риг.webp 1571w" sizes="(max-width:760px) 90vw, 37vw" alt="Скелет с ответвлениями в капюшоне и цепочкой вдоль тела" width="1571" height="985" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button><figcaption>Скелет с ответвлениями в капюшоне и цепочкой вдоль тела</figcaption></figure></div>
-      </details>
+    <section class="cobra-mesh bleed inset" data-gallery>
+      <div class="chapter"><span>01 / Сетка</span><h2>Где должна гнуться шея</h2><p>У исходной модели было 579 124 вершины. Для движения важнее было, где проходят ряды полигонов. Я провёл их поперёк тела и продолжил на капюшоне. На рабочей сетке осталось 4 547 вершин.</p></div>
+      <div><figure><button type="button" class="plate" data-zoom="/media/b4eac542b891-cobra-dense.webp" aria-label="Увеличить · Исходная форма"><img src="/media/b4eac542b891-cobra-dense.webp" srcset="/media/b4eac542b891-cobra-dense-w480.webp 480w, /media/b4eac542b891-cobra-dense-w960.webp 960w, /media/b4eac542b891-cobra-dense-w1600.webp 1600w, /media/b4eac542b891-cobra-dense.webp 1920w" sizes="(max-width: 730px) 94vw, 46vw" alt="Исходная форма" width="1920" height="1280" decoding="async" loading="lazy"></button><figcaption>Исходная форма</figcaption></figure><figure><button type="button" class="plate" data-zoom="/media/df973d5d387e-cobra-quads.webp" aria-label="Увеличить · После ретопологии"><img src="/media/df973d5d387e-cobra-quads.webp" srcset="/media/df973d5d387e-cobra-quads-w480.webp 480w, /media/df973d5d387e-cobra-quads-w960.webp 960w, /media/df973d5d387e-cobra-quads-w1600.webp 1600w, /media/df973d5d387e-cobra-quads.webp 1920w" sizes="(max-width: 730px) 94vw, 46vw" alt="После ретопологии" width="1920" height="1280" decoding="async" loading="lazy"></button><figcaption>После ретопологии</figcaption></figure></div>
+      <div><figure><button type="button" class="plate" data-zoom="/media/7f2acfc6569b-cobra-source.webp" aria-label="Увеличить · Стартовая форма из генератора"><img src="/media/7f2acfc6569b-cobra-source.webp" srcset="/media/7f2acfc6569b-cobra-source-w480.webp 480w, /media/7f2acfc6569b-cobra-source-w960.webp 960w, /media/7f2acfc6569b-cobra-source.webp 1496w" sizes="(max-width: 730px) 94vw, 46vw" alt="Стартовая форма из генератора" width="1496" height="854" decoding="async" loading="lazy"></button><figcaption>Стартовая форма из генератора</figcaption></figure><figure><button type="button" class="plate" data-zoom="/media/dd91b0afea02-2-ремеш-и-разрезы.webp" aria-label="Увеличить · Новая сетка и красные линии швов в Blender"><img src="/media/dd91b0afea02-2-ремеш-и-разрезы.webp" srcset="/media/dd91b0afea02-2-ремеш-и-разрезы-w480.webp 480w, /media/dd91b0afea02-2-ремеш-и-разрезы-w960.webp 960w, /media/dd91b0afea02-2-ремеш-и-разрезы.webp 1609w" sizes="(max-width: 730px) 94vw, 46vw" alt="Новая сетка и красные линии швов в Blender" width="1609" height="982" decoding="async" loading="lazy"></button><figcaption>Новая сетка и красные линии швов в Blender</figcaption></figure></div>
     </section>
-    <section class="cobra-feature cobra-skeleton">
-      <div><header class="study-heading"><span class="study-index">03 / Риг</span><h2>Куда ведёт каждая кость</h2><p>Основная цепочка идёт вдоль тела. От неё я отвёл две короткие кости к краям капюшона. Когда голова уходит в сторону, края можно поправить отдельно и сохранить ширину силуэта.</p></header>
+    <section class="cobra-texture" data-gallery>
+      <div class="chapter"><span>02 / Материал</span><h2>Как вернуть рисунок чешуи</h2><p>После перестройки геометрии рисунок нужно было заново привязать к поверхности. Я разметил швы для UV-развёртки и перенёс цвет и рельеф на отдельные карты. Узор остаётся на коже, а мелкие выступы реагируют на свет без моделирования каждой чешуйки.</p></div>
+      <div class="cobra-maps"><figure><button type="button" class="plate" data-zoom="/media/d0bad7b71d42-cobra-reproject.webp" aria-label="Увеличить · Материал на новой сетке"><img src="/media/d0bad7b71d42-cobra-reproject.webp" srcset="/media/d0bad7b71d42-cobra-reproject-w480.webp 480w, /media/d0bad7b71d42-cobra-reproject-w960.webp 960w, /media/d0bad7b71d42-cobra-reproject-w1600.webp 1600w, /media/d0bad7b71d42-cobra-reproject.webp 1920w" sizes="(max-width: 730px) 94vw, 50vw" alt="Материал на новой сетке" width="1920" height="1280" decoding="async" loading="lazy"></button><figcaption>Материал на новой сетке</figcaption></figure><figure><button type="button" class="plate" data-zoom="/media/ebcbc85000d5-3-текстура-цвета.webp" aria-label="Увеличить · Карта цвета с отдельными участками кожи"><img src="/media/ebcbc85000d5-3-текстура-цвета.webp" srcset="/media/ebcbc85000d5-3-текстура-цвета-w480.webp 480w, /media/ebcbc85000d5-3-текстура-цвета.webp 811w" sizes="(max-width: 730px) 94vw, 50vw" alt="Карта цвета с отдельными участками кожи" width="811" height="811" decoding="async" loading="lazy"></button><figcaption>Карта цвета с отдельными участками кожи</figcaption></figure><figure><button type="button" class="plate" data-zoom="/media/40290691c2ac-3-текстура-нормалеи.webp" aria-label="Увеличить · Карта нормалей передаёт рельеф чешуи"><img src="/media/40290691c2ac-3-текстура-нормалеи.webp" srcset="/media/40290691c2ac-3-текстура-нормалеи-w480.webp 480w, /media/40290691c2ac-3-текстура-нормалеи.webp 1023w" sizes="(max-width: 730px) 94vw, 50vw" alt="Карта нормалей передаёт рельеф чешуи" width="1023" height="952" decoding="async" loading="lazy"></button><figcaption>Карта нормалей передаёт рельеф чешуи</figcaption></figure></div>
+    </section>
+    <section class="cobra-rig" data-gallery>
+      <div class="cobra-take">
+        <div class="chapter"><span>03 / Риг</span><h2>Куда ведёт каждая кость</h2><p>Основная цепочка идёт вдоль тела. От неё я отвёл две короткие кости к краям капюшона. Когда голова уходит в сторону, края можно поправить отдельно и сохранить ширину силуэта.</p></div>
         <ul class="cobra-guide">
-         <li>Голова</li><li>Края капюшона</li><li>Тело и хвост</li>
+          <li>Голова</li><li>Края капюшона</li><li>Тело и хвост</li>
         </ul>
-        <p class="cobra-caption">Для этой схемы я взял три позы из рабочей сцены и наложил на них проекцию скелета.</p>
       </div>
-      <div class="cobra-control">
-        <div class="study-choice " data-options>
-      <div class="study-choices" role="group" aria-label="Скелет рабочей модели"><button type="button" data-choice="0" aria-pressed="true">Первая поза</button><button type="button" data-choice="1" aria-pressed="false">Наклон</button><button type="button" data-choice="2" aria-pressed="false">Поворот</button></div>
-
-      <div class="study-panels" aria-live="polite">
-        <div class="study-panel" data-choice-panel="0"><div class="cobra-render"><img src="/media/eac84baaf483-cobra-rig-0.webp" srcset="/media/eac84baaf483-cobra-rig-0-w480.webp 480w, /media/eac84baaf483-cobra-rig-0-w960.webp 960w, /media/eac84baaf483-cobra-rig-0-w1600.webp 1600w, /media/eac84baaf483-cobra-rig-0.webp 1920w" sizes="(max-width:950px) 90vw,60vw" alt="Первая поза" width="1920" height="1280" decoding="async" loading="lazy"><svg class="cobra-bones" viewBox="0 0 1920 1280" aria-hidden="true"><g transform="translate(303.78 526.05) rotate(159.70452315632312)" class="head">
+      <div class="cobra-poses"><figure>
+    <div class="cobra-render"><button type="button" class="plate" data-zoom="/media/eac84baaf483-cobra-rig-0.webp" aria-label="Увеличить · Первая поза"><img src="/media/eac84baaf483-cobra-rig-0.webp" srcset="/media/eac84baaf483-cobra-rig-0-w480.webp 480w, /media/eac84baaf483-cobra-rig-0-w960.webp 960w, /media/eac84baaf483-cobra-rig-0-w1600.webp 1600w, /media/eac84baaf483-cobra-rig-0.webp 1920w" sizes="(max-width: 730px) 94vw, 32vw" alt="Первая поза" width="1920" height="1280" decoding="async" loading="lazy"></button><svg class="cobra-bones" viewBox="0 0 1920 1280" aria-hidden="true"><g transform="translate(303.78 526.05) rotate(159.70452315632312)" class="head">
      <path d="M0 0 L26.590431858095123 -13 L94.96582806462543 0 L26.590431858095123 13Z"/>
      <circle cx="0" cy="0" r="7"/><circle cx="94.96582806462543" cy="0" r="5"/>
     </g><g transform="translate(303.78 526.05) rotate(42.072139061973544)" class="spine">
@@ -132,8 +150,10 @@
     </g><g transform="translate(389.5 639.68) rotate(-140.05222958559276)" class="hood">
      <path d="M0 0 L23.112059591477344 -13 L82.54306996956194 0 L23.112059591477344 13Z"/>
      <circle cx="0" cy="0" r="7"/><circle cx="82.54306996956194" cy="0" r="5"/>
-    </g></svg></div></div>
-<div class="study-panel" data-choice-panel="1" hidden><div class="cobra-render"><img src="/media/27e92a6d52dd-cobra-rig-480.webp" srcset="/media/27e92a6d52dd-cobra-rig-480-w480.webp 480w, /media/27e92a6d52dd-cobra-rig-480-w960.webp 960w, /media/27e92a6d52dd-cobra-rig-480-w1600.webp 1600w, /media/27e92a6d52dd-cobra-rig-480.webp 1920w" sizes="(max-width:950px) 90vw,60vw" alt="Наклон" width="1920" height="1280" decoding="async" loading="lazy"><svg class="cobra-bones" viewBox="0 0 1920 1280" aria-hidden="true"><g transform="translate(396.11 574.29) rotate(159.70452315632312)" class="head">
+    </g></svg></div>
+    <figcaption>Первая поза</figcaption>
+  </figure><figure>
+    <div class="cobra-render"><button type="button" class="plate" data-zoom="/media/27e92a6d52dd-cobra-rig-480.webp" aria-label="Увеличить · Наклон"><img src="/media/27e92a6d52dd-cobra-rig-480.webp" srcset="/media/27e92a6d52dd-cobra-rig-480-w480.webp 480w, /media/27e92a6d52dd-cobra-rig-480-w960.webp 960w, /media/27e92a6d52dd-cobra-rig-480-w1600.webp 1600w, /media/27e92a6d52dd-cobra-rig-480.webp 1920w" sizes="(max-width: 730px) 94vw, 32vw" alt="Наклон" width="1920" height="1280" decoding="async" loading="lazy"></button><svg class="cobra-bones" viewBox="0 0 1920 1280" aria-hidden="true"><g transform="translate(396.11 574.29) rotate(159.70452315632312)" class="head">
      <path d="M0 0 L26.59043185809513 -13 L94.96582806462546 0 L26.59043185809513 13Z"/>
      <circle cx="0" cy="0" r="7"/><circle cx="94.96582806462546" cy="0" r="5"/>
     </g><g transform="translate(396.11 574.29) rotate(74.93000433453525)" class="spine">
@@ -199,8 +219,10 @@
     </g><g transform="translate(383.13 645.39) rotate(-122.81160239443338)" class="hood">
      <path d="M0 0 L22.591045677435993 -13 L80.68230599084282 0 L22.591045677435993 13Z"/>
      <circle cx="0" cy="0" r="7"/><circle cx="80.68230599084282" cy="0" r="5"/>
-    </g></svg></div></div>
-<div class="study-panel" data-choice-panel="2" hidden><div class="cobra-render"><img src="/media/2b150ac9c4e3-cobra-rig-690.webp" srcset="/media/2b150ac9c4e3-cobra-rig-690-w480.webp 480w, /media/2b150ac9c4e3-cobra-rig-690-w960.webp 960w, /media/2b150ac9c4e3-cobra-rig-690-w1600.webp 1600w, /media/2b150ac9c4e3-cobra-rig-690.webp 1920w" sizes="(max-width:950px) 90vw,60vw" alt="Поворот" width="1920" height="1280" decoding="async" loading="lazy"><svg class="cobra-bones" viewBox="0 0 1920 1280" aria-hidden="true"><g transform="translate(388.57 569.18) rotate(159.69886462789498)" class="head">
+    </g></svg></div>
+    <figcaption>Наклон</figcaption>
+  </figure><figure>
+    <div class="cobra-render"><button type="button" class="plate" data-zoom="/media/2b150ac9c4e3-cobra-rig-690.webp" aria-label="Увеличить · Поворот"><img src="/media/2b150ac9c4e3-cobra-rig-690.webp" srcset="/media/2b150ac9c4e3-cobra-rig-690-w480.webp 480w, /media/2b150ac9c4e3-cobra-rig-690-w960.webp 960w, /media/2b150ac9c4e3-cobra-rig-690-w1600.webp 1600w, /media/2b150ac9c4e3-cobra-rig-690.webp 1920w" sizes="(max-width: 730px) 94vw, 32vw" alt="Поворот" width="1920" height="1280" decoding="async" loading="lazy"></button><svg class="cobra-bones" viewBox="0 0 1920 1280" aria-hidden="true"><g transform="translate(388.57 569.18) rotate(159.69886462789498)" class="head">
      <path d="M0 0 L26.59140320028261 -13 L94.96929714386646 0 L26.59140320028261 13Z"/>
      <circle cx="0" cy="0" r="7"/><circle cx="94.96929714386646" cy="0" r="5"/>
     </g><g transform="translate(388.57 569.18) rotate(50.4480192688708)" class="spine">
@@ -266,55 +288,29 @@
     </g><g transform="translate(425.69 669.32) rotate(-128.706667818184)" class="hood">
      <path d="M0 0 L39.03133444195832 -13 L139.397623006994 0 L39.03133444195832 13Z"/>
      <circle cx="0" cy="0" r="7"/><circle cx="139.397623006994" cy="0" r="5"/>
-    </g></svg></div></div>
-      </div>
-    </div>
-        <label><input type="checkbox" checked>Показать кости</label>
-      </div>
+    </g></svg></div>
+    <figcaption>Поворот</figcaption>
+  </figure></div>
+      <div class="cobra-tools"><figure><button type="button" class="plate" data-zoom="/media/b3adaebf018e-3-перезапекание-текстур.webp" aria-label="Увеличить · Перенос текстуры на тело и капюшон"><img src="/media/b3adaebf018e-3-перезапекание-текстур.webp" srcset="/media/b3adaebf018e-3-перезапекание-текстур-w480.webp 480w, /media/b3adaebf018e-3-перезапекание-текстур-w960.webp 960w, /media/b3adaebf018e-3-перезапекание-текстур.webp 1607w" sizes="(max-width: 730px) 94vw, 45vw" alt="Перенос текстуры на тело и капюшон" width="1607" height="979" decoding="async" loading="lazy"></button><figcaption>Перенос текстуры на тело и капюшон</figcaption></figure><figure><button type="button" class="plate" data-zoom="/media/2af6482ca02e-4-риг.webp" aria-label="Увеличить · Скелет с ответвлениями в капюшоне и цепочкой вдоль тела"><img src="/media/2af6482ca02e-4-риг.webp" srcset="/media/2af6482ca02e-4-риг-w480.webp 480w, /media/2af6482ca02e-4-риг-w960.webp 960w, /media/2af6482ca02e-4-риг.webp 1571w" sizes="(max-width: 730px) 94vw, 45vw" alt="Скелет с ответвлениями в капюшоне и цепочкой вдоль тела" width="1571" height="985" decoding="async" loading="lazy"></button><figcaption>Скелет с ответвлениями в капюшоне и цепочкой вдоль тела</figcaption></figure></div>
     </section>
-    <section class="cobra-feature cobra-close">
-      <header class="study-heading"><span class="study-index">04 / Деталь</span><h2>Движение в крупном плане</h2><p>После крупного жеста взгляд остаётся на голове. Я добавил отдельное движение языка. На тёмном фоне хорошо виден его тонкий красный силуэт.</p></header>
-      <button class="study-image" data-zoom="/media/e0c987bf56b5-5-анимация-языка.webp" type="button" aria-label="Рассмотреть · Раздвоенный язык в крупном плане"><img src="/media/e0c987bf56b5-5-анимация-языка.webp" srcset="/media/e0c987bf56b5-5-анимация-языка-w480.webp 480w, /media/e0c987bf56b5-5-анимация-языка.webp 1021w" sizes="(max-width: 760px) 90vw, 70vw" alt="Раздвоенный язык в крупном плане" width="1021" height="766" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
-    </section>
-    <section class="cobra-feature cobra-animation">
-      <div><header class="study-heading"><span class="study-index">05 / Анимация</span><h2>Проверка в движении</h2><p>В ролике я оставил фон нейтральным. По внешнему контуру видно, как от головы к хвосту меняется линия тела.</p></header>
-       <a href="/media/6f7c6b451cff-итоговая-анимация.mp4" target="_blank" rel="noopener">Открыть в 1080p ↗</a>
-      </div>
-      <div class="cue-player " data-cue-player>
-    <video src="/media/71fd8419bed1-project-cobra-3d-pipeline-720p.mp4" controls preload="none" loading="lazy" playsinline poster="/media/8b048bf100ba-итоговыи-рендер.webp" aria-label="Анимация кобры на тёмном фоне" width="1915" height="1072"></video>
-    <div class="cue-rack">
-      <span class="cue-prompt">Выберите кадр</span>
-      <div class="cue-list" role="group" style="--clips:4" aria-label="Выберите кадр">
-        <button type="button" class="cue-mark" data-cue="0.36" aria-pressed="false">
-          <img src="/media/3515f5438330-cobra-cut-1.webp" srcset="/media/3515f5438330-cobra-cut-1-w480.webp 480w, /media/3515f5438330-cobra-cut-1.webp 760w" sizes="(max-width: 700px) 36vw, 18vw" alt="Подъём" width="760" height="428" decoding="async" loading="lazy">
-          <span><b>00:00.4</b>Подъём</span></button><button type="button" class="cue-mark" data-cue="5.04" aria-pressed="false">
-          <img src="/media/0573c716a3db-cobra-cut-2.webp" srcset="/media/0573c716a3db-cobra-cut-2-w480.webp 480w, /media/0573c716a3db-cobra-cut-2.webp 760w" sizes="(max-width: 700px) 36vw, 18vw" alt="Вытяжение" width="760" height="428" decoding="async" loading="lazy">
-          <span><b>00:05.0</b>Вытяжение</span></button><button type="button" class="cue-mark" data-cue="6.6" aria-pressed="false">
-          <img src="/media/1c55acb96473-cobra-cut-3.webp" srcset="/media/1c55acb96473-cobra-cut-3-w480.webp 480w, /media/1c55acb96473-cobra-cut-3.webp 760w" sizes="(max-width: 700px) 36vw, 18vw" alt="Петля" width="760" height="428" decoding="async" loading="lazy">
-          <span><b>00:06.6</b>Петля</span></button><button type="button" class="cue-mark" data-cue="8.64" aria-pressed="false">
-          <img src="/media/6b73335b66d3-cobra-cut-4.webp" srcset="/media/6b73335b66d3-cobra-cut-4-w480.webp 480w, /media/6b73335b66d3-cobra-cut-4.webp 760w" sizes="(max-width: 700px) 36vw, 18vw" alt="Изгиб" width="760" height="428" decoding="async" loading="lazy">
-          <span><b>00:08.6</b>Изгиб</span></button>
-      </div>
-    </div>
-  </div>
-    </section>
+    <section class="cobra-close"><button type="button" class="plate" data-zoom="/media/e0c987bf56b5-5-анимация-языка.webp" aria-label="Увеличить · Раздвоенный язык в крупном плане"><img src="/media/e0c987bf56b5-5-анимация-языка.webp" srcset="/media/e0c987bf56b5-5-анимация-языка-w480.webp 480w, /media/e0c987bf56b5-5-анимация-языка.webp 1021w" sizes="(max-width: 730px) 94vw, 49vw" alt="Раздвоенный язык в крупном плане" width="1021" height="766" decoding="async" loading="lazy"></button><div class="chapter"><span>04 / Деталь</span><h2>Движение в крупном плане</h2><p>После крупного жеста взгляд остаётся на голове. Я добавил отдельное движение языка. На тёмном фоне хорошо виден его тонкий красный силуэт.</p></div></section>
     <section class="cobra-return">
-      <header class="study-heading"><span class="study-index">06 / Окружение</span><h2>Финальный кадр</h2><p>Светлая нижняя часть капюшона отделяется от тёмной зелени. По листьям и корням можно оценить масштаб персонажа в сцене.</p></header>
-      <button class="study-image" data-zoom="/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде.webp" type="button" aria-label="Рассмотреть · Отдельный рендер в лесном окружении"><img src="/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде.webp" srcset="/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w480.webp 480w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w736.webp 736w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w960.webp 960w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w1600.webp 1600w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде.webp 2400w" sizes="70vw" alt="Отдельный рендер в лесном окружении" width="2400" height="1343" decoding="async" loading="lazy"><span aria-hidden="true">↗</span></button>
+      <div class="chapter"><span>05 / Окружение</span><h2>Финальный кадр</h2><p>Светлая нижняя часть капюшона отделяется от тёмной зелени. По листьям и корням можно оценить масштаб персонажа в сцене.</p></div>
+      <div class="bleed"><button type="button" class="plate" data-zoom="/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде.webp" aria-label="Увеличить · Отдельный рендер в лесном окружении"><img src="/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде.webp" srcset="/media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w480.webp 480w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w736.webp 736w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w960.webp 960w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде-w1600.webp 1600w, /media/1e8c781e803f-превью-и-финальныи-рендер-в-среде.webp 2400w" sizes="100vw" alt="Отдельный рендер в лесном окружении" width="2400" height="1343" decoding="async" loading="lazy"></button></div>
     </section>
   </article>
  <footer class="case-ending"><p>У модели есть новая сетка, текстуры и скелет из 22 костей. Движение я показал в 12-секундном ролике, а для отдельного кадра поместил кобру в лес.</p>
   <nav aria-label="Другие проекты">
-   <a rel="prev" href="/projects/word-for-word/" aria-label="Предыдущий проект, Слово за слово"><span aria-hidden="true">←</span><span class="case-name">Слово за слово</span></a>
+   <a rel="prev" href="/projects/particles-and-orbits/" aria-label="Предыдущий проект, Частицы и орбиты"><span aria-hidden="true">←</span><span class="case-name">Частицы и орбиты</span></a>
    <a rel="next" href="/projects/expressik/" aria-label="Следующий проект, Экспрессик"><span class="case-name">Экспрессик</span><span aria-hidden="true">→</span></a>
   </nav>
  </footer>
 </main>
 <dialog class="folio-lightbox" aria-label="Просмотр изображения">
- <div><button type="button" data-scale>Увеличить +</button><button type="button" data-dismiss>Закрыть ×</button></div>
+ <div><span class="zoom-index" aria-live="polite"></span><button type="button" data-scale>Увеличить +</button><button type="button" data-dismiss>Закрыть ×</button></div>
  <div class="zoom-canvas"><img alt=""></div>
  <p></p>
 </dialog>
 </div>
-<script type="module" src="/assets/story.js?v=3a197350290f"></script>
+<script type="module" src="/assets/story.js?v=d9491a2faa1f"></script>
 </body></html>

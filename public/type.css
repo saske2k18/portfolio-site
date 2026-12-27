@@ -1,0 +1,55 @@
+/* Local, Latin and Cyrillic. Distribution licences are in /fonts/. */
+/* Match the line breaks in Golos Text while it loads on a narrow screen. */
+@font-face {
+  font-family: 'Golos fallback';
+  src: local('Arial'), local('Liberation Sans');
+  size-adjust: 105.5%;
+}
+@font-face {
+  font-family: 'Onest';
+  font-style: normal;
+  font-weight: 300 850;
+  font-display: swap;
+  src: url(/fonts/onest.woff2) format('woff2');
+  unicode-range: U+20-7e, U+a0-a1, U+a9, U+ab, U+ae, U+b0-b3, U+b7, U+bb, U+c0, U+c4, U+c9, U+d6-d7, U+dc, U+df-e2, U+e4-ef, U+f1-f4, U+f6-fd, U+ff, U+301, U+3b8, U+3c0, U+401, U+410-44f, U+451, U+2009, U+2013-2014, U+2018-201a, U+201c-201e, U+2022, U+2026, U+202f, U+20ac, U+20bd, U+2116, U+2122, U+2190-2193, U+2197, U+2212, U+221e, U+2248, U+2264-2265, U+2713;
+}
+@font-face {
+  font-family: 'Golos Text';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(/fonts/golostext.woff2) format('woff2');
+  unicode-range: U+20-7e, U+a0-a1, U+a9, U+ab, U+ae, U+b0-b3, U+b7, U+bb, U+c0, U+c4, U+c9, U+d6-d7, U+dc, U+df-e2, U+e4-ef, U+f1-f4, U+f6-fd, U+ff, U+301, U+3b8, U+3c0, U+401, U+410-44f, U+451, U+2009, U+2013-2014, U+2018-201a, U+201c-201e, U+2022, U+2026, U+202f, U+20ac, U+20bd, U+2116, U+2122, U+2190-2193, U+2197, U+2212, U+221e, U+2248, U+2264-2265, U+2713;
+}
+@font-face {
+  font-family: 'Literata';
+  font-style: normal;
+  font-weight: 350 750;
+  font-display: swap;
+  src: url(/fonts/literata.woff2) format('woff2');
+  unicode-range: U+20-7e, U+a0-a1, U+a9, U+ab, U+ae, U+b0-b3, U+b7, U+bb, U+c0, U+c4, U+c9, U+d6-d7, U+dc, U+df-e2, U+e4-ef, U+f1-f4, U+f6-fd, U+ff, U+301, U+3b8, U+3c0, U+401, U+410-44f, U+451, U+2009, U+2013-2014, U+2018-201a, U+201c-201e, U+2022, U+2026, U+202f, U+20ac, U+20bd, U+2116, U+2122, U+2190-2193, U+2197, U+2212, U+221e, U+2248, U+2264-2265, U+2713;
+}
+@font-face {
+  font-family: 'Neucha';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(/fonts/neucha.woff2) format('woff2');
+  unicode-range: U+20-7e, U+a0-a1, U+a9, U+ab, U+ae, U+b0-b3, U+b7, U+bb, U+c0, U+c4, U+c9, U+d6-d7, U+dc, U+df-e2, U+e4-ef, U+f1-f4, U+f6-fd, U+ff, U+301, U+3b8, U+3c0, U+401, U+410-44f, U+451, U+2009, U+2013-2014, U+2018-201a, U+201c-201e, U+2022, U+2026, U+202f, U+20ac, U+20bd, U+2116, U+2122, U+2190-2193, U+2197, U+2212, U+221e, U+2248, U+2264-2265, U+2713;
+}
+@font-face {
+  font-family: 'Oswald';
+  font-style: normal;
+  font-weight: 465 570;
+  font-display: swap;
+  src: url(/fonts/oswald.woff2) format('woff2');
+  unicode-range: U+20-7e, U+a0, U+a9, U+ab, U+b0-b3, U+b7, U+bb, U+c1, U+c4, U+c9, U+cb, U+cd, U+cf, U+d3, U+d6-d7, U+da, U+dc-dd, U+e1, U+e4, U+e9, U+eb, U+ed, U+ef, U+f3, U+f6, U+fa, U+fc-fd, U+ff, U+102-103, U+106-107, U+114-115, U+11e-11f, U+12c-12d, U+139-13a, U+143-144, U+14e-14f, U+154-155, U+15a-15b, U+16c-16d, U+178-17a, U+1d7-1d8, U+1f4-1f5, U+301, U+306, U+308, U+401, U+403, U+40c, U+40e, U+410-44f, U+451, U+453, U+45c, U+45e, U+4c1-4c2, U+4d0-4d3, U+4d6-4d7, U+4dc-4df, U+4e4-4e7, U+4ec-4ed, U+4f0-4f1, U+4f4-4f5, U+4f8-4f9, U+1e26-1e27, U+1e2e-1e31, U+1e3e-1e3f, U+1e54-1e55, U+1e82-1e85, U+1e8c-1e8d, U+1e97, U+1eae-1eaf, U+2009, U+2013-2014, U+2018-201a, U+201c-201e, U+2022, U+2026, U+202f, U+20ac, U+20bd, U+2116, U+2122, U+2190-2193, U+2197, U+2212, U+221e, U+2248, U+2264-2265, U+2713;
+}
+@font-face {
+  font-family: 'Unbounded';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url(/fonts/unbounded.woff2) format('woff2');
+  unicode-range: U+20-7e, U+a0-a1, U+a9, U+ab, U+ae, U+b0-b3, U+b7, U+bb, U+c0, U+c4, U+c9, U+d6-d7, U+dc, U+df-e2, U+e4-ef, U+f1-f4, U+f6-fd, U+ff, U+301, U+3b8, U+3c0, U+401, U+410-44f, U+451, U+2009, U+2013-2014, U+2018-201a, U+201c-201e, U+2022, U+2026, U+202f, U+20ac, U+20bd, U+2116, U+2122, U+2190-2193, U+2197, U+2212, U+221e, U+2248, U+2264-2265, U+2713;
+}

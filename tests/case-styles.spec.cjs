@@ -20,11 +20,11 @@ for (const [width, prefix] of [[390, ''], [1440, '/en']]) {
     await page.goto(prefix + '/#archive');
     await expect(skin(page)).toHaveCount(0);
     for (const [id, colour] of [
-      ['spring-greetings', 'rgb(249, 244, 237)'],
-      ['discount-finder', 'rgb(246, 247, 242)'],
-      ['social-graphics', 'rgb(249, 249, 248)'],
-      ['railway-innovations', 'rgb(246, 245, 242)'],
-      ['spring-greetings', 'rgb(249, 244, 237)']
+      ['spring-greetings', 'rgb(249, 244, 232)'],
+      ['discount-finder', 'rgb(248, 246, 238)'],
+      ['social-motion-collection', 'rgb(248, 243, 232)'],
+      ['vniizht-merchandise', 'rgb(248, 246, 240)'],
+      ['spring-greetings', 'rgb(249, 244, 232)']
     ]) {
       const link = cover(page, id);
       await link.scrollIntoViewIfNeeded();
@@ -32,7 +32,7 @@ for (const [width, prefix] of [[390, ''], [1440, '/en']]) {
       await link.click();
       await active(page, id, colour);
       if (id === 'discount-finder') await page.goBack();
-      else if (id === 'social-graphics') await page.locator('#project-modal [data-close]').first().click();
+      else if (id === 'social-motion-collection') await page.locator('#project-modal [data-close]').first().click();
       else await page.keyboard.press('Escape');
       await expect(page.locator('#project-modal')).toBeHidden();
       await expect(page).toHaveURL(/#archive$/);
@@ -52,19 +52,19 @@ test('A pending previous stylesheet cannot replace a newer selection', async ({ 
   });
   await page.goto('/#archive');
   const requested = page.waitForRequest(slow);
-  const target = 'railway-innovations';
+  const target = 'vniizht-merchandise';
   try {
     await cover(page, 'spring-greetings').click();
     await requested;
     await cover(page, target).click();
-    await active(page, target, 'rgb(246, 245, 242)');
+    await active(page, target, 'rgb(248, 246, 240)');
   } finally {
     resume();
   }
   await page.unrouteAll({ behavior: 'wait' });
-  await active(page, target, 'rgb(246, 245, 242)');
+  await active(page, target, 'rgb(248, 246, 240)');
   await page.keyboard.press('Escape');
   await expect(page).toHaveURL(/#archive$/);
   await cover(page, 'spring-greetings').click();
-  await active(page, 'spring-greetings', 'rgb(249, 244, 237)');
+  await active(page, 'spring-greetings', 'rgb(249, 244, 232)');
 });

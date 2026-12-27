@@ -82,7 +82,7 @@ module.exports = function home(lang) {
    <h1>${t('Интерфейсы, 3D<br>и <em>анимация.</em>','Interfaces, 3D<br>and <em>motion.</em>')}</h1>
   </div>
   <div class="journal-intro-bottom">
-   <p>${t('Проектирую интерфейсы умного дома и учебные 3D-сцены. Во ВНИИЖТ оформляю технические издания и презентации.','I design smart home interfaces and interactive 3D lessons. At VNIIZhT, I design technical publications and presentations.')}</p>
+   <p>${t('От приложения для умного дома до виртуального собора. Во ВНИИЖТ оформляю издания, выставки и презентации.','From a smart home app to a virtual cathedral. At VNIIZhT I design publications, exhibitions and presentations.')}</p>
    <div class="index-links"><a href="#work-index">${t('Избранное','Selected work')} ↓</a><a href="#archive">${t('Другие работы','More projects')} ↓</a></div>
   </div>
  </header>
@@ -91,7 +91,7 @@ module.exports = function home(lang) {
   <aside class="split-copy">
    <div class="split-copy-stage">${selections.map((p,i)=>`<article data-copy="${i}" class="split-copy-item${i?'':' is-active'}"${i?' inert aria-hidden="true"':''}>${copy(p)}</article>`).join('')}</div>
    <div class="split-index"><span class="split-count">01 / ${num(selections.length)}</span>
-    <nav aria-label="${t('Выбрать проект','Choose a project')}">${selections.map((p,i)=>`<button type="button" data-step="${i}" aria-label="${title(p)}" ${i?'':'aria-current="true"'}><span></span></button>`).join('')}</nav>
+    <nav aria-label="${t('Выбрать проект','Choose a project')}">${selections.map((p,i)=>`<button type="button" data-step="${i}" aria-label="${title(p)}" ${i?'':'aria-current="true"'}><span aria-hidden="true">${num(i+1)}</span></button>`).join('')}</nav>
    </div>
   </aside>
   <div class="split-projects">${slides}</div>

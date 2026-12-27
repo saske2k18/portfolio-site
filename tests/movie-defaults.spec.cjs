@@ -34,17 +34,19 @@ for(const [id,count] of [
   });
 }
 
-test('Preloading never replaces a poster frame with a playback timestamp',async({page})=>{
+test('A metadata update keeps the poster on screen until activation',async({page})=>{
   await page.goto('/projects/expressik/');
-  const film=page.locator('.express-peel video');
-  const range=page.getByRole('slider');
-  await expect(range).toHaveValue('32');
-  // A preloaded player can emit both events on Windows without a play event.
+  const film=page.locator('.buddy-cut video');
+  const start=page.locator('.buddy-cut .film-start');
+  await expect(start).toBeVisible();
+  const url=await film.getAttribute('poster');
   await film.evaluate(v=>{
     v.dispatchEvent(new Event('timeupdate'));
     v.dispatchEvent(new Event('ended'));
   });
-  await expect(range).toHaveValue('32');
-  await range.press('ArrowRight');
-  await expect.poll(()=>film.evaluate(v=>v.paused&&!v.seeking&&Math.floor(v.currentTime*24)+1)).toBe(33);
+  await expect(start).toBeVisible();
+  await expect(film).toHaveAttribute('poster',url);
+  await start.press('Enter');
+  await expect.poll(()=>film.evaluate(v=>v.controls&&v.currentTime>0)).toBe(true);
+  await expect(start).toHaveCount(0);
 });

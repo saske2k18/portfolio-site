@@ -1,41 +1,47 @@
-const {esc,local}=require('../layout.cjs');
-const sequence=require('./sequence.cjs');
-module.exports=function antiquity(ctx) {
-  const {p,lang,t,blocks,brief,label}=ctx;
-  const {heading,enlarge,tabs}=require('./controls.cjs')(ctx);
+const {local}=require('../layout.cjs');
+module.exports = function antiquity(ctx){
+  const {p,label,title,t,blocks,e,lang}=ctx;
+  const {art,head,esc,zoom,credit,A}=require('./edition.cjs')(ctx);
   const [hand,back,deck,table]=blocks;
-  const [movie,...cues]=table.assets;
-  const styles=s=>t(...s);
-  const rank=[['Туз','Ace'],['Король','King'],['Дама','Queen'],['Валет','Jack']];
-  const groups=p.groups.map((g,i)=>({
-    ...local(g,lang),
-    indices: [0,1,2,3].map(row=>i<4?i*4+row:row*4+i-4)
-  }));
-  const detail=t('Масть и достоинство','Suit and rank');
-  return `<article class="antiquity">
-    ${brief}
-    <section class="deck-hand">
-      <div class="deck-fan">${[14,8,5,0,11].map((id,i)=>`<div style="--splay:${i-2}">${enlarge(deck.assets[id],true,'(max-width:760px) 32vw, 18vw')}</div>`).join('')}</div>
-      ${heading(hand)}
-    </section>
-    <section class="deck-face">
-      ${heading(back,t('Римская масть','Roman suit'))}
-      ${enlarge(back.assets[0])}
-    </section>
-    <section class="deck-index">
-      <div class="deck-top">${heading(deck,detail)}
-        <button type="button" class="deck-list" data-zoom="${esc(hand.assets[0].src)}" data-alt="${esc(label(hand.assets[0]))}">${t('Вся колода','All sixteen cards')} ↗</button>
+  const groups=p.groups.map(g=>local(g,lang));
+  const ranks=t(['Туз','Король','Дама','Валет'],['Ace','King','Queen','Jack']);
+  const suits=groups.slice(0,4).map((group,i)=>`<div class="antique-suit">
+    <div><h3>${esc(group.name)}</h3><p>${esc(group.note)}</p></div>
+    ${deck.assets.slice(i*4,i*4+4).map((a,j)=>`<figure>
+      ${zoom(a,'(max-width:850px) 42vw, (max-width:959px) 21vw, 15vw')}<figcaption><span>${ranks[j]}</span>${esc(label(a))}</figcaption>
+    </figure>`).join('')}
+  </div>`).join('');
+  return `<article class="antique editorial">
+    <header class="antique-hand bleed inset">
+      <div>
+        <p>${credit()}</p>
+        <h1>${title}</h1>
+        <p>${esc(e.task)}</p>
       </div>
-      ${tabs(groups,(group,n)=>`<div class="deck-row">${group.indices.map(id=>{
-        const item=deck.assets[id];
-        return `<figure>${enlarge(item,false,'(max-width:680px) 43vw, 22vw')}
-          <figcaption><small>${esc(n<4?styles(rank[id%4]):groups[Math.floor(id/4)].name)}</small>${esc(label(item))}</figcaption></figure>`;
-      }).join('')}</div><p>${esc(group.note)}</p>`,{kind:'deck-groups',name:detail,index:1})}
+      <div class="antique-fan" data-gallery>
+        ${[13,10,5,0,9].map((id,i)=>`<div style="--splay:${i-2}">${zoom(A(2,id),'(max-width:850px) 30vw, 16vw',true)}</div>`).join('')}
+      </div>
+    </header>
+    <section class="antique-edge">
+      ${head(hand,t('16 карт / 4 масти','16 cards / 4 suits'))}
+      <p>${esc(e.role)}</p>
     </section>
-    <section class="deck-game">
-      ${heading(table,t('Анимация партии','Play sequence'))}
-      ${sequence(ctx,movie,cues)}
+    <section class="antique-rome bleed inset">
+      ${zoom(A(1),56)}
+      ${head(back,t('Римская масть','Roman suit'))}
+    </section>
+    <section class="antique-atlas" id="suits" data-gallery>
+      <div>${head(deck,t('Колода','Deck'))}
+        <button type="button" class="antique-full" data-zoom="${esc(A(0).src)}" data-alt="${esc(label(A(0)))}">${t('Все карты на одном листе','All cards on one sheet')} ↗</button>
+      </div>
+      ${suits}
+      <div class="antique-values">
+        ${groups.slice(4).map(g=>`<div><h3>${esc(g.name)}</h3><p>${esc(g.note)}</p></div>`).join('')}
+      </div>
+    </section>
+    <section class="antique-table cue-spread">
+      ${head(table,t('Анимация партии','Gameplay animation'))}
+      ${require('./sequence.cjs')(ctx,A(3),table.assets.slice(1),{name:t('Партия по ходам','Move by move')})}
     </section>
   </article>`;
 };
-

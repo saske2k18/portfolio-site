@@ -56,6 +56,62 @@
       }
     },
     {
+      "src": "/projects/word-for-word(?:/index\\.html|/)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/projects/vniizht-merchandise/#word-for-word"
+      }
+    },
+    {
+      "src": "/projects/railway-innovations(?:/index\\.html|/)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/projects/vniizht-merchandise/#railway-innovations"
+      }
+    },
+    {
+      "src": "/projects/social-graphics(?:/index\\.html|/)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/projects/social-motion-collection/#social-graphics"
+      }
+    },
+    {
+      "src": "/projects/railway-portraits(?:/index\\.html|/)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/projects/social-motion-collection/#railway-portraits"
+      }
+    },
+    {
+      "src": "/en/projects/word-for-word(?:/index\\.html|/)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/en/projects/vniizht-merchandise/#word-for-word"
+      }
+    },
+    {
+      "src": "/en/projects/railway-innovations(?:/index\\.html|/)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/en/projects/vniizht-merchandise/#railway-innovations"
+      }
+    },
+    {
+      "src": "/en/projects/social-graphics(?:/index\\.html|/)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/en/projects/social-motion-collection/#social-graphics"
+      }
+    },
+    {
+      "src": "/en/projects/railway-portraits(?:/index\\.html|/)?$",
+      "status": 308,
+      "headers": {
+        "Location": "/en/projects/social-motion-collection/#railway-portraits"
+      }
+    },
+    {
       "handle": "filesystem"
     },
     {

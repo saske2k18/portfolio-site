@@ -1,56 +1,18 @@
-const {test,expect}=require('@playwright/test');
+const {review, enlarge, pictures, jump, expect} = require('./case-review.cjs');
 
-for(const [width,path] of [[1440,'/projects/meeting-room/'],[320,'/projects/meeting-room/'],[390,'/en/projects/meeting-room/'],[920,'/#project/meeting-room']]){
- test('Office plan, original cameras, lighting and layouts at '+width,async({page})=>{
-  const errors=[];
-  page.on('pageerror',err=>errors.push(err.message));
-  await page.setViewportSize({width,height:890});
-  await page.goto(path,{waitUntil:'domcontentloaded'});
-  const room=page.locator('.office:visible');
-  await expect(room).toBeVisible();
-  const keys=room.locator('.room-keys button');
-  const seen=new Set();
+review('meeting-room','The floor plan and room index point to the same four sets of three views',async({root,page,modal})=>{
+  const labels=root.locator('.office-index nav a');
+  const pins=root.locator('.office-plan a');
+  await expect(pins).toHaveCount(4);
   for(let i=0;i<4;i++){
-    await keys.nth(i).locator('span').click();
-    const area=room.locator('.room-entry:not([hidden])');
-    await expect(area).toHaveAttribute('data-choice-panel',String(i));
-    for(let k=0;k<3;k++){
-      const choice=area.locator('[data-choice]').nth(k);
-      await choice.click();
-      await expect(choice).toHaveAttribute('aria-pressed','true');
-      const current=area.locator('.study-panel:visible .study-image');
-      await expect(current).toHaveCount(1);
-      const photo=current.locator('img');
-      await photo.scrollIntoViewIfNeeded();
-      await expect.poll(()=>photo.evaluate(img=>img.naturalWidth)).toBeGreaterThan(0);
-      seen.add(await photo.getAttribute('src'));
-      if(k===1){
-        await current.click();
-        await expect(page.locator('.folio-lightbox:visible .zoom-canvas img')).toHaveAttribute('src',await current.getAttribute('data-zoom'));
-        await page.keyboard.press('Escape');
-        await expect(current).toBeFocused();
-      }
-    }
-    const row=area.locator('.study-choices');
-    const extent=await row.evaluate(el=>el.offsetHeight);
-    expect(extent).toBeLessThan(56);
+    const key='room-'+(i+1);
+    await expect(pins.nth(i)).toHaveAttribute('href','#'+key);
+    await expect(labels.nth(i)).toHaveAttribute('href','#'+key);
+    const section=await jump(page,(i%2 ? labels:pins).nth(i),key,modal);
+    await expect(section.locator('figcaption')).toHaveCount(3);
+    const photos=await pictures(section,'[data-zoom]',3);
+    if(i===1)await enlarge(page,photos.last());
   }
-  expect(seen.size).toBe(12);
-  await keys.last().press('ArrowRight');
-  await expect(keys.first()).toBeFocused();
-  await expect(keys.first()).toHaveAttribute('aria-pressed','true');
-  const slider=room.getByRole('slider');
-  for(const [key,percent] of [['Home','0'],['End','100'],['ArrowLeft','99']]){
-    await slider.press(key);
-    await expect(slider).toHaveValue(percent);
-    await expect(room.locator('.study-compare')).toHaveCSS('--split',percent+'%');
-  }
-  for(const button of await room.locator('.compare-links button').all()){
-    await button.click();
-    await expect(page.locator('.folio-lightbox:visible img')).toHaveAttribute('src',await button.getAttribute('data-zoom'));
-    await page.keyboard.press('Escape');
-  }
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
-  expect(errors).toEqual([]);
- });
-}
+  await pictures(root,'.office-revision [data-zoom]',2);
+  await pictures(root,'.office-early [data-zoom]',2);
+});

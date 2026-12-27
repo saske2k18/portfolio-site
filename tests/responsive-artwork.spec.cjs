@@ -48,51 +48,34 @@ test.describe('Responsive artwork',()=>{
     expect(viewer).toEqual([]);
   });
 
-  test('Façade comparison opens the original after a responsive preview',async({page,browserName})=>{
-    await page.goto('/projects/shcherbinka-facade/');
-    const panel=page.locator('.wall-survey .study-compare:visible');
-    const previews=await panel.locator('.compare-stack img').evaluateAll(async images=>{
-      await Promise.all(images.map(i=>i.decode()));
-      return images.map(i=>[i.currentSrc,i.src]);
-    });
-    expect(previews).toHaveLength(2);
-    // Only the foreground picture may be clipped. An img after <source> is also a second child.
-    const layers=panel.locator('.compare-stack picture');
-    const slider=panel.locator('input');
-    for (const x of [0,44,100]) {
-      await slider.fill(String(x));
-      await expect(layers.first()).toHaveCSS('clip-path','none');
-      await expect(layers.last()).toHaveCSS('clip-path',new RegExp((100-x)+'%'));
-      for(const img of await layers.locator('img').all())await expect(img).toHaveCSS('clip-path','none');
+  test('All four pairs of Moscow-3 studies open the original after a responsive preview',async({page})=>{
+    await page.goto('/projects/moscow-3-architectural-visualization/');
+    const pairs = [];
+    for(const n of [0,2,3,5]){
+      await page.locator('.district-plan [data-choice="'+n+'"]').click();
+      const previews=page.locator('.district-pair:visible [data-zoom]');
+      await expect(previews).toHaveCount(2);
+      for(const original of await previews.all()){
+        pairs.push(await original.getAttribute('data-zoom'));
+        const thumb=original.locator('img');
+        await thumb.scrollIntoViewIfNeeded();
+        await thumb.evaluate(img=>img.decode());
+        const [small,src]=await thumb.evaluate(i=>[i.currentSrc,i.src]);
+        expect(small).toMatch(/-w\d+\.webp$/);
+        expect(src).not.toEqual(small);
+        await original.click();
+        const full=page.locator('.folio-lightbox:visible img');
+        await full.evaluate(el=>el.decode());
+        expect(await full.evaluate(i=>i.src)).toBe(src);
+        await page.keyboard.press('Escape');
+        await expect(original).toBeFocused();
+      }
     }
-    // An AVIF candidate must exist even on platforms which need the WebP fallback.
-    const candidates=layers.locator('source[type="image/avif"]');
-    await expect(candidates).toHaveCount(2);
-    const srcset=await candidates.first().getAttribute('srcset');
-    expect(srcset).toMatch(/-w\d+\.avif/);
-    const avif=await page.evaluate(async url=>{
-      const img=new Image();
-      img.src=url;
-      try{await img.decode();return true}catch{return false}
-    },srcset.trim().split(/\s+/)[0]);
-    if(browserName!=='webkit'||process.platform!=='win32')expect(avif).toBe(true);
-    for(const [small,full] of previews){
-      expect(small).toMatch(avif?/-w\d+\.avif$/ : /-w\d+\.webp$/);
-      expect(full).toMatch(/\.webp$/);
-      expect(small).not.toBe(full);
-    }
-    const original=panel.locator('[data-zoom]').first();
-    const src=await original.getAttribute('data-zoom');
-    await original.click();
-    const full=page.locator('.folio-lightbox:visible img');
-    await expect(full).toHaveAttribute('src',src);
-    await full.evaluate(el=>el.decode());
-    await page.keyboard.press('Escape');
-    await expect(original).toBeFocused();
+    expect(new Set(pairs).size).toBe(8);
   });
 });
 
-test('The alternate card, cropped catalogue page and ribbon use mobile images',async({page})=>{
+test('The feed artwork, cropped catalogue page and browser detail use mobile images',async({page})=>{
   await page.setViewportSize({width:390,height:844});
   const sample=async(el,width)=>{
     await el.scrollIntoViewIfNeeded();
@@ -103,11 +86,10 @@ test('The alternate card, cropped catalogue page and ribbon use mobile images',a
     expect(selected).toMatch(new RegExp('-w'+width+'\\.webp$'));
     expect(statSync('public'+new URL(selected).pathname).size).toBeLessThan(statSync('public'+new URL(full).pathname).size);
   };
-  await page.goto('/projects/social-motion-collection/#space-in-motion');
-  await page.locator('.board-switch [value=year]').check();
-  await sample(page.locator('.board-source:visible img'),480);
+  await page.goto('/projects/social-motion-collection/#format-space');
+  await sample(page.locator('#format-space img').first(),480);
   await page.goto('/projects/vniizht-services-catalog/');
   await sample(page.locator('.vcat-fragment img'),960);
   await page.goto('/projects/hrenovium/');
-  await sample(page.locator('.hr-feature>img'),480);
+  await sample(page.locator('.hr-focus img').first(),480);
 });

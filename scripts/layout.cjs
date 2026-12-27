@@ -51,14 +51,32 @@ function meta(lang, p) {
 <link rel="icon" href="/favicon.ico">
 <script type="application/ld+json">${json(schema)}</script>`;
 }
+// Only preload the title font used by the opening on a small display.
+function mobileTitleFont(style) {
+  if (['case-antiquity','case-castle','case-cobra','case-district','case-meeting-room',
+       'case-solar','case-spring','case-stone','case-winter'].includes(style)) return 'literata-420';
+  if (['case-gravity','case-proton','case-signal'].includes(style)) return 'unbounded-450';
+  if (style === 'case-merchandise') return 'unbounded-580';
+  if (style === 'case-presentations') return 'oswald';
+}
 function head(lang, style, p) {
+  const titleFont = mobileTitleFont(style);
+  const bodyFont = ['case-social-motion','case-vniizht'].includes(style) ? 'golostext' : 'onest';
   return `<!doctype html>
 <html lang="${lang}"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 ${meta(lang, p)}
 <link rel="stylesheet" href="${versioned('/assets/'+style+'.css')}">
+<link rel="preload" href="/fonts/${bodyFont}.woff2" as="font" type="font/woff2" crossorigin>
+${titleFont ? `<link rel="preload" media="(max-width:760px)" href="/fonts/${titleFont}.woff2" as="font" type="font/woff2" crossorigin>` : ''}
 </head>`;
+}
+function mobileSource(p, src, sizes, breakpoint=760) {
+  const {avif, width, height}=p.imageMetadata[src];
+  if (!avif?.length) return '';
+  const srcset=avif.map(v=>esc(v.url)+' '+v.width+'w').join(', ');
+  return `<source media="(max-width:${breakpoint}px)" type="image/avif" width="${width}" height="${height}" sizes="${sizes}" srcset="${srcset}">`;
 }
 function img(p, src, alt, sizes, eager=false) {
   const details = p.imageMetadata[src];
@@ -72,4 +90,4 @@ function save(lang, p, html) {
   fs.mkdirSync(folder,{recursive:true});
   fs.writeFileSync(path.join(folder,'index.html'),html.trimEnd()+'\n');
 }
-module.exports={fs,path,dir,origin,projects,esc,json,num,versioned,urlFor,local,categories,category,author,email,telegram,meta,head,img,save};
+module.exports={fs,path,dir,origin,projects,esc,json,num,versioned,urlFor,local,categories,category,author,email,telegram,meta,head,img,mobileSource,save};

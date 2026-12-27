@@ -1,6 +1,4 @@
 const {local,esc}=require('../layout.cjs');
-const frames=require('./frames.cjs');
-
 // The Blender transforms are sampled at the 117 frames of the rendered pass.
 // Each curve uses 0–100% of its own travel. The wheel points are projected
 // through the scene camera onto the original 2052 × 1656 image plane.
@@ -25,7 +23,7 @@ const meter=(tracks,series,t)=>`<div class="steam-motion">
 
 module.exports=function locomotive(ctx,b){
   const {lang,t}=ctx;
-  const {heading,enlarge}=require('./controls.cjs')(ctx);
+  const {head,film,zoom}=require('./edition.cjs')(ctx);
   const [movie,post,archive,preview,header]=b.assets;
   const {tracks}=b;
   const axes=[['lift',t('Подъём рельсов','Track rising')],['ride',t('Въезд паровоза','Engine arriving')]];
@@ -33,41 +31,21 @@ module.exports=function locomotive(ctx,b){
   const overlay=`<svg class="steam-wheel" data-wheel="${tracks.wheel.join('|')}" aria-hidden="true" viewBox="0 0 2052 1656">
     <g><line/><circle r="19"/><circle r="23"/></g>
   </svg>`;
-  const film=frames(ctx,movie,{fps:24,count:117,start:80,duration:'0:05',name:t('3D-слой · 24 к/с','3D pass · 24 fps'),overlay});
-  const sketch=(original,title,format)=>`<figure>
-    <figcaption><strong>${title}</strong><span>${format} × 552</span></figcaption>
-    ${enlarge(original,false,'(max-width:780px) 90vw, 46vw')}
-    <p>${esc(local(original,lang).note)}</p>
-  </figure>`;
-  return `<section class="rail-steam" id="steam-engine">
-    <div class="steam-demo" data-feed-cues>
-      ${heading(b,t('07 / День паровоза','07 / Steam Locomotive Day'))}
-      <div class="steam-screen">
-        ${film}
-        <label class="steam-switch"><input type="checkbox" role="switch" data-wheel-mark>${t('Отметить точку на ободе','Track a point on the rim')}</label>
-      </div>
-      <div class="steam-control">
+  return `<section class="rail-engine" id="steam-engine" data-gallery>
+    <div class="steam-demo" data-cue-player>
+      <div>
+        ${head(b,t('День паровоза','Steam Locomotive Day'))}
         ${meter(tracks,axes,t)}
-        <div class="steam-stops" role="group" aria-label="${t('Выбрать кадр','Choose a frame')}">
-          ${stops.map(([frame,title])=>`<button type="button" data-sign-frame="${frame}"><span>${String(frame).padStart(3,'0')}</span>${title}</button>`).join('')}
+      </div>
+      <div>
+        <div class="steam-screen">${film(movie,'0:05')}${overlay}</div>
+        <div class="rail-breaks" role="group" aria-label="${t('Три момента движения','Three moments in the animation')}">
+          ${stops.map(([frame,name])=>`<button type="button" data-cue="${(frame-.5)/24}" aria-pressed="false">${name}</button>`).join('')}
         </div>
       </div>
     </div>
-    <p class="steam-credit">${t('Здесь показаны первые 117 кадров 3D-анимации на однотонном фоне. Для сцены я взял из BlenderKit паровоз, рельсы и эффект пара. Сам поставил камеру, анимировал сцену и сверстал открытки в Figma.','These are the first 117 frames of the 3D animation on a plain background. I used a locomotive, track and steam effect from BlenderKit. I set the camera, animated the scene and laid out the cards in Figma.')}</p>
-    <div class="steam-design">
-      <div class="steam-post">
-        <h3>${t('Место для заголовка','Making room for the headline')}</h3>
-        <div class="steam-versions" role="radiogroup" aria-label="${t('Вариант карточки','Card version')}">
-          <label><input type="radio" name="steam-post" value="sky" checked>${t('Синее небо','Blue sky')}</label>
-          <label><input type="radio" name="steam-post" value="type">${t('Крупнее текст','Larger type')}</label>
-        </div>
-        ${sketch(post,t('Карточка','Feed card'),684)}
-        ${sketch(archive,t('Карточка','Feed card'),684)}
-      </div>
-      <div class="steam-wide">
-        ${sketch(preview,t('Превью','Preview'),1416)}
-        ${sketch(header,t('Шапка статьи','Article header'),1665)}
-      </div>
+    <div class="rail-prints">
+      ${[post,archive,preview,header].map(a=>`<figure>${zoom(a,41)}<figcaption>${esc(local(a,lang).note)}</figcaption></figure>`).join('')}
     </div>
   </section>`;
 };

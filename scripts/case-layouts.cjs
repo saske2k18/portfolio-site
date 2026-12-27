@@ -3,10 +3,6 @@ const page = (template, css = template) => ({ template, css });
 
 module.exports = {
   'spring-greetings': page('spring'),
-  'railway-innovations': page('digest'),
-  'social-graphics': page('feed'),
-  'shcherbinka-facade': page('facade'),
-  'railway-portraits': page('portraits'),
   'particles-and-orbits': page('gravity'),
   'winter-identity': page('winter'),
   'exhibition-design': page('exhibition'),
@@ -19,7 +15,6 @@ module.exports = {
   'proton': page('proton'),
   'presentation-design': page('presentations'),
   'vniizht-merchandise': page('merchandise'),
-  'word-for-word': page('words'),
   'ancient-gods': page('antiquity'),
   'discount-finder': page('offers'),
   'moscow-3-architectural-visualization': page('district'),

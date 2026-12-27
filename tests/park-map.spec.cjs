@@ -11,6 +11,10 @@ for(const [width,path] of [[1440,'/projects/exhibition-design/'],[320,'/projects
   await expect(zone).toHaveCount(4);
   const lens=park.locator('.expo-park-lens');
   const mode=park.locator('[data-park-face]');
+  await expect(mode.last()).toHaveAttribute('aria-pressed','true');
+  await expect(lens.locator('[data-park-view]:visible')).toHaveAttribute('data-park-view','1');
+  await expect(park.locator('.expo-park-image [data-park-view]:visible')).toHaveAttribute('data-park-view','1');
+  await expect(park.locator('button[data-park-view]:visible')).toHaveAttribute('data-park-view','1');
   for(let i=0;i<4;i++){
     await zone.nth(i).click();
     const [x,y,w]=(await zone.nth(i).getAttribute('data-rect')).split(' ').map(Number);

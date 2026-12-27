@@ -1,3 +1,5 @@
+import chapterAliases from '../src/chapter-aliases.json';
+import aliases from '../src/project-aliases.json';
 import { renderSplitHome } from './split-home-v2.js';
 
 const lang=document.documentElement.lang;
@@ -148,6 +150,19 @@ function hashChanged(){
   goingBack = false;
   const match=location.hash.match(/^#project\/([^/]+)(?:\/([\w-]+))?$/);
   let link;
+  if(match) {
+    const slug=match[1];
+    const moved=Object.hasOwn(aliases,slug);
+    const parent=moved?aliases[slug]:slug;
+    const former=match[2]||(moved?slug:'');
+    const map=Object.hasOwn(chapterAliases,parent)?chapterAliases[parent]:null;
+    const chapter=map&&Object.hasOwn(map,former)?map[former]:former;
+    if(moved||chapter!==former){
+      match[1]=parent;
+      match[2]=chapter;
+      history.replaceState(history.state,'','#project/'+parent+'/'+chapter);
+    }
+  }
   try { if (match) link = coverLink(decodeURIComponent(match[1])); } catch {}
   if(!link){if(project.open)hide(project);pending?.abort();return}
   if (!link.hasAttribute('data-dialog-link') || link.closest('[hidden]')) {

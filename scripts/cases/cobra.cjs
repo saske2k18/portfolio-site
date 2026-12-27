@@ -1,5 +1,3 @@
-const {esc}=require('../layout.cjs');
-const sequence=require('./sequence.cjs');
 function diagram(bones) {
   const sticks=bones.map(([[x,y],[a,b]],i)=>{
     const dx=a-x,dy=b-y;
@@ -13,57 +11,60 @@ function diagram(bones) {
   }).join('');
   return `<svg class="cobra-bones" viewBox="0 0 1920 1280" aria-hidden="true">${sticks}</svg>`;
 }
-module.exports=function cobra(ctx){
-  const {p,e,t,blocks,label,image,brief}=ctx;
-  const {enlarge,tabs,compare,heading}=require('./controls.cjs')(ctx);
+module.exports = function cobra(ctx){
+  const {e,t,blocks,label}=ctx;
+  const {A,head,art,zoom,credit,esc,spread}=require('./edition.cjs')(ctx);
   const [mesh,tex,bone,tongue,clip,scene]=blocks;
-  const figure=a=>`<figure>${enlarge(a,false,'(max-width:760px) 90vw, 37vw')}<figcaption>${esc(label(a))}</figcaption></figure>`;
-  const a=mesh.assets,b=tex.assets,r=bone.assets;
-  const boneName=t('Скелет рабочей модели','Rig in the working scene');
-  const pose=({frame})=>`<div class="cobra-render">${image(frame,false,'(max-width:950px) 90vw,60vw')}${diagram(frame.diagram)}</div>`;
-  return `<article class="cobra-case">
-    ${brief}
-    <div class="cobra-cover">${enlarge(scene.assets[0],true,'100vw')}</div>
-    <section class="cobra-feature cobra-geometry">
+  const pose=a=>`<figure>
+    <div class="cobra-render">${zoom(a,32)}${diagram(a.diagram)}</div>
+    <figcaption>${esc(label(a))}</figcaption>
+  </figure>`;
+  return `<article class="cobra-case editorial">
+    <header class="cobra-forest bleed inset">
+      ${art(A(5),'100vw',true)}
       <div>
-        ${heading(mesh,t('01 / Сетка','01 / Topology'))}
-        <p class="cobra-caption">${t('Сдвиньте линию. Я заново отрендерил обе модели в одном ракурсе.','Drag the divider. I rendered both versions again from the same angle.')}</p>
+        <p>${credit()}</p>
+        <h1>Project <i>Cobra</i></h1>
+        <a href="#cobra-motion">${t('Анимация','Animation')} &nbsp; 00:12 &nbsp; ↓</a>
       </div>
-      ${compare(a[2],a[3],t('Сравнить сетки','Compare meshes'),40)}
+    </header>
+    <section class="cobra-story">
+      <div><p>${esc(e.task)}</p><p>${esc(e.role)}</p></div>
+      <dl>
+        <div><dt>${t('Исходная сетка','Source mesh')}</dt><dd>579 124 <span>${t('вершины','vertices')}</span></dd></div>
+        <div><dt>${t('Рабочая сетка','Working mesh')}</dt><dd>4 547 <span>${t('вершин','vertices')}</span></dd></div>
+        <div><dt>${t('Скелет','Armature')}</dt><dd>22 <span>${t('кости','bones')}</span></dd></div>
+      </dl>
     </section>
-    <section class="cobra-process">
-      ${heading(tex,t('02 / Материал','02 / Material'))}
-      <div class="cobra-maps">${figure(b[3])}<div>${figure(b[2])}${figure(b[1])}</div></div>
-      <details>
-       <summary>${t('Этапы работы в редакторе','Inside the modelling tools')}</summary>
-       <div class="cobra-workshop">${[a[0],a[1],b[0],r[0]].map(figure).join('')}</div>
-      </details>
+    <section id="cobra-motion" class="cue-spread">
+      <div class="cobra-take">${head(clip,t('Анимация','Animation'))}
+        <a href="${esc(e.demoOriginal)}" target="_blank" rel="noopener">${t('Открыть в 1080p','Open in 1080p')} ↗</a>
+      </div>
+      ${require('./sequence.cjs')(ctx,A(4),clip.cues,{duration:'0:12',name:t('Положение тела','Body positions')})}
     </section>
-    <section class="cobra-feature cobra-skeleton">
-      <div>${heading(bone,t('03 / Риг','03 / Rigging'))}
+    <section class="cobra-mesh bleed inset" data-gallery>
+      ${head(mesh,t('01 / Сетка','01 / Topology'))}
+      <div>${spread([A(0,2),A(0,3)],46,true)}</div>
+      <div>${spread([A(0),A(0,1)],46,true)}</div>
+    </section>
+    <section class="cobra-texture" data-gallery>
+      ${head(tex,t('02 / Материал','02 / Material'))}
+      <div class="cobra-maps">${spread([A(1,3),A(1,2),A(1,1)],50,true)}</div>
+    </section>
+    <section class="cobra-rig" data-gallery>
+      <div class="cobra-take">
+        ${head(bone,t('03 / Риг','03 / Rigging'))}
         <ul class="cobra-guide">
-         <li>${t('Голова','Head')}</li><li>${t('Края капюшона','Edges of the hood')}</li><li>${t('Тело и хвост','Body and tail')}</li>
+          <li>${t('Голова','Head')}</li><li>${t('Края капюшона','Edges of the hood')}</li><li>${t('Тело и хвост','Body and tail')}</li>
         </ul>
-        <p class="cobra-caption">${t('Для этой схемы я взял три позы из рабочей сцены и наложил на них проекцию скелета.','This diagram overlays the projected skeleton on three poses taken from the working scene.')}</p>
       </div>
-      <div class="cobra-control">
-        ${tabs(r.slice(1).map(frame=>({frame,name:label(frame)})),pose,{name:boneName})}
-        <label><input type="checkbox" checked>${t('Показать кости','Show bones')}</label>
-      </div>
+      <div class="cobra-poses">${bone.assets.slice(1).map(pose).join('')}</div>
+      <div class="cobra-tools">${spread([A(1),A(2)],45,true)}</div>
     </section>
-    <section class="cobra-feature cobra-close">
-      ${heading(tongue,t('04 / Деталь','04 / Detail'))}
-      ${enlarge(tongue.assets[0])}
-    </section>
-    <section class="cobra-feature cobra-animation">
-      <div>${heading(clip,t('05 / Анимация','05 / Animation'))}
-       <a href="${esc(e.demoOriginal)}" target="_blank" rel="noopener">${t('Открыть в 1080p','Open in 1080p')} ↗</a>
-      </div>
-      ${sequence(ctx,clip.assets[0],clip.cues)}
-    </section>
+    <section class="cobra-close">${zoom(A(3),49)}${head(tongue,t('04 / Деталь','04 / Detail'))}</section>
     <section class="cobra-return">
-      ${heading(scene,t('06 / Окружение','06 / Setting'))}
-      ${enlarge(scene.assets[0],false,'70vw')}
+      ${head(scene,t('05 / Окружение','05 / Setting'))}
+      <div class="bleed">${zoom(A(5),'100vw')}</div>
     </section>
   </article>`;
 };

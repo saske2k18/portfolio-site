@@ -40,6 +40,5 @@ module.exports=function chip(t) {
       <g class="plant-glass front"><use href="#plant-panel"/><g stroke="#74edff" stroke-width="3.3" stroke-linecap="round">${dots}</g></g>
     </svg>
     <figcaption>${t('Схема композиции плаката А4','A4 poster layout study')}</figcaption>
-    <label><span>${t('Собрать','Stack')}</span><input aria-label="${t('Расстояние между слоями','Layer spacing')}" type="range" min="0" max="100" value="78" step="1" data-layer-gap><span>${t('Разнести','Separate')}</span></label>
   </figure>`;
 };

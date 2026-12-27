@@ -143,16 +143,17 @@ async function main() {
     project.coverHeight = metadata.height;
     // Add intermediate widths only for artwork that fills the opening viewport.
     const extra = new Map();
-    const pairs = new Set();
+    const mobileAvif = new Set();
     const addWidth = (url, width) => {
       if (!Number.isInteger(width) || width <= 0 || width > 2400) throw new Error('Invalid image width for ' + url);
       if (!extra.has(url)) extra.set(url, new Set());
       extra.get(url).add(width);
     };
+    addWidth(project.coverImage, 736);
     for (const block of project.blocks || []) {
       for (const asset of block.assets || []) {
         if (asset.mobileWidth) addWidth(asset.src, asset.mobileWidth);
-        if (asset.pairedPreview) pairs.add(asset.src);
+        if (asset.mobileAvif) mobileAvif.add(asset.src);
         if (asset.posterWidth) addWidth(asset.src, asset.posterWidth);
       }
     }
@@ -199,15 +200,17 @@ async function main() {
           entry.variants.push({ url: `/media/${name}`, width });
         }
       }
-      if (pairs.has(url)) {
-        // Both views have to arrive together. Encode the small alternatives from the originals.
+      if (mobileAvif.has(url)) {
+        // Encode from the original once. The full-size zoom target stays unchanged.
         entry.avif = [];
-        for (const width of [480, 736, 960, 1280].filter(size => size <= entry.width)) {
+        const small = extra.get(url)?.has(320);
+        const widths = small ? [320, 480, 736] : [480, 736, 960, 1280];
+        for (const width of widths.filter(size => size <= entry.width)) {
           const name = `${path.basename(url, '.webp')}-w${width}.avif`;
           const destination = path.join(outputMediaDir, name);
           if (!fs.existsSync(destination)) {
             await sharp(resolveSource(originalByUrl.get(url))).rotate().resize({width})
-              .avif({quality: 52, effort: 5}).toFile(destination);
+              .avif({quality: 55, effort: 5}).toFile(destination);
           }
           entry.avif.push({url: '/media/' + name, width});
         }

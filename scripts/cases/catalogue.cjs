@@ -1,5 +1,4 @@
 const {esc,num,local,img}=require('../layout.cjs');
-const frames=require('./frames.cjs');
 module.exports=function catalogue(ctx) {
   const {p,e,lang,t,en,title,blocks}=ctx;
   const {enlarge,tabs}=require('./controls.cjs')(ctx);
@@ -78,7 +77,7 @@ module.exports=function catalogue(ctx) {
   const papers=[t('Печать','Print'),t('С лаком','With varnish'),t('С лаком и тиснением','Varnish and embossing')];
   // All three renders use the same camera and light at every frame.
   const layers=tabs(papers.map((name,i)=>i?{name,share:0}:{name}),()=>
-    frames(ctx,finish.assets[1],{fps:24,count:72,start:34,name:t('Положение света','Light position'),duration:'0:03'}),
+    `<div class="film-launch" data-duration="0:03">${ctx.asset(finish.assets[1])}</div>`,
     {kind:'vcat-finishes',name:t('Отделка обложки','Cover finishing'),index:2});
   const cover=mockups.find(m=>m.id==='cover');
   const mock=m=>entries.find(s=>s.id===m.slideId);
@@ -99,15 +98,17 @@ module.exports=function catalogue(ctx) {
     t('Описание назначения занимает всю ширину под фотографией. Так длинная техническая формулировка не сужает колонку характеристик.','Intended use spans the width below the photograph. A long technical sentence leaves the specification column intact.')
   ];
   return `<article class="vcat">
-  <header class="vcat-intro">
+  <header class="vcat-intro bleed inset">
+   <div class="vcat-registration" aria-hidden="true">${directions.map(d=>`<i style="background:${d.color}"></i>`).join('')}</div>
    <div><p class="story-label">${esc(e.context)} · ${esc(p.date)}</p><h1>${title}</h1>
+   <div class="vcat-imprint"><span>148 ${t('полос','pages')}</span><span>210 × 230 ${t('мм','mm')}</span><span>RU / EN</span></div>
    <div class="folio-brief"><p>${esc(e.task)}</p><p>${esc(e.role)}</p></div>
-   <div class="vcat-links"><a href="#vcat-reader" data-jump="vcat-reader">${t('Полистать каталог','Browse the catalogue')} ↓</a><a href="${esc(pdf)}" target="_blank" rel="noopener">${t('Все 148 полос','All 148 pages')} · PDF ↗</a></div></div>
+   <div class="vcat-links"><a href="#vcat-reader">${t('Полистать каталог','Browse the catalogue')} ↓</a><a href="${esc(pdf)}" target="_blank" rel="noopener">${t('Все 148 полос','All 148 pages')} · PDF ↗</a></div></div>
    <figure>${scene(cover,true)}<figcaption>${t('Обложка русского издания','Cover of the Russian edition')}</figcaption></figure>
   </header>
   <section class="vcat-section" id="vcat-reader" tabindex="-1">
    ${heading(reader)}
-   <div class="vcat-desk">
+   <div class="vcat-desk" data-chapter-start>
     <div class="vcat-reader-top">
       <label class="vcat-page-picker"><select aria-label="${t('Выбрать разворот','Select spread')}" data-page-picker>${spreads.map((s,i)=>`<option value="${i}">${esc(label(s))} · ${esc(s.title)}</option>`).join('')}</select></label>
       <div class="vcat-switch" role="group" aria-label="${t('Вид разворота','Spread view')}"><button type="button" data-mode="book" aria-pressed="true">${t('Книга','Book')}</button><button type="button" data-mode="flat" aria-pressed="false">${t('Макет','Flat')}</button></div>
@@ -156,20 +157,17 @@ module.exports=function catalogue(ctx) {
   </section>
   <section class="vcat-section">
    <div class="vcat-heading"><h2>${esc(grid.title)}</h2><p>${t('В гарнитуре FS Railway я использовал три размера для трёх уровней чтения. На полосе 33 это 28 пунктов для темы, 12 для названия услуги и 10 для описания. Ширина текстового поля одна и та же. В него помещаются два описания, одна фотография поезда или несколько чисел.','On page 33, the FS Railway type hierarchy uses 28 points for the subject, 12 for a service name and 10 for body text. The same column width accommodates two descriptions, a single train photo or a group of figures.')}</p></div>
-   <label class="vcat-ruler">
-    <input type="checkbox" role="switch">
-    <span>${t('Показать поля и сгиб','Show margins and fold')}</span>
-   </label>
+   <p class="vcat-ruler">${t('На первом развороте отмечены поля и линия сгиба.','The first spread marks the margins and fold.')}</p>
    <div class="vcat-rhythm">${grid.assets.map((a,i)=>{
     const s=spreads[indexFor(a.spread)];
     return `<figure>${opener(s)}<figcaption><span class="story-label">${s.pages}</span><h3>${caption[i]}</h3><p>${esc(s.note)}</p></figcaption></figure>`;
    }).join('')}</div>
   </section>
-  <details class="vcat-editions" id="vcat-editions"${en?' open':''}>
-    <summary>${esc(editions.title)}<span>${t('Три пары разворотов и правки за 2026 год','Three spread pairs and the 2026 revisions')}</span></summary>
+  <section class="vcat-section vcat-editions" id="vcat-editions">
+    <h2>${esc(editions.title)}<span>${t('Три пары разворотов и правки за 2026 год','Three spread pairs and the 2026 revisions')}</span></h2>
     <p>${esc(editions.text)}</p>
     ${versions}
-  </details>
+  </section>
   <section class="vcat-section">
    ${heading(gutter)}
    <div class="vcat-scenes">${gutter.assets.filter(a=>a.src!==cover.src).map(a=>scene(mockups.find(m=>m.src===a.src))).join('')}</div>
