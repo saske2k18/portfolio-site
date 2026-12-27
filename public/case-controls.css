@@ -53,6 +53,19 @@
   .film-launch .film-start::before {width:40px;height:40px}
 }
 .cue-player {min-width:0}
+/* A vertical cut can be narrow even on a wide desktop beside the main film. */
+:is(.lex-cuts figure:first-child,.expo-phone) .film-launch {container:portrait-film / inline-size}
+@container portrait-film (max-width:380px) {
+  .film-launch .film-start {
+    padding:14px;gap:10px;font-size:16px;line-height:40px;
+    background:linear-gradient(to top,#08070aba,#08070a99 49px,transparent 111px)
+  }
+  .film-launch .film-start::before {width:40px;height:40px}
+}
+@container portrait-film (max-width:220px) {
+  .film-launch .film-start {padding:12px 10px;gap:7px;font-size:14px;line-height:28px}
+  .film-launch .film-start::before {width:28px;height:28px;background-size:16px}
+}
 .cue-player video {display:block;width:100%;height:auto;background:#080809;aspect-ratio:16/9}
 .cue-rack {padding-block:14px 0}
 .cue-prompt {display:block;font-size:14px;color:var(--muted);margin:0 0 12px}

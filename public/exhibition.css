@@ -149,3 +149,11 @@
   .expo-park-image button::before {inset:8px}
   .expo-park-image :is(button[aria-pressed=true],button:hover)::before {inset:5px}
 }
+
+/* Keep the vertical VNIIZHT mark in the left margin of the event poster. */
+.expo-phone .film-launch .film-start {isolation:isolate;justify-content:center;background:none}
+.expo-phone .film-start::after {
+  content:'';position:absolute;inset:auto 0 0;height:144px;z-index:-1;pointer-events:none;
+  background:linear-gradient(to top,#08070ac7,#08070a9b 50px,transparent);
+  mask-image:linear-gradient(to right,transparent 7%,black 33%)
+}
