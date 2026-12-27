@@ -3394,6 +3394,1216 @@
     ]
   },
   {
+    "id": "railway-scenes",
+    "title": "Железная дорога в миниатюре",
+    "category": "3d",
+    "date": "",
+    "client": "АО «ВНИИЖТ»",
+    "description": "Макет города для широкого экрана, три баннера и вид на поезд с перрона.",
+    "coverImage": "/uploads/portfolio-2026/rail-winter.png",
+    "secondary": [
+      "motion"
+    ],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "A Railway in Miniature",
+        "summary": "A miniature town in a winter banner and a panoramic film, with a second view from the platform.",
+        "context": "VNIIZHT Railway Research Institute",
+        "task": "VNIIZHT needed a film for an ultra-wide screen and greetings for social media. The panorama shows the whole town. In the square film the viewer meets the train on the platform.",
+        "role": "I built the scenes in Blender, set the lighting and animated the trains. I picked two views of the station and laid out the feed and web artwork in Figma.",
+        "result": "I made three city panoramas, an ultra-wide ident and three social films. I also made three layouts each for the station and the steam engine. The engine sequence here shows the first 117 frames."
+      },
+      "title": "Железная дорога в миниатюре",
+      "summary": "Макет города для широкого экрана, три баннера и вид на поезд с перрона.",
+      "context": "АО «ВНИИЖТ»",
+      "task": "Для ВНИИЖТ я готовил заставку на широкий экран и поздравления для соцсетей. В панораме зритель видит весь город. В квадратном ролике он встречает поезд на перроне.",
+      "role": "Я собрал сцены в Blender, настроил свет и анимировал поезда. Для поста и портала выбрал два ракурса вокзала и сверстал открытки в Figma.",
+      "result": "Я собрал три панорамы города, заставку для широкого экрана и три ролика для соцсетей. Для вокзала и паровоза сделал по три формата открыток. Из анимации паровоза здесь показаны первые 117 кадров."
+    },
+    "blocks": [
+      {
+        "title": "Как узнать один и тот же город",
+        "text": "Депо, здание института и башня вокзала образуют треугольник. Внутри него я менял детали к празднику. Летом в центре кольца работает фонтан, зимой рядом с ним появляется снеговик. Ко Дню железнодорожника я поставил на месте фонтана поезд.",
+        "en": {
+          "title": "One town, three occasions",
+          "text": "The depot, the institute and the station tower form a triangle. Inside it, the fountain runs in summer, a snowman stands beside it in winter and a train replaces the fountain on Railway Workers’ Day."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/rail-winter.png",
+            "alt": "Зимний баннер с заснеженным сквером и красными птицами",
+            "altEn": "Winter banner with a snow-covered square and red birds"
+          },
+          {
+            "src": "/uploads/portfolio-2026/rail-model.png",
+            "alt": "Баннер для сайта с фонтаном и поездами у депо",
+            "altEn": "Website banner with a fountain and trains outside the depot"
+          },
+          {
+            "src": "/uploads/portfolio-2026/rail-day.jpg",
+            "alt": "Поезд на круглом постаменте ко Дню железнодорожника",
+            "altEn": "A train on a circular plinth for Railway Workers’ Day"
+          }
+        ],
+        "type": "gallery"
+      },
+      {
+        "title": "Два поезда идут навстречу",
+        "text": "В кадре 2816 × 512 пикселей мало места по высоте. Я пустил паровоз слева направо по ближнему пути, а скоростной поезд — в обратную сторону по дальнему. Когда они расходятся, между ними открывается вид на сквер. Дальше камера поднимается к знаку института.",
+        "en": {
+          "title": "Two trains crossing",
+          "text": "The screen is 2,816 pixels wide and just 512 pixels tall. I sent the steam engine to the right in the foreground and the high-speed train to the left behind it. As they pass, a view of the square opens up. The camera rises to the institute’s emblem."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/rail-ribbon.png",
+            "alt": "Панорама ВНИИЖТ от депо до фасада института",
+            "altEn": "VNIIZHT panorama from the depot to the institute façade",
+            "video": "/uploads/portfolio-2026/rail-ribbon.mp4",
+            "width": 2816,
+            "height": 512
+          },
+          {
+            "src": "/uploads/portfolio-2026/process-25.png",
+            "alt": "Паровоз, путевая машина и скоростной поезд",
+            "altEn": "Steam engine, track machine and high-speed train"
+          },
+          {
+            "src": "/uploads/portfolio-2026/process-26.png",
+            "alt": "Общий вид миниатюрного города с поездами",
+            "altEn": "Miniature city with trains"
+          }
+        ],
+        "type": "gallery"
+      },
+      {
+        "title": "Перрон на уровне глаз",
+        "text": "С высоты видно весь маршрут, с платформы — как близко проходит поезд. Я опустил камеру к путям. Рельсы сходятся слева, и оттуда же в кадр въезжает поезд. В цветной версии красная кабина выделяется на фоне светлых путей и розовой стены вокзала.",
+        "en": {
+          "title": "At platform level",
+          "text": "An overhead view shows the route. From the platform you can tell how close the train comes. I lowered the camera so the tracks converge on the left. The red cab stands out against pale rails and the pink station wall."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/rail-plaster.png",
+            "alt": "Новый рендер без текстур",
+            "altEn": "New clay render"
+          },
+          {
+            "src": "/uploads/portfolio-2026/rail-salmon.png",
+            "alt": "Исходный рендер в цвете",
+            "altEn": "Original colour render"
+          },
+          {
+            "src": "/uploads/portfolio-2026/process-30.png",
+            "alt": "Станция до добавления неба",
+            "altEn": "Station before the sky was added"
+          },
+          {
+            "src": "/uploads/portfolio-2026/rail-platform.png",
+            "alt": "Вид с соседней платформы после настройки света",
+            "altEn": "The view from the opposite platform with lighting in place"
+          }
+        ],
+        "type": "gallery"
+      },
+      {
+        "title": "Куда поместить поздравление",
+        "text": "Поезд приближается снизу и к четвёртой секунде останавливается у края кадра. Текст я оставил над крышей вокзала. Там он остаётся на одном месте, даже когда внизу появляются воздушные шары.",
+        "en": {
+          "title": "Room for the greeting",
+          "text": "The train approaches along the bottom of the frame and comes to a stop about four seconds in. I kept the greeting above the roofline so it stays in place even as balloons enter from below."
+        },
+        "assets": [
+          {
+            "src": "/uploads/social-motion/railway.jpg",
+            "video": "/uploads/editorial-2026/video/railway-web.mp4",
+            "width": 1024,
+            "height": 1024,
+            "alt": "Поздравление ко Дню железнодорожника",
+            "altEn": "Railway Workers’ Day greeting"
+          }
+        ],
+        "type": "gallery"
+      },
+      {
+        "title": "Как уместить оба поезда",
+        "text": "В ленте подиумы стоят рядом. Если обрезать кадр по центру для сторис, синий поезд исчезнет. Я поднял красный поезд и поставил синий чуть ниже. Теперь оба видны на повороте, а над знаком помещаются три строки поздравления.",
+        "en": {
+          "title": "Room for both trains",
+          "text": "The plinths sit side by side in the feed. A centre crop for Stories would cut out the blue train. I raised the red train and set the blue one lower. Both stay in view as they turn, with room for three lines of type above the symbol."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/rail-square.png",
+            "alt": "Расстановка объектов в широкой сцене",
+            "altEn": "Object placement in the wide scene"
+          },
+          {
+            "src": "/uploads/portfolio-2026/rail-portrait.png",
+            "alt": "Расстановка объектов в вертикальной сцене",
+            "altEn": "Object placement in the portrait scene"
+          },
+          {
+            "src": "/uploads/portfolio-2026/process-27.png",
+            "alt": "Макеты для ленты и сторис",
+            "altEn": "Feed and Story artwork"
+          },
+          {
+            "src": "/uploads/portfolio-2026/process-28.png",
+            "alt": "Формы подвижного состава",
+            "altEn": "Rolling stock studies"
+          },
+          {
+            "src": "/uploads/portfolio-2026/rail-four-pass.png",
+            "alt": "День московского транспорта. Лента и сторис в монтаже и без текстур",
+            "altEn": "Moscow Transport Day. Feed and Story edits with matching clay renders",
+            "video": "/uploads/portfolio-2026/rail-four-pass.mp4",
+            "width": 1350,
+            "height": 1472,
+            "frameSet": [
+              "/uploads/portfolio-2026/rail-stops/rail-cut-001.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-002.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-003.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-004.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-005.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-006.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-007.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-008.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-009.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-010.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-011.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-012.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-013.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-014.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-015.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-016.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-017.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-018.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-019.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-020.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-021.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-022.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-023.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-024.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-025.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-026.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-027.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-028.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-029.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-030.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-031.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-032.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-033.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-034.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-035.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-036.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-037.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-038.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-039.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-040.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-041.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-042.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-043.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-044.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-045.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-046.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-047.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-048.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-049.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-050.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-051.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-052.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-053.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-054.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-055.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-056.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-057.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-058.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-059.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-060.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-061.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-062.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-063.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-064.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-065.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-066.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-067.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-068.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-069.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-070.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-071.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-072.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-073.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-074.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-075.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-076.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-077.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-078.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-079.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-080.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-081.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-082.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-083.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-084.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-085.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-086.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-087.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-088.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-089.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-090.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-091.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-092.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-093.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-094.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-095.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-096.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-097.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-098.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-099.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-100.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-101.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-102.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-103.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-104.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-105.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-106.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-107.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-108.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-109.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-110.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-111.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-112.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-113.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-114.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-115.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-116.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-117.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-118.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-119.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-120.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-121.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-122.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-123.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-124.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-125.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-126.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-127.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-128.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-129.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-130.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-131.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-132.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-133.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-134.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-135.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-136.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-137.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-138.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-139.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-140.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-141.png",
+              "/uploads/portfolio-2026/rail-four-pass.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-143.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-144.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-145.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-146.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-147.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-148.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-149.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-150.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-151.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-152.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-153.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-154.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-155.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-156.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-157.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-158.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-159.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-160.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-161.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-162.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-163.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-164.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-165.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-166.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-167.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-168.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-169.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-170.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-171.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-172.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-173.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-174.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-175.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-176.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-177.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-178.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-179.png",
+              "/uploads/portfolio-2026/rail-stops/rail-cut-180.png"
+            ]
+          }
+        ],
+        "type": "gallery"
+      },
+      {
+        "type": "platform",
+        "title": "Два ракурса одной станции",
+        "text": "Для поста я взял вид с соседнего перрона. Для портала направил камеру вдоль путей. Так поезд уходит в глубину, а слева освобождается место для текста.",
+        "en": {
+          "title": "Two views of one station",
+          "text": "The post looks across from the next platform. For the website I pointed the camera down the tracks. The carriages recede into the distance, leaving room on the left for the headline."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/rail-platform-layout.png",
+            "alt": "Пост",
+            "altEn": "Feed post",
+            "note": "Мост делит кадр по горизонтали. Под ним видны пути и вагоны, над ним я оставил небо для двух строк.",
+            "en": {
+              "note": "The footbridge divides the scene. The tracks and train sit below it, with space for two lines in the sky above."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/rail-platform-preview.png",
+            "alt": "Превью новости",
+            "altEn": "News preview",
+            "note": "С этого ракурса поезд занимает меньше места по ширине. Я сдвинул поздравление вправо и увеличил кегль с 46 до 56 пикселей.",
+            "en": {
+              "note": "This angle gives the train a narrower profile. I moved the greeting to the right and increased the type size from 46 to 56 pixels."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/rail-platform-banner.png",
+            "alt": "Шапка статьи",
+            "altEn": "Article header",
+            "note": "В шапке заголовок задаётся на странице. Я поднял вокзал и отвёл левую часть кадра под текст.",
+            "en": {
+              "note": "The page supplies the title. I moved the station higher, keeping the left side clear for the headline."
+            }
+          }
+        ]
+      },
+      {
+        "type": "locomotive",
+        "title": "Сначала рельсы, потом паровоз",
+        "text": "Я поднял рельсы из-за нижнего края кадра, чтобы зритель заранее увидел направление движения. К 80-му кадру весь паровоз уже на экране. Дальше его корпус остаётся на месте, но колёса крутятся, а путь скользит под ними.",
+        "en": {
+          "title": "First the track, then the engine",
+          "text": "I raised the track into view to show where the train would come from. By frame 80 the engine is fully in view. Its body then holds still while the wheels turn and the track slips underneath."
+        },
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/loco-stop-80.png",
+            "alt": "Паровоз въезжает в кадр. Фрагмент анимации из Blender",
+            "altEn": "A steam engine comes into view. Blender animation excerpt",
+            "video": "/uploads/portfolio-2026/loco-motion.mp4",
+            "width": 1368,
+            "height": 1104,
+            "stills": {
+              "40": "/uploads/portfolio-2026/loco-stop-40.png",
+              "65": "/uploads/portfolio-2026/loco-stop-65.png",
+              "80": "/uploads/portfolio-2026/loco-stop-80.png"
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/loco-post.png",
+            "alt": "Открытка в ленту. Вид со стороны большого колеса",
+            "altEn": "Feed card, seen from the driving wheel side",
+            "note": "Труба почти упирается в верхний край. Я поставил поздравление над бочкой и разбил его на две строки.",
+            "en": {
+              "note": "The chimney reaches almost to the top edge. I set the greeting on two lines over the barrel."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/loco-archive.png",
+            "alt": "Вариант с крупным шрифтом на светлом фоне",
+            "altEn": "Alternate layout with larger type against a pale sky",
+            "note": "В светлой версии я набрал поздравление крупнее. Сравните расстояние от восклицательного знака до трубы.",
+            "en": {
+              "note": "On the lighter background I used larger type. Compare the gap between the exclamation mark and the chimney."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/loco-preview.png",
+            "alt": "Паровоз сбоку. Превью для портала",
+            "altEn": "Website preview with a side view of the engine",
+            "note": "В широком кадре я показал паровоз сбоку. Уменьшил наклон рельсов, чтобы колёса выстроились в ряд.",
+            "en": {
+              "note": "A side view and a shallower track angle line up the wheels across the wide preview."
+            }
+          },
+          {
+            "src": "/uploads/portfolio-2026/loco-banner.png",
+            "alt": "Шапка статьи. Паровоз справа движется навстречу зрителю",
+            "altEn": "Article header with the engine approaching from the right",
+            "note": "В шапке я развернул паровоз навстречу зрителю. Тележка с бочкой уходит в глубину, и слева остаётся место для заголовка.",
+            "en": {
+              "note": "I turned the engine towards the viewer for the header. The tender recedes behind the chimney, leaving room for the headline on the left."
+            }
+          }
+        ],
+        "tracks": {
+          "lift": [
+            0.0,
+            2.6,
+            5.1,
+            7.7,
+            10.3,
+            12.8,
+            15.4,
+            17.9,
+            20.5,
+            23.1,
+            25.6,
+            28.2,
+            30.8,
+            33.3,
+            35.9,
+            38.5,
+            41.0,
+            43.6,
+            46.2,
+            48.7,
+            51.3,
+            53.8,
+            56.4,
+            59.0,
+            61.5,
+            64.1,
+            66.7,
+            69.2,
+            71.8,
+            74.4,
+            76.9,
+            79.5,
+            82.1,
+            84.6,
+            87.2,
+            89.7,
+            92.3,
+            94.9,
+            97.4,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "ride": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.1,
+            0.3,
+            0.6,
+            1.0,
+            1.5,
+            2.2,
+            3.0,
+            4.0,
+            5.2,
+            6.5,
+            7.9,
+            9.6,
+            11.5,
+            13.5,
+            15.8,
+            18.3,
+            21.1,
+            24.1,
+            27.4,
+            30.9,
+            34.7,
+            38.7,
+            43.1,
+            47.6,
+            52.3,
+            57.2,
+            62.2,
+            67.1,
+            72.0,
+            76.7,
+            81.1,
+            85.1,
+            88.7,
+            91.8,
+            94.4,
+            96.4,
+            98.0,
+            99.1,
+            99.8,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "wheel": [
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "",
+            "-196.6 989.9 -239.3 876.6",
+            "-168.6 994.2 -202.1 876.7",
+            "-137.1 999.0 -160.8 878.6",
+            "-102.0 1004.3 -115.2 882.6",
+            "-62.9 1010.2 -65.3 888.6",
+            "-19.6 1016.8 -10.7 896.8",
+            "28.2 1024.1 48.8 907.2",
+            "80.8 1032.1 113.2 919.9",
+            "138.6 1040.9 182.8 934.8",
+            "201.7 1050.5 257.7 952.0",
+            "270.5 1061.0 338.0 971.4",
+            "344.9 1072.3 423.7 993.0",
+            "425.0 1084.5 514.3 1016.7",
+            "510.3 1097.5 609.6 1042.3",
+            "600.2 1111.2 708.6 1069.6",
+            "693.8 1125.4 810.2 1098.2",
+            "789.6 1140.0 912.8 1128.0",
+            "886.0 1154.7 1014.2 1158.2",
+            "980.7 1169.1 1112.4 1188.5",
+            "1071.6 1182.9 1204.8 1218.2",
+            "1156.7 1195.9 1289.3 1246.7",
+            "1233.9 1207.6 1363.8 1273.6",
+            "1302.0 1218.0 1426.9 1298.2",
+            "1359.8 1226.8 1477.7 1320.2",
+            "1406.7 1233.9 1515.7 1339.3",
+            "1442.8 1239.4 1541.0 1355.2",
+            "1468.0 1243.2 1554.0 1367.8",
+            "1482.9 1245.5 1555.3 1377.0",
+            "1488.1 1246.3 1545.9 1382.9",
+            "1488.1 1246.3 1543.2 1383.7",
+            "1488.1 1246.3 1540.5 1384.3",
+            "1488.1 1246.3 1537.7 1384.9",
+            "1488.1 1246.3 1535.0 1385.5",
+            "1488.1 1246.3 1532.2 1385.9",
+            "1488.1 1246.3 1529.4 1386.4",
+            "1488.1 1246.3 1526.5 1386.7",
+            "1488.1 1246.3 1523.7 1387.0",
+            "1488.1 1246.3 1520.9 1387.3",
+            "1488.1 1246.3 1518.0 1387.5",
+            "1488.1 1246.3 1515.2 1387.6",
+            "1488.1 1246.3 1512.3 1387.6",
+            "1488.1 1246.3 1509.4 1387.6",
+            "1488.1 1246.3 1506.5 1387.6",
+            "1488.1 1246.3 1503.7 1387.5",
+            "1488.1 1246.3 1500.8 1387.3",
+            "1488.1 1246.3 1497.9 1387.1",
+            "1488.1 1246.3 1495.0 1386.8",
+            "1488.1 1246.3 1492.1 1386.4",
+            "1488.1 1246.3 1489.2 1386.0",
+            "1488.1 1246.3 1486.3 1385.5",
+            "1488.1 1246.3 1483.4 1385.0",
+            "1488.1 1246.3 1480.5 1384.4",
+            "1488.1 1246.3 1477.7 1383.7",
+            "1488.1 1246.3 1474.8 1383.0",
+            "1488.1 1246.3 1472.0 1382.3",
+            "1488.1 1246.3 1469.1 1381.4",
+            "1488.1 1246.3 1466.3 1380.6",
+            "1488.1 1246.3 1463.4 1379.6",
+            "1488.1 1246.3 1460.6 1378.6",
+            "1488.1 1246.3 1457.8 1377.6",
+            "1488.1 1246.3 1455.1 1376.5",
+            "1488.1 1246.3 1452.3 1375.3",
+            "1488.1 1246.3 1449.5 1374.1",
+            "1488.1 1246.3 1446.8 1372.9",
+            "1488.1 1246.3 1444.1 1371.6",
+            "1488.1 1246.3 1441.4 1370.2"
+          ]
+        }
+      }
+    ],
+    "archiveImage": "/uploads/social-motion/railway.jpg",
+    "archivePanorama": "/uploads/portfolio-2026/rail-platform-banner.png",
+    "archiveWide": [
+      "all",
+      "3d"
+    ]
+  },
+  {
+    "id": "spring-greetings",
+    "title": "Открытки к 8 Марта",
+    "category": "print",
+    "date": "2026",
+    "client": "АО «ВНИИЖТ»",
+    "description": "Три открытки, весеннее оформление портала и поздравление для трёх экранов.",
+    "coverImage": "/uploads/portfolio-2026/spring-mail.png",
+    "secondary": [
+      "motion"
+    ],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Spring greetings",
+        "context": "VNIIZHT Railway Research Institute",
+        "summary": "Three postcards, spring artwork for the institute’s portal and a greeting in three screen formats.",
+        "task": "I designed an International Women’s Day greeting for VNIIZHT to send by post, share on social media and show on screens in the building.",
+        "role": "I laid out the cards in Illustrator and Figma, decorated the square on the institute’s 3D map and animated the greeting in After Effects.",
+        "result": "I prepared three double-sided cards and two print sheets, plus a series of banners, two versions of the mark and three film formats."
+      },
+      "title": "Открытки к 8 Марта",
+      "context": "АО «ВНИИЖТ»",
+      "summary": "Три открытки, весеннее оформление портала и поздравление для трёх экранов.",
+      "task": "Для ВНИИЖТ я придумал, как перенести бумажную открытку к 8 Марта в ленту, на сайт и на вертикальный экран в здании.",
+      "role": "Я разработал макеты в Illustrator и Figma, оформил площадь на 3D-карте института и собрал анимацию в After Effects.",
+      "result": "Подготовил три двусторонние открытки и два листа для печати. Для экрана сделал серию баннеров, два варианта знака и три формата ролика."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "March 2026",
+          "text": "Postcard visualisation in Blender."
+        },
+        "title": "Март 2026",
+        "text": "Визуализация открыток в Blender.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/spring-mail.png",
+            "alt": "Открытки, конверт и бумажные цветы. Визуализация в Blender",
+            "altEn": "Postcards, an envelope and paper flowers. A Blender visualisation"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Three ways to draw an eight",
+          "text": "Flowers could easily fill the two openings that make the eight recognisable. I tried three ways of placing the petals in relation to the outline.",
+          "notes": [
+            "I moved the tulips to the edges. This leaves room for a large blue eight in the middle and a single line of type across the top.",
+            "Here the flowers sit inside the numeral. The dark silhouette and two open counters keep the eight legible between the petals.",
+            "The wreath follows the curves of the eight. Pale petals cross its outline in just a few places so both loops stay visible."
+          ],
+          "reverse": "The three cards share a back. I put the addresses diagonally opposite one another, leaving room for a stamp at the top right and a postcode at the bottom left."
+        },
+        "title": "Три способа собрать восьмёрку",
+        "text": "Если лепестки закроют оба просвета, восьмёрку будет трудно узнать. Я сделал три рисунка и в каждом по-разному расположил цветы относительно контура.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/spring-card-tulip.png",
+            "alt": "Синяя восьмёрка и красные тюльпаны",
+            "altEn": "Blue eight and red tulips"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-card-blue.png",
+            "alt": "Мелкие цветы внутри цифры на розовом фоне",
+            "altEn": "Small flowers inside the numeral on a pink background"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-card-wreath.png",
+            "alt": "Красная восьмёрка в венке",
+            "altEn": "Red eight with a floral wreath"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-back.png",
+            "alt": "Оборот открытки с пустыми полями для адресов, индексов и марки",
+            "altEn": "Back of the postcard with blank address, postcode and stamp fields"
+          }
+        ],
+        "notes": [
+          "Я раздвинул тюльпаны к краям. Между ними остаётся крупная синяя цифра, а сверху помещается поздравление в одну строку.",
+          "Здесь цветы заполняют саму цифру. Чтобы восьмёрка не распалась на отдельные пятна, я оставил тёмный силуэт и чистые просветы.",
+          "Венок повторяет изгибы восьмёрки. Светлые лепестки перекрывают её контур лишь в нескольких местах, поэтому обе петли хорошо видны."
+        ],
+        "reverse": "Для всех трёх открыток я сделал один оборот. Адреса разместил по диагонали, оставив вверху справа место для марки, а внизу слева для индекса."
+      },
+      {
+        "en": {
+          "title": "Four to a sheet",
+          "text": "An A4 sheet holds four portrait cards. Turning the design upright meant breaking the single line of type in two.",
+          "notes": [
+            "The tulips rise from the bottom edge, so I put the heading at the top.",
+            "The wreath takes up the top of the card. The two lines below it balance the red eight."
+          ]
+        },
+        "title": "Четыре на листе",
+        "text": "На листе А4 помещаются четыре вертикальные открытки. После поворота формата длинное поздравление пришлось разбить на две строки.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/spring-sheet-tulip.png",
+            "alt": "Печатный лист с тюльпанами. Поздравление над цифрой",
+            "altEn": "Tulip print sheet. The greeting sits above the eight"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-sheet-wreath.png",
+            "alt": "Печатный лист с венком. Поздравление под цифрой",
+            "altEn": "Wreath print sheet. The greeting sits below the eight"
+          }
+        ],
+        "notes": [
+          "Тюльпаны растут от нижнего края. Для заголовка я оставил верхнюю часть карточки.",
+          "Венок занял верхнюю часть карточки. Две строки под ним уравновешивают красную цифру."
+        ]
+      },
+      {
+        "en": {
+          "title": "Making room for the date",
+          "text": "In the feed, flowers grow in from the edges. In the wide preview, they sit under the greeting in the centre. Each news story has a different headline, so I kept the left half of the header clear for type.",
+          "notes": [
+            "In the preview I kept the sprig in place. The tulip moves 179 pixels to the right to make room for the eight.",
+            "In the header I opened up space on the other side. The sprig with four flowers moves 140 pixels to the left."
+          ]
+        },
+        "title": "Место для даты",
+        "text": "Для ленты я разнёс цветы к краям. На широком превью собрал их в центре, под поздравлением. А в шапке новости текст каждый раз свой, поэтому я оставил для него свободное поле слева.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/spring-square.png",
+            "alt": "Карточка для ленты с надписью в две строки",
+            "altEn": "The feed card with a two-line title"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-wide.png",
+            "alt": "Широкое превью с поздравлением и цветами в центре",
+            "altEn": "Wide preview with the greeting and flowers in the centre"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-congrats.png",
+            "alt": "Превью без восьмёрки. Ветка слева от тюльпанов",
+            "altEn": "Preview without the eight. A sprig to the left of the tulips"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-news.png",
+            "alt": "Превью с восьмёркой между веткой и тюльпаном",
+            "altEn": "Preview with the eight between the sprig and a tulip"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-header.png",
+            "alt": "Шапка без цифры. Цветы в правой трети",
+            "altEn": "Header without the eight. Flowers in the right third"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-newswide.png",
+            "alt": "Шапка с цифрой. Ветка смещена влево",
+            "altEn": "Header with the eight. The sprig moves to the left"
+          }
+        ],
+        "notes": [
+          "В превью я оставил ветку на месте. Чтобы поставить восьмёрку, сдвинул один тюльпан на 179 пикселей вправо.",
+          "В шапке я освободил место с другой стороны. Здесь ветка с четырьмя цветками уходит влево на 140 пикселей."
+        ]
+      },
+      {
+        "en": {
+          "title": "When the flowers appear",
+          "text": "The greeting appears first. Then the eight comes into view, followed by the flowers. The words stay still while the illustration moves."
+        },
+        "title": "Когда появляются цветы",
+        "text": "В начале я оставил только текст. Затем появляется восьмёрка, следом раскрываются цветы. Заголовок остаётся на месте, пока меняется рисунок.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/spring-hold-162.png",
+            "alt": "Три версии рядом. Слева лента и широкий экран, справа вертикальный ролик",
+            "altEn": "Feed and widescreen edits on the left, vertical film on the right",
+            "width": 1670,
+            "height": 1280,
+            "video": "/uploads/portfolio-2026/spring-triptych.mp4",
+            "stills": {
+              "26": "/uploads/portfolio-2026/spring-hold-26.png",
+              "68": "/uploads/portfolio-2026/spring-hold-68.png",
+              "162": "/uploads/portfolio-2026/spring-hold-162.png"
+            }
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Flowers around the mark",
+          "text": "The institute’s name still needs to read in a small square. I arranged the flowers around the mark and put the eight in the top cell."
+        },
+        "title": "Цветы вокруг знака",
+        "text": "В квадратном аватаре главным должно остаться название института. Цветы я собрал вокруг знака, а восьмёрку поставил в верхнюю ячейку.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/spring-avatar-b.png",
+            "alt": "Праздничный вариант знака с бутонами и листьями",
+            "altEn": "Seasonal mark with red buds and dark leaves"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-avatar-a.png",
+            "alt": "Праздничный вариант знака с разноцветными цветами",
+            "altEn": "Seasonal mark with mixed flowers"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "An eight in place of the tree",
+          "text": "For the VK cover I replaced the tree in the square with a three-dimensional eight. I arranged flower beds around it in an arc and put the greeting on the façade to the left."
+        },
+        "title": "Восьмёрка вместо ёлки",
+        "text": "В панораме для ВКонтакте я заменил ёлку в центре площади на объёмную восьмёрку. Вокруг неё расставил клумбы по дуге, а поздравление перенёс на фасад слева.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/spring-winter.png",
+            "alt": "Основа баннера с ёлкой на площади",
+            "altEn": "Base scene with a tree in the square"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-vk.png",
+            "alt": "Оформление для ВКонтакте с восьмёркой на площади",
+            "altEn": "VK cover with a sculptural eight in the square"
+          },
+          {
+            "src": "/uploads/portfolio-2026/spring-campus.png",
+            "alt": "Версия для сайта с поздравлением на правом здании",
+            "altEn": "Website version with the greeting on the building to the right"
+          }
+        ]
+      }
+    ],
+    "archivePanorama": "/uploads/portfolio-2026/spring-newswide.png",
+    "archiveWide": [
+      "motion"
+    ]
+  },
+  {
+    "id": "particles-and-orbits",
+    "title": "Частицы и орбиты",
+    "category": "motion",
+    "date": "2026",
+    "client": "Учебная серия в After Effects",
+    "description": "Четыре этюда о глубине в кадре. Как различить масштаб планеты, склон горы и переплетение нитей из точек.",
+    "coverImage": "/uploads/portfolio-2026/gravity-cover.png",
+    "secondary": [
+      "3d"
+    ],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Particles and Orbits",
+        "context": "After Effects studies",
+        "summary": "Four studies of depth, from the scale of a planet to a mountainside and a knot of light.",
+        "task": "How can a shot convey depth without familiar landmarks? I used changes in scale, colour and speed to give the viewer a sense of distance.",
+        "role": "I built the scenes in After Effects and set up the lighting, camera moves and particle behaviour.",
+        "result": "The series includes three 15-second studies and a 22-second flyby. I rendered all four in Full HD."
+      },
+      "title": "Частицы и орбиты",
+      "context": "Учебная серия в After Effects",
+      "summary": "Четыре этюда о глубине в кадре. Как различить масштаб планеты, склон горы и переплетение нитей из точек.",
+      "task": "Как показать объём, когда в кадре нет привычных ориентиров? В четырёх коротких роликах я работал с разницей в масштабе, цвете и скорости движения.",
+      "role": "Я собрал сцены в After Effects, настроил свет, движение камеры и поведение частиц.",
+      "result": "В серии три этюда по 15 секунд и один 22-секундный пролёт у планеты. Все четыре ролика собраны в Full HD."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "Beyond the edge of the frame",
+          "text": "At first the disc fits in the frame. I brought the camera close enough to push the rim out of view, shifting attention to the currents on the surface. The pullback reveals the full disc and a tiny moon together."
+        },
+        "title": "Где кончается планета",
+        "text": "Пока в кадре виден весь диск, легко оценить его размер. Я приблизил камеру так, чтобы край планеты ушёл за границу экрана. Теперь глаз следит за потоками на поверхности. На отлёте снова видны и диск, и крошечный спутник.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/gravity-orb.png",
+            "alt": "Пролёт мимо планеты с малиновыми и синими потоками",
+            "altEn": "A flyby of a planet covered in blue and crimson currents",
+            "video": "/uploads/portfolio-2026/gravity-orb.mp4",
+            "posterWidth": 1280
+          },
+          {
+            "src": "/uploads/portfolio-2026/gravity-time.png",
+            "alt": "Вертикальные срезы по центру всех 550 кадров в порядке съёмки",
+            "altEn": "Vertical slices through the centre of all 550 frames in sequence"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Mountains from greyscale",
+          "text": "I used a map of mountain ridges to set the height of the columns. Light areas become peaks and dark areas become valleys. The oblique view exposes the sides of each column, showing how much higher it stands than its neighbours."
+        },
+        "title": "Высота из оттенков серого",
+        "text": "Для ландшафта я взял карту горных хребтов. Светлым участкам соответствуют высокие столбики, тёмным — впадины. Наклонный ракурс открывает боковые грани. По ним видно, как далеко одна вершина выдаётся над соседними.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/gravity-ridge.png",
+            "alt": "Волна света проходит по разноцветному рельефу из столбиков",
+            "altEn": "A wave of colour moves through a landscape of columns",
+            "video": "/uploads/portfolio-2026/gravity-ridge.mp4"
+          }
+        ],
+        "profile": [
+          "??BFJNKEBIMHEHFKKOME?GHFHAJIGB@?ADCDJPZVNIF@??CDGDDHNUOFD?ACEAB?ADDEAEFHOMOQVNJHILLJJC",
+          "EGA??CMTYXRPXVL`cHHOOY`c]RJE?HLKSUOXabNJKKC@CCSIJN[oZEBDMHKMPJMQMJINLFQ\\Z\\bWXPPMCCEIG?",
+          "GRGAIHAHX]ka]RPibXOaxmTIC?LQG_agbkdorpZRJG@BGXO[OKsTKRPTSZZNWVVTUVSORSNYcqj[VMOMLG?A??",
+          "JMMANRXEQRblnqxfPbr~^RNUTVfcptltsqrjVFFIAAIGXY[pUB]qZ_Talk_de_^^[aafV[_g}soi]TNOFBD?C@",
+          "HQ\\JHCViQVa_k}gstdvdOTS{vovs}n_OIOJC@ADOHAEJWb~jTFNjmt|tdZT[[ddgipp_jyqaZ\\XUWVRJF@?AID",
+          "EQYmcfc[Y]KYfzxx~t~oi~ru~qe_RH`jcdlc`WOH?M^OVk|v\\goxvhQTQJHABGJL[^TSRZm_]YOL@ACB@DEKJO",
+          "DABO\\jirg{]TWmw~~~~~}~~m__n[^`OISWJOMHD?JYeKRl~nyxwjh]JFX]\\ETPEALRNCMXWZZWSNQJA@DOJMTG",
+          "FGIFLNRIZertyx}~n{mqq{oXSUJDCAAIFGE?LJP[bjau\\m~~mmjYH[]bmchiWTNGB@FEHHGEDEHHE?FDJZ]VWJ",
+          "DNZ\\c^^[PPV^np~}toX[[cm}tsmc[ZTJ?DMQTRU]QWWkj~pgqcrivyuwnrbX\\]TLNG@?@BAHLDDDECNUM]`XNE",
+          "AKHWedrrlhisx}}{|wpZCG^^`]POHGLF?GDJIQYO[mbhr~~w}{{oqq_N^PXWMWLJ?ELKBPLSWJEMQPL[ekXOKC",
+          "??GFLOh^j}~~~mdWV[VZ[LK[VKWKEC??HCFNZckotv~mkevd]kqg[Rb^VNCMNMF@MRXWMV_^SPQUUicki]SNUF",
+          "AMKWKQSNQXe}ne[UHPQBALDJQJD@?DITV^NIKMSTj}r^]^WQZ]miVJFMFDJ@JD?DION]e]jWVVdkzhaa_^]ULH",
+          "EHQ]k]]h]ixxrv\\Qjkf[_RGCDGC?ALMWMN[gZhqu~n^fSNIOcZacinWQNMC?E@JQTU^jlzfl\\jni[WOFIAADAA",
+          "JXf`ajvt}~~laVm}jXVbZXYSE??GGKWbalnpmrkncm_SNGEOOWY_X]PWPQLD?HJNOLNWifpxtswhpSd\\RAERJ?",
+          "GR`W^kebfo{mwvqpghpgcbdZNH@ANWQFNSGM[XZ]naZXSFEGS[WWKOMPICD?EHKKCMOPIPU`l}zoaufLIX_OEG",
+          "EPIORF\\rjr}pl^dZJPS`OVIPTODDHB?LYRUU[hrd`e[OIL?EMNEIAEFDB?CDJQV[SCFMWc`hhp}}rbXcflQQZE",
+          "?@HGZ]X]Vfmx~lup_QPEBDD@?HH?DLT[Ydjhp^U[XV\\SQF?CHB?@???CLPUSLHRRbUQNKNPZbpiv}e}pzYZ^[Y",
+          "IBAJJCRb]a^^dl~vycY_if_MDBACLDCOWR]X\\_TJITRLNG?HEA@EMURUYgagh[PQfeZKZ\\SXVSat~}~}vz}g^X",
+          "IMGA?FKRIHFX_an|~~sa]c_dUQA@?EIGSTJXVMSJ@MJBA?B?@B@AGMSSNSPP]hmYeqWSWde\\jicehm||{e_P[M",
+          "DILNF?HAGRJ[_qlhtgeuwaVNLDDC?C@JEPSVMHI?B?AGD@CEIFOYYOFUcjhkicl~xvtddfmsl{~~~~~~~k]ZdL",
+          "FA@DICACKRT]]\\m\\\\XaYVmoidUQKB?@@JLKJI@?BFIJLHOOMTZ[^bnqoo|qmsxsvhct}w{~~~q`fj~qq~z~hYd",
+          "NNKCCI?ILS[XNUVaiZHORa[W[WPMOI@?AIFHF?DDDCEHSPZ_]fioc\\Lg^\\Vdr_Pcn`hm|lbihgRi{k`ier}wxh",
+          "MNQOC@???GJNKGGXX\\aWANPPHONJHLHAAEBA?A?AADFJLPNTVUXSQT]SFU[WSD]joheic^UVOdnai\\Oaltyf[n",
+          "NZ^UW[RVNF??H?OMSTRXSK?EIGMCGEAA?A?@DHMLMB??@BHNQPKJHACNXGLTYP^g]RVTOERY`V[QWFVZgj`aWX",
+          "HUS_noomcYUK?BEPLKKLEFA?CEEAB???@DGJJRPW]UQAKD??A@?CHHCH@JMINOYRNRIMVS]OOQJWJGUYd^\\XLR",
+          "BMXRR_qrh\\ZOJ?BGCEFBB????????FJLOLSFDGORabaVOWMCK@C?C@@?C@DIEMLLHALKMMKEKCLCBJS[WOPCIF",
+          "FGQRPXmsmdebVLABAB??BCHIFCEC@@?BCAFLRUZRX]U]dVH\\PGRMGGPNH@B??A@@???AB?D@??CHLOOLNGELPJ",
+          "OVbolxjoRY^SWMC???AGJRUTVQLWQPOIHDEDHMUR^qmtjm]bjXWIQT\\]QLK@DJHBCJJJEDEAB?BCFD@DFIHFFF",
+          "[gt_[dXRWHJTQHGA?@GEFFKWY_gjhgU\\NEM]]PUGKSM\\[fw|ri^\\kXo_ddVNBABGQKIQPWLQJDAFCCB@????@?",
+          "R][`PRYRFITKGHC@?DCIMIKKPSIUaj{mdVOWcaTbhQZPKT^x~skx|nXLZJ@HLL@J@DMV[TXZOOIIFNIJMKGBAC",
+          "MOPUIESGHMIHAB@?EB@HJNOURT^`fpzywpuiktfkgrptyihdu~~nndNHPGM_UDNYLBGJS_je`YLNOKLHDEAGKG",
+          "DISLDKLCGGC?????ACEHJQUXTLdd]b^Wdkezrsp~~~}y~}~uy~pchTioWFWhYYdWSNCFFFR`i`^ZRHEFBJILON",
+          "DKPJCACC@?BHHENGEF@?@CIBKKJUQMNP_kwlYUahr[i\\pelou~{|s^uiMgWoyfVOCMRLKWUO\\c[QOLKGDHMGLO",
+          "DHGEF??DIIJMVORWQFSDHC?B?BAKMVa^Y[aZPJah_YX]OX[dvv~~~|v_ehvl`VCY_]TCHUdYZi^RTLGDOPOIGI",
+          "?BBA@??CKGA@FNZ\\kcVMWQLD?DHKQKSUMNRGMNJFEHDTSXa]`anhntxfqvydLjPa_WMJ\\VabjeWJIECDS\\ZXTJ",
+          "??@ADGEBBIWOSKTaap_ahWL@A??BCEF@KJGEBMZae`e\\_chhVPQZo{~~|wsscVSylPKVZndnbZYW[LPGROR^\\K",
+          "@EGJHTPTCPF^mcLcotsq_OVVI@EJH@??BHGNPPRIVgkmcgiwpVQXgkul~~|zbnk~cIS_dszrxsnhbaTEVa]]_P",
+          "GRW]^cgT]GZgouhRi~uaq\\HCELAORKEILE??BCHV]NGFMW`o}unjxanqp~}zoyyq^llu~uj\\`aODIEFQ^ceTNJ",
+          "EPJNISccwi^NP[vj^wweg\\X^RTKEXY[OUZNOG?CA@NPX[defTdfmx}~~~}}~~}ntdx~lYYROFA@KRZK`kYTIG?",
+          "AGSYc[X^f}ot^v~~~|yvtkuaeYMYVlfe__dVONI?IFGHHDFNTVSYdq~zjjluv~~|~~raWGfiUCMZlbgzb\\S]QG",
+          "DIEMCMTXhmq~t}}dfcj\\fyu|se]botknYMQMJ@?AADKIBLWRMNY_jzutejuqlvzs}x}yvwg\\TNYn{w}zwm]_[M",
+          "@?GMGKXLWdsu|nnvmQGKcWbap}~regQTXK?B@EORYTXVTNSfgbn~}}cqbmu^kqwa]nhy~slh_Xhm{l_Xb_\\_ZM",
+          "GQ[_gk[jkw|ockdu`[VBMLXlnaSXVEJDF@@FFGGKS[kh_XXfp{tpclYQnkZ`rm`ZNbyz{~xsaj||tuflXQLDBF",
+          "DOWY_jr}sd\\]TM`ah]OHI[k\\SSFQK@??BCDOPW[VOQ^ntqru~k\\`SS[n^[K[_ZRUZ\\Tckq}~sy~yihl_XTVMH?",
+          "@H`jab{lqr[MEQZV\\YH?Q[OUB@??HGDQWcXb^cWdji{ectrgkiYQPa^ULJKDDNP^gwen|q|trxv}f]_XXUSTN?",
+          "F[]^uyve[]ZXSATMXLB?JGF?CPXZ^\\ZVYknsttissaZUlg`V`[SG\\LF@CR^qntrd_Ybogmn`ikeoyhlh\\PJJJE",
+          "N\\cqoVZjXHFDOICRLFE?C??@GQTPSbo|t`^Yitkk_TObsdPKYOAJH@NR]hWacXWPPYkbXnjTWY_t~}ror^g^^T",
+          "`mhhleVRd_SEFCEKGA??AJTVZNS\\gsg[_NQde[RUDJ_^``WJ@A@EF@TVQULWRBHWec_ZVb[WSThkiegk~zlbVL",
+          "UZV\\`b`HKRUWHB?FE?DGHBJFTR_^aZSREY_aXPM@OJU`\\RURSPIC@HPIFED?EKU^VHXa_ZNQ_id`_]W\\mqshe\\",
+          "OBSUULMJKAKJJKF?@?BGLNROPLPMMICCNULMMJEDKSGRVNGHNBD?FI@@ELKPVXPFOO]UTMFQKT_aVRadW[a`__",
+          "E@GJHEEDCABBA@A??AAAGDCECCAACFGFEFDDA@FGCDJFEDBAA????AB@ACFFDBAIIEBFCBBFNRRMHELTKDOINP"
+        ]
+      },
+      {
+        "en": {
+          "title": "A trail and a knot",
+          "text": "In the first film a dense core leaves scattered sparks behind it. The trail lets you trace where the core came from. In the second I placed points on the surface of a knot. As it rotates, each loop passes in front of the next, revealing how they interlock."
+        },
+        "title": "След и узел",
+        "text": "В первом ролике плотное ядро оставляет за собой редкие искры. Их шлейф подсказывает, откуда оно прилетело. Во втором я распределил точки по поверхности узла. При повороте одна петля закрывает другую, и становится видно, как они переплетены.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/gravity-wake.png",
+            "alt": "Вспышка, светящийся след и кольцо частиц",
+            "altEn": "A burst, a luminous trail and a ring of particles",
+            "video": "/uploads/portfolio-2026/gravity-wake.mp4"
+          },
+          {
+            "src": "/uploads/portfolio-2026/gravity-knot.png",
+            "alt": "Волна, облако и трёхлистный узел из точек",
+            "altEn": "A wave, a cloud and a trefoil knot made of dots",
+            "video": "/uploads/portfolio-2026/gravity-knot.mp4"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "word-for-word",
     "title": "Слово за слово",
     "category": "print",
@@ -5804,396 +7014,6 @@
     "template": "moscow"
   },
   {
-    "id": "spring-greetings",
-    "title": "Открытки к 8 Марта",
-    "category": "print",
-    "date": "2026",
-    "client": "АО «ВНИИЖТ»",
-    "description": "Три открытки, весеннее оформление портала и поздравление для трёх экранов.",
-    "coverImage": "/uploads/portfolio-2026/spring-mail.png",
-    "secondary": [
-      "motion"
-    ],
-    "featured": false,
-    "editorial": {
-      "en": {
-        "title": "Spring greetings",
-        "context": "VNIIZHT Railway Research Institute",
-        "summary": "Three postcards, spring artwork for the institute’s portal and a greeting in three screen formats.",
-        "task": "I designed an International Women’s Day greeting for VNIIZHT to send by post, share on social media and show on screens in the building.",
-        "role": "I laid out the cards in Illustrator and Figma, decorated the square on the institute’s 3D map and animated the greeting in After Effects.",
-        "result": "I prepared three double-sided cards and two print sheets, plus a series of banners, two versions of the mark and three film formats."
-      },
-      "title": "Открытки к 8 Марта",
-      "context": "АО «ВНИИЖТ»",
-      "summary": "Три открытки, весеннее оформление портала и поздравление для трёх экранов.",
-      "task": "Для ВНИИЖТ я придумал, как перенести бумажную открытку к 8 Марта в ленту, на сайт и на вертикальный экран в здании.",
-      "role": "Я разработал макеты в Illustrator и Figma, оформил площадь на 3D-карте института и собрал анимацию в After Effects.",
-      "result": "Подготовил три двусторонние открытки и два листа для печати. Для экрана сделал серию баннеров, два варианта знака и три формата ролика."
-    },
-    "blocks": [
-      {
-        "en": {
-          "title": "March 2026",
-          "text": "Postcard visualisation in Blender."
-        },
-        "title": "Март 2026",
-        "text": "Визуализация открыток в Blender.",
-        "type": "feature",
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/spring-mail.png",
-            "alt": "Открытки, конверт и бумажные цветы. Визуализация в Blender",
-            "altEn": "Postcards, an envelope and paper flowers. A Blender visualisation"
-          }
-        ]
-      },
-      {
-        "en": {
-          "title": "Three ways to draw an eight",
-          "text": "Flowers could easily fill the two openings that make the eight recognisable. I tried three ways of placing the petals in relation to the outline.",
-          "notes": [
-            "I moved the tulips to the edges. This leaves room for a large blue eight in the middle and a single line of type across the top.",
-            "Here the flowers sit inside the numeral. The dark silhouette and two open counters keep the eight legible between the petals.",
-            "The wreath follows the curves of the eight. Pale petals cross its outline in just a few places so both loops stay visible."
-          ],
-          "reverse": "The three cards share a back. I put the addresses diagonally opposite one another, leaving room for a stamp at the top right and a postcode at the bottom left."
-        },
-        "title": "Три способа собрать восьмёрку",
-        "text": "Если лепестки закроют оба просвета, восьмёрку будет трудно узнать. Я сделал три рисунка и в каждом по-разному расположил цветы относительно контура.",
-        "type": "feature",
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/spring-card-tulip.png",
-            "alt": "Синяя восьмёрка и красные тюльпаны",
-            "altEn": "Blue eight and red tulips"
-          },
-          {
-            "src": "/uploads/portfolio-2026/spring-card-blue.png",
-            "alt": "Мелкие цветы внутри цифры на розовом фоне",
-            "altEn": "Small flowers inside the numeral on a pink background"
-          },
-          {
-            "src": "/uploads/portfolio-2026/spring-card-wreath.png",
-            "alt": "Красная восьмёрка в венке",
-            "altEn": "Red eight with a floral wreath"
-          },
-          {
-            "src": "/uploads/portfolio-2026/spring-back.png",
-            "alt": "Оборот открытки с пустыми полями для адресов, индексов и марки",
-            "altEn": "Back of the postcard with blank address, postcode and stamp fields"
-          }
-        ],
-        "notes": [
-          "Я раздвинул тюльпаны к краям. Между ними остаётся крупная синяя цифра, а сверху помещается поздравление в одну строку.",
-          "Здесь цветы заполняют саму цифру. Чтобы восьмёрка не распалась на отдельные пятна, я оставил тёмный силуэт и чистые просветы.",
-          "Венок повторяет изгибы восьмёрки. Светлые лепестки перекрывают её контур лишь в нескольких местах, поэтому обе петли хорошо видны."
-        ],
-        "reverse": "Для всех трёх открыток я сделал один оборот. Адреса разместил по диагонали, оставив вверху справа место для марки, а внизу слева для индекса."
-      },
-      {
-        "en": {
-          "title": "Four to a sheet",
-          "text": "An A4 sheet holds four portrait cards. Turning the design upright meant breaking the single line of type in two.",
-          "notes": [
-            "The tulips rise from the bottom edge, so I put the heading at the top.",
-            "The wreath takes up the top of the card. The two lines below it balance the red eight."
-          ]
-        },
-        "title": "Четыре на листе",
-        "text": "На листе А4 помещаются четыре вертикальные открытки. После поворота формата длинное поздравление пришлось разбить на две строки.",
-        "type": "feature",
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/spring-sheet-tulip.png",
-            "alt": "Печатный лист с тюльпанами. Поздравление над цифрой",
-            "altEn": "Tulip print sheet. The greeting sits above the eight"
-          },
-          {
-            "src": "/uploads/portfolio-2026/spring-sheet-wreath.png",
-            "alt": "Печатный лист с венком. Поздравление под цифрой",
-            "altEn": "Wreath print sheet. The greeting sits below the eight"
-          }
-        ],
-        "notes": [
-          "Тюльпаны растут от нижнего края. Для заголовка я оставил верхнюю часть карточки.",
-          "Венок занял верхнюю часть карточки. Две строки под ним уравновешивают красную цифру."
-        ]
-      },
-      {
-        "en": {
-          "title": "Making room for the date",
-          "text": "In the feed, flowers grow in from the edges. In the wide preview, they sit under the greeting in the centre. Each news story has a different headline, so I kept the left half of the header clear for type.",
-          "notes": [
-            "In the preview I kept the sprig in place. The tulip moves 179 pixels to the right to make room for the eight.",
-            "In the header I opened up space on the other side. The sprig with four flowers moves 140 pixels to the left."
-          ]
-        },
-        "title": "Место для даты",
-        "text": "Для ленты я разнёс цветы к краям. На широком превью собрал их в центре, под поздравлением. А в шапке новости текст каждый раз свой, поэтому я оставил для него свободное поле слева.",
-        "type": "feature",
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/spring-square.png",
-            "alt": "Карточка для ленты с надписью в две строки",
-            "altEn": "The feed card with a two-line title"
-          },
-          {
-            "src": "/uploads/portfolio-2026/spring-wide.png",
-            "alt": "Широкое превью с поздравлением и цветами в центре",
-            "altEn": "Wide preview with the greeting and flowers in the centre"
-          },
-          {
-            "src": "/uploads/portfolio-2026/spring-congrats.png",
-            "alt": "Превью без восьмёрки. Ветка слева от тюльпанов",
-            "altEn": "Preview without the eight. A sprig to the left of the tulips"
-          },
-          {
-            "src": "/uploads/portfolio-2026/spring-news.png",
-            "alt": "Превью с восьмёркой между веткой и тюльпаном",
-            "altEn": "Preview with the eight between the sprig and a tulip"
-          },
-          {
-            "src": "/uploads/portfolio-2026/spring-header.png",
-            "alt": "Шапка без цифры. Цветы в правой трети",
-            "altEn": "Header without the eight. Flowers in the right third"
-          },
-          {
-            "src": "/uploads/portfolio-2026/spring-newswide.png",
-            "alt": "Шапка с цифрой. Ветка смещена влево",
-            "altEn": "Header with the eight. The sprig moves to the left"
-          }
-        ],
-        "notes": [
-          "В превью я оставил ветку на месте. Чтобы поставить восьмёрку, сдвинул один тюльпан на 179 пикселей вправо.",
-          "В шапке я освободил место с другой стороны. Здесь ветка с четырьмя цветками уходит влево на 140 пикселей."
-        ]
-      },
-      {
-        "en": {
-          "title": "When the flowers appear",
-          "text": "The greeting appears first. Then the eight comes into view, followed by the flowers. The words stay still while the illustration moves."
-        },
-        "title": "Когда появляются цветы",
-        "text": "В начале я оставил только текст. Затем появляется восьмёрка, следом раскрываются цветы. Заголовок остаётся на месте, пока меняется рисунок.",
-        "type": "feature",
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/spring-hold-162.png",
-            "alt": "Три версии рядом. Слева лента и широкий экран, справа вертикальный ролик",
-            "altEn": "Feed and widescreen edits on the left, vertical film on the right",
-            "width": 1670,
-            "height": 1280,
-            "video": "/uploads/portfolio-2026/spring-triptych.mp4",
-            "stills": {
-              "26": "/uploads/portfolio-2026/spring-hold-26.png",
-              "68": "/uploads/portfolio-2026/spring-hold-68.png",
-              "162": "/uploads/portfolio-2026/spring-hold-162.png"
-            }
-          }
-        ]
-      },
-      {
-        "en": {
-          "title": "Flowers around the mark",
-          "text": "The institute’s name still needs to read in a small square. I arranged the flowers around the mark and put the eight in the top cell."
-        },
-        "title": "Цветы вокруг знака",
-        "text": "В квадратном аватаре главным должно остаться название института. Цветы я собрал вокруг знака, а восьмёрку поставил в верхнюю ячейку.",
-        "type": "feature",
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/spring-avatar-b.png",
-            "alt": "Праздничный вариант знака с бутонами и листьями",
-            "altEn": "Seasonal mark with red buds and dark leaves"
-          },
-          {
-            "src": "/uploads/portfolio-2026/spring-avatar-a.png",
-            "alt": "Праздничный вариант знака с разноцветными цветами",
-            "altEn": "Seasonal mark with mixed flowers"
-          }
-        ]
-      },
-      {
-        "en": {
-          "title": "An eight in place of the tree",
-          "text": "For the VK cover I replaced the tree in the square with a three-dimensional eight. I arranged flower beds around it in an arc and put the greeting on the façade to the left."
-        },
-        "title": "Восьмёрка вместо ёлки",
-        "text": "В панораме для ВКонтакте я заменил ёлку в центре площади на объёмную восьмёрку. Вокруг неё расставил клумбы по дуге, а поздравление перенёс на фасад слева.",
-        "type": "feature",
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/spring-winter.png",
-            "alt": "Основа баннера с ёлкой на площади",
-            "altEn": "Base scene with a tree in the square"
-          },
-          {
-            "src": "/uploads/portfolio-2026/spring-vk.png",
-            "alt": "Оформление для ВКонтакте с восьмёркой на площади",
-            "altEn": "VK cover with a sculptural eight in the square"
-          },
-          {
-            "src": "/uploads/portfolio-2026/spring-campus.png",
-            "alt": "Версия для сайта с поздравлением на правом здании",
-            "altEn": "Website version with the greeting on the building to the right"
-          }
-        ]
-      }
-    ],
-    "archivePanorama": "/uploads/portfolio-2026/spring-newswide.png",
-    "archiveWide": [
-      "motion"
-    ]
-  },
-  {
-    "id": "particles-and-orbits",
-    "title": "Частицы и орбиты",
-    "category": "motion",
-    "date": "2026",
-    "client": "Учебная серия в After Effects",
-    "description": "Четыре этюда о глубине в кадре. Как различить масштаб планеты, склон горы и переплетение нитей из точек.",
-    "coverImage": "/uploads/portfolio-2026/gravity-cover.png",
-    "secondary": [
-      "3d"
-    ],
-    "featured": false,
-    "editorial": {
-      "en": {
-        "title": "Particles and Orbits",
-        "context": "After Effects studies",
-        "summary": "Four studies of depth, from the scale of a planet to a mountainside and a knot of light.",
-        "task": "How can a shot convey depth without familiar landmarks? I used changes in scale, colour and speed to give the viewer a sense of distance.",
-        "role": "I built the scenes in After Effects and set up the lighting, camera moves and particle behaviour.",
-        "result": "The series includes three 15-second studies and a 22-second flyby. I rendered all four in Full HD."
-      },
-      "title": "Частицы и орбиты",
-      "context": "Учебная серия в After Effects",
-      "summary": "Четыре этюда о глубине в кадре. Как различить масштаб планеты, склон горы и переплетение нитей из точек.",
-      "task": "Как показать объём, когда в кадре нет привычных ориентиров? В четырёх коротких роликах я работал с разницей в масштабе, цвете и скорости движения.",
-      "role": "Я собрал сцены в After Effects, настроил свет, движение камеры и поведение частиц.",
-      "result": "В серии три этюда по 15 секунд и один 22-секундный пролёт у планеты. Все четыре ролика собраны в Full HD."
-    },
-    "blocks": [
-      {
-        "en": {
-          "title": "Beyond the edge of the frame",
-          "text": "At first the disc fits in the frame. I brought the camera close enough to push the rim out of view, shifting attention to the currents on the surface. The pullback reveals the full disc and a tiny moon together."
-        },
-        "title": "Где кончается планета",
-        "text": "Пока в кадре виден весь диск, легко оценить его размер. Я приблизил камеру так, чтобы край планеты ушёл за границу экрана. Теперь глаз следит за потоками на поверхности. На отлёте снова видны и диск, и крошечный спутник.",
-        "type": "feature",
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/gravity-orb.png",
-            "alt": "Пролёт мимо планеты с малиновыми и синими потоками",
-            "altEn": "A flyby of a planet covered in blue and crimson currents",
-            "video": "/uploads/portfolio-2026/gravity-orb.mp4",
-            "posterWidth": 1280
-          },
-          {
-            "src": "/uploads/portfolio-2026/gravity-time.png",
-            "alt": "Вертикальные срезы по центру всех 550 кадров в порядке съёмки",
-            "altEn": "Vertical slices through the centre of all 550 frames in sequence"
-          }
-        ]
-      },
-      {
-        "en": {
-          "title": "Mountains from greyscale",
-          "text": "I used a map of mountain ridges to set the height of the columns. Light areas become peaks and dark areas become valleys. The oblique view exposes the sides of each column, showing how much higher it stands than its neighbours."
-        },
-        "title": "Высота из оттенков серого",
-        "text": "Для ландшафта я взял карту горных хребтов. Светлым участкам соответствуют высокие столбики, тёмным — впадины. Наклонный ракурс открывает боковые грани. По ним видно, как далеко одна вершина выдаётся над соседними.",
-        "type": "feature",
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/gravity-ridge.png",
-            "alt": "Волна света проходит по разноцветному рельефу из столбиков",
-            "altEn": "A wave of colour moves through a landscape of columns",
-            "video": "/uploads/portfolio-2026/gravity-ridge.mp4"
-          }
-        ],
-        "profile": [
-          "??BFJNKEBIMHEHFKKOME?GHFHAJIGB@?ADCDJPZVNIF@??CDGDDHNUOFD?ACEAB?ADDEAEFHOMOQVNJHILLJJC",
-          "EGA??CMTYXRPXVL`cHHOOY`c]RJE?HLKSUOXabNJKKC@CCSIJN[oZEBDMHKMPJMQMJINLFQ\\Z\\bWXPPMCCEIG?",
-          "GRGAIHAHX]ka]RPibXOaxmTIC?LQG_agbkdorpZRJG@BGXO[OKsTKRPTSZZNWVVTUVSORSNYcqj[VMOMLG?A??",
-          "JMMANRXEQRblnqxfPbr~^RNUTVfcptltsqrjVFFIAAIGXY[pUB]qZ_Talk_de_^^[aafV[_g}soi]TNOFBD?C@",
-          "HQ\\JHCViQVa_k}gstdvdOTS{vovs}n_OIOJC@ADOHAEJWb~jTFNjmt|tdZT[[ddgipp_jyqaZ\\XUWVRJF@?AID",
-          "EQYmcfc[Y]KYfzxx~t~oi~ru~qe_RH`jcdlc`WOH?M^OVk|v\\goxvhQTQJHABGJL[^TSRZm_]YOL@ACB@DEKJO",
-          "DABO\\jirg{]TWmw~~~~~}~~m__n[^`OISWJOMHD?JYeKRl~nyxwjh]JFX]\\ETPEALRNCMXWZZWSNQJA@DOJMTG",
-          "FGIFLNRIZertyx}~n{mqq{oXSUJDCAAIFGE?LJP[bjau\\m~~mmjYH[]bmchiWTNGB@FEHHGEDEHHE?FDJZ]VWJ",
-          "DNZ\\c^^[PPV^np~}toX[[cm}tsmc[ZTJ?DMQTRU]QWWkj~pgqcrivyuwnrbX\\]TLNG@?@BAHLDDDECNUM]`XNE",
-          "AKHWedrrlhisx}}{|wpZCG^^`]POHGLF?GDJIQYO[mbhr~~w}{{oqq_N^PXWMWLJ?ELKBPLSWJEMQPL[ekXOKC",
-          "??GFLOh^j}~~~mdWV[VZ[LK[VKWKEC??HCFNZckotv~mkevd]kqg[Rb^VNCMNMF@MRXWMV_^SPQUUicki]SNUF",
-          "AMKWKQSNQXe}ne[UHPQBALDJQJD@?DITV^NIKMSTj}r^]^WQZ]miVJFMFDJ@JD?DION]e]jWVVdkzhaa_^]ULH",
-          "EHQ]k]]h]ixxrv\\Qjkf[_RGCDGC?ALMWMN[gZhqu~n^fSNIOcZacinWQNMC?E@JQTU^jlzfl\\jni[WOFIAADAA",
-          "JXf`ajvt}~~laVm}jXVbZXYSE??GGKWbalnpmrkncm_SNGEOOWY_X]PWPQLD?HJNOLNWifpxtswhpSd\\RAERJ?",
-          "GR`W^kebfo{mwvqpghpgcbdZNH@ANWQFNSGM[XZ]naZXSFEGS[WWKOMPICD?EHKKCMOPIPU`l}zoaufLIX_OEG",
-          "EPIORF\\rjr}pl^dZJPS`OVIPTODDHB?LYRUU[hrd`e[OIL?EMNEIAEFDB?CDJQV[SCFMWc`hhp}}rbXcflQQZE",
-          "?@HGZ]X]Vfmx~lup_QPEBDD@?HH?DLT[Ydjhp^U[XV\\SQF?CHB?@???CLPUSLHRRbUQNKNPZbpiv}e}pzYZ^[Y",
-          "IBAJJCRb]a^^dl~vycY_if_MDBACLDCOWR]X\\_TJITRLNG?HEA@EMURUYgagh[PQfeZKZ\\SXVSat~}~}vz}g^X",
-          "IMGA?FKRIHFX_an|~~sa]c_dUQA@?EIGSTJXVMSJ@MJBA?B?@B@AGMSSNSPP]hmYeqWSWde\\jicehm||{e_P[M",
-          "DILNF?HAGRJ[_qlhtgeuwaVNLDDC?C@JEPSVMHI?B?AGD@CEIFOYYOFUcjhkicl~xvtddfmsl{~~~~~~~k]ZdL",
-          "FA@DICACKRT]]\\m\\\\XaYVmoidUQKB?@@JLKJI@?BFIJLHOOMTZ[^bnqoo|qmsxsvhct}w{~~~q`fj~qq~z~hYd",
-          "NNKCCI?ILS[XNUVaiZHORa[W[WPMOI@?AIFHF?DDDCEHSPZ_]fioc\\Lg^\\Vdr_Pcn`hm|lbihgRi{k`ier}wxh",
-          "MNQOC@???GJNKGGXX\\aWANPPHONJHLHAAEBA?A?AADFJLPNTVUXSQT]SFU[WSD]joheic^UVOdnai\\Oaltyf[n",
-          "NZ^UW[RVNF??H?OMSTRXSK?EIGMCGEAA?A?@DHMLMB??@BHNQPKJHACNXGLTYP^g]RVTOERY`V[QWFVZgj`aWX",
-          "HUS_noomcYUK?BEPLKKLEFA?CEEAB???@DGJJRPW]UQAKD??A@?CHHCH@JMINOYRNRIMVS]OOQJWJGUYd^\\XLR",
-          "BMXRR_qrh\\ZOJ?BGCEFBB????????FJLOLSFDGORabaVOWMCK@C?C@@?C@DIEMLLHALKMMKEKCLCBJS[WOPCIF",
-          "FGQRPXmsmdebVLABAB??BCHIFCEC@@?BCAFLRUZRX]U]dVH\\PGRMGGPNH@B??A@@???AB?D@??CHLOOLNGELPJ",
-          "OVbolxjoRY^SWMC???AGJRUTVQLWQPOIHDEDHMUR^qmtjm]bjXWIQT\\]QLK@DJHBCJJJEDEAB?BCFD@DFIHFFF",
-          "[gt_[dXRWHJTQHGA?@GEFFKWY_gjhgU\\NEM]]PUGKSM\\[fw|ri^\\kXo_ddVNBABGQKIQPWLQJDAFCCB@????@?",
-          "R][`PRYRFITKGHC@?DCIMIKKPSIUaj{mdVOWcaTbhQZPKT^x~skx|nXLZJ@HLL@J@DMV[TXZOOIIFNIJMKGBAC",
-          "MOPUIESGHMIHAB@?EB@HJNOURT^`fpzywpuiktfkgrptyihdu~~nndNHPGM_UDNYLBGJS_je`YLNOKLHDEAGKG",
-          "DISLDKLCGGC?????ACEHJQUXTLdd]b^Wdkezrsp~~~}y~}~uy~pchTioWFWhYYdWSNCFFFR`i`^ZRHEFBJILON",
-          "DKPJCACC@?BHHENGEF@?@CIBKKJUQMNP_kwlYUahr[i\\pelou~{|s^uiMgWoyfVOCMRLKWUO\\c[QOLKGDHMGLO",
-          "DHGEF??DIIJMVORWQFSDHC?B?BAKMVa^Y[aZPJah_YX]OX[dvv~~~|v_ehvl`VCY_]TCHUdYZi^RTLGDOPOIGI",
-          "?BBA@??CKGA@FNZ\\kcVMWQLD?DHKQKSUMNRGMNJFEHDTSXa]`anhntxfqvydLjPa_WMJ\\VabjeWJIECDS\\ZXTJ",
-          "??@ADGEBBIWOSKTaap_ahWL@A??BCEF@KJGEBMZae`e\\_chhVPQZo{~~|wsscVSylPKVZndnbZYW[LPGROR^\\K",
-          "@EGJHTPTCPF^mcLcotsq_OVVI@EJH@??BHGNPPRIVgkmcgiwpVQXgkul~~|zbnk~cIS_dszrxsnhbaTEVa]]_P",
-          "GRW]^cgT]GZgouhRi~uaq\\HCELAORKEILE??BCHV]NGFMW`o}unjxanqp~}zoyyq^llu~uj\\`aODIEFQ^ceTNJ",
-          "EPJNISccwi^NP[vj^wweg\\X^RTKEXY[OUZNOG?CA@NPX[defTdfmx}~~~}}~~}ntdx~lYYROFA@KRZK`kYTIG?",
-          "AGSYc[X^f}ot^v~~~|yvtkuaeYMYVlfe__dVONI?IFGHHDFNTVSYdq~zjjluv~~|~~raWGfiUCMZlbgzb\\S]QG",
-          "DIEMCMTXhmq~t}}dfcj\\fyu|se]botknYMQMJ@?AADKIBLWRMNY_jzutejuqlvzs}x}yvwg\\TNYn{w}zwm]_[M",
-          "@?GMGKXLWdsu|nnvmQGKcWbap}~regQTXK?B@EORYTXVTNSfgbn~}}cqbmu^kqwa]nhy~slh_Xhm{l_Xb_\\_ZM",
-          "GQ[_gk[jkw|ockdu`[VBMLXlnaSXVEJDF@@FFGGKS[kh_XXfp{tpclYQnkZ`rm`ZNbyz{~xsaj||tuflXQLDBF",
-          "DOWY_jr}sd\\]TM`ah]OHI[k\\SSFQK@??BCDOPW[VOQ^ntqru~k\\`SS[n^[K[_ZRUZ\\Tckq}~sy~yihl_XTVMH?",
-          "@H`jab{lqr[MEQZV\\YH?Q[OUB@??HGDQWcXb^cWdji{ectrgkiYQPa^ULJKDDNP^gwen|q|trxv}f]_XXUSTN?",
-          "F[]^uyve[]ZXSATMXLB?JGF?CPXZ^\\ZVYknsttissaZUlg`V`[SG\\LF@CR^qntrd_Ybogmn`ikeoyhlh\\PJJJE",
-          "N\\cqoVZjXHFDOICRLFE?C??@GQTPSbo|t`^Yitkk_TObsdPKYOAJH@NR]hWacXWPPYkbXnjTWY_t~}ror^g^^T",
-          "`mhhleVRd_SEFCEKGA??AJTVZNS\\gsg[_NQde[RUDJ_^``WJ@A@EF@TVQULWRBHWec_ZVb[WSThkiegk~zlbVL",
-          "UZV\\`b`HKRUWHB?FE?DGHBJFTR_^aZSREY_aXPM@OJU`\\RURSPIC@HPIFED?EKU^VHXa_ZNQ_id`_]W\\mqshe\\",
-          "OBSUULMJKAKJJKF?@?BGLNROPLPMMICCNULMMJEDKSGRVNGHNBD?FI@@ELKPVXPFOO]UTMFQKT_aVRadW[a`__",
-          "E@GJHEEDCABBA@A??AAAGDCECCAACFGFEFDDA@FGCDJFEDBAA????AB@ACFFDBAIIEBFCBBFNRRMHELTKDOINP"
-        ]
-      },
-      {
-        "en": {
-          "title": "A trail and a knot",
-          "text": "In the first film a dense core leaves scattered sparks behind it. The trail lets you trace where the core came from. In the second I placed points on the surface of a knot. As it rotates, each loop passes in front of the next, revealing how they interlock."
-        },
-        "title": "След и узел",
-        "text": "В первом ролике плотное ядро оставляет за собой редкие искры. Их шлейф подсказывает, откуда оно прилетело. Во втором я распределил точки по поверхности узла. При повороте одна петля закрывает другую, и становится видно, как они переплетены.",
-        "type": "feature",
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/gravity-wake.png",
-            "alt": "Вспышка, светящийся след и кольцо частиц",
-            "altEn": "A burst, a luminous trail and a ring of particles",
-            "video": "/uploads/portfolio-2026/gravity-wake.mp4"
-          },
-          {
-            "src": "/uploads/portfolio-2026/gravity-knot.png",
-            "alt": "Волна, облако и трёхлистный узел из точек",
-            "altEn": "A wave, a cloud and a trefoil knot made of dots",
-            "video": "/uploads/portfolio-2026/gravity-knot.mp4"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "social-graphics",
     "title": "Графика для соцсетей",
     "category": "print",
@@ -6918,6 +7738,215 @@
     "archiveImage": "/uploads/portfolio-2026/feed-transport-2.png",
     "archiveWide": [
       "all"
+    ]
+  },
+  {
+    "id": "railway-innovations",
+    "title": "Обложки дайджеста",
+    "category": "print",
+    "date": "2026",
+    "client": "АО «ВНИИЖТ»",
+    "description": "Три обложки «Железнодорожных инноваций» и два способа вписать поезд в мартовский макет.",
+    "coverImage": "/uploads/portfolio-2026/digest-desk.png",
+    "secondary": [],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Digest covers",
+        "context": "VNIIZHT Railway Research Institute",
+        "summary": "Three covers for Railway Innovations, with two ways to frame the train on the March cover.",
+        "task": "Readers looking through a folder of documents need to recognise Railway Innovations and find the issue for a particular month.",
+        "role": "I made a cover template in Figma, chose the type weights and fitted three illustrations to the same grid.",
+        "result": "I designed four covers for three issues. The May cover appears in the final document."
+      },
+      "title": "Обложки дайджеста",
+      "context": "АО «ВНИИЖТ»",
+      "summary": "Три обложки «Железнодорожных инноваций» и два способа вписать поезд в мартовский макет.",
+      "task": "Читателю «Железнодорожных инноваций» нужно узнать дайджест в подборке документов и найти выпуск за нужный месяц.",
+      "role": "Я собрал в Figma шаблон обложки, выбрал начертания шрифта и вписал три разных иллюстрации в одну сетку.",
+      "result": "Собрал четыре макета для трёх выпусков. Майскую обложку использовали в итоговом документе."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "Spring 2026",
+          "text": "Cover visualisation in Blender."
+        },
+        "title": "Весна 2026",
+        "text": "Визуализация обложек в Blender.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/digest-desk.png",
+            "alt": "Три обложки на красной папке. Визуализация в Blender",
+            "altEn": "Three covers on a red folder. Visualisation in Blender"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Where to find the date",
+          "text": "The title, month and picture share a left edge. Open the next file and the date is in exactly the same place.",
+          "notes": [
+            "The nose of the train breaks the left edge of the picture. The right margin stays clear.",
+            "The red body stands out against the pale background. I left space ahead of the cab and ran the rails diagonally across the bottom.",
+            "The dark arches and rails converge on the right. The crop keeps both the cab on the left and the far end of the platform in view."
+          ]
+        },
+        "title": "Где искать дату",
+        "text": "Название, месяц и левый край иллюстрации стоят на одной линии. Когда читатель открывает следующий файл, взгляд возвращается к дате на том же месте.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/digest-03.png",
+            "alt": "Март. Поезд и ноутбук с графиками",
+            "altEn": "March. A train beside a laptop displaying charts",
+            "mobileWidth": 736
+          },
+          {
+            "src": "/uploads/portfolio-2026/digest-04.png",
+            "alt": "Апрель. Красный поезд на светлом фоне",
+            "altEn": "April. A red train on a pale background",
+            "mobileWidth": 736
+          },
+          {
+            "src": "/uploads/portfolio-2026/digest-05.png",
+            "alt": "Май. Синий состав под арками станции",
+            "altEn": "May. A blue train under the station arches",
+            "mobileWidth": 736
+          }
+        ],
+        "notes": [
+          "Нос поезда выходит за левую границу картинки. Справа остаётся белое поле.",
+          "Красный силуэт хорошо виден на светлом фоне. Перед кабиной я оставил воздух, а нижний край занял диагональю рельсов.",
+          "Тёмные арки и рельсы сходятся справа. Я оставил в кадре и кабину слева, и дальний конец платформы."
+        ]
+      },
+      {
+        "en": {
+          "title": "Where does the train end?",
+          "text": "I tried two crops of the March illustration. Stopping the carriages at the margin makes the picture frame visible. Letting them reach the edge of the page suggests that the train continues beyond it."
+        },
+        "title": "Где обрывается поезд",
+        "text": "В марте я попробовал два варианта с одной иллюстрацией. Если остановить вагоны на линии поля, видно границу рисунка. Если довести их до обреза листа, состав словно продолжается за страницей.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/digest-03.png",
+            "alt": "Март. Поезд и ноутбук с графиками",
+            "altEn": "March. A train beside a laptop displaying charts",
+            "mobileWidth": 736
+          },
+          {
+            "src": "/uploads/portfolio-2026/digest-03-edge.png",
+            "alt": "Март. Вагоны доходят до края листа",
+            "altEn": "March. Carriages reach the edge of the page"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "railway-portraits",
+    "title": "Портреты учёных",
+    "category": "motion",
+    "date": "2026",
+    "client": "ВНИИЖТ · «Волшебники стальных магистралей»",
+    "description": "Заставки для трёх выпусков о людях железнодорожной науки. В каждой важен порядок, в котором появляются портрет, архивная деталь и название.",
+    "coverImage": "/uploads/portfolio-2026/portraits-station-wide.png",
+    "secondary": [
+      "print"
+    ],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Portraits of Scientists",
+        "context": "VNIIZHT · “Wizards of the Railways”",
+        "summary": "Three animated introductions to railway researchers. The order of the portrait, archive material and title sets the pace of each piece.",
+        "task": "I made three animated collages for a series about railway scientists. Viewers have only a few seconds to see a face and make a connection to the scientist’s work.",
+        "role": "I chose details from photographs and diagrams, composed the collages and timed each layer in After Effects.",
+        "result": "I made three 15-second openers and covers for the announcements. Each has its own timing. The foreground portrait and title ribbon hold the series together."
+      },
+      "title": "Портреты учёных",
+      "context": "ВНИИЖТ · «Волшебники стальных магистралей»",
+      "summary": "Заставки для трёх выпусков о людях железнодорожной науки. В каждой важен порядок, в котором появляются портрет, архивная деталь и название.",
+      "task": "Для рубрики об учёных я собрал три анимированных коллажа. У зрителя есть несколько секунд, чтобы разглядеть лицо и понять, с чем связана работа героя.",
+      "role": "Я выбрал фрагменты снимков и схем, собрал композиции и настроил порядок появления каждого слоя в After Effects.",
+      "result": "Три заставки по 15 секунд и обложки для анонсов. Ритм у выпусков разный, а портрет на первом плане и лента с названием связывают их в серию."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "The station plan",
+          "text": "An orange disc marks the spot where the face will appear. Station photos spread out on either side. I raised the fine track lines above the glasses to keep the eyes clear."
+        },
+        "title": "Схема станции",
+        "text": "Оранжевый круг отмечает место, где появится лицо. Затем по краям расходятся фотографии станции. Тонкую схему путей я поднял выше очков, чтобы линии не пересекали взгляд.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/portraits-station.png",
+            "alt": "Учёный на фоне схемы путей и фотографий станции",
+            "altEn": "Researcher in front of a track diagram and two station photographs",
+            "video": "/uploads/portfolio-2026/portraits-station.mp4"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A photo album",
+          "text": "With so many faces in the background, the central portrait needed a larger scale and an orange outline. The photographs arrive one at a time, as if someone were laying them out on a table."
+        },
+        "title": "Снимки из альбома",
+        "text": "На заднем плане много лиц. Я сделал центральный портрет крупнее и обвёл его оранжевым. Снимки разного размера появляются по очереди, как если бы их раскладывали на столе.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/portraits-album.png",
+            "alt": "Портрет с оранжевой обводкой на фоне групповых фотографий",
+            "altEn": "Orange outline separating a portrait from a group of archival photos",
+            "video": "/uploads/portfolio-2026/portraits-album.mp4"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Map and book",
+          "text": "The route lines lead towards the centre, where the portrait rises into view. A light map on the left balances the dark binding on the right. The title ribbon picks up the colour of the book."
+        },
+        "title": "Карта и книга",
+        "text": "Здесь всё начинается с линий маршрута. Они ведут к центру, где поднимается портрет. Светлая карта слева уравновешивает тёмный переплёт справа. В конце я повторил цвет книги в ленте заголовка.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/portraits-atlas.png",
+            "alt": "Схема линий, портрет, карта и обложка книги о транспорте",
+            "altEn": "Route lines, portrait, map and a book on transport",
+            "video": "/uploads/portfolio-2026/portraits-atlas.mp4"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "A wider cover",
+          "text": "In the post the photographs reach the edge of the frame. For the wide announcement I moved them closer to the portrait and left space on either side. The face, title and two visual clues fit in the middle."
+        },
+        "title": "Тот же коллаж в анонсе",
+        "text": "В посте снимки доходят до края кадра. Для широкого анонса я сдвинул их ближе к портрету и оставил поля по бокам. Лицо, подпись и обе подсказки к теме помещаются в середине обложки.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/portraits-station-wide.png",
+            "alt": "Анонс со схемой станции",
+            "altEn": "Station plan cover"
+          },
+          {
+            "src": "/uploads/portfolio-2026/portraits-atlas-wide.png",
+            "alt": "Анонс с книгой и картой",
+            "altEn": "Map and book cover"
+          }
+        ]
+      }
     ]
   },
   {
@@ -9036,215 +10065,6 @@
     ]
   },
   {
-    "id": "railway-innovations",
-    "title": "Обложки дайджеста",
-    "category": "print",
-    "date": "2026",
-    "client": "АО «ВНИИЖТ»",
-    "description": "Три обложки «Железнодорожных инноваций» и два способа вписать поезд в мартовский макет.",
-    "coverImage": "/uploads/portfolio-2026/digest-desk.png",
-    "secondary": [],
-    "featured": false,
-    "editorial": {
-      "en": {
-        "title": "Digest covers",
-        "context": "VNIIZHT Railway Research Institute",
-        "summary": "Three covers for Railway Innovations, with two ways to frame the train on the March cover.",
-        "task": "Readers looking through a folder of documents need to recognise Railway Innovations and find the issue for a particular month.",
-        "role": "I made a cover template in Figma, chose the type weights and fitted three illustrations to the same grid.",
-        "result": "I designed four covers for three issues. The May cover appears in the final document."
-      },
-      "title": "Обложки дайджеста",
-      "context": "АО «ВНИИЖТ»",
-      "summary": "Три обложки «Железнодорожных инноваций» и два способа вписать поезд в мартовский макет.",
-      "task": "Читателю «Железнодорожных инноваций» нужно узнать дайджест в подборке документов и найти выпуск за нужный месяц.",
-      "role": "Я собрал в Figma шаблон обложки, выбрал начертания шрифта и вписал три разных иллюстрации в одну сетку.",
-      "result": "Собрал четыре макета для трёх выпусков. Майскую обложку использовали в итоговом документе."
-    },
-    "blocks": [
-      {
-        "en": {
-          "title": "Spring 2026",
-          "text": "Cover visualisation in Blender."
-        },
-        "title": "Весна 2026",
-        "text": "Визуализация обложек в Blender.",
-        "type": "feature",
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/digest-desk.png",
-            "alt": "Три обложки на красной папке. Визуализация в Blender",
-            "altEn": "Three covers on a red folder. Visualisation in Blender"
-          }
-        ]
-      },
-      {
-        "en": {
-          "title": "Where to find the date",
-          "text": "The title, month and picture share a left edge. Open the next file and the date is in exactly the same place.",
-          "notes": [
-            "The nose of the train breaks the left edge of the picture. The right margin stays clear.",
-            "The red body stands out against the pale background. I left space ahead of the cab and ran the rails diagonally across the bottom.",
-            "The dark arches and rails converge on the right. The crop keeps both the cab on the left and the far end of the platform in view."
-          ]
-        },
-        "title": "Где искать дату",
-        "text": "Название, месяц и левый край иллюстрации стоят на одной линии. Когда читатель открывает следующий файл, взгляд возвращается к дате на том же месте.",
-        "type": "feature",
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/digest-03.png",
-            "alt": "Март. Поезд и ноутбук с графиками",
-            "altEn": "March. A train beside a laptop displaying charts",
-            "mobileWidth": 736
-          },
-          {
-            "src": "/uploads/portfolio-2026/digest-04.png",
-            "alt": "Апрель. Красный поезд на светлом фоне",
-            "altEn": "April. A red train on a pale background",
-            "mobileWidth": 736
-          },
-          {
-            "src": "/uploads/portfolio-2026/digest-05.png",
-            "alt": "Май. Синий состав под арками станции",
-            "altEn": "May. A blue train under the station arches",
-            "mobileWidth": 736
-          }
-        ],
-        "notes": [
-          "Нос поезда выходит за левую границу картинки. Справа остаётся белое поле.",
-          "Красный силуэт хорошо виден на светлом фоне. Перед кабиной я оставил воздух, а нижний край занял диагональю рельсов.",
-          "Тёмные арки и рельсы сходятся справа. Я оставил в кадре и кабину слева, и дальний конец платформы."
-        ]
-      },
-      {
-        "en": {
-          "title": "Where does the train end?",
-          "text": "I tried two crops of the March illustration. Stopping the carriages at the margin makes the picture frame visible. Letting them reach the edge of the page suggests that the train continues beyond it."
-        },
-        "title": "Где обрывается поезд",
-        "text": "В марте я попробовал два варианта с одной иллюстрацией. Если остановить вагоны на линии поля, видно границу рисунка. Если довести их до обреза листа, состав словно продолжается за страницей.",
-        "type": "feature",
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/digest-03.png",
-            "alt": "Март. Поезд и ноутбук с графиками",
-            "altEn": "March. A train beside a laptop displaying charts",
-            "mobileWidth": 736
-          },
-          {
-            "src": "/uploads/portfolio-2026/digest-03-edge.png",
-            "alt": "Март. Вагоны доходят до края листа",
-            "altEn": "March. Carriages reach the edge of the page"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "railway-portraits",
-    "title": "Портреты учёных",
-    "category": "motion",
-    "date": "2026",
-    "client": "ВНИИЖТ · «Волшебники стальных магистралей»",
-    "description": "Заставки для трёх выпусков о людях железнодорожной науки. В каждой важен порядок, в котором появляются портрет, архивная деталь и название.",
-    "coverImage": "/uploads/portfolio-2026/portraits-station-wide.png",
-    "secondary": [
-      "print"
-    ],
-    "featured": false,
-    "editorial": {
-      "en": {
-        "title": "Portraits of Scientists",
-        "context": "VNIIZHT · “Wizards of the Railways”",
-        "summary": "Three animated introductions to railway researchers. The order of the portrait, archive material and title sets the pace of each piece.",
-        "task": "I made three animated collages for a series about railway scientists. Viewers have only a few seconds to see a face and make a connection to the scientist’s work.",
-        "role": "I chose details from photographs and diagrams, composed the collages and timed each layer in After Effects.",
-        "result": "I made three 15-second openers and covers for the announcements. Each has its own timing. The foreground portrait and title ribbon hold the series together."
-      },
-      "title": "Портреты учёных",
-      "context": "ВНИИЖТ · «Волшебники стальных магистралей»",
-      "summary": "Заставки для трёх выпусков о людях железнодорожной науки. В каждой важен порядок, в котором появляются портрет, архивная деталь и название.",
-      "task": "Для рубрики об учёных я собрал три анимированных коллажа. У зрителя есть несколько секунд, чтобы разглядеть лицо и понять, с чем связана работа героя.",
-      "role": "Я выбрал фрагменты снимков и схем, собрал композиции и настроил порядок появления каждого слоя в After Effects.",
-      "result": "Три заставки по 15 секунд и обложки для анонсов. Ритм у выпусков разный, а портрет на первом плане и лента с названием связывают их в серию."
-    },
-    "blocks": [
-      {
-        "en": {
-          "title": "The station plan",
-          "text": "An orange disc marks the spot where the face will appear. Station photos spread out on either side. I raised the fine track lines above the glasses to keep the eyes clear."
-        },
-        "title": "Схема станции",
-        "text": "Оранжевый круг отмечает место, где появится лицо. Затем по краям расходятся фотографии станции. Тонкую схему путей я поднял выше очков, чтобы линии не пересекали взгляд.",
-        "type": "feature",
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/portraits-station.png",
-            "alt": "Учёный на фоне схемы путей и фотографий станции",
-            "altEn": "Researcher in front of a track diagram and two station photographs",
-            "video": "/uploads/portfolio-2026/portraits-station.mp4"
-          }
-        ]
-      },
-      {
-        "en": {
-          "title": "A photo album",
-          "text": "With so many faces in the background, the central portrait needed a larger scale and an orange outline. The photographs arrive one at a time, as if someone were laying them out on a table."
-        },
-        "title": "Снимки из альбома",
-        "text": "На заднем плане много лиц. Я сделал центральный портрет крупнее и обвёл его оранжевым. Снимки разного размера появляются по очереди, как если бы их раскладывали на столе.",
-        "type": "feature",
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/portraits-album.png",
-            "alt": "Портрет с оранжевой обводкой на фоне групповых фотографий",
-            "altEn": "Orange outline separating a portrait from a group of archival photos",
-            "video": "/uploads/portfolio-2026/portraits-album.mp4"
-          }
-        ]
-      },
-      {
-        "en": {
-          "title": "Map and book",
-          "text": "The route lines lead towards the centre, where the portrait rises into view. A light map on the left balances the dark binding on the right. The title ribbon picks up the colour of the book."
-        },
-        "title": "Карта и книга",
-        "text": "Здесь всё начинается с линий маршрута. Они ведут к центру, где поднимается портрет. Светлая карта слева уравновешивает тёмный переплёт справа. В конце я повторил цвет книги в ленте заголовка.",
-        "type": "feature",
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/portraits-atlas.png",
-            "alt": "Схема линий, портрет, карта и обложка книги о транспорте",
-            "altEn": "Route lines, portrait, map and a book on transport",
-            "video": "/uploads/portfolio-2026/portraits-atlas.mp4"
-          }
-        ]
-      },
-      {
-        "en": {
-          "title": "A wider cover",
-          "text": "In the post the photographs reach the edge of the frame. For the wide announcement I moved them closer to the portrait and left space on either side. The face, title and two visual clues fit in the middle."
-        },
-        "title": "Тот же коллаж в анонсе",
-        "text": "В посте снимки доходят до края кадра. Для широкого анонса я сдвинул их ближе к портрету и оставил поля по бокам. Лицо, подпись и обе подсказки к теме помещаются в середине обложки.",
-        "type": "feature",
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/portraits-station-wide.png",
-            "alt": "Анонс со схемой станции",
-            "altEn": "Station plan cover"
-          },
-          {
-            "src": "/uploads/portfolio-2026/portraits-atlas-wide.png",
-            "alt": "Анонс с книгой и картой",
-            "altEn": "Map and book cover"
-          }
-        ]
-      }
-    ]
-  },
-  {
     "id": "vdnkh-night",
     "title": "ВДНХ. Первый контакт",
     "category": "motion",
@@ -10091,826 +10911,6 @@
           }
         ]
       }
-    ]
-  },
-  {
-    "id": "railway-scenes",
-    "title": "Железная дорога в миниатюре",
-    "category": "3d",
-    "date": "",
-    "client": "АО «ВНИИЖТ»",
-    "description": "Макет города для широкого экрана, три баннера и вид на поезд с перрона.",
-    "coverImage": "/uploads/portfolio-2026/rail-winter.png",
-    "secondary": [
-      "motion"
-    ],
-    "featured": false,
-    "editorial": {
-      "en": {
-        "title": "A Railway in Miniature",
-        "summary": "A miniature town in a winter banner and a panoramic film, with a second view from the platform.",
-        "context": "VNIIZHT Railway Research Institute",
-        "task": "VNIIZHT needed a film for an ultra-wide screen and greetings for social media. The panorama shows the whole town. In the square film the viewer meets the train on the platform.",
-        "role": "I built the scenes in Blender, set the lighting and animated the trains. I picked two views of the station and laid out the feed and web artwork in Figma.",
-        "result": "I made three city panoramas, an ultra-wide ident and three social films. I also made three layouts each for the station and the steam engine. The engine sequence here shows the first 117 frames."
-      },
-      "title": "Железная дорога в миниатюре",
-      "summary": "Макет города для широкого экрана, три баннера и вид на поезд с перрона.",
-      "context": "АО «ВНИИЖТ»",
-      "task": "Для ВНИИЖТ я готовил заставку на широкий экран и поздравления для соцсетей. В панораме зритель видит весь город. В квадратном ролике он встречает поезд на перроне.",
-      "role": "Я собрал сцены в Blender, настроил свет и анимировал поезда. Для поста и портала выбрал два ракурса вокзала и сверстал открытки в Figma.",
-      "result": "Я собрал три панорамы города, заставку для широкого экрана и три ролика для соцсетей. Для вокзала и паровоза сделал по три формата открыток. Из анимации паровоза здесь показаны первые 117 кадров."
-    },
-    "blocks": [
-      {
-        "title": "Как узнать один и тот же город",
-        "text": "Депо, здание института и башня вокзала образуют треугольник. Внутри него я менял детали к празднику. Летом в центре кольца работает фонтан, зимой рядом с ним появляется снеговик. Ко Дню железнодорожника я поставил на месте фонтана поезд.",
-        "en": {
-          "title": "One town, three occasions",
-          "text": "The depot, the institute and the station tower form a triangle. Inside it, the fountain runs in summer, a snowman stands beside it in winter and a train replaces the fountain on Railway Workers’ Day."
-        },
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/rail-winter.png",
-            "alt": "Зимний баннер с заснеженным сквером и красными птицами",
-            "altEn": "Winter banner with a snow-covered square and red birds"
-          },
-          {
-            "src": "/uploads/portfolio-2026/rail-model.png",
-            "alt": "Баннер для сайта с фонтаном и поездами у депо",
-            "altEn": "Website banner with a fountain and trains outside the depot"
-          },
-          {
-            "src": "/uploads/portfolio-2026/rail-day.jpg",
-            "alt": "Поезд на круглом постаменте ко Дню железнодорожника",
-            "altEn": "A train on a circular plinth for Railway Workers’ Day"
-          }
-        ],
-        "type": "gallery"
-      },
-      {
-        "title": "Два поезда идут навстречу",
-        "text": "В кадре 2816 × 512 пикселей мало места по высоте. Я пустил паровоз слева направо по ближнему пути, а скоростной поезд — в обратную сторону по дальнему. Когда они расходятся, между ними открывается вид на сквер. Дальше камера поднимается к знаку института.",
-        "en": {
-          "title": "Two trains crossing",
-          "text": "The screen is 2,816 pixels wide and just 512 pixels tall. I sent the steam engine to the right in the foreground and the high-speed train to the left behind it. As they pass, a view of the square opens up. The camera rises to the institute’s emblem."
-        },
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/rail-ribbon.png",
-            "alt": "Панорама ВНИИЖТ от депо до фасада института",
-            "altEn": "VNIIZHT panorama from the depot to the institute façade",
-            "video": "/uploads/portfolio-2026/rail-ribbon.mp4",
-            "width": 2816,
-            "height": 512
-          },
-          {
-            "src": "/uploads/portfolio-2026/process-25.png",
-            "alt": "Паровоз, путевая машина и скоростной поезд",
-            "altEn": "Steam engine, track machine and high-speed train"
-          },
-          {
-            "src": "/uploads/portfolio-2026/process-26.png",
-            "alt": "Общий вид миниатюрного города с поездами",
-            "altEn": "Miniature city with trains"
-          }
-        ],
-        "type": "gallery"
-      },
-      {
-        "title": "Перрон на уровне глаз",
-        "text": "С высоты видно весь маршрут, с платформы — как близко проходит поезд. Я опустил камеру к путям. Рельсы сходятся слева, и оттуда же в кадр въезжает поезд. В цветной версии красная кабина выделяется на фоне светлых путей и розовой стены вокзала.",
-        "en": {
-          "title": "At platform level",
-          "text": "An overhead view shows the route. From the platform you can tell how close the train comes. I lowered the camera so the tracks converge on the left. The red cab stands out against pale rails and the pink station wall."
-        },
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/rail-plaster.png",
-            "alt": "Новый рендер без текстур",
-            "altEn": "New clay render"
-          },
-          {
-            "src": "/uploads/portfolio-2026/rail-salmon.png",
-            "alt": "Исходный рендер в цвете",
-            "altEn": "Original colour render"
-          },
-          {
-            "src": "/uploads/portfolio-2026/process-30.png",
-            "alt": "Станция до добавления неба",
-            "altEn": "Station before the sky was added"
-          },
-          {
-            "src": "/uploads/portfolio-2026/rail-platform.png",
-            "alt": "Вид с соседней платформы после настройки света",
-            "altEn": "The view from the opposite platform with lighting in place"
-          }
-        ],
-        "type": "gallery"
-      },
-      {
-        "title": "Куда поместить поздравление",
-        "text": "Поезд приближается снизу и к четвёртой секунде останавливается у края кадра. Текст я оставил над крышей вокзала. Там он остаётся на одном месте, даже когда внизу появляются воздушные шары.",
-        "en": {
-          "title": "Room for the greeting",
-          "text": "The train approaches along the bottom of the frame and comes to a stop about four seconds in. I kept the greeting above the roofline so it stays in place even as balloons enter from below."
-        },
-        "assets": [
-          {
-            "src": "/uploads/social-motion/railway.jpg",
-            "video": "/uploads/editorial-2026/video/railway-web.mp4",
-            "width": 1024,
-            "height": 1024,
-            "alt": "Поздравление ко Дню железнодорожника",
-            "altEn": "Railway Workers’ Day greeting"
-          }
-        ],
-        "type": "gallery"
-      },
-      {
-        "title": "Как уместить оба поезда",
-        "text": "В ленте подиумы стоят рядом. Если обрезать кадр по центру для сторис, синий поезд исчезнет. Я поднял красный поезд и поставил синий чуть ниже. Теперь оба видны на повороте, а над знаком помещаются три строки поздравления.",
-        "en": {
-          "title": "Room for both trains",
-          "text": "The plinths sit side by side in the feed. A centre crop for Stories would cut out the blue train. I raised the red train and set the blue one lower. Both stay in view as they turn, with room for three lines of type above the symbol."
-        },
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/rail-square.png",
-            "alt": "Расстановка объектов в широкой сцене",
-            "altEn": "Object placement in the wide scene"
-          },
-          {
-            "src": "/uploads/portfolio-2026/rail-portrait.png",
-            "alt": "Расстановка объектов в вертикальной сцене",
-            "altEn": "Object placement in the portrait scene"
-          },
-          {
-            "src": "/uploads/portfolio-2026/process-27.png",
-            "alt": "Макеты для ленты и сторис",
-            "altEn": "Feed and Story artwork"
-          },
-          {
-            "src": "/uploads/portfolio-2026/process-28.png",
-            "alt": "Формы подвижного состава",
-            "altEn": "Rolling stock studies"
-          },
-          {
-            "src": "/uploads/portfolio-2026/rail-four-pass.png",
-            "alt": "День московского транспорта. Лента и сторис в монтаже и без текстур",
-            "altEn": "Moscow Transport Day. Feed and Story edits with matching clay renders",
-            "video": "/uploads/portfolio-2026/rail-four-pass.mp4",
-            "width": 1350,
-            "height": 1472,
-            "frameSet": [
-              "/uploads/portfolio-2026/rail-stops/rail-cut-001.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-002.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-003.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-004.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-005.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-006.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-007.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-008.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-009.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-010.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-011.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-012.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-013.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-014.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-015.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-016.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-017.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-018.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-019.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-020.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-021.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-022.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-023.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-024.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-025.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-026.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-027.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-028.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-029.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-030.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-031.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-032.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-033.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-034.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-035.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-036.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-037.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-038.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-039.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-040.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-041.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-042.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-043.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-044.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-045.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-046.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-047.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-048.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-049.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-050.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-051.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-052.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-053.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-054.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-055.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-056.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-057.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-058.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-059.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-060.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-061.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-062.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-063.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-064.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-065.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-066.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-067.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-068.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-069.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-070.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-071.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-072.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-073.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-074.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-075.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-076.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-077.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-078.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-079.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-080.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-081.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-082.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-083.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-084.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-085.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-086.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-087.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-088.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-089.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-090.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-091.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-092.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-093.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-094.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-095.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-096.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-097.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-098.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-099.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-100.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-101.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-102.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-103.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-104.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-105.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-106.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-107.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-108.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-109.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-110.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-111.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-112.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-113.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-114.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-115.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-116.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-117.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-118.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-119.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-120.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-121.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-122.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-123.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-124.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-125.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-126.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-127.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-128.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-129.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-130.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-131.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-132.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-133.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-134.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-135.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-136.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-137.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-138.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-139.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-140.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-141.png",
-              "/uploads/portfolio-2026/rail-four-pass.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-143.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-144.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-145.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-146.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-147.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-148.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-149.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-150.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-151.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-152.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-153.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-154.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-155.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-156.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-157.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-158.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-159.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-160.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-161.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-162.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-163.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-164.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-165.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-166.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-167.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-168.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-169.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-170.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-171.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-172.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-173.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-174.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-175.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-176.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-177.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-178.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-179.png",
-              "/uploads/portfolio-2026/rail-stops/rail-cut-180.png"
-            ]
-          }
-        ],
-        "type": "gallery"
-      },
-      {
-        "type": "platform",
-        "title": "Два ракурса одной станции",
-        "text": "Для поста я взял вид с соседнего перрона. Для портала направил камеру вдоль путей. Так поезд уходит в глубину, а слева освобождается место для текста.",
-        "en": {
-          "title": "Two views of one station",
-          "text": "The post looks across from the next platform. For the website I pointed the camera down the tracks. The carriages recede into the distance, leaving room on the left for the headline."
-        },
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/rail-platform-layout.png",
-            "alt": "Пост",
-            "altEn": "Feed post",
-            "note": "Мост делит кадр по горизонтали. Под ним видны пути и вагоны, над ним я оставил небо для двух строк.",
-            "en": {
-              "note": "The footbridge divides the scene. The tracks and train sit below it, with space for two lines in the sky above."
-            }
-          },
-          {
-            "src": "/uploads/portfolio-2026/rail-platform-preview.png",
-            "alt": "Превью новости",
-            "altEn": "News preview",
-            "note": "С этого ракурса поезд занимает меньше места по ширине. Я сдвинул поздравление вправо и увеличил кегль с 46 до 56 пикселей.",
-            "en": {
-              "note": "This angle gives the train a narrower profile. I moved the greeting to the right and increased the type size from 46 to 56 pixels."
-            }
-          },
-          {
-            "src": "/uploads/portfolio-2026/rail-platform-banner.png",
-            "alt": "Шапка статьи",
-            "altEn": "Article header",
-            "note": "В шапке заголовок задаётся на странице. Я поднял вокзал и отвёл левую часть кадра под текст.",
-            "en": {
-              "note": "The page supplies the title. I moved the station higher, keeping the left side clear for the headline."
-            }
-          }
-        ]
-      },
-      {
-        "type": "locomotive",
-        "title": "Сначала рельсы, потом паровоз",
-        "text": "Я поднял рельсы из-за нижнего края кадра, чтобы зритель заранее увидел направление движения. К 80-му кадру весь паровоз уже на экране. Дальше его корпус остаётся на месте, но колёса крутятся, а путь скользит под ними.",
-        "en": {
-          "title": "First the track, then the engine",
-          "text": "I raised the track into view to show where the train would come from. By frame 80 the engine is fully in view. Its body then holds still while the wheels turn and the track slips underneath."
-        },
-        "assets": [
-          {
-            "src": "/uploads/portfolio-2026/loco-stop-80.png",
-            "alt": "Паровоз въезжает в кадр. Фрагмент анимации из Blender",
-            "altEn": "A steam engine comes into view. Blender animation excerpt",
-            "video": "/uploads/portfolio-2026/loco-motion.mp4",
-            "width": 1368,
-            "height": 1104,
-            "stills": {
-              "40": "/uploads/portfolio-2026/loco-stop-40.png",
-              "65": "/uploads/portfolio-2026/loco-stop-65.png",
-              "80": "/uploads/portfolio-2026/loco-stop-80.png"
-            }
-          },
-          {
-            "src": "/uploads/portfolio-2026/loco-post.png",
-            "alt": "Открытка в ленту. Вид со стороны большого колеса",
-            "altEn": "Feed card, seen from the driving wheel side",
-            "note": "Труба почти упирается в верхний край. Я поставил поздравление над бочкой и разбил его на две строки.",
-            "en": {
-              "note": "The chimney reaches almost to the top edge. I set the greeting on two lines over the barrel."
-            }
-          },
-          {
-            "src": "/uploads/portfolio-2026/loco-archive.png",
-            "alt": "Вариант с крупным шрифтом на светлом фоне",
-            "altEn": "Alternate layout with larger type against a pale sky",
-            "note": "В светлой версии я набрал поздравление крупнее. Сравните расстояние от восклицательного знака до трубы.",
-            "en": {
-              "note": "On the lighter background I used larger type. Compare the gap between the exclamation mark and the chimney."
-            }
-          },
-          {
-            "src": "/uploads/portfolio-2026/loco-preview.png",
-            "alt": "Паровоз сбоку. Превью для портала",
-            "altEn": "Website preview with a side view of the engine",
-            "note": "В широком кадре я показал паровоз сбоку. Уменьшил наклон рельсов, чтобы колёса выстроились в ряд.",
-            "en": {
-              "note": "A side view and a shallower track angle line up the wheels across the wide preview."
-            }
-          },
-          {
-            "src": "/uploads/portfolio-2026/loco-banner.png",
-            "alt": "Шапка статьи. Паровоз справа движется навстречу зрителю",
-            "altEn": "Article header with the engine approaching from the right",
-            "note": "В шапке я развернул паровоз навстречу зрителю. Тележка с бочкой уходит в глубину, и слева остаётся место для заголовка.",
-            "en": {
-              "note": "I turned the engine towards the viewer for the header. The tender recedes behind the chimney, leaving room for the headline on the left."
-            }
-          }
-        ],
-        "tracks": {
-          "lift": [
-            0.0,
-            2.6,
-            5.1,
-            7.7,
-            10.3,
-            12.8,
-            15.4,
-            17.9,
-            20.5,
-            23.1,
-            25.6,
-            28.2,
-            30.8,
-            33.3,
-            35.9,
-            38.5,
-            41.0,
-            43.6,
-            46.2,
-            48.7,
-            51.3,
-            53.8,
-            56.4,
-            59.0,
-            61.5,
-            64.1,
-            66.7,
-            69.2,
-            71.8,
-            74.4,
-            76.9,
-            79.5,
-            82.1,
-            84.6,
-            87.2,
-            89.7,
-            92.3,
-            94.9,
-            97.4,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0
-          ],
-          "ride": [
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            0.1,
-            0.3,
-            0.6,
-            1.0,
-            1.5,
-            2.2,
-            3.0,
-            4.0,
-            5.2,
-            6.5,
-            7.9,
-            9.6,
-            11.5,
-            13.5,
-            15.8,
-            18.3,
-            21.1,
-            24.1,
-            27.4,
-            30.9,
-            34.7,
-            38.7,
-            43.1,
-            47.6,
-            52.3,
-            57.2,
-            62.2,
-            67.1,
-            72.0,
-            76.7,
-            81.1,
-            85.1,
-            88.7,
-            91.8,
-            94.4,
-            96.4,
-            98.0,
-            99.1,
-            99.8,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0,
-            100.0
-          ],
-          "wheel": [
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "",
-            "-196.6 989.9 -239.3 876.6",
-            "-168.6 994.2 -202.1 876.7",
-            "-137.1 999.0 -160.8 878.6",
-            "-102.0 1004.3 -115.2 882.6",
-            "-62.9 1010.2 -65.3 888.6",
-            "-19.6 1016.8 -10.7 896.8",
-            "28.2 1024.1 48.8 907.2",
-            "80.8 1032.1 113.2 919.9",
-            "138.6 1040.9 182.8 934.8",
-            "201.7 1050.5 257.7 952.0",
-            "270.5 1061.0 338.0 971.4",
-            "344.9 1072.3 423.7 993.0",
-            "425.0 1084.5 514.3 1016.7",
-            "510.3 1097.5 609.6 1042.3",
-            "600.2 1111.2 708.6 1069.6",
-            "693.8 1125.4 810.2 1098.2",
-            "789.6 1140.0 912.8 1128.0",
-            "886.0 1154.7 1014.2 1158.2",
-            "980.7 1169.1 1112.4 1188.5",
-            "1071.6 1182.9 1204.8 1218.2",
-            "1156.7 1195.9 1289.3 1246.7",
-            "1233.9 1207.6 1363.8 1273.6",
-            "1302.0 1218.0 1426.9 1298.2",
-            "1359.8 1226.8 1477.7 1320.2",
-            "1406.7 1233.9 1515.7 1339.3",
-            "1442.8 1239.4 1541.0 1355.2",
-            "1468.0 1243.2 1554.0 1367.8",
-            "1482.9 1245.5 1555.3 1377.0",
-            "1488.1 1246.3 1545.9 1382.9",
-            "1488.1 1246.3 1543.2 1383.7",
-            "1488.1 1246.3 1540.5 1384.3",
-            "1488.1 1246.3 1537.7 1384.9",
-            "1488.1 1246.3 1535.0 1385.5",
-            "1488.1 1246.3 1532.2 1385.9",
-            "1488.1 1246.3 1529.4 1386.4",
-            "1488.1 1246.3 1526.5 1386.7",
-            "1488.1 1246.3 1523.7 1387.0",
-            "1488.1 1246.3 1520.9 1387.3",
-            "1488.1 1246.3 1518.0 1387.5",
-            "1488.1 1246.3 1515.2 1387.6",
-            "1488.1 1246.3 1512.3 1387.6",
-            "1488.1 1246.3 1509.4 1387.6",
-            "1488.1 1246.3 1506.5 1387.6",
-            "1488.1 1246.3 1503.7 1387.5",
-            "1488.1 1246.3 1500.8 1387.3",
-            "1488.1 1246.3 1497.9 1387.1",
-            "1488.1 1246.3 1495.0 1386.8",
-            "1488.1 1246.3 1492.1 1386.4",
-            "1488.1 1246.3 1489.2 1386.0",
-            "1488.1 1246.3 1486.3 1385.5",
-            "1488.1 1246.3 1483.4 1385.0",
-            "1488.1 1246.3 1480.5 1384.4",
-            "1488.1 1246.3 1477.7 1383.7",
-            "1488.1 1246.3 1474.8 1383.0",
-            "1488.1 1246.3 1472.0 1382.3",
-            "1488.1 1246.3 1469.1 1381.4",
-            "1488.1 1246.3 1466.3 1380.6",
-            "1488.1 1246.3 1463.4 1379.6",
-            "1488.1 1246.3 1460.6 1378.6",
-            "1488.1 1246.3 1457.8 1377.6",
-            "1488.1 1246.3 1455.1 1376.5",
-            "1488.1 1246.3 1452.3 1375.3",
-            "1488.1 1246.3 1449.5 1374.1",
-            "1488.1 1246.3 1446.8 1372.9",
-            "1488.1 1246.3 1444.1 1371.6",
-            "1488.1 1246.3 1441.4 1370.2"
-          ]
-        }
-      }
-    ],
-    "archiveImage": "/uploads/social-motion/railway.jpg",
-    "archivePanorama": "/uploads/portfolio-2026/rail-platform-banner.png",
-    "archiveWide": [
-      "all",
-      "3d"
     ]
   },
   {

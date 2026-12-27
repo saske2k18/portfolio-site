@@ -25,7 +25,7 @@ for(const [width,base] of [[390,''],[651,'/en'],[1280,'']]){
         }
         return {headers,rows:[...rows.values()]};
       });
-      const headers={all:['social-graphics','railway-scenes'],motion:['spring-greetings'],'3d':['railway-scenes']};
+      const headers={all:['railway-scenes','social-graphics'],motion:['spring-greetings'],'3d':['railway-scenes']};
       const expected=width>650&&headers[category]||[];
       expect(info.headers).toEqual(expected.map(id=>({id:'work-'+id,onSky:true})));
       const source=page.locator('#work-spring-greetings source');
@@ -33,6 +33,12 @@ for(const [width,base] of [[390,''],[651,'/en'],[1280,'']]){
       if(width>650)expect(info.rows.filter(n=>n===1)).toHaveLength(info.headers.length);
       else expect(info.rows.every(n=>n===1)).toBe(true);
     }
+    // The first spread follows two complete rows. Keep this reading order
+    // on narrow screens, where the panoramas are ordinary single tiles.
+    const allTiles=archive.locator('article:not([hidden])');
+    await expect(allTiles.nth(4)).toHaveAttribute('id','work-railway-scenes');
+    await expect(allTiles.nth(5)).toHaveAttribute('id','work-spring-greetings');
+    await expect(allTiles.nth(15)).toHaveAttribute('id','work-social-graphics');
     const card=page.locator('#work-railway-scenes');
     await card.scrollIntoViewIfNeeded();
     const thumbnail=card.locator('img');
