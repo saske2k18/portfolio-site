@@ -1,0 +1,87 @@
+/* A bound column for text and a wider table for the proof sheets. */
+.case-root[data-project="railway-innovations"] {--sheet:#f6f5f2;--type:#181e24;--spot:#a52a1c;--rule:#e83523}
+.issue-lead,.issue-library,.issue-glass {display:grid;align-items:center;gap:clamp(28px,5.6vw,104px);grid-template-columns:minmax(0,37fr) minmax(0,55fr)}
+.issue-lead {padding-block:clamp(46px,6.8vw,116px)}
+.issue-lead .folio-intro {display:block;padding:0}
+.issue-lead .folio-intro h1 {font-size:clamp(43px,6.15vw,108px);line-height:.98}
+.issue-lead .folio-brief {margin-top:clamp(24px,2.4vw,36px);max-width:54ch}
+.issue-lead figcaption,.issue-credit {font-size:14px;line-height:1.55;color:var(--muted)}
+.issue-lead figcaption {margin-top:10px;text-align:right}
+.issue-lead .issue-link {display:inline-flex;gap:14px;align-items:center;color:var(--spot);min-height:44px;margin-top:18px;border-bottom:1px solid}
+.issue-link:hover {color:var(--type)}
+.issue-library,.issue-march {border-top:1px solid var(--line);padding-block:clamp(40px,6vw,106px);scroll-margin-top:68px}
+.issue-library {grid-template-columns:minmax(0,50fr) minmax(0,42fr);gap:clamp(36px,8.5vw,150px)}
+.issue-note {grid-area:1/2}
+.issue-type {font-size:15px;line-height:1.4;margin:28px 0 20px;max-width:460px}
+.issue-type div {display:flex;gap:16px;justify-content:space-between;padding:15px 0;border-top:1px solid var(--line)}
+.issue-type div:last-child {border-bottom:1px solid var(--line)}
+.issue-type dd {margin:0;text-align:right;font-variant-numeric:tabular-nums}
+.issue-note>p {max-width:49ch;text-wrap:pretty;color:var(--muted)}
+.issue-guide-switch {display:inline-flex;gap:12px;min-height:44px;align-items:center;margin-top:18px;cursor:pointer}
+.issue-guide-switch input {accent-color:var(--spot);margin:0;cursor:pointer;width:21px;height:21px}
+.issue-months {min-width:0}
+.issue-months .study-choices {justify-content:center;gap:clamp(16px,3vw,54px)}
+.issue-months .study-panels {margin-top:20px}
+.issue-proof .issue-paper {position:relative;max-width:min(100%,34vw,480px,max(312px,42svh));margin-inline:auto;box-shadow:0 12px 30px -14px #26252342,0 1px 5px #10132322}
+.issue-paper svg {pointer-events:none;position:absolute;inset:0;width:100%;height:100%;stroke:var(--rule);fill:none}
+.issue-paper svg>* {vector-effect:non-scaling-stroke;stroke-width:1.25}
+.issue-paper path {stroke-dasharray:6 3}
+.issue-library:not(:has(.issue-guide-switch input:checked)) .issue-paper svg {display:none}
+.issue-proof .issue-cut {margin:23px auto 0;max-width:49ch;font-size:15px;line-height:1.55;min-height:4.65em;color:var(--muted);text-wrap:pretty}
+.issue-march .study-heading {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);align-items:start;gap:0 7vw;margin-bottom:clamp(28px,3.8vw,72px)}
+.issue-march .study-heading span {grid-column:1/-1}
+.issue-march .study-heading p {margin:0}
+/* Magnifier: 1480 × 895 at y=1930, moving in a 1000px range on the 2480 × 3508 source. */
+.issue-glass {--offset:40.32258%;background:#dfded9;padding:clamp(28px,5vw,87px) clamp(26px,8vw,123px);grid-template-columns:minmax(0,47fr) minmax(0,53fr)}
+.issue-track {min-width:0}
+.issue-view {position:relative;max-width:460px;margin:auto;overflow:clip;box-shadow:0 10px 24px -8px #171e2726,0 2px 6px #15181b1a}
+.issue-glass img {width:100%;display:block;height:auto;max-width:none;pointer-events:none}
+.issue-view i {position:absolute;width:59.67742%;aspect-ratio:1480/895;top:55.0171%;left:var(--offset);box-shadow:inset 0 0 0 2px var(--rule),0 0 0 100vmax #191e263d}
+.issue-control {display:flex;align-items:center;gap:14px;font-size:15px;margin-top:24px}
+.issue-control input {min-width:0;flex:1;accent-color:var(--spot);margin:0;height:44px;cursor:ew-resize}
+.issue-control button {min-height:44px;text-decoration:underline;text-underline-offset:.25em}
+.issue-control button:hover,.issue-fragment:hover .issue-legend {color:var(--spot)}
+.issue-strips {min-width:0;display:grid;gap:clamp(20px,2vw,36px)}
+.case-root .issue-fragment {display:block;width:100%;min-width:0;cursor:zoom-in}
+.issue-closeup {position:relative;display:block;overflow:clip;aspect-ratio:1480/895}
+.issue-closeup img {position:absolute;top:0;left:0;width:167.56757%;height:auto;transform:translate(calc(-1 * var(--offset)),-55.0171%)}
+.issue-legend {display:flex;margin-top:9px;justify-content:space-between;font-size:15px;line-height:1.4}
+.issue-legend span {font-size:19px}
+.issue-march .issue-credit {margin-top:20px}
+@media (max-width:1150px) {
+  .issue-glass {padding-inline:5vw}
+  .issue-lead .folio-intro h1 {font-size:6.14vw}
+  .issue-library {gap:5vw}
+}
+@media (max-width:900px) {
+  .issue-lead,.issue-library,.issue-march .study-heading {grid-template-columns:minmax(0,1fr);gap:28px}
+  .issue-lead {padding-block:36px 44px}
+  .issue-lead .folio-intro h1 {font-size:clamp(44px,9vw,76px)}
+  .issue-lead .folio-brief {max-width:64ch}
+  .issue-lead .folio-brief p+p {margin-top:14px}
+  .issue-lead .issue-link {margin-top:11px}
+  .issue-march .study-heading {display:block}
+  .issue-march .study-heading p {margin-top:20px}
+  .issue-note {grid-area:auto}
+  .issue-type {margin-top:22px}
+  .issue-type div {padding-block:11px}
+  .issue-proof .issue-paper {max-width:min(76vw,360px,max(240px,53svh))}
+  .issue-proof .issue-cut {min-height:0}
+  .issue-glass {padding:4vw;gap:4vw}
+  .issue-control {gap:9px}
+}
+@media (max-width:680px) {
+  .issue-lead figcaption {text-align:left}
+  .issue-glass {grid-template-columns:1fr;padding:20px;gap:20px}
+  .issue-view {aspect-ratio:2480/1420;max-width:none}
+  .issue-view img {position:absolute;inset:0 auto auto 0;width:100%;transform:translateY(-47%)}
+  .issue-view i {top:19.80563%}
+  .issue-control {margin-top:6px}
+  .issue-control button,.issue-legend,.issue-type {font-size:14px}
+  .issue-strips {gap:16px}
+  .issue-legend {margin-top:6px}
+  .issue-library {gap:16px;scroll-margin-top:56px}
+  .issue-march {scroll-margin-top:56px}
+  .issue-guide-switch {margin-top:10px}
+  .issue-type div {gap:8px}
+}

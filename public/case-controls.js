@@ -83,6 +83,20 @@ export function bindControls(root,on) {
     if(language)language.hash=id;
     if(location.hash!==prefix+id)history.replaceState(history.state,'',prefix+id);
   });
+  for(const lens of root.querySelectorAll('.issue-glass')){
+    const input=lens.querySelector('input');
+    const sync=()=>{
+      // The window moves 1000 px across the same 2480 px wide cover in both crops.
+      lens.style.setProperty('--offset',(input.valueAsNumber*1000/2480)+'%');
+      input.setAttribute('aria-valuetext',input.value+'%');
+    };
+    on(input,'input',sync);
+    for(const button of lens.querySelectorAll('[data-edge]'))on(button,'click',()=>{
+      input.value=button.dataset.edge;
+      sync();
+    });
+    sync();
+  }
   for(const control of root.querySelectorAll('.deck-adjust input')){
     const shot=control.closest('.deck-shot');
     const readout=shot.querySelector('[data-deck-rise]');

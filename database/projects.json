@@ -8786,6 +8786,112 @@
     ]
   },
   {
+    "id": "railway-innovations",
+    "title": "Обложки дайджеста",
+    "category": "print",
+    "date": "2026",
+    "client": "АО «ВНИИЖТ»",
+    "description": "Три обложки «Железнодорожных инноваций» и два способа вписать поезд в мартовский макет.",
+    "coverImage": "/uploads/portfolio-2026/digest-desk.png",
+    "secondary": [],
+    "featured": false,
+    "editorial": {
+      "en": {
+        "title": "Digest covers",
+        "context": "VNIIZHT Railway Research Institute",
+        "summary": "Three covers for Railway Innovations, with two ways to frame the train on the March cover.",
+        "task": "Readers looking through a folder of documents need to recognise Railway Innovations and find the issue for a particular month.",
+        "role": "I made a cover template in Figma, chose the type weights and fitted three illustrations to the same grid.",
+        "result": "I designed four covers for three issues. The May cover appears in the final document."
+      },
+      "title": "Обложки дайджеста",
+      "context": "АО «ВНИИЖТ»",
+      "summary": "Три обложки «Железнодорожных инноваций» и два способа вписать поезд в мартовский макет.",
+      "task": "Читателю «Железнодорожных инноваций» нужно узнать дайджест в подборке документов и найти выпуск за нужный месяц.",
+      "role": "Я собрал в Figma шаблон обложки, выбрал начертания шрифта и вписал три разных иллюстрации в одну сетку.",
+      "result": "Собрал четыре макета для трёх выпусков. Майскую обложку использовали в итоговом документе."
+    },
+    "blocks": [
+      {
+        "en": {
+          "title": "Spring 2026",
+          "text": "Cover visualisation in Blender."
+        },
+        "title": "Весна 2026",
+        "text": "Визуализация обложек в Blender.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/digest-desk.png",
+            "alt": "Три обложки на красной папке. Визуализация в Blender",
+            "altEn": "Three covers on a red folder. Visualisation in Blender"
+          }
+        ]
+      },
+      {
+        "en": {
+          "title": "Where to find the date",
+          "text": "The title, month and picture share a left edge. Open the next file and the date is in exactly the same place.",
+          "notes": [
+            "The nose of the train breaks the left edge of the picture. The right margin stays clear.",
+            "The red body stands out against the pale background. I left space ahead of the cab and ran the rails diagonally across the bottom.",
+            "The dark arches and rails converge on the right. The crop keeps both the cab on the left and the far end of the platform in view."
+          ]
+        },
+        "title": "Где искать дату",
+        "text": "Название, месяц и левый край иллюстрации стоят на одной линии. Когда читатель открывает следующий файл, взгляд возвращается к дате на том же месте.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/digest-03.png",
+            "alt": "Март. Поезд и ноутбук с графиками",
+            "altEn": "March. A train beside a laptop displaying charts",
+            "mobileWidth": 736
+          },
+          {
+            "src": "/uploads/portfolio-2026/digest-04.png",
+            "alt": "Апрель. Красный поезд на светлом фоне",
+            "altEn": "April. A red train on a pale background",
+            "mobileWidth": 736
+          },
+          {
+            "src": "/uploads/portfolio-2026/digest-05.png",
+            "alt": "Май. Синий состав под арками станции",
+            "altEn": "May. A blue train under the station arches",
+            "mobileWidth": 736
+          }
+        ],
+        "notes": [
+          "Нос поезда выходит за левую границу картинки. Справа остаётся белое поле.",
+          "Красный силуэт хорошо виден на светлом фоне. Перед кабиной я оставил воздух, а нижний край занял диагональю рельсов.",
+          "Тёмные арки и рельсы сходятся справа. Я оставил в кадре и кабину слева, и дальний конец платформы."
+        ]
+      },
+      {
+        "en": {
+          "title": "Where does the train end?",
+          "text": "I tried two crops of the March illustration. Stopping the carriages at the margin makes the picture frame visible. Letting them reach the edge of the page suggests that the train continues beyond it."
+        },
+        "title": "Где обрывается поезд",
+        "text": "В марте я попробовал два варианта с одной иллюстрацией. Если остановить вагоны на линии поля, видно границу рисунка. Если довести их до обреза листа, состав словно продолжается за страницей.",
+        "type": "feature",
+        "assets": [
+          {
+            "src": "/uploads/portfolio-2026/digest-03.png",
+            "alt": "Март. Поезд и ноутбук с графиками",
+            "altEn": "March. A train beside a laptop displaying charts",
+            "mobileWidth": 736
+          },
+          {
+            "src": "/uploads/portfolio-2026/digest-03-edge.png",
+            "alt": "Март. Вагоны доходят до края листа",
+            "altEn": "March. Carriages reach the edge of the page"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "railway-portraits",
     "title": "Портреты учёных",
     "category": "motion",
@@ -10376,7 +10482,8 @@
         }
       }
     ],
-    "archiveImage": "/uploads/social-motion/railway.jpg"
+    "archiveImage": "/uploads/social-motion/railway.jpg",
+    "archivePanorama": "/uploads/portfolio-2026/rail-platform-banner.png"
   },
   {
     "id": "discount-finder",

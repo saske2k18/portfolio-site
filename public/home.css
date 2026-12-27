@@ -77,6 +77,25 @@ a {text-decoration:none}
 .work-label {margin-top:20px}
 .work-label h3 {font-size:clamp(24px,2.3vw,40px);font-weight:500;line-height:1.14;letter-spacing:-.045em}
 .work-tile p {margin-top:9px}
+/* Place the title in the space designed for it on the two original headers.
+   Widen a header only when the visible tiles form pairs on both sides. */
+.work-cover picture {display:block;width:100%;height:100%}
+@media (min-width:651px) {
+  #work-railway-scenes .work-cover img {object-position:right center}
+  #work-railway-scenes {--sky:#5099dc;--sky-type:#091e36}
+  #work-social-graphics {--sky:#06266b;--sky-type:white}
+  :is(#work-railway-scenes,#work-social-graphics):nth-child(odd of .work-tile:not([hidden])):nth-last-child(odd of .work-tile:not([hidden])) {
+    grid-column:1/-1;
+    & a {display:grid;grid-template-rows:1fr 1fr;grid-template-columns:1fr;position:relative;color:var(--sky-type);isolation:isolate}
+    & a:focus-visible {outline-color:var(--home-ink)}
+    & .work-cover {grid-area:1/1/3/2;z-index:-1;aspect-ratio:1665/552;background:var(--sky)}
+    & .work-label,& p {margin-inline-start:5%;width:41%}
+    & .work-label {grid-area:1/1;align-self:end;margin-top:0;gap:8px;justify-content:start}
+    & .work-label h3 {font-size:clamp(25px,3.8vw,68px);line-height:1.04;text-wrap:balance}
+    & .work-label span {font-size:clamp(18px,2.1vw,38px)}
+    & p {grid-area:2/1;align-self:start;margin-top:clamp(12px,1.48vw,25px);font-size:clamp(14px,1.12vw,20px);color:inherit;line-height:1.35}
+  }
+}
 .journal-footer {padding-block:80px;border-top:1px solid var(--hairline)}
 .journal-footer>a {font-size:clamp(32px,5.4vw,108px);letter-spacing:-.055em}
 .journal-footer>div,.job-links {display:flex;align-items:center;gap:8px 32px;flex-wrap:wrap}

@@ -34,7 +34,11 @@ module.exports = function home(lang) {
     const {width,height}=p.imageMetadata[src];
     // Wider compositions fill a 16:10 tile, so the displayed width may exceed the box.
     const scale=Math.max(1,width/height/1.6);
-    return img(p,src,'',`(max-width: 650px) ${Math.ceil(scale*90)}vw, ${Math.ceil(scale*43)}vw`);
+    const thumbnail=img(p,src,'',`(max-width: 650px) ${Math.ceil(scale*90)}vw, ${Math.ceil(scale*43)}vw`);
+    if(!p.archivePanorama)return thumbnail;
+    const wide=p.imageMetadata[p.archivePanorama];
+    const sources=[...wide.variants.filter(v=>v.width<wide.width),{width:wide.width,url:p.archivePanorama}];
+    return `<picture><source media="(min-width:651px)" sizes="min(90vw,1640px)" width="${wide.width}" height="${wide.height}" srcset="${sources.map(v=>esc(v.url)+' '+v.width+'w').join(', ')}">${thumbnail}</picture>`;
   }
   const archive = items.map(p=>`<article class="work-tile" data-groups="${group(p)}" id="work-${p.id}">
     <a ${attrs(p)}>
